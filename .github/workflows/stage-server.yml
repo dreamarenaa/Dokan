@@ -1,0 +1,40 @@
+name: Prepare Dokan on Ubuntu
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: dokan-server-prepare
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    if: github.ref == 'refs/heads/main'
+    runs-on: [self-hosted, linux]
+    timeout-minutes: 15
+    steps:
+      - name: Verify Ubuntu runner
+        run: |
+          test "$RUNNER_NAME" = dokan-ubuntu
+          test "$(id -un)" = dokan-runner
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Build and stage release
+        shell: bash
+        run: |
+          node --version
+          npm ci --no-audit --no-fund
+          npm run build
+          mkdir -p "$HOME/dokan/releases"
+          release="$HOME/dokan/releases/$GITHUB_SHA"
+          if [[ ! -d "$release" ]]; then
+            stage="$(mktemp -d "$HOME/dokan/releases/.stage.XXXXXX")"
+            trap 'rm -rf -- "$stage"' EXIT
+            cp -a dist node_modules package.json package-lock.json "$stage/"
+            mv -T -- "$stage" "$release"
+          fi
+          test -f "$release/dist/server.js"
+          printf 'Release ready at %s\n' "$release"
