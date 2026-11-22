@@ -1,3 +1,4 @@
+import http from "node:http";
 import https from "node:https";
 import fs from "node:fs";
 import { createSellerRouter } from './src/api/seller.js';
@@ -7622,12 +7623,10 @@ async function bootstrapRuntime() {
     console.error('Runtime bootstrap failed:', err?.message || err);
   }
 }
-process.once('SIGTERM', () => stopCustomBotRuntimes());
-process.once('SIGINT', () => stopCustomBotRuntimes());
-
 // Complete migrations and runtime initialization before accepting traffic.
 await bootstrapRuntime();
 const useHttps = process.env.HTTPS === "true";
+let server: http.Server | https.Server;
 
 if (useHttps) {
   const certPath = process.env.SSL_CERT_PATH;
@@ -7637,24 +7636,52 @@ if (useHttps) {
     throw new Error("HTTPS enabled but SSL_CERT_PATH/SSL_KEY_PATH is missing");
   }
 
-  const server = https.createServer({
+  server = https.createServer({
     cert: fs.readFileSync(certPath),
     key: fs.readFileSync(keyPath),
   }, app);
-  server.keepAliveTimeout = 65000;
-  server.headersTimeout = 66000;
-  server.requestTimeout = 300000;
-  server.listen(PORT, "0.0.0.0", () => {
-    console.log(`Server running on https://0.0.0.0:${PORT}`);
-  });
 } else {
-  const server = app.listen(PORT, "0.0.0.0", () => {
-    console.log(`Server running on http://0.0.0.0:${PORT}`);
-  });
-  server.keepAliveTimeout = 65000;
-  server.headersTimeout = 66000;
-  server.requestTimeout = 300000;
+  server = http.createServer(app);
 }
+
+server.keepAliveTimeout = 65000;
+server.headersTimeout = 66000;
+server.requestTimeout = 300000;
+server.listen(PORT, "0.0.0.0", () => {
+  console.log(`Server running on ${useHttps ? "https" : "http"}://0.0.0.0:${PORT}`);
+});
+
+let shuttingDown = false;
+async function shutdown() {
+  if (shuttingDown) return;
+  shuttingDown = true;
+
+  const deadline = setTimeout(() => {
+    console.error("Dokan shutdown timed out");
+    process.exit(1);
+  }, 15000);
+  deadline.unref();
+
+  stopCustomBotRuntimes();
+  const closeServer = new Promise<void>((resolve, reject) => {
+    server.close(error => error ? reject(error) : resolve());
+  });
+  const botShutdowns = [sellerBot, orderBot]
+    .filter(bot => bot?.isPolling())
+    .map(bot => bot!.stopPolling({ cancel: true }));
+
+  const results = await Promise.allSettled([
+    closeServer.then(() => pool.end()),
+    ...botShutdowns,
+  ]);
+  clearTimeout(deadline);
+  const failed = results.some(result => result.status === "rejected");
+  if (failed) console.error("Dokan shutdown failed");
+  process.exit(failed ? 1 : 0);
+}
+
+process.on("SIGTERM", shutdown);
+process.on("SIGINT", shutdown);
 
 // Setup Vite middleware for development asynchronously
 if (process.env.NODE_ENV !== "production") {
