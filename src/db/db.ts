@@ -12,7 +12,7 @@ const useSsl = process.env.DATABASE_SSL === 'true' || (connectionString && (conn
 
 export const pool = new Pool({
   connectionString: connectionString || '',
-  ssl: useSsl ? { rejectUnauthorized: false } : undefined,
+  ssl: useSsl ? { rejectUnauthorized: true } : undefined,
 });
 
 pool.on('error', (err) => {

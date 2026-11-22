@@ -1,5 +1,7 @@
 name: Prepare Dokan on Ubuntu
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -38,3 +40,56 @@ jobs:
           fi
           test -f "$release/dist/server.js"
           printf 'Release ready at %s\n' "$release"
+      - name: Activate release
+        shell: bash
+        run: |
+          if [[ ! -f /etc/systemd/system/dokan.service.d/20-release.conf ]]; then
+            echo 'Release staged. Server activation setup is pending.'
+            exit 0
+          fi
+          app="$HOME/dokan"
+          release="$app/releases/$GITHUB_SHA"
+          previous="$(readlink -f "$app/current")"
+          test -L "$app/current"
+          test -f "$previous/dist/server.js"
+          test -r "$app/supabase-ca.crt"
+          (
+            cd "$release"
+            NODE_EXTRA_CA_CERTS="$app/supabase-ca.crt" node --env-file="$app/.env" <<'JS'
+          const { Client } = require('pg')
+          const db = new Client({
+            connectionString: process.env.DATABASE_URL,
+            ssl: { rejectUnauthorized: true },
+            connectionTimeoutMillis: 5000,
+            query_timeout: 5000
+          })
+          ;(async () => {
+            try {
+              await db.connect()
+              await db.query('SELECT 1')
+            } catch (error) {
+              console.error('Database check failed:', error.code || error.name)
+              process.exitCode = 1
+            } finally {
+              await db.end()
+            }
+          })()
+          JS
+          )
+          temp="$(mktemp -d "$app/.activate.XXXXXX")"
+          trap 'rm -rf -- "$temp"' EXIT
+          switch_release() {
+            ln -s -- "$1" "$temp/current"
+            mv -Tf -- "$temp/current" "$app/current"
+          }
+          switch_release "$release"
+          if sudo -n /usr/bin/systemctl restart dokan.service &&
+            curl -fsS --max-time 5 --retry 10 --retry-connrefused --retry-delay 2 \
+              http://127.0.0.1:3000/api/health; then
+            echo 'Dokan release is serving requests.'
+          else
+            echo 'Activation failed. Restoring the previous release.'
+            switch_release "$previous"
+            sudo -n /usr/bin/systemctl restart dokan.service
+            exit 1
+          fi
