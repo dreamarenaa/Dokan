@@ -1,0 +1,18 @@
+name: Check Dokan Ubuntu runner
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  check:
+    if: github.ref == 'refs/heads/main'
+    runs-on: [self-hosted, linux]
+    timeout-minutes: 3
+    steps:
+      - name: Verify runner identity
+        shell: bash
+        run: |
+          test "$RUNNER_NAME" = dokan-ubuntu
+          test "$(id -un)" = dokan-runner
+          echo 'Dokan Ubuntu runner is connected.'
