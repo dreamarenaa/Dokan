@@ -1,0 +1,10 @@
+Bazzar full project - image upload rebuild
+
+Install:
+  npm ci
+  npm run build
+  npm start
+
+The server automatically creates /var/lib/bazzar/product-images.
+Database migration 018 adds disk-storage metadata columns.
+Product image upload: one multipart/form-data request, max 10 files, max 20MB each, JPEG/PNG/WEBP.
