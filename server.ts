@@ -1,4 +1,5 @@
 import http from "node:http";
+import { assertOrderSubmissionAllowed } from './src/core/order-spam-guard.js';
 import https from "node:https";
 import fs from "node:fs";
 import { createSellerRouter } from './src/api/seller.js';
@@ -1330,6 +1331,7 @@ async function getCartItemsWithDetails(cartId: number): Promise<any[]> {
 
 async function createOrderFromCart(userId:number, cartId:number, storeId:number, addressId:number, shippingMethodId:number, paymentMethod:'CARD'|'COD') {
   const c=await pool.connect(); try { await c.query('BEGIN');
+    await assertOrderSubmissionAllowed(c,userId,storeId,paymentMethod);
     const items=await c.query(`SELECT ci.*,p.name,COALESCE(pv.sale_price,p.sale_price) sale_price,COALESCE(pv.purchase_price,p.purchase_price) purchase_price,COALESCE(pv.stock,p.stock) available_stock FROM cart_items ci JOIN products p ON p.id=ci.product_id LEFT JOIN product_variants pv ON pv.id=ci.variant_id WHERE ci.cart_id=$1 FOR UPDATE OF ci,p`,[cartId]);
     if(!items.rowCount) throw new Error('EMPTY_CART'); for(const i of items.rows) if(Number(i.quantity)>Number(i.available_stock)) throw new Error('INSUFFICIENT_STOCK');
     const a=await c.query(`SELECT * FROM customer_addresses WHERE id=$1 AND user_id=$2`,[addressId,userId]); if(!a.rowCount) throw new Error('ADDRESS_NOT_FOUND');

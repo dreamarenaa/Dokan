@@ -1,0 +1,33 @@
+<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Chooneh Notice — isolated demo</title><style>
+:root {--ink:#171714;--surface:#fff;background:#fff;color:#171714;font-family:Vazirmatn,system-ui,sans-serif}
+:root[data-theme="dark"] {--ink:#f7f7f4;--surface:#161613;background:#10100f;color:#f7f7f4}
+/* Extracted from the current storefront .chsf-toast. Not globally activated. */
+.chooneh-notice {
+  --chooneh-notice-bg: var(--ink, #171714);
+  --chooneh-notice-text: var(--surface, #fff);
+  position: fixed;
+  bottom: max(22px, env(safe-area-inset-bottom));
+  inset-inline: 20px;
+  width: fit-content;
+  max-width: calc(100vw - 40px);
+  margin: auto;
+  background: var(--chooneh-notice-bg);
+  color: var(--chooneh-notice-text);
+  border-radius: 14px;
+  padding: 10px 17px;
+  z-index: 100;
+  cursor: pointer;
+  font-family: Vazirmatn, system-ui, sans-serif;
+  font-size: 12px;
+  line-height: 1.75;
+  text-align: center;
+  box-sizing: border-box;
+}
+/* The host app's --ink/--surface theme tokens supply light/dark mode automatically.
+   For a future page without these tokens, set --chooneh-notice-bg/text on its wrapper. */
+</style></head><body><h1>پیش‌نمایش مستقل اعلان چونه</h1><button id="show">نمایش اعلان</button><button id="theme">تغییر تم</button><div id="notice" class="chooneh-notice" role="status" aria-live="polite" hidden>سبد خرید هنوز فعال نشده است.</div><script>
+const toast=document.getElementById('notice');
+document.getElementById('show').addEventListener('click',()=>{toast.hidden=false;});
+toast.addEventListener('click',()=>{toast.hidden=true;});
+document.getElementById('theme').addEventListener('click',()=>{document.documentElement.dataset.theme=document.documentElement.dataset.theme==='dark'?'light':'dark';});
+</script><style>.chooneh-notice[hidden]{display:none}</style></body></html>
