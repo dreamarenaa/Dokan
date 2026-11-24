@@ -726,3 +726,21 @@ html[data-theme="dark"] .chsf-page .chsf-section-title.chsf-tab-bar button{borde
 .chsf-page .chsf-product-image,.chsf-page .chsf-product-image-link{background:transparent!important}
 .chsf-page .chsf-product-image{border-radius:0!important}
 .chsf-page .chsf-product-image-link img{background:transparent!important;object-fit:contain}
+
+/* Keep the empty cover in the page palette and align the identity around the logo. */
+.chsf-cover:has(.chsf-cover-empty){background:var(--chsf-bg)!important;color:var(--chsf-ink)!important}
+.chsf-cover-empty{color:var(--chsf-muted)}
+.chsf-page .chsf-identity{display:block!important;height:auto!important;min-height:104px!important;padding:8px 12px!important;overflow:visible!important}
+.chsf-page .chsf-cover-badges{position:static!important;display:grid!important;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)!important;align-items:center!important;gap:8px!important;width:100%!important;max-width:none!important;margin:0!important;pointer-events:auto!important}
+.chsf-page .chsf-cover-name,.chsf-page .chsf-cover-rating{position:static!important;max-width:100%!important;min-width:0!important;white-space:normal!important;justify-content:center!important;text-align:center!important}
+.chsf-page .chsf-avatar{position:relative!important;inset:auto!important;top:auto!important;justify-self:center!important;width:76px!important;height:76px!important;margin:0!important}
+.chsf-page .chsf-grid.chsf-masonry-columns{column-gap:10px!important;gap:10px!important}
+.chsf-page .chsf-grid-column{gap:10px!important}
+.chsf-page .chsf-product{margin:0!important;padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important}
+.chsf-page .chsf-product-image{background:transparent!important;border-radius:0!important}
+.chsf-page .chsf-product-image-link,.chsf-page .chsf-product-image-link img{background:transparent!important}
+@media(max-width:380px){
+ .chsf-page .chsf-identity{min-height:92px!important}
+ .chsf-page .chsf-avatar{width:64px!important;height:64px!important}
+ .chsf-page .chsf-cover-name,.chsf-page .chsf-cover-rating{font-size:10px!important;padding:3px 5px!important}
+}
