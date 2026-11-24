@@ -718,3 +718,11 @@ html[data-theme="dark"] .chsf-page .chsf-section-title.chsf-tab-bar{border-botto
 html[data-theme="dark"] .chsf-page .chsf-section-title.chsf-tab-bar button{border-bottom-color:#fff;color:#fff}
 
 .chsf-page .chsf-section-title.chsf-tab-bar{justify-content:center!important;border-bottom:0!important}
+
+/* Equal rhythm between store information, contact methods, social links and catalog. */
+.chsf-accordions,.chsf-external-phones,.chsf-contact-social,.chsf-showcase{margin-block:16px!important}
+.chsf-page .chsf-section-title.chsf-tab-bar{width:75%;margin:0 auto 20px!important}
+.chsf-page .chsf-section-title.chsf-tab-bar button{width:100%;text-align:center}
+.chsf-page .chsf-product-image,.chsf-page .chsf-product-image-link{background:transparent!important}
+.chsf-page .chsf-product-image{border-radius:0!important}
+.chsf-page .chsf-product-image-link img{background:transparent!important;object-fit:contain}
