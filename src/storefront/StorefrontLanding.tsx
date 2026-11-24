@@ -2,9 +2,9 @@ import ShopHeader from './ShopHeader';
 import {useEffect, useMemo, useRef, useState, type ReactNode, type ChangeEvent} from 'react';
 import {
   ArrowLeft, ChevronDown, ChevronUp, CircleHelp, Clock3, Globe2, Scale,
-  Heart, Instagram, MapPin, Menu, Moon, Phone, Search,
+  Heart, Instagram, MapPin, Menu, Moon, Search,
   Send, Share2, ShoppingBag, Star, Store, Sun,
-  MessageCircle, Navigation, Image as ImageIcon, Check, SlidersHorizontal, Tag, PackageX, Smartphone,
+  MessageCircle, Navigation, Image as ImageIcon, Check, SlidersHorizontal, Tag, PackageX,
 } from 'lucide-react';
 import './storefront.css';
 import AccordItem from './AccordItem';
