@@ -705,3 +705,21 @@ html[data-theme="dark"] .chsf-page .chsf-price-fields input {
 
 /* v65: match storefront background to cart, in both modes. */
 .chsf-page:not(.dokan-cart){--chsf-bg:var(--dokan-shop-page-bg,#fff)!important;background:var(--dokan-shop-page-bg,#fff)!important}
+
+/* Storefront uses the mobile composition at every viewport size. */
+.chsf-page{--chsf-bg:#fff;--chsf-surface:#fff;--chsf-ink:#000;--chsf-line:#e6e6e6;--chsf-soft:#fff;background:#fff;color:#000}
+html[data-theme="dark"] .chsf-page{--chsf-bg:#000;--chsf-surface:#000;--chsf-ink:#fff;--chsf-line:#333;--chsf-soft:#000;background:#000;color:#fff}
+.chsf-layout{width:min(100%,430px);padding:0 0 48px}
+.chsf-layout>*{width:100%;max-width:none;margin-inline:0}
+.chsf-header{width:100%;max-width:430px;margin-inline:auto}
+.chsf-cover{width:100%;border-radius:0}
+.chsf-accordions,.chsf-showcase,.chsf-contact-social,.chsf-phones{width:100%;max-width:none}
+.chsf-page .chsf-showcase{padding-inline:10px}
+.chsf-page .chsf-grid.chsf-three-columns{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important;direction:rtl}
+.chsf-page .chsf-three-columns .chsf-product{padding:0!important;margin:0!important;background:transparent!important;border:0!important;box-shadow:none!important}
+.chsf-page .chsf-three-columns .chsf-product-image{background:transparent!important;border:0!important}
+.chsf-page .chsf-three-columns .chsf-product-image-link{background:transparent!important}
+.chsf-showcase-tabs{display:flex;width:100%;border-bottom:1px solid var(--chsf-line);margin:10px 0 14px}
+.chsf-showcase-tabs button{flex:1;min-height:44px;border:0;border-bottom:2px solid transparent;background:transparent;color:var(--chsf-muted);font:inherit}
+.chsf-showcase-tabs button[aria-current="page"]{border-bottom-color:var(--chsf-ink);color:var(--chsf-ink);font-weight:700}
+.chsf-page .chsf-showcase-tabs{display:flex!important}
