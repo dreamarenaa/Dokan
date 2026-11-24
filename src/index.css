@@ -2658,3 +2658,9 @@ body{background:#fff!important;color:#111!important;font-family:Tahoma,Arial,san
 /* v59: cart overlay scroll is delegated to the page, not nested cart */
 .ch-cart-overlay{overflow-y:auto;overscroll-behavior:contain}
 .ch-cart-overlay .dokan-cart{overflow:visible!important;height:auto!important}
+
+/* Keep the native image picker directly touchable across the full media surface. */
+.mediaSurfaceInput input{position:absolute!important;inset:0!important;display:block!important;width:100%!important;height:100%!important;opacity:0!important;cursor:pointer!important}
+.storeCoverEditor>.mediaSurfaceInput{z-index:3!important}
+.storeLogoEditor>.mediaSurfaceInput{z-index:3!important}
+.storeCoverEditor>.mediaDelete,.storeLogoEditor>.mediaDelete{z-index:5!important}
