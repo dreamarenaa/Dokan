@@ -744,3 +744,32 @@ html[data-theme="dark"] .chsf-page .chsf-section-title.chsf-tab-bar button{borde
  .chsf-page .chsf-avatar{width:64px!important;height:64px!important}
  .chsf-page .chsf-cover-name,.chsf-page .chsf-cover-rating{font-size:10px!important;padding:3px 5px!important}
 }
+
+/* Keep the logo overlapping the cover and place the store labels beside it. */
+.chsf-page .chsf-identity{position:relative!important;display:flex!important;align-items:center!important;height:clamp(52px,7vw,82px)!important;min-height:0!important;padding:0!important;overflow:visible!important}
+.chsf-page .chsf-avatar{position:absolute!important;inset-inline-start:clamp(14px,3vw,32px)!important;top:calc(clamp(84px,14.4vw,166px) / -2)!important;width:clamp(84px,14.4vw,166px)!important;height:clamp(84px,14.4vw,166px)!important;margin:0!important}
+.chsf-page .chsf-cover-badges{position:static!important;display:flex!important;justify-content:space-between!important;align-items:center!important;gap:8px!important;width:100%!important;max-width:none!important;padding-inline-start:clamp(112px,17vw,203px)!important;padding-inline-end:0!important;pointer-events:auto!important}
+.chsf-page .chsf-cover-badges>span{position:static!important;max-width:48%!important;min-width:0!important}
+.chsf-page .chsf-cover-name,.chsf-page .chsf-cover-rating{white-space:normal!important}
+@media(max-width:660px){
+ .chsf-page .chsf-avatar{width:90px!important;height:90px!important;top:-45px!important}
+ .chsf-page .chsf-identity{height:58px!important}
+ .chsf-page .chsf-cover-badges{padding-inline-start:112px!important}
+}
+@media(max-width:370px){
+ .chsf-page .chsf-avatar{width:78px!important;height:78px!important;top:-39px!important}
+ .chsf-page .chsf-identity{height:51px!important}
+ .chsf-page .chsf-cover-badges{padding-inline-start:94px!important}
+}
+/* Dark mode surfaces use the requested neutral palette while the page canvas stays intact. */
+html[data-theme="dark"] .chsf-page{--chsf-surface:#1d1d1d!important;--chsf-soft:#1d1d1d!important;--chsf-line:#1f1f1f!important}
+html[data-theme="dark"] .chsf-page *{border-color:var(--chsf-line)}
+/* Floating navigation. */
+.chsf-page{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
+.chsf-bottom-nav{position:fixed;z-index:100;left:50%;bottom:calc(12px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(calc(100% - 24px),430px);min-height:62px;padding:6px 10px;display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center;border:1px solid var(--chsf-line);border-radius:20px;background:var(--chsf-surface);color:var(--chsf-ink);box-shadow:0 5px 22px #0002}
+.chsf-bottom-nav>button,.chsf-bottom-nav>a,.chsf-nav-profile>button{min-width:0;min-height:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:0;border-radius:14px;background:transparent;color:inherit;text-decoration:none;font:inherit}
+.chsf-bottom-nav span{font-size:10px;line-height:1.2}
+.chsf-nav-home{font-weight:700!important}
+.chsf-nav-profile{display:flex;align-items:center;justify-content:flex-start;gap:2px}
+.chsf-nav-profile>button:last-child{min-width:38px;min-height:38px}
+html[data-theme="dark"] .chsf-bottom-nav{background:#1d1d1d;border-color:#1f1f1f}
