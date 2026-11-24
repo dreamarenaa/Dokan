@@ -30,5 +30,5 @@ export function mediaDirectory(kind: 'product-images' | 'store-media') {
   );
 
   if (existing) return existing;
-  return canWriteDirectory(path.dirname(current)) ? current : local;
+  return !existsSync(current) && canWriteDirectory(path.dirname(current)) ? current : local;
 }
