@@ -1,15 +1,15 @@
 /* Extracted from the current storefront .chsf-toast. Not globally activated. */
-.chooneh-notice {
-  --chooneh-notice-bg: var(--ink, #171714);
-  --chooneh-notice-text: var(--surface, #fff);
+.dokan-notice {
+  --dokan-notice-bg: var(--ink, #171714);
+  --dokan-notice-text: var(--surface, #fff);
   position: fixed;
   bottom: max(22px, env(safe-area-inset-bottom));
   inset-inline: 20px;
   width: fit-content;
   max-width: calc(100vw - 40px);
   margin: auto;
-  background: var(--chooneh-notice-bg);
-  color: var(--chooneh-notice-text);
+  background: var(--dokan-notice-bg);
+  color: var(--dokan-notice-text);
   border-radius: 14px;
   padding: 10px 17px;
   z-index: 100;
@@ -21,4 +21,4 @@
   box-sizing: border-box;
 }
 /* The host app's --ink/--surface theme tokens supply light/dark mode automatically.
-   For a future page without these tokens, set --chooneh-notice-bg/text on its wrapper. */
+   For a future page without these tokens, set --dokan-notice-bg/text on its wrapper. */

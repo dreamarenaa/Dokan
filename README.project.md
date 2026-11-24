@@ -1,4 +1,4 @@
-# Chooneh / چونه — Social Commerce Platform
+# Dokan / دکان — Social Commerce Platform
 
 نسخه Bot-first فروش: مدیریت فروشنده روی وب، فروش داخل Telegram/Bale، PostgreSQL مشترک و Multi-tenant.
 

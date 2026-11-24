@@ -14,4 +14,4 @@ for(let count=1;count<=40;count++)for(let seed=0;seed<30;seed++){
  for(let i=1;i<count;i++)if(layout.photos[i].x<layout.photos[i-1].x)throw Error('photo order went backwards');
  checks++;
 }
-console.log(`Chooneh mosaic passed ${checks} layouts (1–40 images, 30 ratio mixes each).`);
+console.log(`Dokan mosaic passed ${checks} layouts (1–40 images, 30 ratio mixes each).`);

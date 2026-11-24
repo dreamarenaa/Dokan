@@ -168,7 +168,7 @@ export default function StorefrontLanding({data,onProduct,onCart}:Props) {
     document.documentElement.dataset.theme=theme;
     localStorage.setItem('sc_theme',theme);
     localStorage.setItem('chsf-theme',theme);
-    window.dispatchEvent(new CustomEvent('chooneh-theme-change',{detail:theme}));
+    window.dispatchEvent(new CustomEvent('dokan-theme-change',{detail:theme}));
     return ()=>{document.documentElement.dataset.theme=previous;};
   },[theme]);
 

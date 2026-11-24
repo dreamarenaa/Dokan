@@ -1,4 +1,4 @@
-# Chooneh notice — saved design / not activated
+# Dokan notice — saved design / not activated
 
 Source of truth: `src/storefront/storefront.css` `.chsf-toast` and `src/storefront/StorefrontLanding.tsx` notice markup/state in the supplied final project. This is a reusable **copy** of the current toast, not a replacement; the existing storefront remains unchanged and the seller panel remains unchanged.
 
@@ -11,12 +11,12 @@ Source of truth: `src/storefront/storefront.css` `.chsf-toast` and `src/storefro
 
 ## Future React usage (not currently wired)
 ```tsx
-import {ChoonehNotice, useChoonehNotice} from './shared/notice/ChoonehNotice';
-const notice=useChoonehNotice();
+import {DokanNotice, useDokanNotice} from './shared/notice/DokanNotice';
+const notice=useDokanNotice();
 // on a future action: notice.show('متن اعلان');
-<ChoonehNotice message={notice.message} open={notice.open} onClose={notice.close} />
+<DokanNotice message={notice.message} open={notice.open} onClose={notice.close} />
 ```
-For a seller page, use the same component and CSS, verify that the seller theme provides `--ink` and `--surface` or override `--chooneh-notice-bg` and `--chooneh-notice-text` with equivalent tokens. This is intentionally **not imported/mounted** anywhere in the current project.
+For a seller page, use the same component and CSS, verify that the seller theme provides `--ink` and `--surface` or override `--dokan-notice-bg` and `--dokan-notice-text` with equivalent tokens. This is intentionally **not imported/mounted** anywhere in the current project.
 
 ## HTML / JS example
 `standalone-demo.html` contains an isolated clickable demo with a day/night toggle. The React component's optional `duration` prop defaults to `0` (no timer) to match the source.

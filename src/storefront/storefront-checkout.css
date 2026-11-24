@@ -358,7 +358,7 @@
 .chco-shipping-empty{font-size:13px;opacity:.75;margin:0}
 @media(max-width:390px){.chco-purchase-summary{padding:18px 15px}.chco-shipping-card{gap:7px!important;padding:12px 9px!important}.chco-shipping-card-icon{width:35px;height:35px}.chco-shipping-card-price{font-size:12px}.chco-shipping-card-description strong{font-size:13px}}
 
-/* v151 — invoice aligned to the supplied reference, preserving Chooneh theme */
+/* v151 — invoice aligned to the supplied reference, preserving Dokan theme */
 .chco .chco-invoice-card{display:flex!important;flex-direction:column!important;gap:0!important;padding:20px 16px 16px!important;border:1px solid var(--chco-line)!important;border-radius:24px!important;background:var(--chco-entry,var(--chco-field))!important;box-shadow:none!important}
 .chco .chco-invoice-heading{display:flex;align-items:center;gap:12px;padding:2px 0 22px;border-bottom:1px dashed var(--chco-line)}
 .chco .chco-invoice-heading-icon{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:var(--chco-field);color:var(--chco-text);flex-shrink:0}

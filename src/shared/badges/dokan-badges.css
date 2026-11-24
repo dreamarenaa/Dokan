@@ -1,0 +1,12 @@
+/* Saved reusable badge library. NOT imported anywhere. Theme inherits app tokens. */
+.dokan-badge-root { --cb-surface:var(--surface,#fff); --cb-ink:var(--ink,#171714); --cb-line:var(--line,#e5e5df); font-family:Vazirmatn,system-ui,sans-serif; }
+.dokan-badge { box-sizing:border-box; display:inline-flex; align-items:center; justify-content:center; gap:6px; max-width:100%; min-height:31px; padding:4px 10px; border:1px solid var(--cb-line); border-radius:999px; background:var(--cb-surface); color:var(--cb-ink); font-size:clamp(10px,1.4vw,13px); line-height:1.5; font-weight:600; vertical-align:middle; text-decoration:none; overflow-wrap:anywhere; }
+.dokan-badge svg {width:15px;height:15px;flex-shrink:0;stroke-width:1.85;}
+.dokan-badge--compact {min-height:25px;padding:2px 7px;gap:4px;font-size:11px;}
+.dokan-badge--stock {min-height:0;border:0;box-shadow:none;padding:4px 8px;gap:4px;font-size:11px;font-weight:400;pointer-events:none;}
+.dokan-badge--stock svg {width:12px;height:12px;stroke-width:1.45;}
+.dokan-badge--cover {padding:4px 9px;font-size:clamp(10px,1.5vw,13px);font-weight:600;}
+.dokan-badge--disabled {opacity:.42;cursor:not-allowed;}
+.dokan-badge--link {cursor:pointer;}
+.dokan-badge--link:focus-visible {outline:3px solid var(--cb-ink);outline-offset:3px;}
+@media(max-width:370px){.dokan-badge--cover{padding:3px 6px;font-size:10px;}}

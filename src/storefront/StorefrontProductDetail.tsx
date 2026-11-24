@@ -79,8 +79,8 @@ export default function StorefrontProductDetail({data,store,storeRules=[],storeF
  useEffect(()=>{
   const sync=()=>setTheme((localStorage.getItem('sc_theme')||localStorage.getItem('chsf-theme'))==='dark'?'dark':'light');
   window.addEventListener('storage',sync);
-  window.addEventListener('chooneh-theme-change',sync);
-  return()=>{window.removeEventListener('storage',sync);window.removeEventListener('chooneh-theme-change',sync)};
+  window.addEventListener('dokan-theme-change',sync);
+  return()=>{window.removeEventListener('storage',sync);window.removeEventListener('dokan-theme-change',sync)};
  },[]);
  useEffect(()=>{
   if(!spotlight||!trayVisible)return;
@@ -88,7 +88,7 @@ export default function StorefrontProductDetail({data,store,storeRules=[],storeF
   const target=container?.querySelector<HTMLElement>(`[data-photo-index="${photo}"]`);
   if(container&&target){const left=target.offsetLeft-(container.clientWidth-target.offsetWidth)/2;container.scrollTo({left,behavior:'instant'});}
  },[spotlight,trayVisible,photo]);
- const toggleTheme=()=>{const next=theme==='dark'?'light':'dark';setTheme(next);localStorage.setItem('sc_theme',next);localStorage.setItem('chsf-theme',next);document.documentElement.dataset.theme=next;window.dispatchEvent(new CustomEvent('chooneh-theme-change',{detail:next}));setMenuOpen(false)};
+ const toggleTheme=()=>{const next=theme==='dark'?'light':'dark';setTheme(next);localStorage.setItem('sc_theme',next);localStorage.setItem('chsf-theme',next);document.documentElement.dataset.theme=next;window.dispatchEvent(new CustomEvent('dokan-theme-change',{detail:next}));setMenuOpen(false)};
  const groups=useMemo(()=>{const result=new Map<string,string[]>();for(const v of data.variants||[])for(const x of v.vals||[]){if(!result.has(x.option))result.set(x.option,[]);const vals=result.get(x.option)!;if(!vals.includes(x.value))vals.push(x.value)}return [...result.entries()].map(([name,values])=>({name,values}));},[data.variants]);
  const current=groups[step];
  const matching=(next:Record<string,string>)=>(data.variants||[]).filter((v:any)=>Object.entries(next).every(([name,value])=>(v.vals||[]).some((x:any)=>x.option===name&&x.value===value)));

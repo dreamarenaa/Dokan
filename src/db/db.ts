@@ -1047,7 +1047,7 @@ export async function runMigrations() {
         await client.query(`INSERT INTO schema_migrations(version) VALUES(26)`);
       }
 
-      // Migration 027: repair/guarantee review lifecycle schema for deployments upgraded from older Bazzar builds
+      // Migration 027: repair/guarantee review lifecycle schema for deployments upgraded from older Dokan builds
       const res27 = await client.query('SELECT version FROM schema_migrations WHERE version = 27');
       if (res27.rows.length === 0) {
         console.log('Applying Migration 027: review schema compatibility repair...');

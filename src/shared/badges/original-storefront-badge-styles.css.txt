@@ -1,5 +1,5 @@
 /* Exact source snapshot, including cascading overrides and media rules; reference only. */
-/* Chooneh storefront presentation only. Nothing in this file targets seller, admin or authentication pages. */
+/* Dokan storefront presentation only. Nothing in this file targets seller, admin or authentication pages. */
 .chsf-page {
   --chsf-bg: var(--bg, #fff);
   --chsf-surface: var(--surface, #fff);

@@ -1,4 +1,4 @@
-# Chooneh horizontal adaptive mosaic — V2
+# Dokan horizontal adaptive mosaic — V2
 
 ## Fixed after real phone screenshots
 

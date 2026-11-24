@@ -1,9 +1,9 @@
-# Chooneh badges — saved for future use, NOT active
+# Dokan badges — saved for future use, NOT active
 
 This folder archives reusable badge design based on the current storefront. No imports or existing UI are changed. The seller panel is untouched.
 
-- `ChoonehBadge.tsx`: reusable React/TSX badge, variants `default`, `compact`, `stock`, `cover`, with disabled state and safe external link behavior.
-- `chooneh-badges.css`: isolated styles using existing `--surface`, `--ink`, `--line` theme tokens (light/dark inherit from app).
+- `DokanBadge.tsx`: reusable React/TSX badge, variants `default`, `compact`, `stock`, `cover`, with disabled state and safe external link behavior.
+- `dokan-badges.css`: isolated styles using existing `--surface`, `--ink`, `--line` theme tokens (light/dark inherit from app).
 - `standalone-demo.html`: HTML/CSS/JS sample with a light/dark toggle; illustrative sample, not pixel-perfect app rendering.
 - `original-storefront-badge-styles.css.txt`: full **verbatim** storefront stylesheet snapshot to preserve all badge cascade and breakpoint rules for precise later extraction.
 

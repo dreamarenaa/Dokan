@@ -1,4 +1,4 @@
-# Chooneh affiliate integration — review build (2026-10-09)
+# Dokan affiliate integration — review build (2026-10-09)
 
 Implemented in source:
 - Public landing with revenue calculator and links to marketer sign-in and demo.

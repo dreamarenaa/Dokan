@@ -1,4 +1,4 @@
-# Chooneh affiliate campaign and demo update
+# Dokan affiliate campaign and demo update
 
 - Migration 041 creates platform_marketer_codes and attaches immutable campaign references to new store referrals.
 - Marketers can create multiple independent codes with distinct discounts and expiration dates, and enable/disable each code.

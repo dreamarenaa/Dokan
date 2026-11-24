@@ -119,7 +119,7 @@
 .chpd-spotlight-count{width:auto!important;min-width:36px!important;padding:0 9px!important}
 .chpd-spotlight-nav button:disabled{opacity:.4}
 
-/* Chooneh: compact vertical Pinterest gallery, no horizontal sliding or snap. */
+/* Dokan: compact vertical Pinterest gallery, no horizontal sliding or snap. */
 .chpd .chpd-masonry-gallery{height:clamp(280px,53dvh,560px)!important;min-height:0!important;max-height:560px!important;aspect-ratio:auto!important;overflow:hidden!important;flex:none!important;background:var(--pd-bg)!important;isolation:isolate}
 .chpd-masonry-scroll{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior-y:auto;scrollbar-width:thin;scrollbar-color:var(--pd-line) transparent;-webkit-overflow-scrolling:touch;padding:calc(110px + env(safe-area-inset-top,0px)) 10px 52px;touch-action:pan-y}
 .chpd-masonry-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;align-items:start;direction:rtl}
@@ -778,7 +778,7 @@
 .chpd .chpd-shop-footer .chpd-footer-notice{display:flex!important;align-items:center!important;justify-content:center!important;width:100%!important;min-height:45px!important;padding:8px 12px!important;border:1px solid var(--pd-line)!important;border-radius:12px!important;background:var(--pd-soft)!important;color:var(--pd-fg)!important;text-align:center!important;font-size:clamp(11px,3vw,14px)!important;font-weight:600!important;line-height:1.7!important;cursor:pointer!important;}
 
 /* v65: match product page background to cart, in both modes. */
-.chpd,.chpd.chpd-dark{--chsf-bg:var(--chooneh-shop-page-bg,#fff)!important;--pd-bg:var(--chooneh-shop-page-bg,#fff)!important;background:var(--chooneh-shop-page-bg,#fff)!important}
+.chpd,.chpd.chpd-dark{--chsf-bg:var(--dokan-shop-page-bg,#fff)!important;--pd-bg:var(--dokan-shop-page-bg,#fff)!important;background:var(--dokan-shop-page-bg,#fff)!important}
 
 /* v72: product purchase footer matches cart checkout footer proportions */
 .chpd .chpd-shop-footer.chsf-header{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:13px!important;padding:14px 16px 20px!important;min-height:0!important;height:auto!important;background:var(--pd-bg,#fff)!important;}

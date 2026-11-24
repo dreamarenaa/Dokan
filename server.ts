@@ -1,3 +1,4 @@
+import { mediaDirectory } from './src/core/media-directory.js';
 import http from "node:http";
 import { assertOrderSubmissionAllowed } from './src/core/order-spam-guard.js';
 import https from "node:https";
@@ -15,8 +16,9 @@ import { pool, runMigrations } from "./src/db/db.js";
 import { syncCustomBotRuntimes, stopCustomBotRuntimes } from './src/channels-runtime.js';
 
 const app = express();
+app.get("/chooneh.svg", (_req, res) => res.redirect(301, "/dokan.svg"));
 const PORT = Number(process.env.PORT || 3000);
-const PRODUCT_IMAGE_DIR=process.env.PRODUCT_IMAGE_DIR||'/var/lib/bazzar/product-images';
+const PRODUCT_IMAGE_DIR=mediaDirectory('product-images');
 fs.mkdirSync(PRODUCT_IMAGE_DIR,{recursive:true});
 app.use('/media/products',express.static(PRODUCT_IMAGE_DIR,{
   fallthrough:false,
@@ -1697,7 +1699,7 @@ async function initSellerBot() {
             }
 
             userStates.set(chatId, { step: 'CUSTOMER_CHECKOUT_READY', cartId, storeId });
-            await bot?.sendMessage(chatId, 'برای ادامه خرید، از ربات سفارش چونه استفاده کنید.', {
+            await bot?.sendMessage(chatId, 'برای ادامه خرید، از ربات سفارش دکان استفاده کنید.', {
               reply_markup: { remove_keyboard: true }
             });
             return;
@@ -4993,7 +4995,7 @@ async function initSellerBot() {
           }
 
           userStates.set(chatId, { step: 'CUSTOMER_CHECKOUT_READY', cartId, storeId });
-          bot?.sendMessage(chatId, 'برای ادامه خرید، از ربات سفارش چونه استفاده کنید.');
+          bot?.sendMessage(chatId, 'برای ادامه خرید، از ربات سفارش دکان استفاده کنید.');
         } else if (data === 'cart_remove_item' && chatId) {
           await bot?.answerCallbackQuery(query.id).catch(() => {});
           const state = (userStates.get(chatId) || {}) as UserState;
@@ -5789,7 +5791,7 @@ function setupOrderBotListeners() {
           selectedShippingMethodId: currentState.selectedShippingMethodId
         });
 
-        await bot?.sendMessage(chatId, '✅ اطلاعات ثبت شد. برای ادامه خرید، از ربات سفارش چونه استفاده کنید.', cartReplyKeyboard);
+        await bot?.sendMessage(chatId, '✅ اطلاعات ثبت شد. برای ادامه خرید، از ربات سفارش دکان استفاده کنید.', cartReplyKeyboard);
         return;
       }
 
@@ -7173,7 +7175,7 @@ async function initBots() {
 // API Routes
 
 // Launch release gate: preserve dormant code and data; reject direct API access.
-const FUTURE_MESSAGE='این قابلیت در نسخه‌های آینده چونه در دسترس قرار می‌گیرد.';
+const FUTURE_MESSAGE='این قابلیت در نسخه‌های آینده دکان در دسترس قرار می‌گیرد.';
 app.use('/api', (req,res,next)=>{
  const path=req.path.toLowerCase();
  const blocked=/(^|\/)(sms|loyalty|club|installments?|platform-affiliate|affiliate|marketer)(\/|$)/.test(path) ||
@@ -7250,7 +7252,7 @@ app.use('/api/demo/seller', (req, res, next) => {
   if(req.method !== 'GET' && req.method !== 'HEAD') return res.status(405).json({error:'حساب مهمان فقط‌خواندنی است.'});
   next();
 });
-const demoSellerStore={id:0,name:'فروشگاه نمونه چونه',slug:'chooneh-demo',plan:'ROSHD',plan_ends_at:'2099-12-31T00:00:00Z',description:'فروشگاه آزمایشی اشتراک رشد',low_stock_threshold:5,cod_enabled:true,online_payments_enabled:false};
+const demoSellerStore={id:0,name:'فروشگاه نمونه دکان',slug:'dokan-demo',plan:'ROSHD',plan_ends_at:'2099-12-31T00:00:00Z',description:'فروشگاه آزمایشی اشتراک رشد',low_stock_threshold:5,cod_enabled:true,online_payments_enabled:false};
 // Synthetic guest records; never fetched from seller or customer tables.
 const demoReviews = [
  {id:101,product_id:1,product_name:'ساعت کلاسیک',customer_name:'خریدار نمونه',rating:5,body:'بسته‌بندی مرتب بود و محصول مطابق توضیحات رسید.',created_at:'2026-09-21T12:00:00Z',is_verified_purchase:true,is_visible:true,helpful_count:8,open_reports:0,reply_body:'از اعتمادتان به فروشگاه سپاسگزاریم.'},
@@ -7269,7 +7271,7 @@ const demoOrders=Array.from({length:6},(_,i)=>({id:i+1,public_id:'DEMO-'+(1001+i
 app.get('/api/demo/seller/*',(req,res)=>{
  const demoSegments=String(req.params[0]||'').split('/').filter(Boolean);
  const key=demoSegments[0]||'';
- const products=growthDemoCatalog.map((p:any)=>({...p,store_id:0,tag:'نمونه',description:'محصول آزمایشی برای نمایش امکانات چونه',purchase_price:Math.round(p.sale_price*.7),is_active:true,unlimited_stock:false,images:[],variants:[],options:[],min_sale_price:p.sale_price,max_sale_price:p.sale_price}));
+ const products=growthDemoCatalog.map((p:any)=>({...p,store_id:0,tag:'نمونه',description:'محصول آزمایشی برای نمایش امکانات دکان',purchase_price:Math.round(p.sale_price*.7),is_active:true,unlimited_stock:false,images:[],variants:[],options:[],min_sale_price:p.sale_price,max_sale_price:p.sale_price}));
  if(key==='me')return res.json({store:demoSellerStore});
  if(key==='products')return res.json(demoSegments.length>1?(products.find((p:any)=>String(p.id)===demoSegments[1])||products[0]):products);
  if(key==='dashboard')return res.json({sales_today:1980000,sales_month:28400000,profit_today:540000,profit_month:8100000,orders_today:3,orders_month:128,customers_count:47,reviews_count:18,avg_rating:4.7,wishlist_count:62,pendingOrders:demoOrders.filter(o=>o.status==='PREPARING'),topProducts:products.slice(0,3).map((p:any,i:number)=>({product_id:p.id,product_name:p.name,quantity:20-i*4,sales_total:p.sale_price*(20-i*4)})),lowStock:products.filter((p:any)=>p.stock<10),stockWatchers:[],recentOrders:demoOrders.slice(0,4)});
@@ -7278,7 +7280,7 @@ app.get('/api/demo/seller/*',(req,res)=>{
  if(key==='subscription')return res.json({subscription:{plan:'ROSHD',status:'ACTIVE',ends_at:'2099-12-31T00:00:00Z'},payableToman:4980000,discountToman:0});
  if(key==='shipping')return res.json([{id:1,name:'پست پیشتاز',price:85000,delivery_time:'۲ تا ۴ روز کاری',is_active:true},{id:2,name:'پیک',price:120000,delivery_time:'همان روز',is_active:true}]);
  if(key==='notifications-v2')return res.json([{id:1,title:'سفارش جدید ثبت شد',body:'سفارش نمونه DEMO-1001 در انتظار آماده‌سازی است.',is_read:false,target_path:'orders',entity_type:'order',created_at:'2026-10-08T09:00:00Z'},{id:2,title:'نظر جدید مشتری',body:'برای ساعت کلاسیک یک نظر جدید ثبت شد.',is_read:true,target_path:'reviews',entity_type:'review',created_at:'2026-10-07T09:00:00Z'}]);
- if(key==='payment-cards')return res.json([{id:1,card_number:'**** **** **** ۱۲۳۴',holder_name:'فروشگاه نمونه چونه',is_active:true}]);
+ if(key==='payment-cards')return res.json([{id:1,card_number:'**** **** **** ۱۲۳۴',holder_name:'فروشگاه نمونه دکان',is_active:true}]);
  if(key==='reviews'){
    const status=String(req.query.status||'all'),search=String(req.query.search||'').trim();
    const items=demoReviews.filter(x=>(status==='all'||(status==='new'&&!x.reply_body)||(status==='replied'&&!!x.reply_body)||(status==='reported'&&x.open_reports>0)||(status==='hidden'&&!x.is_visible))&&(!search||[x.product_name,x.customer_name,x.body].some(v=>v.includes(search))));
@@ -7300,7 +7302,7 @@ app.get('/api/demo/seller/*',(req,res)=>{
  return res.status(404).json({error:'این بخش از داده‌های نمونه هنوز تعریف نشده است.'});
 });
 app.get('/api/demo/growth', (_req, res) => res.json({
-  store:{id:'demo-only',name:'فروشگاه نمونه چونه',plan:'ROSHD',demo:true},
+  store:{id:'demo-only',name:'فروشگاه نمونه دکان',plan:'ROSHD',demo:true},
   metrics:{products:8,orders:128,sales_toman:28400000},
   products:growthDemoCatalog
 }));

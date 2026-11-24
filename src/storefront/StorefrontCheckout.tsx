@@ -6,17 +6,17 @@ import './storefront-checkout.css';
 export type CheckoutShipping={id:number;name:string;price:number;delivery_time?:string;requires_postal_code?:boolean};
 export type CheckoutLine={id:string;name:string;quantity:number;price:number};
 export type CheckoutPaymentMethod='card'|'online'|'installments';
-export default function StorefrontCheckout({storeName='فروشگاه نمونه چونه',rating=4.8,shipping=[],giftWrapEnabled=false,giftWrapPrice=0,onBack,onContinue,items=[{id:'demo1',name:'پیراهن طرح خرس',quantity:1,price:250000}],paymentMethods=['card'],cardHolder='نام دارنده حساب',cardNumber='0000000000000000',serviceFee=0,tax=0,discount=0,validateCoupon}:{storeName?:string;rating?:number;shipping?:CheckoutShipping[];giftWrapEnabled?:boolean;giftWrapPrice?:number;onBack?:()=>void;onContinue?:(data:{recipientName:string;mobile:string;province:string;city:string;address:string;postalCode:string;shippingMethodId:number;giftWrap:boolean})=>void;items?:CheckoutLine[];paymentMethods?:CheckoutPaymentMethod[];cardHolder?:string;cardNumber?:string;serviceFee?:number;tax?:number;discount?:number;validateCoupon?:(code:string)=>Promise<{valid:boolean;discount:number}>}){
+export default function StorefrontCheckout({storeName='فروشگاه نمونه دکان',rating=4.8,shipping=[],giftWrapEnabled=false,giftWrapPrice=0,onBack,onContinue,items=[{id:'demo1',name:'پیراهن طرح خرس',quantity:1,price:250000}],paymentMethods=['card'],cardHolder='نام دارنده حساب',cardNumber='0000000000000000',serviceFee=0,tax=0,discount=0,validateCoupon}:{storeName?:string;rating?:number;shipping?:CheckoutShipping[];giftWrapEnabled?:boolean;giftWrapPrice?:number;onBack?:()=>void;onContinue?:(data:{recipientName:string;mobile:string;province:string;city:string;address:string;postalCode:string;shippingMethodId:number;giftWrap:boolean})=>void;items?:CheckoutLine[];paymentMethods?:CheckoutPaymentMethod[];cardHolder?:string;cardNumber?:string;serviceFee?:number;tax?:number;discount?:number;validateCoupon?:(code:string)=>Promise<{valid:boolean;discount:number}>}){
  const [step,setStep]=useState(new URLSearchParams(window.location.search).get('step')==='3'?3:new URLSearchParams(window.location.search).get('step')==='2'?2:1);
  const [celebrationKey,setCelebrationKey]=useState(0);
  const [exitConfirm,setExitConfirm]=useState(false);
  const stepRef=useRef(step);stepRef.current=step;
  const exitRef=useRef(false);exitRef.current=exitConfirm;
- const setCheckoutStep=(next:1|2|3)=>{window.history.pushState({...window.history.state,choonehCheckoutStep:next},'',window.location.href);setStep(next);window.scrollTo?.(0,0)};
+ const setCheckoutStep=(next:1|2|3)=>{window.history.pushState({...window.history.state,dokanCheckoutStep:next},'',window.location.href);setStep(next);window.scrollTo?.(0,0)};
  const returnToStore=()=>{if(onBack){onBack();return}const pathname=window.location.pathname;window.location.assign(pathname.startsWith('/store/')?pathname:'/')};
  // Capture hardware/browser Back and iOS edge swipe before the parent storefront popstate handler.
  useEffect(()=>{const handle=(event:PopStateEvent)=>{const current=stepRef.current;
-   if(current===3){event.stopImmediatePropagation();window.history.pushState({...window.history.state,choonehCheckoutStep:3},'',window.location.href);setExitConfirm(true);return}
+   if(current===3){event.stopImmediatePropagation();window.history.pushState({...window.history.state,dokanCheckoutStep:3},'',window.location.href);setExitConfirm(true);return}
    if(current===2){event.stopImmediatePropagation();setStep(1);window.scrollTo?.(0,0);return}
    // Step one belongs to the storefront; let its existing back handler run.
   };window.addEventListener('popstate',handle,true);return()=>window.removeEventListener('popstate',handle,true)},[]);
@@ -25,11 +25,11 @@ export default function StorefrontCheckout({storeName='فروشگاه نمونه
  const readTheme=()=>{const saved=localStorage.getItem('sc_theme');return saved==='dark'||(saved!=='light'&&document.documentElement.dataset.theme==='dark')};
  const [dark,setDark]=useState(readTheme);
  useEffect(()=>{document.documentElement.dataset.theme=dark?'dark':'light'},[dark]);
- useEffect(()=>{const sync=()=>setDark(readTheme());window.addEventListener('pageshow',sync);window.addEventListener('storage',sync);window.addEventListener('popstate',sync);window.addEventListener('chooneh-theme-change',sync);return()=>{window.removeEventListener('pageshow',sync);window.removeEventListener('storage',sync);window.removeEventListener('popstate',sync);window.removeEventListener('chooneh-theme-change',sync)}},[]);
+ useEffect(()=>{const sync=()=>setDark(readTheme());window.addEventListener('pageshow',sync);window.addEventListener('storage',sync);window.addEventListener('popstate',sync);window.addEventListener('dokan-theme-change',sync);return()=>{window.removeEventListener('pageshow',sync);window.removeEventListener('storage',sync);window.removeEventListener('popstate',sync);window.removeEventListener('dokan-theme-change',sync)}},[]);
  const [couponApplied,setCouponApplied]=useState(false);const [couponChecking,setCouponChecking]=useState(false);const [validatedDiscount,setValidatedDiscount]=useState(0);const [form,setForm]=useState({recipientName:'',mobile:'',province:'',city:'',address:'',buildingNumber:'',unit:'',postalCode:''});
  const [birth,setBirth]=useState({day:'',month:'',year:''});const [ship,setShip]=useState<number|null>(null);const [gift,setGift]=useState(false);const [club,setClub]=useState(false);
- const ADDRESS_KEY='chooneh_checkout_addresses_demo_v1';
- const BIRTH_KEY='chooneh_checkout_birth_demo_v1';
+ const ADDRESS_KEY='dokan_checkout_addresses_demo_v1';
+ const BIRTH_KEY='dokan_checkout_birth_demo_v1';
  type SavedAddress={id:string;title:string;recipientName:string;mobile:string;province:string;city:string;address:string;buildingNumber:string;unit:string;postalCode:string};
  const [savedAddresses,setSavedAddresses]=useState<SavedAddress[]>([]);
  const [hasBirthday,setHasBirthday]=useState(false);
@@ -89,7 +89,7 @@ export default function StorefrontCheckout({storeName='فروشگاه نمونه
  };
  const methodList:CheckoutPaymentMethod[]=['card'];const enabled=methodList.filter(m=>paymentMethods.includes(m));const methodLabel={card:'کارت به کارت',online:'درگاه پرداخت آنلاین',installments:'پرداخت اقساطی'};
  return <main className={'chco chsf-page '+(dark?'chco-dark':'')} dir="rtl">
-  {step!==3&&<ShopHeader theme={dark?'dark':'light'} action="close" onAction={backCheckout} onToggleTheme={()=>{const v=!dark;setDark(v);localStorage.setItem('sc_theme',v?'dark':'light');document.documentElement.dataset.theme=v?'dark':'light';window.dispatchEvent(new Event('chooneh-theme-change'))}}/>}
+  {step!==3&&<ShopHeader theme={dark?'dark':'light'} action="close" onAction={backCheckout} onToggleTheme={()=>{const v=!dark;setDark(v);localStorage.setItem('sc_theme',v?'dark':'light');document.documentElement.dataset.theme=v?'dark':'light';window.dispatchEvent(new Event('dokan-theme-change'))}}/>}
   {step!==3&&<div className="chco-progress" aria-label="مراحل ثبت سفارش"><span className={"chco-step complete"}><NotebookPen/></span><span className="chco-connector active"/><span className={"chco-step "+(step>=2?"complete":"")}><ReceiptText/></span><span className={"chco-connector "+(step>=2?"active":"")}/><span className={"chco-step "+(step>=3?"complete":"")}><BadgeCheck/></span></div>}
   {notice&&<div className="chco-toast" role="status" onClick={()=>setNotice('')}>{notice}<button type="button" aria-label="بستن پیام" onClick={()=>setNotice('')}><X size={16}/></button></div>}
   {step===3?<section className="chco-success" aria-label="تأیید سفارش">

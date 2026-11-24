@@ -1,4 +1,4 @@
-/* Chooneh storefront presentation only. Nothing in this file targets seller, admin or authentication pages. */
+/* Dokan storefront presentation only. Nothing in this file targets seller, admin or authentication pages. */
 .chsf-page {
   --chsf-bg: var(--bg, #fff);
   --chsf-surface: var(--surface, #fff);
@@ -704,4 +704,4 @@ html[data-theme="dark"] .chsf-page .chsf-price-fields input {
 }
 
 /* v65: match storefront background to cart, in both modes. */
-.chsf-page:not(.chooneh-cart){--chsf-bg:var(--chooneh-shop-page-bg,#fff)!important;background:var(--chooneh-shop-page-bg,#fff)!important}
+.chsf-page:not(.dokan-cart){--chsf-bg:var(--dokan-shop-page-bg,#fff)!important;background:var(--dokan-shop-page-bg,#fff)!important}

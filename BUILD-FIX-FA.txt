@@ -2,7 +2,7 @@
 
 فایل dist/server.js سورس پروژه نیست؛ خروجی دستور build است.
 در مسیر اصلی پروژه اجرا کنید:
-  cd /root/Chooneh
+  cd /root/Dokan
   npm ci
   npm run build
   test -f dist/server.js && echo BUILD_OK

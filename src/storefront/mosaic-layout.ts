@@ -1,4 +1,4 @@
-/** Chooneh mosaic layout: four REAL rows, left-to-right chronological images.
+/** Dokan mosaic layout: four REAL rows, left-to-right chronological images.
  * All geometry is expressed as integer grid cells; decorative shapes are
  * calculated only after every product image has a reserved location.
  */
@@ -106,7 +106,7 @@ export function makeMosaicLayout(ratios:number[],seed='product'):MosaicLayout{
   return true;
  };
  const place=(index:number,x:number,y:number,w:number,h:number)=>{
-  if(!fits(x,y,w,h))throw new Error('Overlapping Chooneh mosaic tiles');
+  if(!fits(x,y,w,h))throw new Error('Overlapping Dokan mosaic tiles');
   photos.push({index,x,y,w,h});
   for(let yy=y;yy<y+h;yy++)for(let xx=x;xx<x+w;xx++)occupied[yy][xx]=true;
   usedCols=Math.max(usedCols,x+w);

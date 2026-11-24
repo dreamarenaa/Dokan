@@ -1,4 +1,4 @@
-# Chooneh product image policy (agreed design)
+# Dokan product image policy (agreed design)
 
 - Product detail images: full available width, native aspect ratio, no automatic crop/zoom/blur, natural height.
 - Thumbnail strip: below the image, horizontally scrollable, round and borderless.

@@ -1,19 +1,19 @@
-/** One-time storefront demo seed. Run from the Chooneh project root. Node 20+. */
+/** One-time storefront demo seed. Run from the Dokan project root. Node 20+. */
 import 'dotenv/config';
 import pg from 'pg';
 import { randomUUID } from 'node:crypto';
 
 const storeId = Number(process.argv[2]);
 if (!Number.isSafeInteger(storeId) || storeId < 1 || process.argv[3] !== '--confirm-demo') {
-  console.error('Usage: node chooneh_demo_products.mjs STORE_ID --confirm-demo');
+  console.error('Usage: node dokan_demo_products.mjs STORE_ID --confirm-demo');
   process.exit(1);
 }
 if (!process.env.DATABASE_URL) throw new Error('DATABASE_URL is missing');
 const products = [
-  { name:'[تست ویترین] پیراهن تابستانی', tag:'آزمایشی', price:780000, stock:8, width:720, height:960, seed:'chooneh-shirt-01', description:'محصول آزمایشی برای بررسی کارت با تصویر عمودی.' },
-  { name:'[تست ویترین] کفش روزمره', tag:'آزمایشی', price:1250000, stock:5, width:850, height:850, seed:'chooneh-shoes-02', description:'محصول آزمایشی برای بررسی کارت با تصویر مربعی.' },
-  { name:'[تست ویترین] کیف دستی', tag:'آزمایشی', price:990000, stock:0, width:960, height:720, seed:'chooneh-bag-03', description:'محصول ناموجود آزمایشی با تصویر افقی.' },
-  { name:'[تست ویترین] عطر', tag:'آزمایشی', price:1650000, stock:0, width:700, height:1050, seed:'chooneh-perfume-04', description:'محصول ناموجود آزمایشی با تصویر عمودی بلند.' },
+  { name:'[تست ویترین] پیراهن تابستانی', tag:'آزمایشی', price:780000, stock:8, width:720, height:960, seed:'dokan-shirt-01', description:'محصول آزمایشی برای بررسی کارت با تصویر عمودی.' },
+  { name:'[تست ویترین] کفش روزمره', tag:'آزمایشی', price:1250000, stock:5, width:850, height:850, seed:'dokan-shoes-02', description:'محصول آزمایشی برای بررسی کارت با تصویر مربعی.' },
+  { name:'[تست ویترین] کیف دستی', tag:'آزمایشی', price:990000, stock:0, width:960, height:720, seed:'dokan-bag-03', description:'محصول ناموجود آزمایشی با تصویر افقی.' },
+  { name:'[تست ویترین] عطر', tag:'آزمایشی', price:1650000, stock:0, width:700, height:1050, seed:'dokan-perfume-04', description:'محصول ناموجود آزمایشی با تصویر عمودی بلند.' },
 ];
 const pool = new pg.Pool({connectionString:process.env.DATABASE_URL,ssl:process.env.DATABASE_URL.includes('localhost')?false:{rejectUnauthorized:false}});
 const client = await pool.connect();
