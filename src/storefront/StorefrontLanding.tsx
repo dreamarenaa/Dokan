@@ -1,4 +1,3 @@
-import ShopHeader from './ShopHeader';
 import {useEffect, useMemo, useRef, useState, type ReactNode, type ChangeEvent} from 'react';
 import {
   ArrowLeft, ChevronDown, ChevronUp, CircleHelp, Clock3, Globe2, Scale,
@@ -149,7 +148,6 @@ function ProductImage({item,onOpen,onShare,isFavorite,onFavorite}: {item:StoreIt
 export default function StorefrontLanding({data,onProduct,onCart}:Props) {
   const {store,products} = data;
   const [theme,setTheme] = useState<'light'|'dark'>(()=>localStorage.getItem('sc_theme')==='dark'?'dark':'light');
-  const [menuOpen,setMenuOpen] = useState(false);
   const [section,setSection] = useState<'physical'|'rules'|'faqs'|null>(null);
   const [query,setQuery] = useState('');
   const [sort,setSort] = useState('default');
@@ -202,7 +200,7 @@ export default function StorefrontLanding({data,onProduct,onCart}:Props) {
     return String(item.name||'').toLocaleLowerCase('fa').includes(query.trim().toLocaleLowerCase('fa'))
       && (!onlyAvailable || item.stock===undefined || Number(item.stock)>0)
       && (!onlyDiscounted || hasDiscount(item))
-      && (category==='all' || String(item.tag||item.category||'')===category)
+      && (category==='all' || String(item.tag||item.category||'').trim()===category)
       && ((!minPrice && !maxPrice) || (hasPrice && (!minPrice || price>=minimum) && (!maxPrice || price<=maximum)));
   }).sort((a,b)=>{
     if(sort==='cheap')return Number(a.min_sale_price??a.sale_price??0)-Number(b.min_sale_price??b.sale_price??0);
@@ -240,33 +238,57 @@ export default function StorefrontLanding({data,onProduct,onCart}:Props) {
     ? `/api/storefront/stores/${store.id}/cover?v=${store.id}`
     : featuredProduct && `/api/public/products/${featuredProduct.id}/image`;
 
-  return <div className="chsf-page dokan-shop" dir="rtl">
-    <ShopHeader theme={theme} onToggleTheme={()=>setTheme(x=>x==='light'?'dark':'light')} onAction={()=>onCart?.()}/>
-    <main id="chsf-top" className="chsf-layout">
-      <section className="dokan-shop-hero" aria-labelledby="dokan-shop-name">
-        <div className="dokan-shop-intro">
-          {store.has_logo && <img className="dokan-shop-logo" src={`/api/storefront/stores/${store.id}/logo`} alt=""/>}
-          <h1 id="dokan-shop-name">{store.name}</h1>
-          {intro && <p>{intro}</p>}
-          {products.length > 0 && <a className="dokan-shop-cta" href="#chsf-products">دیدن محصولات <ArrowLeft size={18}/></a>}
+  return <div className="chsf-page dokan-atelier" dir="rtl">
+    <header className="atelier-header">
+      <div className="atelier-header-inner">
+        <a href="#chsf-top" className="atelier-brand">
+          {store.has_logo ? <img src={`/api/storefront/stores/${store.id}/logo`} alt=""/> : <Store size={22}/>}
+          <span>{store.name}</span>
+        </a>
+        <nav className="atelier-nav" aria-label="ناوبری فروشگاه">
+          <a href="#chsf-products">همه محصولات</a>
+          <a href="#atelier-details">درباره فروشگاه</a>
+        </nav>
+        <div className="atelier-actions">
+          <button type="button" aria-label={theme==='light'?'حالت تاریک':'حالت روشن'} onClick={()=>setTheme(theme==='light'?'dark':'light')}>
+            {theme==='light'?<Moon size={19}/>:<Sun size={19}/>}
+          </button>
+          <button type="button" className="atelier-bag" aria-label="سبد خرید" onClick={onCart}><ShoppingBag size={19}/><span>سبد خرید</span></button>
         </div>
-        {heroImage && <img
-          key={heroImage}
-          className="dokan-shop-hero-image"
-          src={heroImage}
-          alt=""
-          fetchPriority="high"
+      </div>
+    </header>
+    <main id="chsf-top" className="atelier-main">
+      <section className={'atelier-hero'+(heroImage?' atelier-hero-has-image':'')} aria-labelledby="dokan-shop-name">
+        {heroImage && <img key={heroImage} className="atelier-cover" src={heroImage} alt="" fetchPriority="high"
           onError={event => {
             if (store.has_cover && !coverFailed) setCoverFailed(true);
             else event.currentTarget.hidden = true;
-          }}
-        />}
+          }}/>}
+        <div className="atelier-hero-inner">
+          <div className="atelier-story">
+            <h1 id="dokan-shop-name">{store.name}</h1>
+            {intro && <p>{intro}</p>}
+            {products.length > 0 && <a className="atelier-cta" href="#chsf-products">دیدن محصولات <ArrowLeft size={18}/></a>}
+          </div>
+          {featuredProduct && store.has_cover && !coverFailed && <button
+            className="atelier-feature"
+            type="button"
+            onClick={()=>onProduct(featuredProduct)}
+          >
+            <img src={`/api/public/products/${featuredProduct.id}/image`} alt="" onError={event=>{event.currentTarget.hidden=true}}/>
+            <span>{featuredProduct.name}<ArrowLeft size={16}/></span>
+          </button>}
+        </div>
       </section>
-      <section className="chsf-showcase" id="chsf-products">
-        <div className="dokan-shop-heading">
-          <h2>محصولات</h2>
+      <section className="atelier-catalog" id="chsf-products">
+        <div className="atelier-heading">
+          <h2>ویترین محصولات</h2>
           <span aria-live="polite">{persian(filtered.length)} محصول</span>
         </div>
+        {categories.length > 0 && <div className="atelier-categories" aria-label="دسته‌بندی محصولات">
+          <button type="button" aria-pressed={category==='all'} onClick={()=>setCategory('all')}>همه</button>
+          {categories.map(name=><button key={name} type="button" aria-pressed={category===name} onClick={()=>setCategory(name)}>{name}</button>)}
+        </div>}
         <div className="chsf-product-tools">
           <label className="chsf-search"><Search size={17}/><input aria-label="جست‌وجوی محصولات" placeholder="جست‌وجو در محصولات" type="text" value={query} onChange={(e:ChangeEvent<HTMLInputElement>)=>setQuery(e.target.value)}/></label>
 
@@ -281,10 +303,10 @@ export default function StorefrontLanding({data,onProduct,onCart}:Props) {
           <label className="chsf-toggle-row"><span>فقط تخفیف‌دارها</span><input type="checkbox" checked={onlyDiscounted} onChange={e=>setOnlyDiscounted(e.target.checked)}/><span className="chsf-toggle-track" aria-hidden="true"/></label>
           <button type="button" className="chsf-clear-filters" onClick={()=>{setSort('default');setMinPrice('');setMaxPrice('');setCategory('all');setOnlyAvailable(false);setOnlyDiscounted(false);setQuery('');setOpenSelect(null)}}>پاکسازی فیلترها</button>
         </div>}
-        <div className="dokan-shop-grid">
+        <div className="atelier-grid">
           {filtered.map(item => {
             const price = item.min_sale_price ?? item.sale_price;
-            return <article className="dokan-shop-card" key={item.id}>
+            return <article className="atelier-card" key={item.id}>
               <ProductImage
                 item={item}
                 onOpen={() => onProduct(item)}
@@ -294,7 +316,7 @@ export default function StorefrontLanding({data,onProduct,onCart}:Props) {
                   ? old.filter(id => id !== item.id)
                   : [...old, item.id])}
               />
-              <button className="dokan-shop-card-details" type="button" onClick={() => onProduct(item)}>
+              <button className="atelier-card-details" type="button" onClick={() => onProduct(item)}>
                 <strong>{item.name}</strong>
                 {price != null && <span>{persian(Number(price))} <small>تومان</small></span>}
               </button>
@@ -303,7 +325,8 @@ export default function StorefrontLanding({data,onProduct,onCart}:Props) {
         </div>
         {!filtered.length&&<div className="chsf-empty">{'محصول مورد نظر پیدا نشد!'}</div>}
       </section>
-      <section className="dokan-shop-details" aria-label="اطلاعات فروشگاه">
+      <section className="atelier-details" id="atelier-details" aria-labelledby="atelier-details-title">
+        <h2 id="atelier-details-title">اطلاعات فروشگاه</h2>
       <div className="chsf-accordions">
         {<AccordItem icon={Store} title="درباره فروشگاه" expanded={true} toggle={()=>{}} disabled={false} content={<div className="chsf-about-content">
           
@@ -332,6 +355,7 @@ export default function StorefrontLanding({data,onProduct,onCart}:Props) {
       </section>}
       </section>
       {notice&&<div className="chsf-toast" role="status" onClick={()=>setNotice('')}>{notice}</div>}
+      <footer className="atelier-footer"><a href="/"><img src="/dokan.svg" alt="دکان"/></a><a href="#chsf-top">بازگشت به بالا <ChevronUp size={16}/></a></footer>
     </main>
   </div>;
 }

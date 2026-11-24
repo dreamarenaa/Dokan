@@ -1,81 +1,100 @@
-/* Scoped to the public shop landing page. */
-.dokan-shop.chsf-page {
-  --shop-paper: #faf7ef;
-  --shop-card: #fffdf7;
-  --shop-ink: #232b23;
-  --shop-muted: #545e52;
-  --shop-line: #e3ded0;
-  background: var(--shop-paper);
-  color: var(--shop-ink);
+/* Public storefront only. Shared cart and product overlays use their own styles. */
+.dokan-atelier.chsf-page {
+  --at-bg: #f6f3ee;
+  --at-surface: #fffdf9;
+  --at-ink: #281b27;
+  --at-muted: #655964;
+  --at-line: #dfd6de;
+  --at-accent: #63364f;
+  --chsf-surface: var(--at-surface);
+  --chsf-ink: var(--at-ink);
+  --chsf-muted: var(--at-muted);
+  --chsf-line: var(--at-line);
+  --chsf-soft: var(--at-bg);
+  background: var(--at-bg);
+  color: var(--at-ink);
 }
 
-:root[data-theme="dark"] .dokan-shop.chsf-page {
-  --shop-paper: #171d19;
-  --shop-card: #222b24;
-  --shop-ink: #f5f0e3;
-  --shop-muted: #c0cbbe;
-  --shop-line: #3a483d;
+:root[data-theme="dark"] .dokan-atelier.chsf-page {
+  --at-bg: #191318;
+  --at-surface: #251e25;
+  --at-ink: #fbf1f4;
+  --at-muted: #cdc0cb;
+  --at-line: #51434f;
+  --at-accent: #f0b6d5;
 }
 
-.dokan-shop.chsf-page .chsf-layout {
-  width: min(calc(100% - 36px), 1200px);
-  padding-block: clamp(14px, 3vw, 38px) 64px;
+.atelier-header { background: var(--at-surface); border-bottom: 1px solid var(--at-line); }
+.atelier-header-inner { width: min(calc(100% - 48px), 1320px); min-height: 78px; margin: auto; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+.atelier-brand, .atelier-actions, .atelier-nav { display: flex; align-items: center; gap: 14px; }
+.atelier-brand { min-width: 0; font-size: clamp(14px, 2vw, 23px); font-weight: 850; }
+.atelier-brand img { width: 43px; height: 43px; object-fit: contain; background: white; border-radius: 50%; }
+.atelier-brand span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.atelier-nav { gap: clamp(16px, 4vw, 56px); color: var(--at-muted); }
+.atelier-nav a:hover, .atelier-footer a:hover { color: var(--at-accent); }
+.atelier-actions { gap: 8px; flex: 0 0 auto; }
+.atelier-actions button { border: 1px solid var(--at-line); color: var(--at-ink); background: var(--at-surface); min-width: 44px; height: 44px; border-radius: 100px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 0 12px; }
+.atelier-actions .atelier-bag { background: var(--at-ink); color: var(--at-surface); padding-inline: 16px; }
+
+.atelier-main { min-width: 0; padding-bottom: 32px; }
+.atelier-hero { isolation: isolate; position: relative; overflow: hidden; display: grid; align-items: center; min-height: clamp(380px, 53vw, 680px); color: #fff7f1; background: radial-gradient(ellipse at 75% 15%, #75435f, #291b2c 72%); }
+.atelier-hero:after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(270deg, #211221fa 0%, #2f192ce8 30%, #38233572 67%, #2c17263b); }
+.atelier-cover { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: center 43%; }
+.atelier-cover[hidden], .atelier-feature img[hidden] { display: none; }
+.atelier-hero-inner { width: min(calc(100% - 80px), 1280px); margin: auto; padding-block: 54px; display: flex; gap: 36px; align-items: center; justify-content: space-between; }
+.atelier-story { min-width: 0; max-width: 680px; }
+.atelier-story h1 { margin: 0; font-weight: 900; font-size: clamp(38px, 7.8vw, 115px); line-height: 1.13; overflow-wrap: anywhere; }
+.atelier-story p { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; max-width: 42ch; margin: 20px 0 0; color: #fff0e5; font-size: clamp(14px, 2vw, 21px); line-height: 1.8; }
+.dokan-atelier a.atelier-cta { display: inline-flex; align-items: center; gap: 18px; margin-top: 28px; border-radius: 6px; min-height: 48px; padding: 9px 18px; font-weight: 800; background: #f8e3d0; color: #30202e; }
+.atelier-feature { flex: 0 0 clamp(156px, 25vw, 350px); min-width: 0; align-self: center; text-align: right; padding: 8px; border: 0; border-radius: 18px; color: #30202e; background: #fff5e9; box-shadow: 0 28px 70px #1b0a2152; }
+.atelier-feature img { width: 100%; aspect-ratio: 5 / 6; display: block; object-fit: cover; border-radius: 12px; }
+.atelier-feature span { padding: 9px 5px 4px; display: flex; gap: 10px; align-items: center; justify-content: space-between; overflow-wrap: anywhere; }
+.atelier-feature svg { flex: 0 0 auto; }
+
+.atelier-catalog, .atelier-details, .atelier-footer { width: min(calc(100% - 64px), 1240px); margin-inline: auto; }
+.atelier-catalog { margin-block: clamp(32px, 6vw, 80px); scroll-margin-top: 20px; }
+.atelier-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding-bottom: 15px; margin-bottom: 20px; border-bottom: 1px solid var(--at-line); }
+.atelier-heading h2, .atelier-details h2 { margin: 0; font-weight: 850; font-size: clamp(24px, 3.5vw, 46px); line-height: 1.3; }
+.atelier-heading span { color: var(--at-muted); white-space: nowrap; }
+.atelier-categories { display: flex; gap: 8px; overflow-x: auto; margin-bottom: 12px; padding: 4px; }
+.atelier-categories button { background: var(--at-surface); border: 1px solid var(--at-line); color: var(--at-ink); border-radius: 100px; padding: 6px 15px; min-height: 38px; white-space: nowrap; }
+.atelier-categories button[aria-pressed="true"] { background: var(--at-ink); color: var(--at-surface); }
+.dokan-atelier .chsf-product-tools { display: flex; gap: 10px; align-items: stretch; margin-bottom: 18px; }
+.dokan-atelier .chsf-product-tools .chsf-search { flex: 1; min-width: 0; }
+.dokan-atelier .chsf-filter-open { flex: 0 0 auto; }
+.atelier-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(12px, 2vw, 25px); }
+.atelier-card { min-width: 0; overflow: hidden; background: var(--at-surface); border: 1px solid var(--at-line); border-radius: 7px 7px 16px 16px; }
+.dokan-atelier .atelier-card .chsf-product-image { position: relative; border-radius: 0 !important; overflow: hidden; }
+.dokan-atelier .atelier-card .chsf-product-image-link { display: block; width: 100%; aspect-ratio: 3 / 4; overflow: hidden; }
+.dokan-atelier .atelier-card .chsf-product-image-link img { display: block; width: 100% !important; height: 100% !important; object-fit: cover; }
+.atelier-card-details { width: 100%; display: grid; gap: 6px; text-align: right; padding: 12px clamp(10px, 1.7vw, 20px) 16px; min-height: 78px; border: 0; background: transparent; color: var(--at-ink); }
+.atelier-card-details strong { font-size: clamp(13px, 1.5vw, 17px); overflow-wrap: anywhere; }
+.atelier-card-details span { color: var(--at-accent); font-weight: 800; }
+.atelier-card-details small { font-weight: 400; }
+.atelier-details { padding: clamp(16px, 4vw, 38px); border-radius: 18px; background: var(--at-surface); border: 1px solid var(--at-line); }
+.atelier-details h2 { margin-bottom: 15px; }
+.atelier-footer { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-block: 22px 0; }
+.atelier-footer img { width: 56px; height: auto; display: block; }
+.atelier-footer a:last-child { display: inline-flex; align-items: center; gap: 8px; color: var(--at-muted); }
+
+@media (max-width: 940px) {
+  .atelier-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
-
-.dokan-shop-hero {
-  position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 0.95fr);
-  align-items: stretch;
-  min-height: clamp(230px, 35vw, 425px);
-  overflow: hidden;
-  isolation: isolate;
-  border-radius: clamp(20px, 3vw, 36px);
-  background: radial-gradient(ellipse at 90% 10%, #405b44, #233629 75%);
-  color: #faf5e7;
-}
-
-.dokan-shop-intro {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: center;
-  gap: clamp(12px, 2vw, 23px);
-  padding: clamp(20px, 5vw, 70px);
-}
-
-.dokan-shop-intro:only-child { grid-column: 1 / -1; }
-.dokan-shop-logo { width: 58px; height: 58px; border-radius: 17px; object-fit: contain; background: #faf5e7; padding: 4px; }
-.dokan-shop-intro h1 { margin: 0; font-size: clamp(29px, 6vw, 72px); line-height: 1.26; overflow-wrap: anywhere; }
-.dokan-shop-intro p { margin: 0; max-width: 42ch; color: #eee8d8; font-size: clamp(13px, 1.65vw, 18px); overflow-wrap: anywhere; }
-.dokan-shop-hero-image { width: 100%; height: 100%; min-height: 0; max-height: 500px; object-fit: cover; }
-.dokan-shop a.dokan-shop-cta { display: inline-flex; align-items: center; gap: 12px; padding: 9px 17px; min-height: 44px; border-radius: 100px; background: #efe3bd; color: #253729; font-weight: 700; }
-
-.dokan-shop .chsf-showcase { margin-block: clamp(32px, 6vw, 72px); scroll-margin-top: 16px; }
-.dokan-shop-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 16px; border-bottom: 1px solid var(--shop-line); padding-bottom: 12px; }
-.dokan-shop-heading h2 { margin: 0; font-size: clamp(23px, 3vw, 36px); }
-.dokan-shop-heading span { color: var(--shop-muted); }
-
-.dokan-shop-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(10px, 2vw, 24px); }
-.dokan-shop-card { min-width: 0; overflow: hidden; border: 1px solid var(--shop-line); border-radius: clamp(13px, 2vw, 23px); background: var(--shop-card); }
-.dokan-shop .dokan-shop-card .chsf-product-image { position: relative; border-radius: 0 !important; overflow: hidden; }
-.dokan-shop .dokan-shop-card .chsf-product-image-link { display: block; width: 100%; aspect-ratio: 4 / 5; overflow: hidden; }
-.dokan-shop .dokan-shop-card .chsf-product-image-link img { display: block; width: 100% !important; height: 100% !important; object-fit: cover; }
-.dokan-shop-card-details { display: grid; width: 100%; min-height: 70px; align-content: start; gap: 6px; text-align: right; border: 0; padding: clamp(10px, 1.6vw, 20px); background: transparent; color: var(--shop-ink); }
-.dokan-shop-card-details strong { font-size: clamp(13px, 1.6vw, 17px); overflow-wrap: anywhere; }
-.dokan-shop-card-details span { color: var(--shop-muted); font-weight: 700; }
-.dokan-shop-card-details small { font-weight: 400; }
-.dokan-shop-details { color: var(--shop-ink); }
-
-@media (max-width: 900px) { .dokan-shop-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-@media (max-width: 620px) {
-  .dokan-shop.chsf-page .chsf-layout { width: calc(100% - 24px); }
-  .dokan-shop-hero { grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); }
-  .dokan-shop-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .dokan-shop-logo { width: 40px; height: 40px; border-radius: 12px; }
-}
-@media (max-width: 375px) {
-  .dokan-shop-intro { padding: 15px; }
-  .dokan-shop-intro h1 { font-size: 24px; }
-  .dokan-shop a.dokan-shop-cta { gap: 6px; padding-inline: 10px; font-size: 12px; }
+@media (max-width: 650px) {
+  .atelier-header-inner { width: calc(100% - 24px); min-height: 62px; gap: 8px; }
+  .atelier-nav, .atelier-bag span { display: none; }
+  .atelier-actions .atelier-bag { padding-inline: 10px; }
+  .atelier-brand img { width: 35px; height: 35px; }
+  .atelier-hero { min-height: 390px; }
+  .atelier-hero:after { background: linear-gradient(0deg, #241526 0%, #2d182de8 33%, #2d182d3b 100%); }
+  .atelier-hero-inner { width: calc(100% - 32px); align-self: end; align-items: end; gap: 12px; padding-block: 90px 24px; }
+  .atelier-story h1 { font-size: clamp(31px, 8.5vw, 56px); }
+  .atelier-story p { margin-top: 11px; font-size: 13px; }
+  .dokan-atelier a.atelier-cta { margin-top: 16px; min-height: 44px; padding-inline: 10px; gap: 6px; font-size: 12px; }
+  .atelier-feature { flex-basis: 28%; padding: 4px; border-radius: 10px; }
+  .atelier-feature img { border-radius: 7px; }
+  .atelier-feature span { font-size: 10px; gap: 2px; padding: 4px 1px 0; }
+  .atelier-feature svg { width: 12px; }
+  .atelier-catalog, .atelier-details, .atelier-footer { width: calc(100% - 24px); }
+  .atelier-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
