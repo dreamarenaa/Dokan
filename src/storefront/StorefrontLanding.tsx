@@ -1,3 +1,4 @@
+import ShopHeader from './ShopHeader';
 import {useEffect, useMemo, useRef, useState, type ReactNode, type ChangeEvent} from 'react';
 import {
   ArrowLeft, ChevronDown, ChevronUp, CircleHelp, Clock3, Globe2, Scale,
@@ -6,7 +7,6 @@ import {
   MessageCircle, Navigation, Image as ImageIcon, Check, SlidersHorizontal, Tag, PackageX,
 } from 'lucide-react';
 import './storefront.css';
-import './shop-landing.css';
 import AccordItem from './AccordItem';
 import TextEntries from './TextEntries';
 
@@ -118,7 +118,7 @@ function Badge({children,disabled=false,as='span',href}: {children:ReactNode;dis
     : <span className={'chsf-badge'+(disabled?' chsf-disabled':'')} aria-disabled={disabled||undefined}>{children}</span>;
 }
 
-function ProductImage({item,onOpen,onShare,isFavorite,onFavorite}: {item:StoreItem;onOpen:()=>void;onShare:()=>void;isFavorite:boolean;onFavorite:()=>void}) {
+function ProductImage({item,onRatio,onOpen,onShare,isFavorite,onFavorite}: {item:StoreItem;onRatio:(ratio:number)=>void;onOpen:()=>void;onShare:()=>void;isFavorite:boolean;onFavorite:()=>void}) {
   const [index,setIndex] = useState(0);
   const [imageFailed,setImageFailed] = useState(false);
   const touchStart = useRef<{x:number;y:number}|null>(null);
@@ -130,7 +130,7 @@ function ProductImage({item,onOpen,onShare,isFavorite,onFavorite}: {item:StoreIt
   const unavailable = item.stock !== undefined && Number(item.stock) <= 0;
   return <div className={"chsf-product-image"+(unavailable?" chsf-out-of-stock":"")}>
     <button type="button" className="chsf-product-image-link" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd} onClick={()=>{if(swiped.current){swiped.current=false;return}onOpen()}} aria-label={`مشاهده ${item.name}`}>
-      {count>0 && !imageFailed ? <img onError={()=>setImageFailed(true)} src={`/api/public/products/${item.id}/image${index?`?index=${index}`:''}`} loading="lazy" decoding="async" alt={`${item.name}، تصویر ${persian(index+1)}`}/> :
+      {count>0 && !imageFailed ? <img onLoad={e=>{const img=e.currentTarget;if(img.naturalWidth&&img.naturalHeight)onRatio(Math.round(img.naturalWidth/img.naturalHeight*1000)/1000)}} onError={()=>setImageFailed(true)} src={`/api/public/products/${item.id}/image${index?`?index=${index}`:''}`} loading="lazy" decoding="async" alt={`${item.name}، تصویر ${persian(index+1)}`}/> :
         <span className="chsf-no-image"><ImageIcon size={22}/> تصویر محصول ثبت نشده</span>}
     </button>
     {unavailable && <><div className="chsf-stock-overlay" aria-hidden="true"/><span className="chsf-stock-badge"><PackageX size={15}/> ناموجود</span></>}
@@ -148,6 +148,7 @@ function ProductImage({item,onOpen,onShare,isFavorite,onFavorite}: {item:StoreIt
 export default function StorefrontLanding({data,onProduct,onCart}:Props) {
   const {store,products} = data;
   const [theme,setTheme] = useState<'light'|'dark'>(()=>localStorage.getItem('sc_theme')==='dark'?'dark':'light');
+  const [menuOpen,setMenuOpen] = useState(false);
   const [section,setSection] = useState<'physical'|'rules'|'faqs'|null>(null);
   const [query,setQuery] = useState('');
   const [sort,setSort] = useState('default');
@@ -157,6 +158,7 @@ export default function StorefrontLanding({data,onProduct,onCart}:Props) {
   const [minPrice,setMinPrice] = useState('');
   const [maxPrice,setMaxPrice] = useState('');
   const [filterOpen,setFilterOpen] = useState(false);
+  const [imageRatios,setImageRatios] = useState<Record<number,number>>({});
   const [openSelect,setOpenSelect] = useState<'sort'|'category'|null>(null);
   const [favorites,setFavorites] = useState<number[]>([]);
   const [notice,setNotice] = useState('');
@@ -200,7 +202,7 @@ export default function StorefrontLanding({data,onProduct,onCart}:Props) {
     return String(item.name||'').toLocaleLowerCase('fa').includes(query.trim().toLocaleLowerCase('fa'))
       && (!onlyAvailable || item.stock===undefined || Number(item.stock)>0)
       && (!onlyDiscounted || hasDiscount(item))
-      && (category==='all' || String(item.tag||item.category||'').trim()===category)
+      && (category==='all' || String(item.tag||item.category||'')===category)
       && ((!minPrice && !maxPrice) || (hasPrice && (!minPrice || price>=minimum) && (!maxPrice || price<=maximum)));
   }).sort((a,b)=>{
     if(sort==='cheap')return Number(a.min_sale_price??a.sale_price??0)-Number(b.min_sale_price??b.sale_price??0);
@@ -232,121 +234,22 @@ export default function StorefrontLanding({data,onProduct,onCart}:Props) {
       }
     } catch(e:any) {if(e?.name!=='AbortError')setNotice('اشتراک‌گذاری در این مرورگر در دسترس نیست.');}
   };
-  const featuredProduct = products.find(item => Number(item.image_count) > 0);
-  const intro = store.tagline?.trim() || store.description?.trim();
-  const shortcuts = categories.slice(0, 8).map(name => ({name, product: products.find(item =>
-    String(item.tag || item.category || '').trim() === name && Number(item.image_count) > 0)}));
-  const featured = products.filter(item => Number(item.image_count) > 0).slice(0, 8);
-  const heroImage = store.has_cover && !coverFailed
-    ? `/api/storefront/stores/${store.id}/cover?v=${store.id}`
-    : featuredProduct && `/api/public/products/${featuredProduct.id}/image`;
-
-  return <div className="chsf-page dokan-atelier" dir="rtl">
-    <header className="atelier-header">
-      <div className="atelier-header-inner">
-        <a href="#chsf-top" className="atelier-brand">
-          {store.has_logo ? <img src={`/api/storefront/stores/${store.id}/logo`} alt=""/> : <Store size={22}/>}
-          <span>{store.name}</span>
-        </a>
-        <label className="atelier-header-search">
-          <Search size={18}/>
-          <input aria-label="جست‌وجوی محصولات" placeholder="جست‌وجو در این فروشگاه" value={query}
-            onChange={(event:ChangeEvent<HTMLInputElement>)=>setQuery(event.target.value)}
-            onKeyDown={event=>{if(event.key==='Enter') document.getElementById('chsf-products')?.scrollIntoView()}}/>
-        </label>
-        <div className="atelier-actions">
-          <button type="button" aria-label={theme==='light'?'حالت تاریک':'حالت روشن'} onClick={()=>setTheme(theme==='light'?'dark':'light')}>
-            {theme==='light'?<Moon size={19}/>:<Sun size={19}/>}
-          </button>
-          <button type="button" className="atelier-bag" aria-label="سبد خرید" onClick={onCart}><ShoppingBag size={19}/><span>سبد خرید</span></button>
-        </div>
+  return <div className="chsf-page" dir="rtl">
+    <ShopHeader theme={theme} onToggleTheme={()=>setTheme(x=>x==='light'?'dark':'light')} onAction={()=>onCart?.()}/>
+    <main id="chsf-top" className="chsf-layout">
+      <div className="chsf-cover" aria-label="کاور فروشگاه">
+        <div className="chsf-cover-badges"><span className="chsf-cover-name"><Store size={16}/>{store.name}</span><span className="chsf-cover-rating"><Star size={16}/>هنوز امتیازی ثبت نشده</span></div>
+        {store.has_cover && !coverFailed ? <img onError={()=>setCoverFailed(true)} src={`/api/storefront/stores/${store.id}/cover?v=${store.id}`} alt={`کاور ${store.name}`} className="chsf-cover-img"/> :
+          <span className="chsf-cover-empty" aria-hidden="true"/>}
       </div>
-    </header>
-    <main id="chsf-top" className="atelier-main">
-      <section className={'atelier-hero'+(heroImage?' atelier-hero-has-image':'')} aria-labelledby="dokan-shop-name">
-        {heroImage && <img key={heroImage} className="atelier-cover" src={heroImage} alt="" fetchPriority="high"
-          onError={event => {
-            if (store.has_cover && !coverFailed) setCoverFailed(true);
-            else event.currentTarget.hidden = true;
-          }}/>}
-        <div className="atelier-hero-inner">
-          <div className="atelier-story">
-            <h1 id="dokan-shop-name">{store.name}</h1>
-            {intro && <p>{intro}</p>}
-            {products.length > 0 && <a className="atelier-cta" href="#chsf-products">دیدن محصولات <ArrowLeft size={18}/></a>}
-          </div>
-        </div>
+      <section className="chsf-identity" aria-label="لوگوی فروشگاه">
+        <div className={'chsf-avatar'+(!store.has_logo?' chsf-avatar-empty':'')}>
+          {store.has_logo ? <img src={`/api/storefront/stores/${store.id}/logo`} alt={`لوگوی ${store.name}`}/> : <Store size={32}/>}</div>
       </section>
-      {(shortcuts.length > 0 || featured.length > 0) && <section className="atelier-discovery" aria-label={shortcuts.length?'دسته‌بندی محصولات':'میان‌بر محصولات'}>
-        <h2>{shortcuts.length?'دسته‌بندی‌ها':'از ویترین انتخاب کنید'}</h2>
-        <div className="atelier-shortcuts">
-          {shortcuts.length ? shortcuts.map(({name,product})=><button key={name} type="button" aria-pressed={category===name}
-            onClick={()=>{setCategory(category===name?'all':name);document.getElementById('chsf-products')?.scrollIntoView()}}>
-            <span className="atelier-shortcut-image">{product
-              ? <img src={`/api/public/products/${product.id}/image`} alt="" loading="lazy" onError={event=>{event.currentTarget.hidden=true}}/>
-              : <Tag size={24}/>}</span><span>{name}</span>
-          </button>) : featured.map(item=><button key={item.id} type="button" onClick={()=>onProduct(item)}>
-            <span className="atelier-shortcut-image"><img src={`/api/public/products/${item.id}/image`} alt="" loading="lazy" onError={event=>{event.currentTarget.hidden=true}}/></span>
-            <span>{item.name}</span>
-          </button>)}
-        </div>
-      </section>}
-      <section className="atelier-catalog" id="chsf-products">
-        <div className="atelier-heading">
-          <h2>ویترین محصولات</h2>
-          <span aria-live="polite">{persian(filtered.length)} محصول</span>
-        </div>
-        {categories.length > 0 && <div className="atelier-categories" aria-label="دسته‌بندی محصولات">
-          <button type="button" aria-pressed={category==='all'} onClick={()=>setCategory('all')}>همه</button>
-          {categories.map(name=><button key={name} type="button" aria-pressed={category===name} onClick={()=>setCategory(name)}>{name}</button>)}
-        </div>}
-        <div className="chsf-product-tools">
-          {products.some(hasDiscount) && <button type="button" className="atelier-offers" aria-pressed={onlyDiscounted} onClick={()=>setOnlyDiscounted(!onlyDiscounted)}>
-            <Tag size={16}/> تخفیف‌دارها
-          </button>}
-
-          <button type="button" className="chsf-filter-open" aria-expanded={filterOpen} onClick={()=>setFilterOpen(x=>!x)}><SlidersHorizontal size={17}/> فیلترها <ChevronDown size={16}/></button>
-        </div>
-        {filterOpen && <div className="chsf-filter-panel">
-          <div className="chsf-filter-select-wrap"><button type="button" className="chsf-filter-select" onClick={()=>setOpenSelect(x=>x==='sort'?null:'sort')} aria-expanded={openSelect==='sort'}><span>مرتب‌سازی</span><span>{({default:'پیش‌فرض',newest:'جدیدترین',cheap:'ارزان‌ترین',expensive:'گران‌ترین',bestselling:'پرفروش‌ترین'} as Record<string,string>)[sort]} <ChevronDown size={17}/></span></button>
-          {openSelect==='sort'&&<div className="chsf-filter-options">{[['default','پیش‌فرض'],['newest','جدیدترین'],['cheap','ارزان‌ترین'],['expensive','گران‌ترین'],['bestselling','پرفروش‌ترین']].map(([key,label])=><button type="button" key={key} className={sort===key?'selected':''} onClick={()=>{setSort(key);setOpenSelect(null)}}>{label}{sort===key&&<Check size={17}/>}</button>)}</div>}</div>
-          <div className="chsf-price-label">قیمت <span>تومان</span></div><div className="chsf-price-fields"><input type="text" dir="ltr" style={{textAlign:"right",unicodeBidi:"isolate"}} inputMode="numeric" maxLength={12} placeholder="حداقل" aria-label="حداقل قیمت" value={minPrice} onChange={e=>setMinPrice(e.target.value.replace(/[^0-9۰-۹٠-٩]/g,'').slice(0,12))}/><span>تا</span><input type="text" dir="ltr" style={{textAlign:"right",unicodeBidi:"isolate"}} inputMode="numeric" maxLength={12} placeholder="حداکثر" aria-label="حداکثر قیمت" value={maxPrice} onChange={e=>setMaxPrice(e.target.value.replace(/[^0-9۰-۹٠-٩]/g,'').slice(0,12))}/></div>
-          {categories.length>0&&<div className="chsf-filter-select-wrap"><button type="button" className="chsf-filter-select" onClick={()=>setOpenSelect(x=>x==='category'?null:'category')} aria-expanded={openSelect==='category'}><span><Tag size={16}/> دسته‌بندی</span><span>{category==='all'?'همه دسته‌ها':category} <ChevronDown size={17}/></span></button>{openSelect==='category'&&<div className="chsf-filter-options">{[['all','همه دسته‌ها'],...categories.map(c=>[c,c])].map(([key,label])=><button type="button" key={key} className={category===key?'selected':''} onClick={()=>{setCategory(key);setOpenSelect(null)}}>{label}{category===key&&<Check size={17}/>}</button>)}</div>}</div>}
-          <label className="chsf-toggle-row"><span>فقط موجودها</span><input type="checkbox" checked={onlyAvailable} onChange={e=>setOnlyAvailable(e.target.checked)}/><span className="chsf-toggle-track" aria-hidden="true"/></label>
-          <label className="chsf-toggle-row"><span>فقط تخفیف‌دارها</span><input type="checkbox" checked={onlyDiscounted} onChange={e=>setOnlyDiscounted(e.target.checked)}/><span className="chsf-toggle-track" aria-hidden="true"/></label>
-          <button type="button" className="chsf-clear-filters" onClick={()=>{setSort('default');setMinPrice('');setMaxPrice('');setCategory('all');setOnlyAvailable(false);setOnlyDiscounted(false);setQuery('');setOpenSelect(null)}}>پاکسازی فیلترها</button>
-        </div>}
-        <div className="atelier-grid">
-          {filtered.map(item => {
-            const price = item.min_sale_price ?? item.sale_price;
-            const originalPrice = Number(item.original_price);
-            return <article className="atelier-card" key={item.id}>
-              <ProductImage
-                item={item}
-                onOpen={() => onProduct(item)}
-                onShare={() => void copyOrShare(item)}
-                isFavorite={favorites.includes(item.id)}
-                onFavorite={() => setFavorites(old => old.includes(item.id)
-                  ? old.filter(id => id !== item.id)
-                  : [...old, item.id])}
-              />
-              <button className="atelier-card-details" type="button" onClick={() => onProduct(item)}>
-                <strong>{item.name}</strong>
-                {price != null && <span className="atelier-price">
-                  {originalPrice > Number(price) && <del>{persian(originalPrice)}</del>}
-                  <span>{persian(Number(price))} <small>تومان</small></span>
-                </span>}
-              </button>
-            </article>;
-          })}
-        </div>
-        {!filtered.length&&<div className="chsf-empty">{'محصول مورد نظر پیدا نشد!'}</div>}
-      </section>
-      <section className="atelier-details" id="atelier-details" aria-labelledby="atelier-details-title">
-        <h2 id="atelier-details-title">اطلاعات فروشگاه</h2>
       <div className="chsf-accordions">
         {<AccordItem icon={Store} title="درباره فروشگاه" expanded={true} toggle={()=>{}} disabled={false} content={<div className="chsf-about-content">
           
+          {store.tagline?.trim() && <p>{store.tagline}</p>}
           <p>{store.description?.trim()||'درباره فروشگاه اطلاعاتی ثبت نشده است.'}</p>
         </div>}/>}
         {hasPhysical && <AccordItem icon={MapPin} title="فروشگاه حضوری" expanded={section==='physical'} toggle={()=>setSection(x=>x==='physical'?null:'physical')} disabled={!hasPhysical} content={<div className="chsf-physical">
@@ -370,9 +273,28 @@ export default function StorefrontLanding({data,onProduct,onCart}:Props) {
             : <span className="chsf-social chsf-disabled" aria-label={`${name} ثبت نشده`} title={`${name} ثبت نشده`} key={key}><Icon/></span>;
         })}</div>
       </section>}
+      <section className="chsf-showcase" id="chsf-products">
+        <div className="chsf-section-title"><span>ویترین محصولات</span></div>
+        <div className="chsf-product-tools">
+          <label className="chsf-search"><Search size={17}/><input aria-label="جست‌وجوی محصولات" placeholder="جست‌وجو در محصولات" type="text" value={query} onChange={(e:ChangeEvent<HTMLInputElement>)=>setQuery(e.target.value)}/></label>
+
+          <button type="button" className="chsf-filter-open" aria-expanded={filterOpen} onClick={()=>setFilterOpen(x=>!x)}><SlidersHorizontal size={17}/> فیلترها <ChevronDown size={16}/></button>
+        </div>
+        {filterOpen && <div className="chsf-filter-panel">
+          <div className="chsf-filter-select-wrap"><button type="button" className="chsf-filter-select" onClick={()=>setOpenSelect(x=>x==='sort'?null:'sort')} aria-expanded={openSelect==='sort'}><span>مرتب‌سازی</span><span>{({default:'پیش‌فرض',newest:'جدیدترین',cheap:'ارزان‌ترین',expensive:'گران‌ترین',bestselling:'پرفروش‌ترین'} as Record<string,string>)[sort]} <ChevronDown size={17}/></span></button>
+          {openSelect==='sort'&&<div className="chsf-filter-options">{[['default','پیش‌فرض'],['newest','جدیدترین'],['cheap','ارزان‌ترین'],['expensive','گران‌ترین'],['bestselling','پرفروش‌ترین']].map(([key,label])=><button type="button" key={key} className={sort===key?'selected':''} onClick={()=>{setSort(key);setOpenSelect(null)}}>{label}{sort===key&&<Check size={17}/>}</button>)}</div>}</div>
+          <div className="chsf-price-label">قیمت <span>تومان</span></div><div className="chsf-price-fields"><input type="text" dir="ltr" style={{textAlign:"right",unicodeBidi:"isolate"}} inputMode="numeric" maxLength={12} placeholder="حداقل" aria-label="حداقل قیمت" value={minPrice} onChange={e=>setMinPrice(e.target.value.replace(/[^0-9۰-۹٠-٩]/g,'').slice(0,12))}/><span>تا</span><input type="text" dir="ltr" style={{textAlign:"right",unicodeBidi:"isolate"}} inputMode="numeric" maxLength={12} placeholder="حداکثر" aria-label="حداکثر قیمت" value={maxPrice} onChange={e=>setMaxPrice(e.target.value.replace(/[^0-9۰-۹٠-٩]/g,'').slice(0,12))}/></div>
+          {categories.length>0&&<div className="chsf-filter-select-wrap"><button type="button" className="chsf-filter-select" onClick={()=>setOpenSelect(x=>x==='category'?null:'category')} aria-expanded={openSelect==='category'}><span><Tag size={16}/> دسته‌بندی</span><span>{category==='all'?'همه دسته‌ها':category} <ChevronDown size={17}/></span></button>{openSelect==='category'&&<div className="chsf-filter-options">{[['all','همه دسته‌ها'],...categories.map(c=>[c,c])].map(([key,label])=><button type="button" key={key} className={category===key?'selected':''} onClick={()=>{setCategory(key);setOpenSelect(null)}}>{label}{category===key&&<Check size={17}/>}</button>)}</div>}</div>}
+          <label className="chsf-toggle-row"><span>فقط موجودها</span><input type="checkbox" checked={onlyAvailable} onChange={e=>setOnlyAvailable(e.target.checked)}/><span className="chsf-toggle-track" aria-hidden="true"/></label>
+          <label className="chsf-toggle-row"><span>فقط تخفیف‌دارها</span><input type="checkbox" checked={onlyDiscounted} onChange={e=>setOnlyDiscounted(e.target.checked)}/><span className="chsf-toggle-track" aria-hidden="true"/></label>
+          <button type="button" className="chsf-clear-filters" onClick={()=>{setSort('default');setMinPrice('');setMaxPrice('');setCategory('all');setOnlyAvailable(false);setOnlyDiscounted(false);setQuery('');setOpenSelect(null)}}>پاکسازی فیلترها</button>
+        </div>}
+        <div className="chsf-grid chsf-masonry-columns">{[0,1].map(column=><div className="chsf-grid-column" key={column}>{filtered.filter((item,index)=>{const heights=[0,0];for(let i=0;i<=index;i++){const ratio=imageRatios[filtered[i].id]||1;const target=heights[0]<=heights[1]?0:1; if(i===index)return target===column;heights[target]+=1/Math.max(.15,ratio)+.03;}return false;}).map(item=><article className="chsf-product" key={item.id}>
+          <ProductImage item={item} onRatio={ratio=>setImageRatios(old=>old[item.id]===ratio?old:{...old,[item.id]:ratio})} onOpen={()=>onProduct(item)} onShare={()=>void copyOrShare(item)} isFavorite={favorites.includes(item.id)} onFavorite={()=>setFavorites(old=>old.includes(item.id)?old.filter(id=>id!==item.id):[...old,item.id])}/>
+        </article>)}</div>)}</div>
+        {!filtered.length&&<div className="chsf-empty">{'محصول مورد نظر پیدا نشد!'}</div>}
       </section>
       {notice&&<div className="chsf-toast" role="status" onClick={()=>setNotice('')}>{notice}</div>}
-      <footer className="atelier-footer"><a href="/"><img src="/dokan.svg" alt="دکان"/></a><a href="#chsf-top">بازگشت به بالا <ChevronUp size={16}/></a></footer>
     </main>
   </div>;
 }
