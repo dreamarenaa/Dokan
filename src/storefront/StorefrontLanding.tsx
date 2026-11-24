@@ -11,10 +11,14 @@ import AccordItem from './AccordItem';
 import TextEntries from './TextEntries';
 
 function DeskTelephoneIcon({size=21}:{size?:number}) {
-  return <Phone size={size} strokeWidth={2.1} aria-hidden="true" focusable="false"/>;
+  return <svg width={size} height={size} viewBox="0 0 800 800" fill="none" stroke="currentColor" strokeWidth="10" strokeMiterlimit="10" aria-hidden="true" focusable="false">
+    <path d="M334.59 177.21l21.63 38.76c19.52 34.98 11.69 80.87-19.06 111.62h0s-37.29 37.3 30.33 104.92c67.6 67.6 104.9 30.35 104.92 30.33h0c30.75-30.75 76.64-38.59 111.62-19.06l38.76 21.63c52.83 29.48 59.06 103.56 12.63 149.99-27.9 27.9-62.08 49.61-99.86 51.04-63.6 2.41-171.62-13.68-279.97-122.04-108.35-108.35-124.45-216.37-122.04-279.97 1.43-37.78 23.14-71.96 51.04-99.86 46.43-46.43 120.51-40.19 149.99 12.63Z"/>
+  </svg>;
 }
 function MobileContactIcon({size=21}:{size?:number}) {
-  return <Smartphone size={size} strokeWidth={2.1} aria-hidden="true" focusable="false"/>;
+  return <svg width={size} height={size} viewBox="0 0 800 800" fill="none" stroke="currentColor" strokeWidth="8" strokeMiterlimit="10" aria-hidden="true" focusable="false">
+    <path fillRule="evenodd" d="M547.49 33.33H252.51c-28.77 0-52.09 23.32-52.09 52.09v629.16c0 28.77 23.32 52.09 52.09 52.09h294.98c28.77 0 52.09-23.32 52.09-52.09V85.42c0-28.77-23.32-52.09-52.09-52.09ZM436.33 709.11c0 20.06-16.27 36.33-36.33 36.33s-36.33-16.27-36.33-36.33 16.27-36.33 36.33-36.33 36.33 16.27 36.33 36.33Z"/>
+  </svg>;
 }
 
 type StoreInfo = {
@@ -232,7 +236,7 @@ export default function StorefrontLanding({data,onProduct,onCart}:Props) {
       <div className="chsf-cover" aria-label="کاور فروشگاه">
         <div className="chsf-cover-badges"><span className="chsf-cover-name"><Store size={16}/>{store.name}</span><span className="chsf-cover-rating"><Star size={16}/>هنوز امتیازی ثبت نشده</span></div>
         {store.has_cover && !coverFailed ? <img onError={()=>setCoverFailed(true)} src={`/api/storefront/stores/${store.id}/cover?v=${store.id}`} alt={`کاور ${store.name}`} className="chsf-cover-img"/> :
-          <span className="chsf-cover-empty" aria-hidden="true"/>}
+          <span className="chsf-cover-empty" aria-hidden="true"><ImageIcon size={25} strokeWidth={1.7}/><span>کاور فروشگاه</span></span>}
       </div>
       <section className="chsf-identity" aria-label="لوگوی فروشگاه">
         <div className={'chsf-avatar'+(!store.has_logo?' chsf-avatar-empty':'')}>
