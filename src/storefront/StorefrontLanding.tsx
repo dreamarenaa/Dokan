@@ -1,10 +1,9 @@
-import ShopHeader from './ShopHeader';
 import {useEffect, useMemo, useRef, useState, type ReactNode, type ChangeEvent} from 'react';
 import {
   ArrowLeft, ChevronDown, ChevronUp, CircleHelp, Clock3, Globe2, Scale,
   Heart, Instagram, MapPin, Menu, Moon, Search,
   Send, Share2, ShoppingBag, Star, Store, Sun,
-  MessageCircle, Navigation, Image as ImageIcon, Check, SlidersHorizontal, Tag, PackageX,
+  MessageCircle, Navigation, Image as ImageIcon, Check, SlidersHorizontal, Tag, PackageX, House, UserRound,
 } from 'lucide-react';
 import './storefront.css';
 import AccordItem from './AccordItem';
@@ -228,18 +227,17 @@ export default function StorefrontLanding({data,onProduct,onCart}:Props) {
     } catch(e:any) {if(e?.name!=='AbortError')setNotice('اشتراک‌گذاری در این مرورگر در دسترس نیست.');}
   };
   return <div className="chsf-page" dir="rtl">
-    <ShopHeader theme={theme} onToggleTheme={()=>setTheme(x=>x==='light'?'dark':'light')} onAction={()=>onCart?.()}/>
     <main id="chsf-top" className="chsf-layout">
       <div className="chsf-cover" aria-label="کاور فروشگاه">
         {store.has_cover && !coverFailed ? <img onError={()=>setCoverFailed(true)} src={`/api/storefront/stores/${store.id}/cover?v=${store.id}`} alt={`کاور ${store.name}`} className="chsf-cover-img"/> :
           <span className="chsf-cover-empty" aria-hidden="true"><ImageIcon size={42} strokeWidth={1.6}/></span>}
       </div>
-      <section className="chsf-identity" aria-label="هویت فروشگاه">
+      <section className="chsf-identity" id="chsf-profile" aria-label="هویت فروشگاه">
+        <div className={'chsf-avatar'+(!store.has_logo?' chsf-avatar-empty':'')}>
+          {store.has_logo ? <img src={`/api/storefront/stores/${store.id}/logo`} alt={`لوگوی ${store.name}`}/> : <Store size={28}/>}
+        </div>
         <div className="chsf-cover-badges">
           <span className="chsf-cover-name"><Store size={16}/>{store.name}</span>
-          <div className={'chsf-avatar'+(!store.has_logo?' chsf-avatar-empty':'')}>
-            {store.has_logo ? <img src={`/api/storefront/stores/${store.id}/logo`} alt={`لوگوی ${store.name}`}/> : <Store size={28}/>}
-          </div>
           <span className="chsf-cover-rating"><Star size={16}/>{storeRating>0?storeRating.toLocaleString('fa-IR',{maximumFractionDigits:1}):'هنوز امتیازی ثبت نشده'}</span>
         </div>
       </section>
@@ -292,6 +290,15 @@ export default function StorefrontLanding({data,onProduct,onCart}:Props) {
         {!filtered.length&&<div className="chsf-empty">{'محصول مورد نظر پیدا نشد!'}</div>}
       </section>
       {notice&&<div className="chsf-toast" role="status" onClick={()=>setNotice('')}>{notice}</div>}
+      <nav className="chsf-bottom-nav" aria-label="پیمایش فروشگاه">
+        <button type="button" aria-label="سبد خرید" onClick={()=>onCart?.()}><ShoppingBag size={21}/><span>سبد خرید</span></button>
+        <a className="chsf-nav-home" href="#chsf-top" aria-label="خانه"><House size={22}/><span>خانه</span></a>
+        <div className="chsf-nav-profile">
+          <button type="button" aria-label="پروفایل فروشگاه" onClick={()=>document.getElementById('chsf-profile')?.scrollIntoView({behavior:'smooth',block:'center'})}><UserRound size={21}/><span>پروفایل</span></button>
+          <button type="button" aria-label={theme==='light'?'حالت تاریک':'حالت روشن'} onClick={()=>setTheme(value=>value==='light'?'dark':'light')}>{theme==='light'?<Moon size={18}/>:<Sun size={18}/>}</button>
+        </div>
+      </nav>
+
     </main>
   </div>;
 }
