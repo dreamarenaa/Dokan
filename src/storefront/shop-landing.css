@@ -1,0 +1,81 @@
+/* Scoped to the public shop landing page. */
+.dokan-shop.chsf-page {
+  --shop-paper: #faf7ef;
+  --shop-card: #fffdf7;
+  --shop-ink: #232b23;
+  --shop-muted: #545e52;
+  --shop-line: #e3ded0;
+  background: var(--shop-paper);
+  color: var(--shop-ink);
+}
+
+:root[data-theme="dark"] .dokan-shop.chsf-page {
+  --shop-paper: #171d19;
+  --shop-card: #222b24;
+  --shop-ink: #f5f0e3;
+  --shop-muted: #c0cbbe;
+  --shop-line: #3a483d;
+}
+
+.dokan-shop.chsf-page .chsf-layout {
+  width: min(calc(100% - 36px), 1200px);
+  padding-block: clamp(14px, 3vw, 38px) 64px;
+}
+
+.dokan-shop-hero {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.95fr);
+  align-items: stretch;
+  min-height: clamp(230px, 35vw, 425px);
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: clamp(20px, 3vw, 36px);
+  background: radial-gradient(ellipse at 90% 10%, #405b44, #233629 75%);
+  color: #faf5e7;
+}
+
+.dokan-shop-intro {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: clamp(12px, 2vw, 23px);
+  padding: clamp(20px, 5vw, 70px);
+}
+
+.dokan-shop-intro:only-child { grid-column: 1 / -1; }
+.dokan-shop-logo { width: 58px; height: 58px; border-radius: 17px; object-fit: contain; background: #faf5e7; padding: 4px; }
+.dokan-shop-intro h1 { margin: 0; font-size: clamp(29px, 6vw, 72px); line-height: 1.26; overflow-wrap: anywhere; }
+.dokan-shop-intro p { margin: 0; max-width: 42ch; color: #eee8d8; font-size: clamp(13px, 1.65vw, 18px); overflow-wrap: anywhere; }
+.dokan-shop-hero-image { width: 100%; height: 100%; min-height: 0; max-height: 500px; object-fit: cover; }
+.dokan-shop a.dokan-shop-cta { display: inline-flex; align-items: center; gap: 12px; padding: 9px 17px; min-height: 44px; border-radius: 100px; background: #efe3bd; color: #253729; font-weight: 700; }
+
+.dokan-shop .chsf-showcase { margin-block: clamp(32px, 6vw, 72px); scroll-margin-top: 16px; }
+.dokan-shop-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 16px; border-bottom: 1px solid var(--shop-line); padding-bottom: 12px; }
+.dokan-shop-heading h2 { margin: 0; font-size: clamp(23px, 3vw, 36px); }
+.dokan-shop-heading span { color: var(--shop-muted); }
+
+.dokan-shop-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(10px, 2vw, 24px); }
+.dokan-shop-card { min-width: 0; overflow: hidden; border: 1px solid var(--shop-line); border-radius: clamp(13px, 2vw, 23px); background: var(--shop-card); }
+.dokan-shop .dokan-shop-card .chsf-product-image { position: relative; border-radius: 0 !important; overflow: hidden; }
+.dokan-shop .dokan-shop-card .chsf-product-image-link { display: block; width: 100%; aspect-ratio: 4 / 5; overflow: hidden; }
+.dokan-shop .dokan-shop-card .chsf-product-image-link img { display: block; width: 100% !important; height: 100% !important; object-fit: cover; }
+.dokan-shop-card-details { display: grid; width: 100%; min-height: 70px; align-content: start; gap: 6px; text-align: right; border: 0; padding: clamp(10px, 1.6vw, 20px); background: transparent; color: var(--shop-ink); }
+.dokan-shop-card-details strong { font-size: clamp(13px, 1.6vw, 17px); overflow-wrap: anywhere; }
+.dokan-shop-card-details span { color: var(--shop-muted); font-weight: 700; }
+.dokan-shop-card-details small { font-weight: 400; }
+.dokan-shop-details { color: var(--shop-ink); }
+
+@media (max-width: 900px) { .dokan-shop-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 620px) {
+  .dokan-shop.chsf-page .chsf-layout { width: calc(100% - 24px); }
+  .dokan-shop-hero { grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); }
+  .dokan-shop-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .dokan-shop-logo { width: 40px; height: 40px; border-radius: 12px; }
+}
+@media (max-width: 375px) {
+  .dokan-shop-intro { padding: 15px; }
+  .dokan-shop-intro h1 { font-size: 24px; }
+  .dokan-shop a.dokan-shop-cta { gap: 6px; padding-inline: 10px; font-size: 12px; }
+}
