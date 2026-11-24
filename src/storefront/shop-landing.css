@@ -98,3 +98,84 @@
   .atelier-catalog, .atelier-details, .atelier-footer { width: calc(100% - 24px); }
   .atelier-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+/* Light, image-led retail layout with Dokan's own forest-green accents. */
+.dokan-atelier.chsf-page {
+  --at-bg: #fcfcfa;
+  --at-surface: #fff;
+  --at-ink: #172820;
+  --at-muted: #585f59;
+  --at-line: #e1e5df;
+  --at-accent: #27644c;
+}
+:root[data-theme="dark"] .dokan-atelier.chsf-page {
+  --at-bg: #141a17;
+  --at-surface: #1b2420;
+  --at-ink: #f1f5ee;
+  --at-muted: #c2cbc1;
+  --at-line: #3b4840;
+  --at-accent: #aaebc7;
+}
+.atelier-header-inner { min-height: 68px; }
+.atelier-header-search {
+  display: flex;
+  align-items: center;
+  flex: 0 1 500px;
+  gap: 10px;
+  padding-inline: 13px;
+  height: 42px;
+  min-width: 0;
+  border: 1px solid var(--at-line);
+  border-radius: 11px;
+  background: var(--at-bg);
+  color: var(--at-muted);
+}
+.atelier-header-search input { width: 100%; min-width: 0; border: 0; outline-offset: 0; background: transparent; color: var(--at-ink); }
+.atelier-header-search svg { flex: none; }
+.atelier-hero {
+  width: min(calc(100% - 48px), 1320px);
+  margin: 18px auto 0;
+  min-height: clamp(225px, 30vw, 405px);
+  border-radius: 14px;
+  background: #e5ebe4;
+  color: #182b22;
+}
+.atelier-cover { inset: 0 auto 0 0; width: 64%; object-position: center; }
+.atelier-hero:after { background: linear-gradient(270deg, #e5ebe4 34%, #e5ebe435 58%, transparent 72%); }
+.atelier-hero-inner { width: 100%; padding: clamp(20px, 5vw, 64px); }
+.atelier-story { max-width: 43%; }
+.atelier-story h1 { font-size: clamp(26px, 5vw, 67px); }
+.atelier-story p { margin-top: 12px; color: #2d4438; font-size: clamp(12px, 1.4vw, 17px); -webkit-line-clamp: 2; }
+.dokan-atelier a.atelier-cta { background: #254e3e; color: #fff; margin-top: 18px; border-radius: 9px; }
+.atelier-discovery { width: min(calc(100% - 64px), 1240px); margin: clamp(24px, 4vw, 52px) auto 0; }
+.atelier-discovery h2 { margin: 0 0 14px; font-size: clamp(17px, 2vw, 24px); }
+.atelier-shortcuts { display: grid; grid-auto-flow: column; grid-auto-columns: clamp(96px, 12vw, 147px); gap: clamp(10px, 2vw, 24px); overflow-x: auto; padding: 4px 4px 10px; scroll-snap-type: x proximity; }
+.atelier-shortcuts button { display: grid; text-align: center; align-content: start; gap: 8px; padding: 0; border: 0; background: none; color: var(--at-ink); scroll-snap-align: start; }
+.atelier-shortcuts button > span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; }
+.atelier-shortcut-image { display: grid; place-items: center; aspect-ratio: 1; overflow: hidden; border: 1px solid var(--at-line); border-radius: 10px; background: var(--at-surface); }
+.atelier-shortcut-image img { width: 100%; height: 100%; object-fit: cover; }
+.atelier-shortcut-image img[hidden] { display: none; }
+.atelier-shortcuts button[aria-pressed="true"] .atelier-shortcut-image { border: 2px solid var(--at-accent); }
+.atelier-catalog { margin-block: clamp(30px, 5vw, 64px); }
+.atelier-heading { background: var(--at-surface); padding: 14px 18px; border: 1px solid var(--at-line); border-inline-start: 4px solid var(--at-accent); border-radius: 9px; }
+.atelier-heading h2 { font-size: clamp(20px, 3vw, 32px); }
+.atelier-card { border: 0; background: transparent; border-radius: 8px; }
+.dokan-atelier .atelier-card .chsf-product-image { border-radius: 8px !important; background: var(--at-surface); }
+.atelier-card-details { padding-inline: 2px; }
+.atelier-price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; }
+.atelier-price del { color: var(--at-muted); font-weight: 400; }
+.atelier-offers { background: var(--at-surface); color: var(--at-ink); border: 1px solid var(--at-line); border-radius: 10px; padding: 5px 12px; display: inline-flex; align-items: center; gap: 6px; }
+.atelier-offers[aria-pressed="true"] { color: var(--at-surface); background: var(--at-ink); }
+
+@media (max-width: 650px) {
+  .atelier-header-inner { display: grid; grid-template-columns: minmax(0, 1fr) auto; min-height: 0; padding-block: 9px; }
+  .atelier-header-search { grid-row: 2; grid-column: 1 / -1; }
+  .atelier-actions { grid-row: 1; grid-column: 2; }
+  .atelier-hero { width: calc(100% - 24px); min-height: 210px; margin-top: 10px; }
+  .atelier-hero:after { background: linear-gradient(270deg, #e5ebe4 29%, #e5ebe4ef 43%, #e5ebe422 70%, transparent 85%); }
+  .atelier-hero-inner { width: 100%; align-self: center; padding: 20px 12px; }
+  .atelier-story { max-width: 60%; }
+  .atelier-story h1 { font-size: clamp(23px, 7vw, 36px); }
+  .atelier-story p { font-size: 12px; }
+  .atelier-discovery { width: calc(100% - 24px); }
+}

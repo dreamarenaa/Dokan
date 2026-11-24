@@ -234,6 +234,9 @@ export default function StorefrontLanding({data,onProduct,onCart}:Props) {
   };
   const featuredProduct = products.find(item => Number(item.image_count) > 0);
   const intro = store.tagline?.trim() || store.description?.trim();
+  const shortcuts = categories.slice(0, 8).map(name => ({name, product: products.find(item =>
+    String(item.tag || item.category || '').trim() === name && Number(item.image_count) > 0)}));
+  const featured = products.filter(item => Number(item.image_count) > 0).slice(0, 8);
   const heroImage = store.has_cover && !coverFailed
     ? `/api/storefront/stores/${store.id}/cover?v=${store.id}`
     : featuredProduct && `/api/public/products/${featuredProduct.id}/image`;
@@ -245,10 +248,12 @@ export default function StorefrontLanding({data,onProduct,onCart}:Props) {
           {store.has_logo ? <img src={`/api/storefront/stores/${store.id}/logo`} alt=""/> : <Store size={22}/>}
           <span>{store.name}</span>
         </a>
-        <nav className="atelier-nav" aria-label="ناوبری فروشگاه">
-          <a href="#chsf-products">همه محصولات</a>
-          <a href="#atelier-details">درباره فروشگاه</a>
-        </nav>
+        <label className="atelier-header-search">
+          <Search size={18}/>
+          <input aria-label="جست‌وجوی محصولات" placeholder="جست‌وجو در این فروشگاه" value={query}
+            onChange={(event:ChangeEvent<HTMLInputElement>)=>setQuery(event.target.value)}
+            onKeyDown={event=>{if(event.key==='Enter') document.getElementById('chsf-products')?.scrollIntoView()}}/>
+        </label>
         <div className="atelier-actions">
           <button type="button" aria-label={theme==='light'?'حالت تاریک':'حالت روشن'} onClick={()=>setTheme(theme==='light'?'dark':'light')}>
             {theme==='light'?<Moon size={19}/>:<Sun size={19}/>}
@@ -270,16 +275,22 @@ export default function StorefrontLanding({data,onProduct,onCart}:Props) {
             {intro && <p>{intro}</p>}
             {products.length > 0 && <a className="atelier-cta" href="#chsf-products">دیدن محصولات <ArrowLeft size={18}/></a>}
           </div>
-          {featuredProduct && store.has_cover && !coverFailed && <button
-            className="atelier-feature"
-            type="button"
-            onClick={()=>onProduct(featuredProduct)}
-          >
-            <img src={`/api/public/products/${featuredProduct.id}/image`} alt="" onError={event=>{event.currentTarget.hidden=true}}/>
-            <span>{featuredProduct.name}<ArrowLeft size={16}/></span>
-          </button>}
         </div>
       </section>
+      {(shortcuts.length > 0 || featured.length > 0) && <section className="atelier-discovery" aria-label={shortcuts.length?'دسته‌بندی محصولات':'میان‌بر محصولات'}>
+        <h2>{shortcuts.length?'دسته‌بندی‌ها':'از ویترین انتخاب کنید'}</h2>
+        <div className="atelier-shortcuts">
+          {shortcuts.length ? shortcuts.map(({name,product})=><button key={name} type="button" aria-pressed={category===name}
+            onClick={()=>{setCategory(category===name?'all':name);document.getElementById('chsf-products')?.scrollIntoView()}}>
+            <span className="atelier-shortcut-image">{product
+              ? <img src={`/api/public/products/${product.id}/image`} alt="" loading="lazy" onError={event=>{event.currentTarget.hidden=true}}/>
+              : <Tag size={24}/>}</span><span>{name}</span>
+          </button>) : featured.map(item=><button key={item.id} type="button" onClick={()=>onProduct(item)}>
+            <span className="atelier-shortcut-image"><img src={`/api/public/products/${item.id}/image`} alt="" loading="lazy" onError={event=>{event.currentTarget.hidden=true}}/></span>
+            <span>{item.name}</span>
+          </button>)}
+        </div>
+      </section>}
       <section className="atelier-catalog" id="chsf-products">
         <div className="atelier-heading">
           <h2>ویترین محصولات</h2>
@@ -290,7 +301,9 @@ export default function StorefrontLanding({data,onProduct,onCart}:Props) {
           {categories.map(name=><button key={name} type="button" aria-pressed={category===name} onClick={()=>setCategory(name)}>{name}</button>)}
         </div>}
         <div className="chsf-product-tools">
-          <label className="chsf-search"><Search size={17}/><input aria-label="جست‌وجوی محصولات" placeholder="جست‌وجو در محصولات" type="text" value={query} onChange={(e:ChangeEvent<HTMLInputElement>)=>setQuery(e.target.value)}/></label>
+          {products.some(hasDiscount) && <button type="button" className="atelier-offers" aria-pressed={onlyDiscounted} onClick={()=>setOnlyDiscounted(!onlyDiscounted)}>
+            <Tag size={16}/> تخفیف‌دارها
+          </button>}
 
           <button type="button" className="chsf-filter-open" aria-expanded={filterOpen} onClick={()=>setFilterOpen(x=>!x)}><SlidersHorizontal size={17}/> فیلترها <ChevronDown size={16}/></button>
         </div>
@@ -306,6 +319,7 @@ export default function StorefrontLanding({data,onProduct,onCart}:Props) {
         <div className="atelier-grid">
           {filtered.map(item => {
             const price = item.min_sale_price ?? item.sale_price;
+            const originalPrice = Number(item.original_price);
             return <article className="atelier-card" key={item.id}>
               <ProductImage
                 item={item}
@@ -318,7 +332,10 @@ export default function StorefrontLanding({data,onProduct,onCart}:Props) {
               />
               <button className="atelier-card-details" type="button" onClick={() => onProduct(item)}>
                 <strong>{item.name}</strong>
-                {price != null && <span>{persian(Number(price))} <small>تومان</small></span>}
+                {price != null && <span className="atelier-price">
+                  {originalPrice > Number(price) && <del>{persian(originalPrice)}</del>}
+                  <span>{persian(Number(price))} <small>تومان</small></span>
+                </span>}
               </button>
             </article>;
           })}
