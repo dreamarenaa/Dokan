@@ -4,23 +4,19 @@ import {
   ArrowLeft, ChevronDown, ChevronUp, CircleHelp, Clock3, Globe2, Scale,
   Heart, Instagram, MapPin, Menu, Moon, Phone, Search,
   Send, Share2, ShoppingBag, Star, Store, Sun,
-  MessageCircle, Navigation, Image as ImageIcon, Check, SlidersHorizontal, Tag, PackageX,
+  MessageCircle, Navigation, Image as ImageIcon, Check, SlidersHorizontal, Tag, PackageX, Smartphone,
 } from 'lucide-react';
 import './storefront.css';
 import AccordItem from './AccordItem';
 import TextEntries from './TextEntries';
 
-/** Matching contact icons, balanced for the same visual size in the pill buttons. */
 function DeskTelephoneIcon({size=21}:{size?:number}) {
-  return <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
-    <path d="M10.0376 5.31617L10.6866 6.4791C11.2723 7.52858 11.0372 8.90532 10.1147 9.8278L10.1147 9.8278C10.1146 9.82792 8.99588 10.9468 11.0245 12.9755C13.0525 15.0035 14.1714 13.8861 14.1722 13.8853L14.1722 13.8853C15.0947 12.9628 16.4714 12.7277 17.5209 13.3134L18.6838 13.9624C20.2686 14.8468 20.4557 17.0692 19.0628 18.4622C18.2258 19.2992 17.2004 19.9505 16.0669 19.9934C14.1588 20.0659 10.9183 19.5829 7.6677 16.3323C4.4171 13.0817 3.9342 9.8412 4.0066 7.9331C4.0495 6.7996 4.7008 5.7742 5.5378 4.9372C6.9308 3.5443 9.1532 3.7314 10.0376 5.3162Z"/>
-  </svg>;
+  return <Phone size={size} strokeWidth={2.1} aria-hidden="true" focusable="false"/>;
 }
 function MobileContactIcon({size=21}:{size?:number}) {
-  return <svg width={size} height={size} viewBox="0 0 800 800" fill="currentColor" aria-hidden="true" focusable="false">
-    <path d="M547.49 33.33H252.51c-28.77 0-52.09 23.32-52.09 52.09v629.16c0 28.77 23.32 52.09 52.09 52.09h294.98c28.77 0 52.09-23.32 52.09-52.09V85.42c0-28.77-23.32-52.09-52.09-52.09ZM436.33 709.11c0 20.06-16.27 36.33-36.33 36.33s-36.33-16.27-36.33-36.33 16.27-36.33 36.33-36.33 36.33 16.27 36.33 36.33ZM480.32 77.33c0 10.13-8.21 18.33-18.33 18.33H338.02c-10.13 0-18.33-8.21-18.33-18.33S327.89 59 338.02 59h123.97c10.12 0 18.33 8.21 18.33 18.33Z"/>
-  </svg>;
+  return <Smartphone size={size} strokeWidth={2.1} aria-hidden="true" focusable="false"/>;
 }
+
 type StoreInfo = {
   id: number;
   name: string;
@@ -270,7 +266,7 @@ export default function StorefrontLanding({data,onProduct,onCart}:Props) {
         })}</div>
       </section>}
       <section className="chsf-showcase" id="chsf-products">
-        <div className="chsf-section-title"><span>ویترین محصولات</span></div>
+        <div className="chsf-section-title chsf-tab-bar"><button type="button" aria-current="page">ویترین محصولات</button></div>
         <div className="chsf-product-tools">
           <label className="chsf-search"><Search size={17}/><input aria-label="جست‌وجوی محصولات" placeholder="جست‌وجو در محصولات" type="text" value={query} onChange={(e:ChangeEvent<HTMLInputElement>)=>setQuery(e.target.value)}/></label>
 
