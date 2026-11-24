@@ -716,3 +716,5 @@ html[data-theme="dark"] .chsf-page .chsf-price-fields input {
 .chsf-page .chsf-section-title.chsf-tab-bar button{align-self:stretch;margin:0 0 -1px;padding:9px 12px;border:0;border-bottom:2px solid var(--chsf-ink);border-radius:0;background:transparent;color:var(--chsf-ink);font:inherit;font-size:inherit;font-weight:600}
 html[data-theme="dark"] .chsf-page .chsf-section-title.chsf-tab-bar{border-bottom-color:#fff}
 html[data-theme="dark"] .chsf-page .chsf-section-title.chsf-tab-bar button{border-bottom-color:#fff;color:#fff}
+
+.chsf-page .chsf-section-title.chsf-tab-bar{justify-content:center!important;border-bottom:0!important}
