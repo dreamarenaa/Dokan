@@ -1,0 +1,62 @@
+/* The board is exactly four equal rows high. Never size its cells from a
+   different dimension than the product gallery: that caused the v1 clipping. */
+.chpd .chpd-masonry-gallery{
+ --mosaic-gap:7px;
+ --mosaic-radius:12px;
+ --mosaic-inset:10px;
+ --mosaic-head:calc(100px + env(safe-area-inset-top,0px));
+ --mosaic-bottom:10px;
+ --mosaic-board:min(calc(100vw - 2 * var(--mosaic-inset)),480px);
+ --mosaic-cell:calc((var(--mosaic-board) - 3 * var(--mosaic-gap))/4);
+ --mosaic-fill:#ebebeb;
+ height:calc(var(--mosaic-head) + var(--mosaic-board) + var(--mosaic-bottom))!important;
+ max-height:none!important;
+ min-height:0!important;
+ overflow:hidden!important;
+ flex:none!important;
+ aspect-ratio:auto!important;
+ position:relative!important;
+}
+.chpd.chpd-dark .chpd-masonry-gallery{--mosaic-fill:#292929}
+.chpd-masonry-gallery .chpd-mosaic-scroll{
+ position:absolute;
+ top:var(--mosaic-head);bottom:var(--mosaic-bottom);left:0;right:0;
+ padding:0 var(--mosaic-inset);margin:0;
+ box-sizing:border-box;overflow-x:auto;overflow-y:hidden;
+ overscroll-behavior-x:contain;touch-action:pan-x;
+ -webkit-overflow-scrolling:touch;scrollbar-width:none;
+ z-index:1;
+}
+.chpd-mosaic-scroll::-webkit-scrollbar{display:none}
+.chpd-mosaic-grid{
+ display:grid;direction:ltr;
+ grid-template-columns:repeat(var(--mosaic-cols),var(--mosaic-cell));
+ grid-template-rows:repeat(4,var(--mosaic-cell));
+ gap:var(--mosaic-gap);
+ width:max-content;height:var(--mosaic-board);
+ min-width:0;min-height:0;
+ align-content:start;justify-content:start;
+ position:relative;
+}
+.chpd-mosaic-photo,.chpd-mosaic-fill{
+ min-width:0;min-height:0;box-sizing:border-box;
+ border:0;padding:0;margin:0;overflow:hidden;
+ border-radius:var(--mosaic-radius);
+}
+.chpd-mosaic-photo{
+ background:transparent;position:relative;z-index:1;
+ display:flex;justify-content:center;align-items:center;
+ cursor:zoom-in;line-height:0;
+}
+.chpd-mosaic-photo img{
+ display:block;width:auto;height:auto;
+ max-width:100%;max-height:100%;object-fit:contain;
+ border-radius:var(--mosaic-radius);
+}
+.chpd-mosaic-fill{background:var(--mosaic-fill);pointer-events:none}
+.chpd-mosaic-fill-path{background:transparent;border-radius:0;overflow:visible}
+.chpd-mosaic-fill-path svg{display:block;width:100%;height:100%;overflow:visible;fill:var(--mosaic-fill)}
+.chpd-mosaic-loading{grid-column:1 / span 4;grid-row:1 / span 4;display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:var(--mosaic-radius)}
+.chpd-mosaic-loading img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;border-radius:var(--mosaic-radius)}
+@media(max-width:380px){.chpd .chpd-masonry-gallery{--mosaic-gap:6px;--mosaic-radius:11px;--mosaic-inset:8px}}
+@media(min-width:700px){.chpd .chpd-masonry-gallery{--mosaic-board:480px}}
