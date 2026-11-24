@@ -149,7 +149,6 @@ export default function StorefrontLanding({data,onProduct,onCart}:Props) {
   const {store,products} = data;
   const [theme,setTheme] = useState<'light'|'dark'>(()=>localStorage.getItem('sc_theme')==='dark'?'dark':'light');
   const [menuOpen,setMenuOpen] = useState(false);
-  const [showcaseTab,setShowcaseTab] = useState<'new'|'popular'|'discount'>('new');
   const [section,setSection] = useState<'physical'|'rules'|'faqs'|null>(null);
   const [query,setQuery] = useState('');
   const [sort,setSort] = useState('default');
@@ -290,12 +289,9 @@ export default function StorefrontLanding({data,onProduct,onCart}:Props) {
           <label className="chsf-toggle-row"><span>فقط تخفیف‌دارها</span><input type="checkbox" checked={onlyDiscounted} onChange={e=>setOnlyDiscounted(e.target.checked)}/><span className="chsf-toggle-track" aria-hidden="true"/></label>
           <button type="button" className="chsf-clear-filters" onClick={()=>{setSort('default');setMinPrice('');setMaxPrice('');setCategory('all');setOnlyAvailable(false);setOnlyDiscounted(false);setQuery('');setOpenSelect(null)}}>پاکسازی فیلترها</button>
         </div>}
-        <nav className="chsf-showcase-tabs" aria-label="دسته‌بندی ویترین محصولات">
-          {([['new','تازه‌ها'],['popular','محبوب‌ها'],['discount','تخفیف‌دارها']] as const).map(([key,label])=><button type="button" key={key} aria-current={showcaseTab===key?'page':undefined} onClick={()=>setShowcaseTab(key)}>{label}</button>)}
-        </nav>
-        <div className="chsf-grid chsf-three-columns">{(showcaseTab==='popular'?[...filtered].sort((a,b)=>Number(b.sold_count??b.sales_count??0)-Number(a.sold_count??a.sales_count??0)):showcaseTab==='discount'?filtered.filter(hasDiscount):[...filtered].sort((a,b)=>b.id-a.id)).map(item=><article className="chsf-product" key={item.id}>
+        <div className="chsf-grid chsf-masonry-columns">{[0,1].map(column=><div className="chsf-grid-column" key={column}>{filtered.filter((item,index)=>{const heights=[0,0];for(let i=0;i<=index;i++){const ratio=imageRatios[filtered[i].id]||1;const target=heights[0]<=heights[1]?0:1; if(i===index)return target===column;heights[target]+=1/Math.max(.15,ratio)+.03;}return false;}).map(item=><article className="chsf-product" key={item.id}>
           <ProductImage item={item} onRatio={ratio=>setImageRatios(old=>old[item.id]===ratio?old:{...old,[item.id]:ratio})} onOpen={()=>onProduct(item)} onShare={()=>void copyOrShare(item)} isFavorite={favorites.includes(item.id)} onFavorite={()=>setFavorites(old=>old.includes(item.id)?old.filter(id=>id!==item.id):[...old,item.id])}/>
-        </article>)}</div>
+        </article>)}</div>)}</div>
         {!filtered.length&&<div className="chsf-empty">{'محصول مورد نظر پیدا نشد!'}</div>}
       </section>
       {notice&&<div className="chsf-toast" role="status" onClick={()=>setNotice('')}>{notice}</div>}
