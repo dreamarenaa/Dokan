@@ -228,11 +228,10 @@ export default function StorefrontLanding({data,onProduct,onCart}:Props) {
   };
   return <div className="chsf-page" dir="rtl">
     <main id="chsf-top" className="chsf-layout">
-      <div className="chsf-cover" aria-label="کاور فروشگاه">
-        {store.has_cover && !coverFailed ? <img onError={()=>setCoverFailed(true)} src={`/api/storefront/stores/${store.id}/cover?v=${store.id}`} alt={`کاور ${store.name}`} className="chsf-cover-img"/> :
-          <span className="chsf-cover-empty" aria-hidden="true"><ImageIcon size={42} strokeWidth={1.6}/></span>}
-      </div>
-      <section className="chsf-identity" id="chsf-profile" aria-label="هویت فروشگاه">
+      {store.has_cover && !coverFailed && <div className="chsf-cover" aria-label="کاور فروشگاه">
+        <img onError={()=>setCoverFailed(true)} src={`/api/storefront/stores/${store.id}/cover?v=${store.id}`} alt={`کاور ${store.name}`} className="chsf-cover-img"/>
+      </div>}
+      <section className={'chsf-identity'+(!(store.has_cover && !coverFailed)?' chsf-no-cover':'')} id="chsf-profile" aria-label="هویت فروشگاه">
         <div className={'chsf-avatar'+(!store.has_logo?' chsf-avatar-empty':'')}>
           {store.has_logo ? <img src={`/api/storefront/stores/${store.id}/logo`} alt={`لوگوی ${store.name}`}/> : <Store size={28}/>}
         </div>
