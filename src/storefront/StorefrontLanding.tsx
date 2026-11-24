@@ -12,19 +12,15 @@ import TextEntries from './TextEntries';
 
 /** Matching contact icons, balanced for the same visual size in the pill buttons. */
 function DeskTelephoneIcon({size=21}:{size?:number}) {
-  return <svg width={size} height={size} viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
-    <path d="M8 19v-5c0-3 2-5 5-5h22c3 0 5 2 5 5v5c0 2-2 3-4 3h-5c-2 0-3-1-3-3v-3h-8v3c0 2-1 3-3 3h-5c-2 0-4-1-4-3Z"/>
-    <path d="M16 22v4L10 38v3h28v-3l-6-12v-4"/>
-    <circle cx="24" cy="32" r="5.5"/>
+  return <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+    <path d="M10.0376 5.31617L10.6866 6.4791C11.2723 7.52858 11.0372 8.90532 10.1147 9.8278L10.1147 9.8278C10.1146 9.82792 8.99588 10.9468 11.0245 12.9755C13.0525 15.0035 14.1714 13.8861 14.1722 13.8853L14.1722 13.8853C15.0947 12.9628 16.4714 12.7277 17.5209 13.3134L18.6838 13.9624C20.2686 14.8468 20.4557 17.0692 19.0628 18.4622C18.2258 19.2992 17.2004 19.9505 16.0669 19.9934C14.1588 20.0659 10.9183 19.5829 7.6677 16.3323C4.4171 13.0817 3.9342 9.8412 4.0066 7.9331C4.0495 6.7996 4.7008 5.7742 5.5378 4.9372C6.9308 3.5443 9.1532 3.7314 10.0376 5.3162Z"/>
   </svg>;
 }
 function MobileContactIcon({size=21}:{size?:number}) {
-  return <svg width={size} height={size} viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
-    <rect x="12" y="4" width="24" height="40" rx="5"/>
-    <path d="M20 9h8M18 15h12M18 20h12M21 39h6"/>
+  return <svg width={size} height={size} viewBox="0 0 800 800" fill="currentColor" aria-hidden="true" focusable="false">
+    <path d="M547.49 33.33H252.51c-28.77 0-52.09 23.32-52.09 52.09v629.16c0 28.77 23.32 52.09 52.09 52.09h294.98c28.77 0 52.09-23.32 52.09-52.09V85.42c0-28.77-23.32-52.09-52.09-52.09ZM436.33 709.11c0 20.06-16.27 36.33-36.33 36.33s-36.33-16.27-36.33-36.33 16.27-36.33 36.33-36.33 36.33 16.27 36.33 36.33ZM480.32 77.33c0 10.13-8.21 18.33-18.33 18.33H338.02c-10.13 0-18.33-8.21-18.33-18.33S327.89 59 338.02 59h123.97c10.12 0 18.33 8.21 18.33 18.33Z"/>
   </svg>;
 }
-
 type StoreInfo = {
   id: number;
   name: string;
