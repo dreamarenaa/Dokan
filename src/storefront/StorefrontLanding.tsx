@@ -139,6 +139,9 @@ function ProductImage({item,onRatio,onOpen,onShare,isFavorite,onFavorite}: {item
 
 export default function StorefrontLanding({data,onProduct,onCart}:Props) {
   const {store,products} = data;
+  const ratedProducts=products.filter(item=>Number(item.review_count)>0&&Number(item.avg_rating)>0);
+  const storeRatingCount=ratedProducts.reduce((sum,item)=>sum+Number(item.review_count),0);
+  const storeRating=storeRatingCount?ratedProducts.reduce((sum,item)=>sum+Number(item.avg_rating)*Number(item.review_count),0)/storeRatingCount:0;
   const [theme,setTheme] = useState<'light'|'dark'>(()=>localStorage.getItem('sc_theme')==='dark'?'dark':'light');
   const [menuOpen,setMenuOpen] = useState(false);
   const [section,setSection] = useState<'physical'|'rules'|'faqs'|null>(null);
@@ -237,7 +240,7 @@ export default function StorefrontLanding({data,onProduct,onCart}:Props) {
           <div className={'chsf-avatar'+(!store.has_logo?' chsf-avatar-empty':'')}>
             {store.has_logo ? <img src={`/api/storefront/stores/${store.id}/logo`} alt={`لوگوی ${store.name}`}/> : <Store size={28}/>}
           </div>
-          <span className="chsf-cover-rating"><Star size={16}/>{Number(store.avg_rating)>0?Number(store.avg_rating).toLocaleString('fa-IR'):'هنوز امتیازی ثبت نشده'}</span>
+          <span className="chsf-cover-rating"><Star size={16}/>{storeRating>0?storeRating.toLocaleString('fa-IR',{maximumFractionDigits:1}):'هنوز امتیازی ثبت نشده'}</span>
         </div>
       </section>
       <div className="chsf-accordions">
