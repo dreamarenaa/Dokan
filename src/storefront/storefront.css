@@ -629,16 +629,6 @@ html body .chsf-page label.chsf-search > input::placeholder {
 .chsf-page .chsf-stock-badge svg{width:12px!important;height:12px!important;stroke-width:1.45!important;}
 .chsf-page .chsf-external-phones .chsf-call svg{flex-shrink:0;}
 
-/* Night mode: sort and price fields use the same surface as the other filter controls. */
-.chsf-page[data-theme="dark"] .chsf-filter-select,
-.chsf-page[data-theme="dark"] .chsf-price-fields input,
-:root[data-theme="dark"] .chsf-page .chsf-filter-select,
-:root[data-theme="dark"] .chsf-page .chsf-price-fields input,
-html[data-theme="dark"] .chsf-page .chsf-filter-select,
-html[data-theme="dark"] .chsf-page .chsf-price-fields input {
-  background:var(--chsf-surface)!important;
-  background-color:var(--chsf-surface)!important;
-}
 
 /* Match the two custom contact glyphs in both themes without changing pill layout. */
 .chsf-page .chsf-external-phones .chsf-call svg{width:21px;height:21px;stroke-width:2.4;flex-shrink:0;}
@@ -778,7 +768,7 @@ html[data-theme="dark"] .chsf-bottom-nav{background:#1d1d1d;border-color:#1f1f1f
 .chsf-cover{border:0!important}
 .chsf-page .chsf-avatar{margin-top:12%!important}
 .chsf-page .chsf-cover-badges{margin-bottom:4%!important}
-.chsf-page .chsf-cover-badges>span{background:transparent!important;color:var(--chsf-ink)!important;border:0!important;box-shadow:none!important;font-size:9px!important;line-height:1.3!important;white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis}
+.chsf-page:has(.chsf-identity) .chsf-cover-badges>span{background:transparent!important;color:var(--chsf-ink)!important;border:0!important;box-shadow:none!important;font-size:9px!important;line-height:1.3!important;white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis}
 .chsf-page .chsf-cover-badges>span svg{flex:none;color:inherit!important}
 /* Align the logo at the left edge and center the badges in the space beside it. */
 .chsf-page .chsf-identity.chsf-no-cover{
