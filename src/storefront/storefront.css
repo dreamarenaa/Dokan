@@ -865,6 +865,7 @@ html[data-theme="dark"] .chsf-page:has(.chsf-identity) *{
   inset:auto 1px 2px;
   height:7px;
   border-radius:58% 40% 52% 36%;
+  clip-path:polygon(0 48%,16% 25%,43% 18%,71% 21%,100% 5%,97% 73%,68% 86%,28% 94%,2% 100%);
   background:#74c96b;
   transform:rotate(-3deg);
 }
