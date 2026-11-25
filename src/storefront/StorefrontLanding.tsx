@@ -124,7 +124,7 @@ function ProductImage({item,onRatio,onOpen,onShare,isFavorite,onFavorite}: {item
       {count>0 && !imageFailed ? <img onLoad={e=>{const img=e.currentTarget;if(img.naturalWidth&&img.naturalHeight)onRatio(Math.round(img.naturalWidth/img.naturalHeight*1000)/1000)}} onError={()=>setImageFailed(true)} src={`/api/public/products/${item.id}/image${index?`?index=${index}`:''}`} loading="lazy" decoding="async" alt={`${item.name}، تصویر ${persian(index+1)}`}/> :
         <span className="chsf-no-image"><ImageIcon size={22}/> تصویر محصول ثبت نشده</span>}
     </button>
-    {unavailable && <><div className="chsf-stock-overlay" aria-hidden="true"/><span className="chsf-stock-badge"><PackageX size={15}/> ناموجود</span></>}
+    {unavailable && <span className="chsf-stock-badge"><PackageX size={15}/> ناموجود</span>}
     <div className="chsf-product-image-top">
       <div className="chsf-product-actions">
         <ShopIconButton label="اشتراک‌گذاری محصول" onClick={onShare}><Share2/></ShopIconButton>
