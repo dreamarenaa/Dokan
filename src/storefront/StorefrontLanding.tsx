@@ -226,12 +226,13 @@ export default function StorefrontLanding({data,onProduct,onCart}:Props) {
       }
     } catch(e:any) {if(e?.name!=='AbortError')setNotice('اشتراک‌گذاری در این مرورگر در دسترس نیست.');}
   };
+  const hasCover = store.has_cover && !coverFailed;
   return <div className="chsf-page" dir="rtl">
     <main id="chsf-top" className="chsf-layout">
-      {store.has_cover && !coverFailed && <div className="chsf-cover" aria-label="کاور فروشگاه">
-        <img onError={()=>setCoverFailed(true)} src={`/api/storefront/stores/${store.id}/cover?v=${store.id}`} alt={`کاور ${store.name}`} className="chsf-cover-img"/>
-      </div>}
-      <section className={'chsf-identity'+(!(store.has_cover && !coverFailed)?' chsf-no-cover':'')} id="chsf-profile" aria-label="هویت فروشگاه">
+      <div className={hasCover ? "chsf-cover" : "chsf-cover chsf-cover-blank"} aria-hidden={hasCover ? undefined : true}>
+        {hasCover && <img onError={()=>setCoverFailed(true)} src={`/api/storefront/stores/${store.id}/cover?v=${store.id}`} alt={`کاور ${store.name}`} className="chsf-cover-img"/>}
+      </div>
+      <section className={'chsf-identity'+(!hasCover?' chsf-no-cover':'')} id="chsf-profile" aria-label="هویت فروشگاه">
         <div className={'chsf-avatar'+(!store.has_logo?' chsf-avatar-empty':'')}>
           {store.has_logo ? <img src={`/api/storefront/stores/${store.id}/logo`} alt={`لوگوی ${store.name}`}/> : <Store size={28}/>}
         </div>

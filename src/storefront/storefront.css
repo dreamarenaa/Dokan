@@ -718,14 +718,15 @@ html[data-theme="dark"] .chsf-page .chsf-section-title.chsf-tab-bar button{borde
 .chsf-page .chsf-product-image-link img{background:transparent!important;object-fit:contain}
 
 /* Keep the empty cover in the page palette and align the identity around the logo. */
-.chsf-cover:has(.chsf-cover-empty){background:var(--chsf-bg)!important;color:var(--chsf-ink)!important}
+.chsf-page .chsf-cover.chsf-cover-blank{background:#1d1d1d!important}
 .chsf-cover-empty{color:var(--chsf-muted)}
 .chsf-page .chsf-identity{display:block!important;height:auto!important;min-height:104px!important;padding:8px 12px!important;overflow:visible!important}
 .chsf-page .chsf-cover-badges{position:static!important;display:grid!important;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)!important;align-items:center!important;gap:8px!important;width:100%!important;max-width:none!important;margin:0!important;pointer-events:auto!important}
 .chsf-page .chsf-cover-name,.chsf-page .chsf-cover-rating{position:static!important;max-width:100%!important;min-width:0!important;white-space:normal!important;justify-content:center!important;text-align:center!important}
 .chsf-page .chsf-avatar{position:relative!important;inset:auto!important;top:auto!important;justify-self:center!important;width:76px!important;height:76px!important;margin:0!important}
-.chsf-page .chsf-grid.chsf-masonry-columns{column-gap:10px!important;gap:10px!important}
-.chsf-page .chsf-grid-column{gap:10px!important}
+.chsf-page .chsf-grid.chsf-masonry-columns{gap:2px!important}
+.chsf-page .chsf-grid.chsf-masonry-columns>.chsf-grid-column{gap:2px!important}
+.chsf-page .chsf-grid.chsf-masonry-columns .chsf-product-image{padding:0}
 .chsf-page .chsf-product{margin:0!important;padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important}
 .chsf-page .chsf-product-image{background:transparent!important;border-radius:0!important}
 .chsf-page .chsf-product-image-link,.chsf-page .chsf-product-image-link img{background:transparent!important}
@@ -810,7 +811,7 @@ html[data-theme="dark"] .chsf-page:has(.chsf-identity) *{
   background:#1d1d1d;
   color:#fff;
 }
-.chsf-page :is(.chsf-filter-panel button,.chsf-price-fields input,.chsf-toggle-row){
+.chsf-page :is(.chsf-filter-panel button,.chsf-toggle-row){
   background:#151515!important;
   color:#fff;
 }
@@ -822,3 +823,12 @@ html[data-theme="dark"] .chsf-page:has(.chsf-identity) *{
 .chsf-page .chsf-price-fields input::placeholder{color:#fff;opacity:1}
 .chsf-page .chsf-toggle-row>span{color:#fff}
 .chsf-page .chsf-toggle-track::before{background:#fff}
+
+#chsf-products .chsf-filter-panel .chsf-price-fields input{
+  background:#151515!important;
+  color:#fff;
+}
+#chsf-products .chsf-filter-panel .chsf-price-fields input:autofill{
+  box-shadow:0 0 0 100px #151515 inset;
+  -webkit-text-fill-color:#fff;
+}
