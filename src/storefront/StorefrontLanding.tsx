@@ -269,7 +269,7 @@ export default function StorefrontLanding({data,onProduct,onCart}:Props) {
         })}</div>
       </section>}
       <section className="chsf-showcase" id="chsf-products">
-        <div className="chsf-section-title chsf-tab-bar"><button type="button" aria-current="page">ویترین محصولات</button></div>
+        <div className="chsf-section-title chsf-tab-bar"><h2 className="chsf-showcase-heading">محصولات فروشگاه</h2></div>
         <div className="chsf-product-tools">
           <label className="chsf-search"><Search size={17}/><input aria-label="جست‌وجوی محصولات" placeholder="جست‌وجو در محصولات" type="text" value={query} onChange={(e:ChangeEvent<HTMLInputElement>)=>setQuery(e.target.value)}/></label>
 

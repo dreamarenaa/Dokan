@@ -776,30 +776,40 @@ html[data-theme="dark"] .chsf-page:has(.chsf-identity) .chsf-cover-badges>span{b
 .chsf-page .chsf-cover-blank + .chsf-identity.chsf-no-cover{
   margin-block-start:-20px;
 }
-.chsf-page .chsf-identity.chsf-no-cover{
-  display:flex!important;
-  flex-direction:row!important;
-  direction:rtl;
+.chsf-page #chsf-profile.chsf-identity{
+  display:grid!important;
+  grid-template-columns:auto minmax(0,1fr);
+  direction:ltr;
   align-items:center!important;
-  gap:12px;
+  gap:clamp(8px,2vw,18px);
   height:auto!important;
-  padding:12px 0!important;
 }
-.chsf-page .chsf-no-cover .chsf-avatar{
+.chsf-page #chsf-profile .chsf-avatar{
+  grid-column:1;
+  grid-row:1;
   position:relative!important;
   inset:auto!important;
-  order:1;
-  align-self:center;
-  flex:none;
   margin:0!important;
+  direction:rtl;
 }
-.chsf-page .chsf-no-cover .chsf-cover-badges{
-  flex:1;
+.chsf-page #chsf-profile .chsf-cover-badges{
+  grid-column:2;
+  grid-row:1;
+  direction:rtl;
   min-width:0;
-  width:auto!important;
   justify-content:center!important;
   padding:0!important;
   margin:0!important;
+}
+.chsf-page #chsf-profile .chsf-cover-badges>span{
+  white-space:normal!important;
+  overflow-wrap:anywhere;
+}
+.chsf-page #chsf-profile:not(.chsf-no-cover){
+  margin-block-start:calc(-0.25 * clamp(84px,14.4vw,166px));
+}
+.chsf-page #chsf-profile.chsf-no-cover{
+  padding:12px 0!important;
 }
 
 .chsf-page .chsf-external-phones .chsf-call svg{stroke-width:54}
@@ -837,4 +847,24 @@ html[data-theme="dark"] .chsf-page:has(.chsf-identity) *{
 #chsf-products .chsf-filter-panel .chsf-price-fields input:autofill{
   box-shadow:0 0 0 100px #151515 inset;
   -webkit-text-fill-color:#fff;
+}
+
+#chsf-products .chsf-section-title.chsf-tab-bar .chsf-showcase-heading{
+  position:relative;
+  isolation:isolate;
+  margin:0;
+  padding:0 5px 6px;
+  color:var(--chsf-ink);
+  font:inherit;
+  font-weight:700;
+}
+.chsf-showcase-heading::after{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  inset:auto 1px 2px;
+  height:7px;
+  border-radius:58% 40% 52% 36%;
+  background:#74c96b;
+  transform:rotate(-3deg);
 }
