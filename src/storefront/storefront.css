@@ -931,12 +931,13 @@ html[data-theme="dark"] #chsf-products .chsf-filter-options{
   gap:8px;
 }
 .chsf-support-button,.chsf-support-panel{
-  background:var(--chsf-overlay-bg);
   color:var(--chsf-ink);
   border:0;
   box-shadow:0 3px 16px #0003;
 }
 .chsf-support-button{
+  background:var(--chsf-support-divider);
+  color:var(--chsf-overlay-bg);
   display:grid;
   place-items:center;
   width:48px;
@@ -945,6 +946,7 @@ html[data-theme="dark"] #chsf-products .chsf-filter-options{
   cursor:pointer;
 }
 .chsf-support-panel{
+  background:var(--chsf-overlay-bg);
   direction:rtl;
   display:grid;
   gap:4px;
@@ -981,8 +983,12 @@ html[data-theme="dark"] .chsf-page:has(#chsf-profile){
 #chsf-products .chsf-product :is(.chsf-stock-badge,.chsf-product-image-top>.chsf-badge,.chsf-product-actions .chsf-icon){
   background:var(--chsf-overlay-bg)!important;
 }
-.chsf-support-panel>strong{
+.chsf-page #chsf-support-panel>strong{
   padding-bottom:8px;
   border-bottom:1px solid var(--chsf-support-divider)!important;
   text-align:center;
+}
+
+.chsf-page #chsf-support-panel>a{
+  border-bottom:1px solid #15151518!important;
 }
