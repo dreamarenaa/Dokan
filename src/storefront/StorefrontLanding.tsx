@@ -287,8 +287,8 @@ export default function StorefrontLanding({data,onProduct,onCart}:Props) {
       </section>
       {notice&&<div className="chsf-toast" role="status" onClick={()=>setNotice('')}>{notice}</div>}
       <div className="chsf-support" onKeyDown={event=>{if(event.key==='Escape'&&supportOpen){setSupportOpen(false);document.getElementById('chsf-support-button')?.focus();}}}>
-        {supportOpen && <section className="chsf-support-panel" id="chsf-support-panel" aria-label="راه‌های ارتباط با پشتیبانی">
-          <strong>ارتباط با پشتیبانی</strong>
+        {supportOpen && <section className="chsf-support-panel" id="chsf-support-panel" aria-label="راه‌های ارتباط با پشتیبانی فروشگاه">
+          <strong>ارتباط با پشتیبانی فروشگاه</strong>
           {phones.map(({label,kind,digits})=><a key={label} href={`tel:${digits}`}>{kind==='landline'?<DeskTelephoneIcon/>:<MobileContactIcon/>}<span>{label}</span></a>)}
           {socials.map(({key,name,value,Icon})=>{
             const href=safeExternalUrl(value,key);
@@ -296,7 +296,7 @@ export default function StorefrontLanding({data,onProduct,onCart}:Props) {
           })}
           {!phones.length && !socials.some(({value,key})=>safeExternalUrl(value,key)) && <p>راه ارتباطی ثبت نشده است.</p>}
         </section>}
-        <button id="chsf-support-button" type="button" className="chsf-support-button" title="ارتباط با پشتیبانی" aria-label={supportOpen?'بستن راه‌های ارتباط با پشتیبانی':'ارتباط با پشتیبانی'} aria-expanded={supportOpen} aria-controls={supportOpen?'chsf-support-panel':undefined} onClick={()=>setSupportOpen(open=>!open)}>
+        <button id="chsf-support-button" type="button" className="chsf-support-button" title="ارتباط با پشتیبانی فروشگاه" aria-label={supportOpen?'بستن راه‌های ارتباط با پشتیبانی فروشگاه':'ارتباط با پشتیبانی فروشگاه'} aria-expanded={supportOpen} aria-controls={supportOpen?'chsf-support-panel':undefined} onClick={()=>setSupportOpen(open=>!open)}>
           {supportOpen?<X size={22}/>:<Headset size={22}/>}
         </button>
       </div>
