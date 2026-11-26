@@ -246,6 +246,7 @@ export default function StorefrontLanding({data,onProduct,onCart}:Props) {
           
           {store.tagline?.trim() && <p>{store.tagline}</p>}
           <p>{store.description?.trim()||'درباره فروشگاه اطلاعاتی ثبت نشده است.'}</p>
+          {!!phones.length && <div className="chsf-phones chsf-external-phones">{phones.map(({label,kind,digits},index)=><a className="chsf-call" key={`${label}-${digits}-${index}`} href={`tel:${digits}`} aria-label={`${label}، ${kind==='landline'?'تلفن ثابت':'تلفن همراه'}، ${digits}`} title={`${kind==='landline'?'تلفن ثابت':'تلفن همراه'}: ${digits}`}>{kind==='landline'?<DeskTelephoneIcon size={21}/>:<MobileContactIcon size={21}/>}<span>{label}</span></a>)}</div>}
         </div>}/>}
         {hasPhysical && <AccordItem icon={MapPin} title="فروشگاه حضوری" expanded={section==='physical'} toggle={()=>setSection(x=>x==='physical'?null:'physical')} disabled={!hasPhysical} content={<div className="chsf-physical">
           <div className="chsf-map-column">{hasLocation && <div className="chsf-map"><iframe title="نقشه فروشگاه" src={mapEmbed} loading="lazy" referrerPolicy="no-referrer"/></div>}
@@ -260,7 +261,6 @@ export default function StorefrontLanding({data,onProduct,onCart}:Props) {
         {!!rules.length && <AccordItem icon={Scale} title="قوانین فروشگاه" expanded={section==='rules'} toggle={()=>setSection(x=>x==='rules'?null:'rules')} disabled={!rules.length} content={<TextEntries icon={Scale} entries={rules.map(r=>({id:r.id,title:r.title,body:r.description}))}/>}/>}
         {!!faqs.length && <AccordItem title="سؤالات متداول" expanded={section==='faqs'} toggle={()=>setSection(x=>x==='faqs'?null:'faqs')} disabled={!faqs.length} content={<TextEntries entries={faqs.map(f=>({id:f.id,title:f.question,body:f.answer}))}/>}/>}
       </div>
-      {!!phones.length && <div className="chsf-phones chsf-external-phones">{phones.map(({label,kind,digits},index)=><a className="chsf-call" key={`${label}-${digits}-${index}`} href={`tel:${digits}`} aria-label={`${label}، ${kind==='landline'?'تلفن ثابت':'تلفن همراه'}، ${digits}`} title={`${kind==='landline'?'تلفن ثابت':'تلفن همراه'}: ${digits}`}>{kind==='landline'?<DeskTelephoneIcon size={21}/>:<MobileContactIcon size={21}/>}<span>{label}</span></a>)}</div>}
       {socials.some(({value,key})=>Boolean(safeExternalUrl(value,key))) && <section className="chsf-contact-social" aria-label="ارتباط با فروشگاه">
         <div className="chsf-socials">{socials.filter(({value,key})=>Boolean(safeExternalUrl(value,key))).map(({key,name,value,Icon})=>{
           const href=safeExternalUrl(value,key);
