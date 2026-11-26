@@ -1,6 +1,6 @@
 import {useEffect, useMemo, useRef, useState, type ReactNode, type ChangeEvent} from 'react';
 import {
-  ArrowLeft, ChevronDown, ChevronUp, CircleHelp, Clock3, Globe2, Scale,
+  ArrowLeft, ChevronDown, ChevronUp, CircleHelp, Clock3, Headset, X, Scale,
   Heart, Instagram, MapPin, Menu, Moon, Search,
   Send, Share2, ShoppingBag, Star, Store, Sun,
   MessageCircle, Navigation, Image as ImageIcon, Check, SlidersHorizontal, Tag, PackageX, House, UserRound,
@@ -26,6 +26,8 @@ type StoreInfo = {
   has_logo?: boolean;
   has_cover?: boolean;
   phone_landline_1?: string | null;
+  phone_landline_2?: string | null;
+  phone_mobile_2?: string | null;
   phone_mobile_1?: string | null;
   physical_address?: string | null;
   latitude?: number | string | null;
@@ -143,6 +145,7 @@ export default function StorefrontLanding({data,onProduct,onCart}:Props) {
   const storeRating=storeRatingCount?ratedProducts.reduce((sum,item)=>sum+Number(item.avg_rating)*Number(item.review_count),0)/storeRatingCount:0;
   const [theme,setTheme] = useState<'light'|'dark'>(()=>localStorage.getItem('sc_theme')==='dark'?'dark':'light');
   const [menuOpen,setMenuOpen] = useState(false);
+  const [supportOpen,setSupportOpen] = useState(false);
   const [section,setSection] = useState<'physical'|'rules'|'faqs'|null>(null);
   const [query,setQuery] = useState('');
   const [sort,setSort] = useState('default');
@@ -171,8 +174,10 @@ export default function StorefrontLanding({data,onProduct,onCart}:Props) {
   const rules = (data.rules ?? []).filter(r=>r.title?.trim() && r.description?.trim());
   const faqs = (data.faqs ?? []).filter(f=>f.question?.trim() && f.answer?.trim());
   const phones = [
-    {label:'تماس با فروشگاه',kind:'landline',value:store.phone_landline_1},
-    {label:'تماس با فروشگاه',kind:'mobile',value:store.phone_mobile_1},
+    {label:'تلفن ثابت',kind:'landline',value:store.phone_landline_1},
+    {label:'تلفن همراه',kind:'mobile',value:store.phone_mobile_1},
+    {label:'تلفن ثابت دوم',kind:'landline',value:store.phone_landline_2},
+    {label:'تلفن همراه دوم',kind:'mobile',value:store.phone_mobile_2},
   ].map(p=>({...p,digits:String(p.value??'').replace(/[^\d+]/g,'')})).filter(p=>p.digits);
   const socials = [
     {name:'اینستاگرام',value:store.social_instagram,key:'instagram',Icon:Instagram},
@@ -181,7 +186,6 @@ export default function StorefrontLanding({data,onProduct,onCart}:Props) {
     {name:'روبیکا',value:store.social_rubika,key:'rubika',Icon:Send},
     {name:'بله',value:store.social_bale,key:'bale',Icon:MessageCircle},
     {name:'ایتا',value:store.social_eitaa,key:'eitaa',Icon:Send},
-    {name:'وب‌سایت',value:null,key:'website',Icon:Globe2},
   ];
   const categories = useMemo(()=>Array.from(new Set(products.map(p=>String(p.tag || p.category || '').trim()).filter(Boolean))),[products]);
   const hasDiscount = (p:StoreItem)=>Number(p.discount_percent||0)>0 || (Number(p.original_price||0)>Number(p.min_sale_price??p.sale_price??0));
@@ -246,7 +250,6 @@ export default function StorefrontLanding({data,onProduct,onCart}:Props) {
           
           {store.tagline?.trim() && <p>{store.tagline}</p>}
           <p>{store.description?.trim()||'درباره فروشگاه اطلاعاتی ثبت نشده است.'}</p>
-          {!!phones.length && <div className="chsf-phones chsf-external-phones">{phones.map(({label,kind,digits},index)=><a className="chsf-call" key={`${label}-${digits}-${index}`} href={`tel:${digits}`} aria-label={`${label}، ${kind==='landline'?'تلفن ثابت':'تلفن همراه'}، ${digits}`} title={`${kind==='landline'?'تلفن ثابت':'تلفن همراه'}: ${digits}`}>{kind==='landline'?<DeskTelephoneIcon size={21}/>:<MobileContactIcon size={21}/>}<span>{label}</span></a>)}</div>}
         </div>}/>}
         {hasPhysical && <AccordItem icon={MapPin} title="فروشگاه حضوری" expanded={section==='physical'} toggle={()=>setSection(x=>x==='physical'?null:'physical')} disabled={!hasPhysical} content={<div className="chsf-physical">
           <div className="chsf-map-column">{hasLocation && <div className="chsf-map"><iframe title="نقشه فروشگاه" src={mapEmbed} loading="lazy" referrerPolicy="no-referrer"/></div>}
@@ -261,13 +264,6 @@ export default function StorefrontLanding({data,onProduct,onCart}:Props) {
         {!!rules.length && <AccordItem icon={Scale} title="قوانین فروشگاه" expanded={section==='rules'} toggle={()=>setSection(x=>x==='rules'?null:'rules')} disabled={!rules.length} content={<TextEntries icon={Scale} entries={rules.map(r=>({id:r.id,title:r.title,body:r.description}))}/>}/>}
         {!!faqs.length && <AccordItem title="سؤالات متداول" expanded={section==='faqs'} toggle={()=>setSection(x=>x==='faqs'?null:'faqs')} disabled={!faqs.length} content={<TextEntries entries={faqs.map(f=>({id:f.id,title:f.question,body:f.answer}))}/>}/>}
       </div>
-      {socials.some(({value,key})=>Boolean(safeExternalUrl(value,key))) && <section className="chsf-contact-social" aria-label="ارتباط با فروشگاه">
-        <div className="chsf-socials">{socials.filter(({value,key})=>Boolean(safeExternalUrl(value,key))).map(({key,name,value,Icon})=>{
-          const href=safeExternalUrl(value,key);
-          return href ? <a className="chsf-social" href={href} key={key} target="_blank" rel="noopener noreferrer" aria-label={name} title={name}><Icon/></a>
-            : <span className="chsf-social chsf-disabled" aria-label={`${name} ثبت نشده`} title={`${name} ثبت نشده`} key={key}><Icon/></span>;
-        })}</div>
-      </section>}
       <section className="chsf-showcase" id="chsf-products">
         <div className="chsf-section-title chsf-tab-bar"><h2 className="chsf-showcase-heading">محصولات فروشگاه</h2></div>
         <div className="chsf-product-tools">
@@ -290,6 +286,20 @@ export default function StorefrontLanding({data,onProduct,onCart}:Props) {
         {!filtered.length&&<div className="chsf-empty">{'محصول مورد نظر پیدا نشد!'}</div>}
       </section>
       {notice&&<div className="chsf-toast" role="status" onClick={()=>setNotice('')}>{notice}</div>}
+      <div className="chsf-support" onKeyDown={event=>{if(event.key==='Escape'&&supportOpen){setSupportOpen(false);document.getElementById('chsf-support-button')?.focus();}}}>
+        {supportOpen && <section className="chsf-support-panel" id="chsf-support-panel" aria-label="راه‌های ارتباط با پشتیبانی">
+          <strong>ارتباط با پشتیبانی</strong>
+          {phones.map(({label,kind,digits})=><a key={label} href={`tel:${digits}`}>{kind==='landline'?<DeskTelephoneIcon/>:<MobileContactIcon/>}<span>{label}</span></a>)}
+          {socials.map(({key,name,value,Icon})=>{
+            const href=safeExternalUrl(value,key);
+            return href && <a key={key} href={href} target="_blank" rel="noopener noreferrer"><Icon size={19}/><span>{name}</span></a>;
+          })}
+          {!phones.length && !socials.some(({value,key})=>safeExternalUrl(value,key)) && <p>راه ارتباطی ثبت نشده است.</p>}
+        </section>}
+        <button id="chsf-support-button" type="button" className="chsf-support-button" title="ارتباط با پشتیبانی" aria-label={supportOpen?'بستن راه‌های ارتباط با پشتیبانی':'ارتباط با پشتیبانی'} aria-expanded={supportOpen} aria-controls={supportOpen?'chsf-support-panel':undefined} onClick={()=>setSupportOpen(open=>!open)}>
+          {supportOpen?<X size={22}/>:<Headset size={22}/>}
+        </button>
+      </div>
       <nav className="chsf-bottom-nav" aria-label="پیمایش فروشگاه">
         <button type="button" aria-label="سبد خرید" onClick={()=>onCart?.()}><ShoppingBag size={21}/><span>سبد خرید</span></button>
         <a className="chsf-nav-home" href="#chsf-top" aria-label="خانه"><House size={22}/><span>خانه</span></a>
