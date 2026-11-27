@@ -327,3 +327,29 @@
   border-top:1px solid var(--cm-line)!important;
   border-radius:0!important;
 }
+
+.chpd .chcm-embedded .chcm-showcase-panel{
+  --filter-surface:var(--cm-surface);
+  --filter-active:var(--cm-bg);
+  border:0;
+}
+.chpd .chcm-embedded:not(.chcm-dark) .chcm-showcase-panel{
+  --filter-surface:#f1f1f1;
+  --filter-active:#fff;
+}
+.chpd .chcm-embedded .chcm-showcase-panel :is(.chcm-sort-select,.chcm-sort-options,.chcm-filter-accordion-head,.chcm-choice,.chcm-rating-filters.chcm-rating-grid,.chcm-filter-toggle,.chcm-filter-clear){
+  background:var(--filter-surface);
+  border:0;
+  box-shadow:none;
+}
+.chpd .chcm-embedded .chcm-showcase-panel :is(.chcm-sort-options,.chcm-choice,.chcm-rating-grid) button{
+  background:transparent;
+  border:0;
+}
+.chpd .chcm-embedded .chcm-showcase-panel :is(.chcm-sort-options,.chcm-choice,.chcm-rating-filters.chcm-rating-grid) button.selected,
+.chpd .chcm-embedded .chcm-showcase-panel .chcm-filter-toggle:has(input:checked),
+.chpd .chcm-embedded .chcm-showcase-panel .chcm-filter-clear:active{
+  background:var(--filter-active)!important;
+}
+.chpd .chcm-embedded .chcm-showcase-panel .chcm-rating-grid button::before,
+.chpd .chcm-embedded .chcm-showcase-panel .chcm-rating-grid button::after{content:none!important}
