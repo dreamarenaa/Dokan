@@ -167,6 +167,13 @@ export default function StorefrontProductDetail({data,store,storeRules=[],storeF
       </div>
       <div className="chpd-service-row"><b>موجودی محصول</b><strong>{unlimited?<span className="chpd-unlimited"><InfinityIcon size={21} aria-label="نامحدود"/></span>:stock>0?`${stock.toLocaleString('fa-IR')} عدد`:'عدم موجودی'}</strong></div>
       <div className="chpd-service-row"><b>آماده‌سازی سفارش</b><strong>{prepTime||'ثبت نشده'}</strong></div>
+      {inStock&&<div className="chpd-service-row"><b>تعداد</b>
+    <div className="chpd-counter" aria-label="تعداد محصول" aria-disabled={!inStock}>
+      <button type="button" aria-label="کم کردن تعداد" disabled={!inStock||qty<=1} onClick={()=>onQty(Math.max(1,qty-1))}><Minus/></button>
+      <b aria-live="polite">{(inStock?qty:1).toLocaleString('fa-IR')}</b>
+      <button type="button" aria-label="زیاد کردن تعداد" disabled={!inStock||!!variant&&!variant.unlimited_stock&&qty>=Number(variant.stock||0)} onClick={()=>onQty(qty+1)}><Plus/></button>
+    </div>
+      </div>}
       <div className="chpd-service-accordions">
         <AccordItem icon={Scale} title="قوانین فروشگاه" expanded={infoExpanded.rules} toggle={()=>toggleInfo('rules')} disabled={false} content={rules.length?<TextEntries defaultFirstExpanded icon={Scale} entries={rules.map((r:any,i:number)=>({id:Number(r.id)||i+1,title:r.title,body:r.description}))}/>:<p className="chpd-service-muted">هنوز قانونی برای نمایش ثبت نشده است.</p>}/>
         <AccordItem title="سؤالات متداول" expanded={infoExpanded.faqs} toggle={()=>toggleInfo('faqs')} disabled={false} content={faqs.length?<TextEntries defaultFirstExpanded entries={faqs.map((f:any,i:number)=>({id:Number(f.id)||i+1,title:f.question,body:f.answer}))}/>:<p className="chpd-service-muted">هنوز سؤال متداولی ثبت نشده است.</p>}/>
@@ -178,16 +185,13 @@ export default function StorefrontProductDetail({data,store,storeRules=[],storeF
     {showcase&&<div className="chsf-page" style={{paddingBottom:0}}>{showcase}</div>}
    </div>
   </main>
-  <footer className="chpd-footer chsf-header chpd-shop-footer" aria-label="خرید محصول">
-   {notice ? <div className="chpd-footer-notice" role="status" onClick={()=>setNotice('')}>{notice}</div> : <div className="chpd-footer-top">
-    <div className="chpd-price" aria-live="polite"><b>{money(Number(variant?.sale_price??product.sale_price)*qty)}</b></div>
-    <div className="chpd-footer-counter chpd-counter" aria-label="تعداد محصول" aria-disabled={!inStock}>
-      <button type="button" aria-label="کم کردن تعداد" disabled={!inStock||qty<=1} onClick={()=>onQty(Math.max(1,qty-1))}><Minus/></button>
-      <b aria-live="polite">{(inStock?qty:1).toLocaleString('fa-IR')}</b>
-      <button type="button" aria-label="زیاد کردن تعداد" disabled={!inStock||!!variant&&!variant.unlimited_stock&&qty>=Number(variant.stock||0)} onClick={()=>onQty(qty+1)}><Plus/></button>
-    </div>
-   </div>}
+  <footer className="chpd-buy-card" aria-label="خرید محصول">
+   {notice&&<div className="chpd-buy-notice" role="status" onClick={()=>setNotice('')}>{notice}</div>}
     {inStock?<button type="button" className="chpd-add" aria-disabled={!valid} onClick={()=>{if(!valid){setNotice("لطفاً ویژگی‌های محصول را انتخاب کنید.");return;}onBuy();}}><ShoppingBag size={17}/><span>افزودن به سبد خرید</span></button>:<button type="button" className="chpd-add chpd-notify" onClick={()=>setNotice('امکان ثبت درخواست اطلاع‌رسانی موجودی هنوز فعال نشده است.')}><span>موجود شد خبرم کنید!</span></button>}
+   <div className="chpd-buy-amount" aria-live="polite" aria-label={money(Number(variant?.sale_price??product.sale_price)*qty)}>
+    <span>{Number(Number(variant?.sale_price??product.sale_price)*qty||0).toLocaleString('fa-IR')}</span>
+    <span className="chpd-buy-toman" aria-hidden="true"/>
+   </div>
   </footer>
   {spotlight&&<div className="chpd-spotlight chpd-smart-spotlight" role="dialog" aria-modal="true" aria-label="نمایش بزرگ تصویر">
     <div className="chpd-overlay-controls chpd-spotlight-controls">
