@@ -146,13 +146,11 @@ export default function StorefrontProductDetail({data,store,storeRules=[],storeF
    </section>
     <section className="chpd-product-service-card chpd-product-description-card" aria-label="توضیحات محصول">
       <div className="chpd-service-title"><FileText size={19}/><b>توضیحات محصول</b></div>
-      <div className="chpd-description-divider" aria-hidden="true"/>
       <div className="chpd-product-name"><Package size={20}/><span>{product.name}</span></div>
       <p className="chpd-description-text"><span className="chpd-description-bullet" aria-hidden="true">●</span><span>{product.description?.trim()||'توضیحی برای این محصول ثبت نشده است.'}</span></p>
     </section>
     {groups.length>0&&<section className="chpd-product-service-card chpd-product-variants-card" aria-label="ویژگی‌های محصول">
       <div className="chpd-service-title"><SlidersHorizontal size={19}/><b>ویژگی‌های محصول</b></div>
-      <div className="chpd-description-divider" aria-hidden="true"/>
       <div className="chpd-choice chpd-choice-inline">
         {groups.length>0&&<div className="chpd-variant-groups">{groups.map((group,index)=><div className="chpd-variant-group" key={group.name}>
         <b className="chpd-variant-label"><SlidersHorizontal size={17} aria-hidden="true"/><span>{group.name}</span></b><div className="chpd-variant-options">{group.values.map(value=>{
