@@ -807,7 +807,7 @@
   inset-inline:0;
   bottom:calc(12px + env(safe-area-inset-bottom));
   pointer-events:none;
-  width:85%;
+  width:var(--storefront-nav-width);
   max-width:none;
   margin:0 auto;
   z-index:10;
