@@ -159,8 +159,7 @@ export default function StorefrontProductDetail({data,store,storeRules=[],storeF
 
       </div>
     </section>}
-   <div className="chpd-detail">
-    <section className="chpd-product-service-card" aria-label="اطلاعات خرید و فروشگاه">
+    <section className="chpd-product-service-card chpd-shipping-card" aria-label="اطلاعات خرید و فروشگاه">
       <div className="chpd-service-title"><Truck size={19}/><b>اطلاعات خرید و ارسال</b></div>
       <div className="chpd-service-group"><b>روش‌های ارسال فروشگاه</b>
         {shipping.length?shipping.map((method:any,i:number)=><div className="chpd-service-shipping" key={method.id||method.name||i}><span>{method.name}</span><span className="chpd-shipping-meta"><span aria-hidden="true">●</span> {Number(method.price)>0?money(method.price):'رایگان'}{method.delivery_time?` - ${method.delivery_time}`:''}</span></div>):<p className="chpd-service-muted">روش ارسالی ثبت نشده است.</p>}
@@ -179,6 +178,7 @@ export default function StorefrontProductDetail({data,store,storeRules=[],storeF
         <AccordItem title="سؤالات متداول" expanded={infoExpanded.faqs} toggle={()=>toggleInfo('faqs')} disabled={false} content={faqs.length?<TextEntries defaultFirstExpanded entries={faqs.map((f:any,i:number)=>({id:Number(f.id)||i+1,title:f.question,body:f.answer}))}/>:<p className="chpd-service-muted">هنوز سؤال متداولی ثبت نشده است.</p>}/>
       </div>
     </section>
+   <div className="chpd-detail">
     <section ref={feedbackRef} className="chpd-inline-feedback" aria-label="نظرات و پرسش‌های محصول">
       <StorefrontCommunity embedded initialKind={feedbackKind} storeName={store?.name} onKindChange={setFeedbackKind}/>
     </section>
