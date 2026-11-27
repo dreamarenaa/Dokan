@@ -227,7 +227,7 @@
 .chcm-page .chcm-compact-overview{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:space-between!important;flex-wrap:nowrap!important;gap:6px!important}
 .chcm-page .chcm-compact-overview .chcm-overview-label{flex:0 1 auto!important;min-width:0!important}
 .chcm-page .chcm-compact-overview .chcm-overview-title{flex-wrap:nowrap!important;gap:4px!important;white-space:nowrap!important}
-.chcm-page .chcm-compact-overview .chcm-overview-title strong{font-size:clamp(10px,2.65vw,13px)!important;white-space:nowrap!important}
+.chcm-page .chcm-compact-overview .chcm-overview-title strong{font-size:12px!important;white-space:nowrap!important}
 .chcm-page .chcm-compact-overview .chcm-compact-score{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:flex-end!important;gap:5px!important;white-space:nowrap!important;flex-shrink:0!important}
 .chcm-page .chcm-compact-overview .chcm-score-number{display:flex!important;flex-direction:row!important;white-space:nowrap!important;gap:3px!important}
 .chcm-page .chcm-compact-overview .chcm-compact-score{font-size:12px}
