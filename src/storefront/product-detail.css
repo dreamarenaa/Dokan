@@ -1023,3 +1023,8 @@
 .chpd-product-summary h1{display:flex;align-items:center;gap:6px;min-width:0;margin:0;font-size:14px;line-height:1.5;overflow-wrap:anywhere}
 .chpd-summary-price{font-size:14px;display:inline-flex;align-items:center;gap:5px;flex:none;white-space:nowrap;font-weight:700}
 .chpd-summary-price .chpd-price-unit{width:10px;height:19px}
+
+.chpd .chpd-main > .chpd-product-variants-card,
+.chpd .chpd-main > .chpd-product-variants-card > .chpd-service-title{
+  padding-top:0!important;
+}
