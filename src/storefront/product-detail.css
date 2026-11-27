@@ -794,7 +794,6 @@
   --pd-buy-ink:#fff;
   --pd-buy-action:#fff;
   --pd-buy-action-ink:#151515;
-  --pd-buy-bottom:calc(12px + env(safe-area-inset-bottom));
 }
 .chpd.chpd-dark{
   --pd-buy-bg:#ffffffed;
@@ -803,9 +802,13 @@
   --pd-buy-action-ink:#fff;
 }
 .chpd .chsf-bottom-nav{
-  position:absolute;
-  left:50%;
-  bottom:calc(12px + env(safe-area-inset-bottom));
+  position:relative!important;
+  inset:auto!important;
+  transform:none!important;
+  translate:none;
+  align-self:center;
+  flex:none;
+  margin:8px auto calc(12px + env(safe-area-inset-bottom))!important;
   background:var(--pd-buy-bg);
   border-color:var(--pd-buy-bg);
   color:var(--pd-buy-ink);
@@ -814,15 +817,14 @@
   background:transparent;
   color:inherit;
 }
-.chpd:has(.chsf-bottom-nav){--pd-buy-bottom:calc(68px + env(safe-area-inset-bottom))}
-.chpd .chpd-main{padding-bottom:calc(var(--pd-buy-bottom) + 56px)}
+.chpd .chpd-main{padding-bottom:8px}
 .chpd .chpd-buy-card{
-  position:absolute;
-  inset-inline:0;
+  position:relative;
+  flex:none;
+  align-self:center;
   width:100%;
   max-width:none;
   margin-inline:auto;
-  bottom:var(--pd-buy-bottom);
   z-index:10;
   box-sizing:border-box;
   height:48px;
