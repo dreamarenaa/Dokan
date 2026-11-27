@@ -1,11 +1,10 @@
 import {useEffect,useMemo,useRef,useState,type ReactNode} from 'react';
-import {ShoppingBag,Store,Moon,Menu,Sun,Share2,Heart,ArrowRight,ArrowLeft,Check,X,Plus,Minus,ChevronDown,Star,Image as ImageIcon,MessageCircle,Package,MessageSquare,HelpCircle,ArrowUpRight,FileText,ListChecks,SlidersHorizontal,Scale,Truck,Clock3,Boxes,CircleHelp,Infinity as InfinityIcon} from 'lucide-react';
+import {ShoppingBag,House,Store,Moon,Menu,Sun,Share2,Heart,ArrowRight,ArrowLeft,Check,X,Plus,Minus,ChevronDown,Star,Image as ImageIcon,MessageCircle,Package,MessageSquare,HelpCircle,ArrowUpRight,FileText,ListChecks,SlidersHorizontal,Scale,Truck,Clock3,Boxes,CircleHelp,Infinity as InfinityIcon} from 'lucide-react';
 import './product-detail.css';
 import StoreNameBadge from './StoreNameBadge';
 import HorizontalPinterestGallery from './HorizontalPinterestGallery';
 import AccordItem from './AccordItem';
 import TextEntries from './TextEntries';
-import {StorefrontBottomNav} from './StorefrontLanding';
 import StorefrontCommunity from './StorefrontCommunity';
 
 type Props={data:any;store:any;storeRules?:any[];storeFaqs?:any[];imageCount?:number;variant:any;onVariant:(v:any)=>void;qty:number;onQty:(n:number)=>void;onBuy:()=>void;onClose:()=>void;onStoreClick:()=>void;onCart?:()=>void;reviews:ReactNode;questions:ReactNode;showcase?:ReactNode};
@@ -187,14 +186,21 @@ export default function StorefrontProductDetail({data,store,storeRules=[],storeF
    </div>
   </main>
   <footer className="chpd-buy-card" aria-label="خرید محصول">
+   <button type="button" className="chpd-buy-tool" aria-label="خانه" onClick={onStoreClick}><House size={20}/></button>
    {notice&&<div className="chpd-buy-notice" role="status" onClick={()=>setNotice('')}>{notice}</div>}
     {inStock?<button type="button" className="chpd-add" aria-disabled={!valid} onClick={()=>{if(!valid){setNotice("لطفاً ویژگی‌های محصول را انتخاب کنید.");return;}onBuy();}}><ShoppingBag size={17}/><span>افزودن به سبد خرید</span></button>:<button type="button" className="chpd-add chpd-notify" onClick={()=>setNotice('امکان ثبت درخواست اطلاع‌رسانی موجودی هنوز فعال نشده است.')}><span>موجود شد خبرم کنید!</span></button>}
    <div className="chpd-buy-amount" aria-live="polite" aria-label={money(Number(variant?.sale_price??product.sale_price)*qty)}>
     <span>{Number(Number(variant?.sale_price??product.sale_price)*qty||0).toLocaleString('fa-IR')}</span>
-    <span className="chpd-buy-toman" aria-hidden="true"/>
+    <svg className="chpd-price-unit" viewBox="0 0 67.66 125.53" width="10" height="19" fill="currentColor" aria-hidden="true">
+  <rect x="28.83" y="86.99" width="9.66" height="9.67"/>
+  <path d="M67.49,86.99v28.87c0,2.67-1.08,5.09-2.83,6.84s-4.17,2.83-6.84,2.83H9.84c-5.34,0-9.67-4.33-9.67-9.67v-28.87c2.67,0,5.09,1.08,6.84,2.83s2.83,4.17,2.83,6.84v19.2h47.98v-19.2c0-2.67,1.08-5.09,2.83-6.84s4.17-2.83,6.84-2.83Z"/>
+  <path d="M64.66,55.99c-1.75-1.75-4.17-2.83-6.84-2.83h-19.33v19.33H9.67v-29c0-2.67-1.08-5.08-2.83-6.83s-4.17-2.83-6.84-2.83v48.33h67.49v-19.33c0-2.67-1.08-5.09-2.83-6.84ZM48.16,72.49v-9.66h9.66v9.66h-9.66Z"/>
+  <path d="M67.49,9.67h-19.33V0h9.66c2.67,0,5.09,1.08,6.84,2.83s2.83,4.17,2.83,6.84Z"/>
+  <path d="M29,19.33V0H9.67c-2.67,0-5.09,1.08-6.84,2.83S0,6.99,0,9.66v19.34h19.33v9.66c0,5.34,4.33,9.67,9.67,9.67v-19.33h29c2.67,0,5.08-1.08,6.83-2.83s2.83-4.17,2.83-6.84H29ZM19.33,19.33h-9.66v-9.66h9.66v9.66Z"/>
+</svg>
    </div>
+   <button type="button" className="chpd-buy-tool" aria-label={theme==='dark'?'حالت روشن':'حالت تاریک'} onClick={toggleTheme}>{theme==='dark'?<Sun size={20}/>:<Moon size={20}/>}</button>
   </footer>
-  <StorefrontBottomNav theme={theme} onCart={onCart} onHome={onStoreClick} onProfile={onStoreClick} onToggleTheme={toggleTheme}/>
   {spotlight&&<div className="chpd-spotlight chpd-smart-spotlight" role="dialog" aria-modal="true" aria-label="نمایش بزرگ تصویر">
     <div className="chpd-overlay-controls chpd-spotlight-controls">
      <div className="chpd-overlay-right">
