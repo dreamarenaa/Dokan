@@ -1048,3 +1048,11 @@
 .chpd .chpd-main > .chpd-product-variants-card > .chpd-service-title{
   padding-top:12px!important;
 }
+
+.chpd:not(.chpd-dark) .chpd-service-accordions .chsf-accordion{
+  background:var(--pd-bg);
+  color:var(--pd-fg);
+  border-color:var(--pd-line);
+}
+.chpd:not(.chpd-dark) .chpd-service-accordions .chsf-entry{border-color:var(--pd-line)}
+.chpd:not(.chpd-dark) .chpd-service-accordions :is(.chsf-entry-body,.chpd-service-muted){color:var(--pd-fg)}
