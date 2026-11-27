@@ -1042,3 +1042,10 @@ html[data-theme="dark"] .chsf-page:has(#chsf-profile){
 .chsf-page #chsf-profile + .chsf-accordions{
   margin-block-start:8px!important;
 }
+
+.chsf-page:has(#chsf-profile) .chsf-physical .chsf-hours .chsf-hours-pill{
+  border:1px solid #3838380d!important;
+}
+html[data-theme="dark"] .chsf-page:has(#chsf-profile) .chsf-physical .chsf-hours .chsf-hours-pill{
+  border:1px solid #f0f0f00a!important;
+}
