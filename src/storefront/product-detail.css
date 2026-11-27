@@ -916,12 +916,12 @@
   color:var(--pd-bg)!important;
 }
 
+.chpd .chpd-main > .chpd-product-service-card{border-bottom:0!important}
 .chpd .chpd-main > .chpd-product-description-card,
-.chpd .chpd-main > .chpd-product-variants-card{margin-bottom:0!important}
+.chpd .chpd-main > .chpd-product-variants-card{margin-bottom:4px!important}
 
 .chpd .chpd-main > .chpd-product-service-card + .chpd-product-service-card{
   margin-top:0!important;
-  border-top:0!important;
 }
 .chpd .chpd-main > .chpd-shipping-card{
   width:100%;
