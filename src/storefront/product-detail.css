@@ -909,3 +909,7 @@
   background:var(--pd-fg)!important;
   color:var(--pd-bg)!important;
 }
+
+.chpd .chpd-main > .chpd-product-variants-card{margin-bottom:0!important}
+.chpd .chpd-product-variants-card + .chpd-detail{padding-top:0!important}
+.chpd .chpd-product-variants-card + .chpd-detail > .chpd-product-service-card:first-child{margin-top:0!important}
