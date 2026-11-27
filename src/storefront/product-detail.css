@@ -801,42 +801,25 @@
   --pd-buy-action:#151515;
   --pd-buy-action-ink:#fff;
 }
-.chpd .chsf-bottom-nav{
-  position:relative!important;
-  inset:auto!important;
-  transform:none!important;
-  translate:none;
-  align-self:center;
-  flex:none;
-  margin:8px auto calc(12px + env(safe-area-inset-bottom))!important;
-  background:var(--pd-buy-bg);
-  border-color:var(--pd-buy-bg);
-  color:var(--pd-buy-ink);
-}
-.chpd .chsf-bottom-nav button:is(:hover,.active){
-  background:transparent;
-  color:inherit;
-}
 .chpd .chpd-main{padding-bottom:8px}
 .chpd .chpd-buy-card{
   position:relative;
   flex:none;
   align-self:center;
-  width:70%;
+  width:min(100%, 620px);
   max-width:none;
-  margin-inline:auto;
+  margin:0 auto calc(12px + env(safe-area-inset-bottom));
   z-index:10;
   box-sizing:border-box;
   min-height:48px;
   display:grid;
-  grid-template-columns:minmax(0,1fr) auto;
+  grid-template-columns:auto minmax(0,1fr) auto auto;
+  gap:4px;
   align-items:center;
   padding:3px 8px;
-  border:1px solid var(--pd-buy-bg);
-  border-radius:999px;
-  background:var(--pd-buy-bg);
-  color:var(--pd-buy-ink);
-  box-shadow:0 5px 22px #0002;
+  border:0;
+  background:transparent;
+  color:var(--pd-fg);
 }
 .chpd .chpd-buy-card .chpd-add{
   box-sizing:border-box;
@@ -850,8 +833,8 @@
   padding:6px 12px;
   border:0;
   border-radius:999px;
-  background:var(--pd-buy-action);
-  color:var(--pd-buy-action-ink);
+  background:var(--pd-buy-ink);
+  color:var(--pd-buy-action-ink); border:1px solid currentColor;
   white-space:normal;
   line-height:1.4;
   text-align:center;
@@ -865,12 +848,17 @@
   font-weight:750;
   white-space:nowrap;
 }
-.chpd-buy-toman{
-  flex:0 0 10px;
-  height:19px;
-  background:currentColor;
-  mask:url("data:image/svg+xml,%3Csvg%20id%3D%22Layer_1%22%20data-name%3D%22Layer%201%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2067.66%20125.53%22%3E%0A%20%20%3Crect%20x%3D%2228.83%22%20y%3D%2286.99%22%20width%3D%229.66%22%20height%3D%229.67%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M67.49%2C86.99v28.87c0%2C2.67-1.08%2C5.09-2.83%2C6.84s-4.17%2C2.83-6.84%2C2.83H9.84c-5.34%2C0-9.67-4.33-9.67-9.67v-28.87c2.67%2C0%2C5.09%2C1.08%2C6.84%2C2.83s2.83%2C4.17%2C2.83%2C6.84v19.2h47.98v-19.2c0-2.67%2C1.08-5.09%2C2.83-6.84s4.17-2.83%2C6.84-2.83Z%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M64.66%2C55.99c-1.75-1.75-4.17-2.83-6.84-2.83h-19.33v19.33H9.67v-29c0-2.67-1.08-5.08-2.83-6.83s-4.17-2.83-6.84-2.83v48.33h67.49v-19.33c0-2.67-1.08-5.09-2.83-6.84ZM48.16%2C72.49v-9.66h9.66v9.66h-9.66Z%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M67.49%2C9.67h-19.33V0h9.66c2.67%2C0%2C5.09%2C1.08%2C6.84%2C2.83s2.83%2C4.17%2C2.83%2C6.84Z%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M29%2C19.33V0H9.67c-2.67%2C0-5.09%2C1.08-6.84%2C2.83S0%2C6.99%2C0%2C9.66v19.34h19.33v9.66c0%2C5.34%2C4.33%2C9.67%2C9.67%2C9.67v-19.33h29c2.67%2C0%2C5.08-1.08%2C6.83-2.83s2.83-4.17%2C2.83-6.84H29ZM19.33%2C19.33h-9.66v-9.66h9.66v9.66Z%22%2F%3E%0A%3C%2Fsvg%3E") center / contain no-repeat;
+.chpd .chpd-buy-tool{
+  display:grid;
+  place-items:center;
+  width:36px;
+  height:40px;
+  padding:0;
+  border:0;
+  background:transparent;
+  color:inherit;
 }
+.chpd-price-unit{flex:none;}
 .chpd-buy-notice{
   position:absolute;
   bottom:calc(100% + 8px);
