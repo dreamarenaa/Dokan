@@ -802,11 +802,26 @@
   --pd-buy-action:#151515;
   --pd-buy-action-ink:#fff;
 }
+.chpd .chsf-bottom-nav{
+  position:absolute;
+  left:50%;
+  bottom:calc(12px + env(safe-area-inset-bottom));
+  background:var(--pd-buy-bg);
+  border-color:var(--pd-buy-bg);
+  color:var(--pd-buy-ink);
+}
+.chpd .chsf-bottom-nav button:is(:hover,.active){
+  background:transparent;
+  color:inherit;
+}
 .chpd:has(.chsf-bottom-nav){--pd-buy-bottom:calc(68px + env(safe-area-inset-bottom))}
 .chpd .chpd-main{padding-bottom:calc(var(--pd-buy-bottom) + 56px)}
 .chpd .chpd-buy-card{
   position:absolute;
   inset-inline:0;
+  width:100%;
+  max-width:none;
+  margin-inline:auto;
   bottom:var(--pd-buy-bottom);
   z-index:10;
   box-sizing:border-box;
@@ -824,6 +839,8 @@
 .chpd .chpd-buy-card .chpd-add{
   box-sizing:border-box;
   width:100%;
+  max-width:none;
+  justify-content:center;
   min-height:0;
   height:40px;
   margin:0;

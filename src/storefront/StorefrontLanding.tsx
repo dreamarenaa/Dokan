@@ -232,14 +232,9 @@ export default function StorefrontLanding({data,onProduct,onCart}:Props) {
           {supportOpen?<X size={22}/>:<Headset size={22}/>}
         </button>
       </div>
-      <nav className="chsf-bottom-nav" aria-label="پیمایش فروشگاه">
-        <button type="button" aria-label="سبد خرید" onClick={()=>onCart?.()}><ShoppingBag size={21}/><span>سبد خرید</span></button>
-        <a className="chsf-nav-home" href="#chsf-top" aria-label="خانه"><House size={22}/><span>خانه</span></a>
-        <div className="chsf-nav-profile">
-          <button type="button" aria-label="پروفایل فروشگاه" onClick={()=>document.getElementById('chsf-profile')?.scrollIntoView({behavior:'smooth',block:'center'})}><UserRound size={21}/><span>پروفایل</span></button>
-          <button type="button" aria-label={theme==='light'?'حالت تاریک':'حالت روشن'} onClick={()=>setTheme(value=>value==='light'?'dark':'light')}>{theme==='light'?<Moon size={18}/>:<Sun size={18}/>}</button>
-        </div>
-      </nav>
+      <StorefrontBottomNav theme={theme} onCart={onCart} homeActive
+        onProfile={()=>document.getElementById('chsf-profile')?.scrollIntoView({behavior:'smooth',block:'center'})}
+        onToggleTheme={()=>setTheme(value=>value==='light'?'dark':'light')}/>
 
     </main>
   </div>;
@@ -321,4 +316,23 @@ export function StorefrontShowcase({products,onProduct,heading='محصولات �
       </section>
       {notice&&<div className="chsf-toast" role="status" onClick={()=>setNotice('')}>{notice}</div>}
   </>;
+}
+
+export function StorefrontBottomNav({theme,onCart,onHome,onProfile,onToggleTheme,homeActive=false}:{
+  theme:'light'|'dark';
+  onCart?:()=>void;
+  onHome?:()=>void;
+  onProfile:()=>void;
+  onToggleTheme:()=>void;
+  homeActive?:boolean;
+}){
+  return <nav className="chsf-bottom-nav" aria-label="پیمایش فروشگاه">
+    <button type="button" aria-label="سبد خرید" onClick={onCart}><ShoppingBag size={21}/></button>
+    {onHome?<button type="button" aria-label="خانه" onClick={onHome}><House size={22}/></button>:
+      <a className={homeActive?'chsf-nav-home':undefined} href="#chsf-top" aria-label="خانه"><House size={22}/></a>}
+    <div className="chsf-nav-profile">
+      <button type="button" aria-label="پروفایل فروشگاه" onClick={onProfile}><UserRound size={21}/></button>
+      <button type="button" aria-label={theme==='light'?'حالت تاریک':'حالت روشن'} onClick={onToggleTheme}>{theme==='light'?<Moon size={18}/>:<Sun size={18}/>}</button>
+    </div>
+  </nav>;
 }

@@ -5,6 +5,7 @@ import StoreNameBadge from './StoreNameBadge';
 import HorizontalPinterestGallery from './HorizontalPinterestGallery';
 import AccordItem from './AccordItem';
 import TextEntries from './TextEntries';
+import {StorefrontBottomNav} from './StorefrontLanding';
 import StorefrontCommunity from './StorefrontCommunity';
 
 type Props={data:any;store:any;storeRules?:any[];storeFaqs?:any[];imageCount?:number;variant:any;onVariant:(v:any)=>void;qty:number;onQty:(n:number)=>void;onBuy:()=>void;onClose:()=>void;onStoreClick:()=>void;onCart?:()=>void;reviews:ReactNode;questions:ReactNode;showcase?:ReactNode};
@@ -193,6 +194,7 @@ export default function StorefrontProductDetail({data,store,storeRules=[],storeF
     <span className="chpd-buy-toman" aria-hidden="true"/>
    </div>
   </footer>
+  <StorefrontBottomNav theme={theme} onCart={onCart} onHome={onStoreClick} onProfile={onStoreClick} onToggleTheme={toggleTheme}/>
   {spotlight&&<div className="chpd-spotlight chpd-smart-spotlight" role="dialog" aria-modal="true" aria-label="نمایش بزرگ تصویر">
     <div className="chpd-overlay-controls chpd-spotlight-controls">
      <div className="chpd-overlay-right">
