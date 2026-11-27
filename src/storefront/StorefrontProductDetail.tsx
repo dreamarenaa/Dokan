@@ -136,14 +136,12 @@ export default function StorefrontProductDetail({data,store,storeRules=[],storeF
     </div>
    </section>
     <section className="chpd-product-service-card chpd-product-description-card" aria-label="توضیحات محصول">
-      <div className="chpd-service-title"><FileText size={19}/><b>توضیحات محصول</b></div>
-      <div className="chpd-description-divider" aria-hidden="true"/>
+
       <div className="chpd-product-name"><Package size={20}/><span>{product.name}</span></div>
       <p className="chpd-description-text"><span className="chpd-description-bullet" aria-hidden="true">●</span><span>{product.description?.trim()||'توضیحی برای این محصول ثبت نشده است.'}</span></p>
     </section>
     {groups.length>0&&<section className="chpd-product-service-card chpd-product-variants-card" aria-label="ویژگی‌های محصول">
-      <div className="chpd-service-title"><SlidersHorizontal size={19}/><b>ویژگی‌های محصول</b></div>
-      <div className="chpd-description-divider" aria-hidden="true"/>
+
       <div className="chpd-choice chpd-choice-inline">
         {groups.length>0&&<div className="chpd-variant-groups">{groups.map((group,index)=><div className="chpd-variant-group" key={group.name}>
         <b className="chpd-variant-label"><SlidersHorizontal size={17} aria-hidden="true"/><span>{group.name}</span></b><div className="chpd-variant-options">{group.values.map(value=>{
@@ -159,8 +157,7 @@ export default function StorefrontProductDetail({data,store,storeRules=[],storeF
 
       </div>
     </section>}
-   <div className="chpd-detail">
-    <section className="chpd-product-service-card" aria-label="اطلاعات خرید و فروشگاه">
+    <section className="chpd-product-service-card chpd-shipping-card" aria-label="اطلاعات خرید و ارسال">
       <div className="chpd-service-title"><Truck size={19}/><b>اطلاعات خرید و ارسال</b></div>
       <div className="chpd-service-group"><b>روش‌های ارسال فروشگاه</b>
         {shipping.length?shipping.map((method:any,i:number)=><div className="chpd-service-shipping" key={method.id||method.name||i}><span>{method.name}</span><span className="chpd-shipping-meta"><span aria-hidden="true">●</span> {Number(method.price)>0?money(method.price):'رایگان'}{method.delivery_time?` - ${method.delivery_time}`:''}</span></div>):<p className="chpd-service-muted">روش ارسالی ثبت نشده است.</p>}
@@ -179,6 +176,7 @@ export default function StorefrontProductDetail({data,store,storeRules=[],storeF
         <AccordItem title="سؤالات متداول" expanded={infoExpanded.faqs} toggle={()=>toggleInfo('faqs')} disabled={false} content={faqs.length?<TextEntries defaultFirstExpanded entries={faqs.map((f:any,i:number)=>({id:Number(f.id)||i+1,title:f.question,body:f.answer}))}/>:<p className="chpd-service-muted">هنوز سؤال متداولی ثبت نشده است.</p>}/>
       </div>
     </section>
+   <div className="chpd-detail">
     <section ref={feedbackRef} className="chpd-inline-feedback" aria-label="نظرات و پرسش‌های محصول">
       <StorefrontCommunity embedded initialKind={feedbackKind} storeName={store?.name} onKindChange={setFeedbackKind}/>
     </section>
