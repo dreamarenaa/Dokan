@@ -793,9 +793,9 @@ html[data-theme="dark"] .chsf-page:has(.chsf-identity) .chsf-cover-badges>span{b
   direction:ltr!important;
   grid-template-columns:minmax(0,1fr) var(--chsf-logo-size);
   align-items:center!important;
-  gap:12px;
+  gap:8px;
   height:auto!important;
-  padding:0 0 12px!important;
+  padding:0!important;
   margin-block-start:calc(var(--chsf-logo-size) / -2);
 }
 .chsf-page #chsf-profile .chsf-avatar{
@@ -1012,7 +1012,7 @@ html[data-theme="dark"] .chsf-page:has(#chsf-profile){
   --chsf-nav-active-bg:#fff;
   --chsf-nav-active-ink:#151515;
 }
-.chsf-page:has(#chsf-profile) :is(.chsf-bottom-nav,.chsf-support-button){
+.chsf-page:has(#chsf-profile) .chsf-bottom-nav{
   box-sizing:border-box;
   border:1px solid var(--chsf-navbar-bg)!important;
   background:var(--chsf-navbar-bg);
@@ -1028,4 +1028,17 @@ html[data-theme="dark"] .chsf-page:has(#chsf-profile){
   transform:rotate(180deg);
 }
 
-.chsf-page:has(#chsf-profile) .chsf-support-button{box-shadow:0 5px 22px #0002}
+.chsf-page:has(#chsf-profile) .chsf-support-button{
+  box-sizing:border-box;
+  background:var(--chsf-nav-bg);
+  border:1px solid var(--chsf-nav-bg)!important;
+  color:var(--chsf-nav-ink);
+  box-shadow:0 5px 22px #0002;
+}
+.chsf-page #chsf-profile .chsf-cover-name{
+  justify-self:start;
+  padding-inline-start:0!important;
+}
+.chsf-page #chsf-profile + .chsf-accordions{
+  margin-block-start:8px!important;
+}
