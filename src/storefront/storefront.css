@@ -795,7 +795,8 @@ html[data-theme="dark"] .chsf-page:has(.chsf-identity) .chsf-cover-badges>span{b
   align-items:center!important;
   gap:12px;
   height:auto!important;
-  padding:12px 0!important;
+  padding:0 0 12px!important;
+  margin-block-start:calc(var(--chsf-logo-size) / -2);
 }
 .chsf-page #chsf-profile .chsf-avatar{
   grid-area:1 / 2;
@@ -865,7 +866,7 @@ html[data-theme="dark"] .chsf-page:has(.chsf-identity) *{
 }
 
 #chsf-products .chsf-section-title.chsf-tab-bar .chsf-showcase-heading{
-  width:34%;
+  width:28%;
   aspect-ratio:464.64 / 85.35;
   margin:0;
   color:transparent;
