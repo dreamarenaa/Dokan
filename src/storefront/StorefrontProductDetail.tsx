@@ -133,6 +133,14 @@ export default function StorefrontProductDetail({data,store,storeRules=[],storeF
       <button type="button" aria-label="زیاد کردن تعداد" disabled={!inStock||!!variant&&!variant.unlimited_stock&&qty>=Number(variant.stock||0)} onClick={()=>onQty(qty+1)}><Plus/></button>
     </div>
       </div>;
+ const tomanIcon=<svg className="chpd-price-unit" viewBox="0 0 67.66 125.53" width="10" height="19" fill="currentColor" aria-hidden="true">
+  <rect x="28.83" y="86.99" width="9.66" height="9.67"/>
+  <path d="M67.49,86.99v28.87c0,2.67-1.08,5.09-2.83,6.84s-4.17,2.83-6.84,2.83H9.84c-5.34,0-9.67-4.33-9.67-9.67v-28.87c2.67,0,5.09,1.08,6.84,2.83s2.83,4.17,2.83,6.84v19.2h47.98v-19.2c0-2.67,1.08-5.09,2.83-6.84s4.17-2.83,6.84-2.83Z"/>
+  <path d="M64.66,55.99c-1.75-1.75-4.17-2.83-6.84-2.83h-19.33v19.33H9.67v-29c0-2.67-1.08-5.08-2.83-6.83s-4.17-2.83-6.84-2.83v48.33h67.49v-19.33c0-2.67-1.08-5.09-2.83-6.84ZM48.16,72.49v-9.66h9.66v9.66h-9.66Z"/>
+  <path d="M67.49,9.67h-19.33V0h9.66c2.67,0,5.09,1.08,6.84,2.83s2.83,4.17,2.83,6.84Z"/>
+  <path d="M29,19.33V0H9.67c-2.67,0-5.09,1.08-6.84,2.83S0,6.99,0,9.66v19.34h19.33v9.66c0,5.34,4.33,9.67,9.67,9.67v-19.33h29c2.67,0,5.08-1.08,6.83-2.83s2.83-4.17,2.83-6.84H29ZM19.33,19.33h-9.66v-9.66h9.66v9.66Z"/>
+</svg>;
+ const unitPrice=Number(variant?.sale_price??product.sale_price??0);
  const header=<div className={'chpd-overlay-controls chpd-product-header'+(pastGallery?' chpd-floating-header':'')}>
      <div className="chpd-overlay-right">
 
@@ -151,9 +159,12 @@ export default function StorefrontProductDetail({data,store,storeRules=[],storeF
      <StoreNameBadge name={store?.name||product.store_name||'فروشگاه'} href={storeHref} onClick={onStoreClick}/><span className="chsf-cover-rating"><Star size={16}/>{Number(data.social?.avg_rating||data.social?.rating||0)>0?Number(data.social?.avg_rating||data.social?.rating).toLocaleString('fa-IR',{maximumFractionDigits:1}):'بدون امتیاز'}</span>
     </div>
    </section>
+    <div className="chpd-product-summary">
+      <h1>{product.name}</h1>
+      <span className="chpd-summary-price">{unitPrice.toLocaleString('fa-IR')}{tomanIcon}<span className="sr-only">تومان</span></span>
+    </div>
     <section className="chpd-product-service-card chpd-product-description-card" aria-label="توضیحات محصول">
       <div className="chpd-service-title"><FileText size={19}/><b>توضیحات محصول</b></div>
-      <div className="chpd-product-name"><Package size={20}/><span>{product.name}</span></div>
       <p className="chpd-description-text"><span className="chpd-description-bullet" aria-hidden="true">●</span><span>{product.description?.trim()||'توضیحی برای این محصول ثبت نشده است.'}</span></p>
     </section>
     {groups.length>0&&<section className="chpd-product-service-card chpd-product-variants-card" aria-label="ویژگی‌های محصول">
@@ -206,13 +217,7 @@ export default function StorefrontProductDetail({data,store,storeRules=[],storeF
     {inStock?<button type="button" className="chpd-add" aria-disabled={!valid} onClick={()=>{if(!valid){setNotice("لطفاً ویژگی‌های محصول را انتخاب کنید.");return;}onBuy();}}><ShoppingBag size={17}/><span>افزودن به سبد خرید</span></button>:<button type="button" className="chpd-add chpd-notify" onClick={()=>setNotice('امکان ثبت درخواست اطلاع‌رسانی موجودی هنوز فعال نشده است.')}><span>موجود شد خبرم کنید!</span></button>}
    <div className="chpd-buy-amount" aria-live="polite" aria-label={money(Number(variant?.sale_price??product.sale_price)*qty)}>
     <span>{Number(Number(variant?.sale_price??product.sale_price)*qty||0).toLocaleString('fa-IR')}</span>
-    <svg className="chpd-price-unit" viewBox="0 0 67.66 125.53" width="10" height="19" fill="currentColor" aria-hidden="true">
-  <rect x="28.83" y="86.99" width="9.66" height="9.67"/>
-  <path d="M67.49,86.99v28.87c0,2.67-1.08,5.09-2.83,6.84s-4.17,2.83-6.84,2.83H9.84c-5.34,0-9.67-4.33-9.67-9.67v-28.87c2.67,0,5.09,1.08,6.84,2.83s2.83,4.17,2.83,6.84v19.2h47.98v-19.2c0-2.67,1.08-5.09,2.83-6.84s4.17-2.83,6.84-2.83Z"/>
-  <path d="M64.66,55.99c-1.75-1.75-4.17-2.83-6.84-2.83h-19.33v19.33H9.67v-29c0-2.67-1.08-5.08-2.83-6.83s-4.17-2.83-6.84-2.83v48.33h67.49v-19.33c0-2.67-1.08-5.09-2.83-6.84ZM48.16,72.49v-9.66h9.66v9.66h-9.66Z"/>
-  <path d="M67.49,9.67h-19.33V0h9.66c2.67,0,5.09,1.08,6.84,2.83s2.83,4.17,2.83,6.84Z"/>
-  <path d="M29,19.33V0H9.67c-2.67,0-5.09,1.08-6.84,2.83S0,6.99,0,9.66v19.34h19.33v9.66c0,5.34,4.33,9.67,9.67,9.67v-19.33h29c2.67,0,5.08-1.08,6.83-2.83s2.83-4.17,2.83-6.84H29ZM19.33,19.33h-9.66v-9.66h9.66v9.66Z"/>
-</svg>
+    {tomanIcon}
    </div>
    </div>
   </footer>
