@@ -170,8 +170,8 @@
 .chcm-page .chcm-replies{border-top:0!important;padding-top:12px!important;margin-top:0!important;gap:10px!important}
 .chcm-page .chcm-replies>.chcm-reply-card:first-child{margin-top:0!important}
 .chcm-page .chcm-card-toggle-wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
-.chcm-page .chcm-card-toggle-wrap .chcm-reply-reference{margin:0;order:2}
-.chcm-page .chcm-card-toggle-wrap .chcm-card-toggle{order:1}
+.chcm-page .chcm-card-toggle-wrap .chcm-reply-reference{margin:0}
+.chcm-page .chcm-card-toggle-wrap .chcm-card-toggle{margin-inline-start:auto;font-size:12px}
 
 /* v120 community card and compose refinements */
 .chcm-page .chcm-compact-score{display:flex;align-items:center;justify-content:flex-end;gap:9px;flex-wrap:nowrap}
@@ -363,3 +363,8 @@
   stroke:coral;
 }
 .chcm-page :is(.chcm-stars,.chcm-solid-stars) svg.lucide-star:not([fill="none"]){fill:bisque}
+
+.chcm-page .chcm-author strong{font-size:12px}
+.chcm-page .chcm-author .chcm-badge,
+.chcm-page .chcm-entry-top time.chcm-time-badge{font-size:10px}
+.chcm-page :is(.chcm-filter-open,.chcm-sort-select,.chcm-filter-accordion-head)[aria-expanded="true"] .lucide-chevron-down{transform:rotate(180deg)}
