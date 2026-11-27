@@ -801,6 +801,7 @@
   --pd-buy-action:#151515;
   --pd-buy-action-ink:#fff;
 }
+.chpd .chpd-main > .chpd-shipping-card,
 .chpd .chpd-main > .chpd-product-variants-card,
 .chpd .chpd-main > .chpd-product-description-card{
   width:100%;
@@ -908,4 +909,14 @@
 .chpd .chpd-product-variants-card .chpd-variant-options button.selected{
   background:var(--pd-fg)!important;
   color:var(--pd-bg)!important;
+}
+
+.chpd .chpd-main > .chpd-product-description-card,
+.chpd .chpd-main > .chpd-product-variants-card{
+  border-top:0!important;
+  padding-top:12px!important;
+}
+.chpd .chpd-main > .chpd-product-description-card{
+  margin-bottom:0!important;
+  border-bottom:1px solid var(--pd-line)!important;
 }
