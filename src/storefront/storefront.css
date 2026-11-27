@@ -796,10 +796,11 @@ html[data-theme="dark"] .chsf-page:has(.chsf-identity) .chsf-cover-badges>span{b
   gap:8px;
   height:auto!important;
   padding:0!important;
-  margin-block-start:calc(var(--chsf-logo-size) / -2);
+  margin-block:calc(var(--chsf-logo-size) / -2) 0;
 }
 .chsf-page #chsf-profile .chsf-avatar{
   grid-area:1 / 2;
+  align-self:end;
   position:relative!important;
   inset:auto!important;
   width:var(--chsf-logo-size)!important;
@@ -1040,7 +1041,7 @@ html[data-theme="dark"] .chsf-page:has(#chsf-profile){
   padding-inline-start:0!important;
 }
 .chsf-page #chsf-profile + .chsf-accordions{
-  margin-block-start:8px!important;
+  margin-block-start:10px!important;
 }
 
 .chsf-page:has(#chsf-profile) .chsf-physical .chsf-hours .chsf-hours-pill{
