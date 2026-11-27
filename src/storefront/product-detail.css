@@ -1056,3 +1056,11 @@
 }
 .chpd:not(.chpd-dark) .chpd-service-accordions .chsf-entry{border-color:var(--pd-line)}
 .chpd:not(.chpd-dark) .chpd-service-accordions :is(.chsf-entry-body,.chpd-service-muted){color:var(--pd-fg)}
+
+.chpd-purchase-clearance{padding-top:calc(47px + env(safe-area-inset-bottom,0px))}
+.chpd-purchase-clearance > div{height:1px}
+.chpd .chpd-buy-card.chpd-buy-docked{bottom:0;width:100%;max-width:100%;margin:0}
+.chpd-buy-docked .chpd-purchase{
+  border-radius:0;
+  padding-bottom:calc(3px + env(safe-area-inset-bottom,0px));
+}
