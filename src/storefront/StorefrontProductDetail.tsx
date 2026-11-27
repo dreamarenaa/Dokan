@@ -135,17 +135,13 @@ export default function StorefrontProductDetail({data,store,storeRules=[],storeF
      <StoreNameBadge name={store?.name||product.store_name||'فروشگاه'} href={storeHref} onClick={onStoreClick}/><span className="chsf-cover-rating"><Star size={16}/>{Number(data.social?.avg_rating||data.social?.rating||0)>0?Number(data.social?.avg_rating||data.social?.rating).toLocaleString('fa-IR',{maximumFractionDigits:1}):'بدون امتیاز'}</span>
     </div>
    </section>
-   <div className="chpd-detail">
-    <div className="chpd-feedback-links" aria-label="نظرات و پرسش‌های محصول">
-     <button type="button" className="chsf-cover-name chpd-feedback-button" onClick={()=>openCommunity('reviews')}><MessageCircle size={16}/><span className="chpd-feedback-title">نظرات محصول</span><ArrowUpRight size={16}/></button>
-     <button type="button" className="chsf-cover-name chpd-feedback-button" onClick={()=>openCommunity('questions')}><HelpCircle size={16}/><span className="chpd-feedback-title">پرسش و پاسخ</span><ArrowUpRight size={16}/></button>
-    </div>
     <section className="chpd-product-service-card chpd-product-description-card" aria-label="توضیحات محصول">
       <div className="chpd-service-title"><FileText size={19}/><b>توضیحات محصول</b></div>
       <div className="chpd-description-divider" aria-hidden="true"/>
       <div className="chpd-product-name"><Package size={20}/><span>{product.name}</span></div>
       <p className="chpd-description-text"><span className="chpd-description-bullet" aria-hidden="true">●</span><span>{product.description?.trim()||'توضیحی برای این محصول ثبت نشده است.'}</span></p>
     </section>
+   <div className="chpd-detail">
     {groups.length>0&&<section className="chpd-product-service-card chpd-product-variants-card" aria-label="ویژگی‌های محصول">
       <div className="chpd-service-title"><SlidersHorizontal size={19}/><b>ویژگی‌های محصول</b></div>
       <div className="chpd-description-divider" aria-hidden="true"/>
