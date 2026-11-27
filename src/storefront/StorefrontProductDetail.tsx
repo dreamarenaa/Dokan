@@ -15,6 +15,15 @@ export default function StorefrontProductDetail({data,store,storeRules=[],storeF
  const storeHref=storeSlug?`/store/${encodeURIComponent(storeSlug)}`:null;
  const [feedbackKind,setFeedbackKind]=useState<'reviews'|'questions'>('reviews');
  const scrollRef=useRef<HTMLElement>(null);
+ const endRef=useRef<HTMLDivElement>(null);
+ const [atEnd,setAtEnd]=useState(false);
+ useEffect(()=>{
+  const root=scrollRef.current, end=endRef.current;
+  if(!root||!end)return;
+  const observer=new IntersectionObserver(([entry])=>setAtEnd(entry.intersectionRatio>=1),{root,threshold:1});
+  observer.observe(end);
+  return ()=>observer.disconnect();
+ },[]);
  const galleryRef=useRef<HTMLElement>(null);
  const [pastGallery,setPastGallery]=useState(false);
  useEffect(()=>{
@@ -210,8 +219,9 @@ export default function StorefrontProductDetail({data,store,storeRules=[],storeF
     <section ref={feedbackRef} className="chpd-inline-feedback" aria-label="نظرات و پرسش‌های محصول">
       <StorefrontCommunity embedded productTheme={theme} initialKind={feedbackKind} storeName={store?.name} onKindChange={setFeedbackKind}/>
     </section>
+   <div className="chpd-purchase-clearance" aria-hidden="true"><div ref={endRef}/></div>
   </main>
-  <footer className="chpd-buy-card" aria-label="خرید محصول">
+  <footer className={atEnd?'chpd-buy-card chpd-buy-docked':'chpd-buy-card'} aria-label="خرید محصول">
    {notice&&<div className="chpd-buy-notice" role="status" onClick={()=>setNotice('')}>{notice}</div>}
    <div className="chpd-purchase">
     {inStock?<button type="button" className="chpd-add" aria-disabled={!valid} onClick={()=>{if(!valid){setNotice("لطفاً ویژگی‌های محصول را انتخاب کنید.");return;}onBuy();}}><ShoppingBag size={17}/><span>افزودن به سبد خرید</span></button>:<button type="button" className="chpd-add chpd-notify" onClick={()=>setNotice('امکان ثبت درخواست اطلاع‌رسانی موجودی هنوز فعال نشده است.')}><span>موجود شد خبرم کنید!</span></button>}
