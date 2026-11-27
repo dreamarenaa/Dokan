@@ -1007,3 +1007,16 @@
   color:var(--pd-bg);
 }
 .chpd .chpd-quantity-strip svg{width:16px;height:16px}
+
+.chpd-product-summary{
+  display:flex;
+  direction:rtl;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  padding:12px var(--chpd-section-inset,17px);
+  color:var(--pd-fg);
+}
+.chpd-product-summary h1{min-width:0;margin:0;font-size:18px;line-height:1.5;overflow-wrap:anywhere}
+.chpd-summary-price{display:inline-flex;align-items:center;gap:5px;flex:none;white-space:nowrap;font-weight:700}
+.chpd-summary-price .chpd-price-unit{width:10px;height:19px}
