@@ -141,7 +141,6 @@ export default function StorefrontProductDetail({data,store,storeRules=[],storeF
       <div className="chpd-product-name"><Package size={20}/><span>{product.name}</span></div>
       <p className="chpd-description-text"><span className="chpd-description-bullet" aria-hidden="true">●</span><span>{product.description?.trim()||'توضیحی برای این محصول ثبت نشده است.'}</span></p>
     </section>
-   <div className="chpd-detail">
     {groups.length>0&&<section className="chpd-product-service-card chpd-product-variants-card" aria-label="ویژگی‌های محصول">
       <div className="chpd-service-title"><SlidersHorizontal size={19}/><b>ویژگی‌های محصول</b></div>
       <div className="chpd-description-divider" aria-hidden="true"/>
@@ -160,6 +159,7 @@ export default function StorefrontProductDetail({data,store,storeRules=[],storeF
 
       </div>
     </section>}
+   <div className="chpd-detail">
     <section className="chpd-product-service-card" aria-label="اطلاعات خرید و فروشگاه">
       <div className="chpd-service-title"><Truck size={19}/><b>اطلاعات خرید و ارسال</b></div>
       <div className="chpd-service-group"><b>روش‌های ارسال فروشگاه</b>
