@@ -929,7 +929,9 @@
   padding-inline:0;
   border-radius:0;
 }
-.chpd .chpd-shipping-card > :not(.chpd-service-accordions){margin-inline:17px}
+.chpd .chpd-main{--chpd-section-inset:17px}
+.chpd .chpd-main > .chpd-product-description-card{padding-inline:var(--chpd-section-inset)!important}
+.chpd .chpd-shipping-card > :not(.chpd-service-accordions){margin-inline:var(--chpd-section-inset)}
 .chpd .chpd-shipping-card .chpd-service-accordions{width:100%;gap:0}
 .chpd .chpd-shipping-card .chsf-accordion{
   width:100%;
