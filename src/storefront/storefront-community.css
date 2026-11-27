@@ -368,3 +368,8 @@
 .chcm-page .chcm-author .chcm-badge,
 .chcm-page .chcm-entry-top time.chcm-time-badge{font-size:10px}
 .chcm-page :is(.chcm-filter-open,.chcm-sort-select,.chcm-filter-accordion-head)[aria-expanded="true"] .lucide-chevron-down{transform:rotate(180deg)}
+
+.chcm-page:not(.chcm-dark) .chcm-card-toggle-wrap .chcm-card-toggle{color:#1f1f1f}
+.chcm-page .chcm-entry-actions .chcm-link{font-size:10px}
+.chcm-page .chcm-reactions button span{font-size:12px}
+.chcm-page .chcm-reactions button svg{width:12px;height:12px}
