@@ -233,3 +233,14 @@
 .chcm-page .chcm-compact-overview .chcm-score-number strong,.chcm-page .chcm-compact-overview .chcm-score-number span{font-size:clamp(11px,2.8vw,14px)!important;white-space:nowrap!important}
 .chcm-page .chcm-compact-overview .chcm-compact-score .chcm-stars{display:flex!important;flex-wrap:nowrap!important;gap:1px!important}
 .chcm-page .chcm-compact-overview .chcm-compact-score .chcm-stars svg{width:clamp(10px,2.6vw,13px)!important;height:clamp(10px,2.6vw,13px)!important}
+
+.chcm-embedded .chcm-footer{
+  position:static;
+  margin-top:0;
+  padding:12px 0;
+}
+.chcm-embedded .chcm-toast{
+  position:static;
+  margin:8px 0 0;
+  max-width:none;
+}
