@@ -1,5 +1,5 @@
 import {useEffect,useMemo,useRef,useState,type ReactNode} from 'react';
-import {ShoppingBag,House,Store,Moon,Menu,Sun,Share2,Heart,ArrowRight,ArrowLeft,Check,X,Plus,Minus,ChevronDown,Star,Image as ImageIcon,MessageCircle,Package,MessageSquare,HelpCircle,ArrowUpRight,FileText,ListChecks,SlidersHorizontal,Scale,Truck,Clock3,Boxes,CircleHelp,Infinity as InfinityIcon} from 'lucide-react';
+import {ShoppingBag,UserRound,Store,Moon,Sun,Share2,Heart,ArrowRight,ArrowLeft,Check,X,Plus,Minus,ChevronDown,Star,Image as ImageIcon,MessageCircle,Package,MessageSquare,HelpCircle,ArrowUpRight,FileText,ListChecks,SlidersHorizontal,Scale,Truck,Clock3,Boxes,CircleHelp,Infinity as InfinityIcon} from 'lucide-react';
 import './product-detail.css';
 import StoreNameBadge from './StoreNameBadge';
 import HorizontalPinterestGallery from './HorizontalPinterestGallery';
@@ -58,7 +58,6 @@ export default function StorefrontProductDetail({data,store,storeRules=[],storeF
   return()=>{body.style.overflow=oldBodyOverflow;html.style.overflow=oldHtmlOverflow;
    body.style.overscrollBehavior=oldBodyOverscroll;html.style.overscrollBehavior=oldHtmlOverscroll;};
  },[]);
- const [menuOpen,setMenuOpen]=useState(false);
  const touchStart=useRef<number|null>(null);
  const [trayVisible,setTrayVisible]=useState(true);
  const [zoom,setZoom]=useState(1);
@@ -94,7 +93,11 @@ export default function StorefrontProductDetail({data,store,storeRules=[],storeF
   const target=container?.querySelector<HTMLElement>(`[data-photo-index="${photo}"]`);
   if(container&&target){const left=target.offsetLeft-(container.clientWidth-target.offsetWidth)/2;container.scrollTo({left,behavior:'instant'});}
  },[spotlight,trayVisible,photo]);
- const toggleTheme=()=>{const next=theme==='dark'?'light':'dark';setTheme(next);localStorage.setItem('sc_theme',next);localStorage.setItem('chsf-theme',next);document.documentElement.dataset.theme=next;window.dispatchEvent(new CustomEvent('dokan-theme-change',{detail:next}));setMenuOpen(false)};
+ const openStoreProfile=()=>{
+  onStoreClick();
+  requestAnimationFrame(()=>document.getElementById('chsf-profile')?.scrollIntoView({block:'center'}));
+ };
+ const toggleTheme=()=>{const next=theme==='dark'?'light':'dark';setTheme(next);localStorage.setItem('sc_theme',next);localStorage.setItem('chsf-theme',next);document.documentElement.dataset.theme=next;window.dispatchEvent(new CustomEvent('dokan-theme-change',{detail:next}))};
  const groups=useMemo(()=>{const result=new Map<string,string[]>();for(const v of data.variants||[])for(const x of v.vals||[]){if(!result.has(x.option))result.set(x.option,[]);const vals=result.get(x.option)!;if(!vals.includes(x.value))vals.push(x.value)}return [...result.entries()].map(([name,values])=>({name,values}));},[data.variants]);
  const current=groups[step];
  const matching=(next:Record<string,string>)=>(data.variants||[]).filter((v:any)=>Object.entries(next).every(([name,value])=>(v.vals||[]).some((x:any)=>x.option===name&&x.value===value)));
@@ -121,11 +124,12 @@ export default function StorefrontProductDetail({data,store,storeRules=[],storeF
     <HorizontalPinterestGallery key={product.id} count={imageCount} url={photoUrl} name={product.name} onOpen={i=>{choosePhoto(i);setTrayVisible(true);openSpotlight()}}/>
     <div className="chpd-overlay-controls">
      <div className="chpd-overlay-right">
-      <div className="chpd-menu-anchor"><button aria-label="منوی فروشگاه" aria-expanded={menuOpen} onClick={()=>setMenuOpen(x=>!x)}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><path d="M4 8h16M10 16h10"/></svg></button>{menuOpen&&<div className="chpd-menu-panel"><button onClick={toggleTheme}>{theme==='dark'?<Sun size={18}/>:<Moon size={18}/>} {theme==='dark'?'حالت روشن':'حالت تاریک'}</button></div>}</div>
+
+      <button type="button" aria-label="پروفایل فروشگاه" onClick={openStoreProfile}><UserRound/></button>
       <button aria-label="علاقه‌مندی" aria-pressed={liked} onClick={()=>setLiked(x=>!x)}><Heart fill={liked?'#e23b56':'none'} color={liked?'#e23b56':'currentColor'}/></button>
       <button aria-label="اشتراک‌گذاری" onClick={copyProductLink}><Share2/></button>
      </div>
-     <div className="chpd-overlay-left"><button aria-label="سبد خرید" onClick={()=>onCart?.()}><ShoppingBag/></button><button aria-label="بازگشت" onClick={onClose}><ArrowLeft/></button></div>
+     <div className="chpd-overlay-left"><button aria-label="سبد خرید" onClick={()=>onCart?.()}><ShoppingBag/></button><button type="button" aria-label={theme==='dark'?'حالت روشن':'حالت تاریک'} onClick={toggleTheme}>{theme==='dark'?<Sun/>:<Moon/>}</button><button aria-label="بازگشت" onClick={onClose}><ArrowLeft/></button></div>
     </div>
     <div className="chpd-cover-badges">
      <StoreNameBadge name={store?.name||product.store_name||'فروشگاه'} href={storeHref} onClick={onStoreClick}/><span className="chsf-cover-rating"><Star size={16}/>{Number(data.social?.avg_rating||data.social?.rating||0)>0?Number(data.social?.avg_rating||data.social?.rating).toLocaleString('fa-IR',{maximumFractionDigits:1}):'بدون امتیاز'}</span>
@@ -186,7 +190,6 @@ export default function StorefrontProductDetail({data,store,storeRules=[],storeF
    </div>
   </main>
   <footer className="chpd-buy-card" aria-label="خرید محصول">
-   <button type="button" className="chpd-buy-tool" aria-label="خانه" onClick={onStoreClick}><House size={20}/></button>
    {notice&&<div className="chpd-buy-notice" role="status" onClick={()=>setNotice('')}>{notice}</div>}
    <div className="chpd-purchase">
     {inStock?<button type="button" className="chpd-add" aria-disabled={!valid} onClick={()=>{if(!valid){setNotice("لطفاً ویژگی‌های محصول را انتخاب کنید.");return;}onBuy();}}><ShoppingBag size={17}/><span>افزودن به سبد خرید</span></button>:<button type="button" className="chpd-add chpd-notify" onClick={()=>setNotice('امکان ثبت درخواست اطلاع‌رسانی موجودی هنوز فعال نشده است.')}><span>موجود شد خبرم کنید!</span></button>}
@@ -201,16 +204,16 @@ export default function StorefrontProductDetail({data,store,storeRules=[],storeF
 </svg>
    </div>
    </div>
-   <button type="button" className="chpd-buy-tool" aria-label={theme==='dark'?'حالت روشن':'حالت تاریک'} onClick={toggleTheme}>{theme==='dark'?<Sun size={20}/>:<Moon size={20}/>}</button>
   </footer>
   {spotlight&&<div className="chpd-spotlight chpd-smart-spotlight" role="dialog" aria-modal="true" aria-label="نمایش بزرگ تصویر">
     <div className="chpd-overlay-controls chpd-spotlight-controls">
      <div className="chpd-overlay-right">
-      <div className="chpd-menu-anchor"><button aria-label="منوی فروشگاه" aria-expanded={menuOpen} onClick={()=>setMenuOpen(x=>!x)}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><path d="M4 8h16M10 16h10"/></svg></button>{menuOpen&&<div className="chpd-menu-panel"><button onClick={toggleTheme}>{theme==='dark'?<Sun size={18}/>:<Moon size={18}/>} {theme==='dark'?'حالت روشن':'حالت تاریک'}</button></div>}</div>
+
+      <button type="button" aria-label="پروفایل فروشگاه" onClick={openStoreProfile}><UserRound/></button>
       <button aria-label="علاقه‌مندی" aria-pressed={liked} onClick={()=>setLiked(x=>!x)}><Heart fill={liked?'#e23b56':'none'} color={liked?'#e23b56':'currentColor'}/></button>
       <button aria-label="اشتراک‌گذاری" onClick={copyProductLink}><Share2/></button>
      </div>
-     <div className="chpd-overlay-left"><button aria-label="سبد خرید" onClick={()=>onCart?.()}><ShoppingBag/></button><button aria-label="بازگشت" onClick={closeSpotlight}><ArrowLeft/></button></div>
+     <div className="chpd-overlay-left"><button aria-label="سبد خرید" onClick={()=>onCart?.()}><ShoppingBag/></button><button type="button" aria-label={theme==='dark'?'حالت روشن':'حالت تاریک'} onClick={toggleTheme}>{theme==='dark'?<Sun/>:<Moon/>}</button><button aria-label="بازگشت" onClick={closeSpotlight}><ArrowLeft/></button></div>
     </div>
    <div className="chpd-zoom-stage" onTouchStart={e=>{
     const t=e.touches;if(!t.length)return;
