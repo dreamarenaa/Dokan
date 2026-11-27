@@ -975,3 +975,33 @@
 .chpd .chpd-main > .chpd-product-description-card .chpd-product-name{font-size:18px}
 .chpd .chpd-main > .chpd-shipping-card{padding-top:0;row-gap:0}
 .chpd .chpd-shipping-card > :nth-child(n+3){margin-top:19px}
+
+.chpd .chpd-quantity-group{display:grid;gap:8px}
+.chpd .chpd-quantity-strip{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  justify-self:start;
+  width:max-content;
+  min-width:50%;
+  max-width:100%;
+  height:42px;
+  padding:4px;
+  gap:8px;
+  border:0;
+  border-radius:999px;
+  background:var(--pd-soft);
+  color:var(--pd-fg);
+}
+.chpd .chpd-quantity-strip button{
+  display:grid;
+  place-items:center;
+  width:34px;
+  height:34px;
+  padding:0;
+  border:0;
+  border-radius:999px;
+  background:var(--pd-fg);
+  color:var(--pd-bg);
+}
+.chpd .chpd-quantity-strip svg{width:16px;height:16px}
