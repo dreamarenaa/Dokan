@@ -332,19 +332,21 @@
 .chpd .chpd-unlimited{display:inline-flex;align-items:center}
 .chpd .chpd-service-muted{margin:0;opacity:.75}
 .chpd .chpd-service-accordions{display:flex;flex-direction:column;gap:13px;margin-top:5px}
-.chpd .chpd-service-accordions .chsf-accordion{border:1px solid var(--pd-line);border-radius:16px;overflow:hidden}
-.chpd .chpd-service-accordions .chsf-accordion-trigger{color:var(--pd-fg);padding:11px 12px}
+.chpd .chpd-service-accordions .chsf-accordion{background:#151515;color:#fff;border:1px solid #404040;border-radius:16px;overflow:hidden}
+.chpd .chpd-service-accordions .chsf-accordion-trigger{color:inherit;background:transparent;padding:11px 12px}
 .chpd .chpd-service-accordions .chsf-accordion-title{display:flex;align-items:center;gap:10px;font-size:clamp(12px,1.65vw,16px);font-weight:700}
 .chpd .chpd-service-accordions .chsf-dot{display:inline-grid;place-items:center;width:24px;height:24px}
 .chpd .chpd-service-accordions .chsf-dot svg{width:20px;height:20px}
-.chpd .chpd-service-accordions .chsf-accordion-chevron{width:23px;height:23px;display:grid;place-items:center;border:1px solid currentColor;border-radius:50%}
+.chpd .chpd-service-accordions .chsf-accordion-chevron{width:23px;height:23px;display:grid;place-items:center;border:0}
 .chpd .chpd-service-accordions .chsf-accordion-chevron svg{width:16px;height:16px}
-.chpd .chpd-service-accordions .chsf-accordion-content{padding:3px 14px 16px}
-.chpd .chpd-service-accordions .chsf-entry-list{display:grid;gap:5px}
-.chpd .chpd-service-accordions .chsf-entry{border-top:1px solid var(--pd-line)}
-.chpd .chpd-service-accordions .chsf-entry-trigger{display:flex;width:100%;align-items:center;justify-content:space-between;text-align:right;border:0;background:transparent;padding:6px 4px;min-height:38px;gap:8px}
+.chpd .chpd-service-accordions .chsf-accordion-content{padding:3px 14px 0}
+.chpd .chpd-service-accordions .chsf-entry-list{display:grid;gap:0;margin-inline:-14px}
+.chpd .chpd-service-accordions .chsf-entry{padding-inline:14px;border-top:1px solid #404040}
+.chpd .chpd-service-accordions .chsf-entry-trigger{color:inherit;display:flex;width:100%;align-items:center;justify-content:space-between;text-align:right;border:0;background:transparent;padding:6px 4px;min-height:38px;gap:8px}
 .chpd .chpd-service-accordions .chsf-entry-title{display:flex;align-items:center;gap:10px;min-width:0;font-size:clamp(11px,1.35vw,14px);font-weight:400;line-height:1.8}
 .chpd .chpd-service-accordions .chsf-entry-bullet{display:inline-flex;align-items:center;justify-content:center;width:24px;flex:0 0 24px;font-size:10px}
+.chpd .chpd-service-accordions .chpd-service-muted,
+.chpd .chpd-service-accordions .chsf-entry-body{color:#ddd}
 .chpd .chpd-service-accordions .chsf-entry-body{margin:0 27px 8px 6px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.8;font-size:clamp(12px,1.65vw,16px)}
 
 /* v21: compact shared feedback capsule and ordered product information */
