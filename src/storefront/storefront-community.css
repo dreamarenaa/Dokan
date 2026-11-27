@@ -254,3 +254,5 @@
 .chpd .chcm-embedded :is(.chcm-tabs,.chcm-overview,.chcm-entry){border-radius:0!important}
 .chpd .chcm-embedded :is(input,textarea,select){color:var(--cm-text)}
 .chpd .chcm-embedded :is(input,textarea)::placeholder{color:var(--cm-muted)}
+
+.chpd .chcm-embedded .chcm-tabs button{font-size:12px}
