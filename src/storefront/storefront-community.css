@@ -174,6 +174,8 @@
 .chcm-page .chcm-detail-actions{display:inline-flex;align-items:center;gap:6px;margin-inline-start:auto;font-size:12px}
 .chcm-page .chcm-card-toggle-wrap .chcm-card-toggle{font-size:inherit}
 .chcm-page .chcm-rating-badge .chcm-stars svg[fill="none"]{display:none}
+.chcm-page .chcm-detail-actions:has(.chcm-rating-badge){flex:1;justify-content:space-between;direction:rtl}
+.chcm-page .chcm-rating-badge .chcm-stars svg.lucide-star:not([fill="none"]){fill:coral}
 .chcm-page .chcm-rating-badge{background:transparent;border:0;box-shadow:none;width:fit-content;font-size:inherit;line-height:1;padding:2px 5px}
 .chcm-page .chcm-rating-badge .chcm-stars{display:inline-flex;align-items:center;line-height:1}
 
