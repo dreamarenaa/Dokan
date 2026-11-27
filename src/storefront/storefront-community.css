@@ -296,6 +296,10 @@
 }
 .chpd .chcm-embedded .chcm-filter-open{
   flex:none;
+  height:34px;
+  min-height:34px;
+  padding:0 14px;
+  margin-left:10px;
   background:var(--cm-surface);
   border:0;
   border-radius:999px;
