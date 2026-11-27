@@ -244,9 +244,19 @@
 
 .chcm-embedded .chcm-footer{
   position:static;
-  margin-top:0;
-  padding:12px 0;
+  margin:0;
+  padding:0;
+  border:0;
 }
+.chcm-page.chcm-embedded .chcm-main{padding-bottom:0}
+.chcm-page.chcm-embedded .chcm-footer > button{
+  max-width:none;
+  border-radius:0;
+  background:#1f1f1f;
+  color:#f1f1f1;
+  font-size:12px;
+}
+.chcm-page.chcm-embedded .chcm-textmore{color:#f1f1f1}
 .chcm-embedded .chcm-toast{
   position:static;
   margin:8px 0 0;
