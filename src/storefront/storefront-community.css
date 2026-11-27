@@ -230,9 +230,11 @@
 .chcm-page .chcm-compact-overview .chcm-overview-title strong{font-size:clamp(10px,2.65vw,13px)!important;white-space:nowrap!important}
 .chcm-page .chcm-compact-overview .chcm-compact-score{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:flex-end!important;gap:5px!important;white-space:nowrap!important;flex-shrink:0!important}
 .chcm-page .chcm-compact-overview .chcm-score-number{display:flex!important;flex-direction:row!important;white-space:nowrap!important;gap:3px!important}
-.chcm-page .chcm-compact-overview .chcm-score-number strong,.chcm-page .chcm-compact-overview .chcm-score-number span{font-size:12px!important;white-space:nowrap!important}
+.chcm-page .chcm-compact-overview .chcm-compact-score{font-size:12px}
+.chcm-page .chcm-compact-overview .chcm-score-number strong,.chcm-page .chcm-compact-overview .chcm-score-number span{font-size:inherit!important;white-space:nowrap!important}
 .chcm-page .chcm-compact-overview .chcm-compact-score .chcm-stars{display:flex!important;flex-wrap:nowrap!important;gap:1px!important}
-.chcm-page .chcm-compact-overview .chcm-compact-score .chcm-stars svg{width:12px!important;height:12px!important}
+.chcm-page .chcm-compact-overview .chcm-compact-score :is(.chcm-stars,.chcm-score-number){font-size:inherit}
+.chcm-page .chcm-compact-overview .chcm-compact-score .chcm-stars svg{font-size:inherit;width:1em!important;height:1em!important;flex:none}
 
 .chcm-embedded .chcm-footer{
   position:static;
