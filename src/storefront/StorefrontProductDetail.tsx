@@ -20,11 +20,13 @@ export default function StorefrontProductDetail({data,store,storeRules=[],storeF
  useEffect(()=>{
   const root=scrollRef.current, gallery=galleryRef.current;
   if(!root||!gallery)return;
-  const observer=new IntersectionObserver(([entry])=>{
-   setPastGallery(!entry.isIntersecting && entry.boundingClientRect.bottom<=root.getBoundingClientRect().top);
-  },{root});
-  observer.observe(gallery);
-  return ()=>observer.disconnect();
+  const syncHeader=()=>setPastGallery(gallery.getBoundingClientRect().bottom<=root.getBoundingClientRect().top+1);
+  syncHeader();
+  root.addEventListener('scroll',syncHeader,{passive:true});
+  const resize=new ResizeObserver(syncHeader);
+  resize.observe(root);
+  resize.observe(gallery);
+  return ()=>{root.removeEventListener('scroll',syncHeader);resize.disconnect()};
  },[]);
  const feedbackRef=useRef<HTMLElement>(null);
  const openCommunity=(kind:'reviews'|'questions')=>{
@@ -88,8 +90,6 @@ export default function StorefrontProductDetail({data,store,storeRules=[],storeF
  const [notice,setNotice]=useState('');
 
  const copyProductLink=async()=>{const url=new URL(window.location.href);url.searchParams.set('product',String(product.public_id));try{if(navigator.clipboard&&window.isSecureContext)await navigator.clipboard.writeText(url.href);else{const el=document.createElement('textarea');el.value=url.href;el.style.position='fixed';el.style.opacity='0';document.body.appendChild(el);el.select();const ok=document.execCommand('copy');el.remove();if(!ok)throw new Error('copy failed')}setNotice('لینک محصول کپی شد.')}catch{setNotice('کپی لینک در این مرورگر امکان‌پذیر نیست.')}};
- const [step,setStep]=useState(0);
- const [chosen,setChosen]=useState<Record<string,string>>({});
  const [confirmed,setConfirmed]=useState<Record<string,string>>({});
  const [theme,setTheme]=useState<'light'|'dark'>(()=>(localStorage.getItem('sc_theme')||localStorage.getItem('chsf-theme'))==='dark'?'dark':'light');
  const trayRef=useRef<HTMLDivElement|null>(null);
@@ -111,11 +111,7 @@ export default function StorefrontProductDetail({data,store,storeRules=[],storeF
  };
  const toggleTheme=()=>{const next=theme==='dark'?'light':'dark';setTheme(next);localStorage.setItem('sc_theme',next);localStorage.setItem('chsf-theme',next);document.documentElement.dataset.theme=next;window.dispatchEvent(new CustomEvent('dokan-theme-change',{detail:next}))};
  const groups=useMemo(()=>{const result=new Map<string,string[]>();for(const v of data.variants||[])for(const x of v.vals||[]){if(!result.has(x.option))result.set(x.option,[]);const vals=result.get(x.option)!;if(!vals.includes(x.value))vals.push(x.value)}return [...result.entries()].map(([name,values])=>({name,values}));},[data.variants]);
- const current=groups[step];
  const matching=(next:Record<string,string>)=>(data.variants||[]).filter((v:any)=>Object.entries(next).every(([name,value])=>(v.vals||[]).some((x:any)=>x.option===name&&x.value===value)));
- const select=(value:string)=>{if(!current)return;setChosen(c=>({...c,[current.name]:value}));};
- const confirm=()=>{if(!current||!chosen[current.name])return;const next={...confirmed,[current.name]:chosen[current.name]};setConfirmed(next);const available=matching(next).find((v:any)=>v.unlimited_stock||v.stock>0);if(step===groups.length-1){if(available)onVariant(available);}else setStep(x=>x+1);};
- const goBack=()=>{setStep(x=>Math.max(0,x-1));};
  const valid=variant&&(variant.unlimited_stock||variant.stock>0)&&(!groups.length||groups.every(g=>confirmed[g.name]));
  const shipping=(Array.isArray(data.shipping)?data.shipping:[]).filter((x:any)=>x?.is_active!==false&&String(x?.name||'').trim());
  const activeVariants=(data.variants||[]).filter((v:any)=>v?.is_active!==false);
@@ -130,7 +126,7 @@ export default function StorefrontProductDetail({data,store,storeRules=[],storeF
  const onSwipeEnd=(x:number)=>{if(touchStart.current===null)return;const delta=x-touchStart.current;touchStart.current=null;if(Math.abs(delta)>45)setPhoto(i=>Math.min(imageCount-1,Math.max(0,i+(delta>0?1:-1))));};
  const photoUrl=(i:number)=>i===0?`/api/public/products/${product.id}/image`:`/api/public/products/${product.id}/image?index=${i}`;
 
- const header=<div className={'chpd-overlay-controls'+(pastGallery?' chpd-floating-header':'')}>
+ const header=<div className={'chpd-overlay-controls chpd-product-header'+(pastGallery?' chpd-floating-header':'')}>
      <div className="chpd-overlay-right">
 
       <button type="button" aria-label="پروفایل فروشگاه" onClick={openStoreProfile}><UserRound/></button>
@@ -140,11 +136,10 @@ export default function StorefrontProductDetail({data,store,storeRules=[],storeF
      <div className="chpd-overlay-left"><button aria-label="سبد خرید" onClick={()=>onCart?.()}><ShoppingBag/></button><button type="button" aria-label={theme==='dark'?'حالت روشن':'حالت تاریک'} onClick={toggleTheme}>{theme==='dark'?<Sun/>:<Moon/>}</button><button aria-label="بازگشت" onClick={onClose}><ArrowLeft/></button></div>
     </div>;
  return <div className={'chpd '+(theme==='dark'?'chpd-dark':'')} dir="rtl">
-  {pastGallery && !spotlight && header}
+  {!spotlight && header}
   <main ref={scrollRef} className="chpd-main">
    <section ref={galleryRef} className="chpd-gallery chpd-masonry-gallery" aria-label="گالری تصاویر محصول">
     <HorizontalPinterestGallery key={product.id} count={imageCount} url={photoUrl} name={product.name} onOpen={i=>{choosePhoto(i);setTrayVisible(true);openSpotlight()}}/>
-    {!pastGallery && header}
     <div className="chpd-cover-badges">
      <StoreNameBadge name={store?.name||product.store_name||'فروشگاه'} href={storeHref} onClick={onStoreClick}/><span className="chsf-cover-rating"><Star size={16}/>{Number(data.social?.avg_rating||data.social?.rating||0)>0?Number(data.social?.avg_rating||data.social?.rating).toLocaleString('fa-IR',{maximumFractionDigits:1}):'بدون امتیاز'}</span>
     </div>
@@ -164,10 +159,14 @@ export default function StorefrontProductDetail({data,store,storeRules=[],storeF
          const prior=Object.fromEntries(groups.slice(0,index).filter(g=>confirmed[g.name]).map(g=>[g.name,confirmed[g.name]]));
          const enabled=matching({...prior,[group.name]:value}).some((v:any)=>v.unlimited_stock||Number(v.stock)>0);
          const selected=confirmed[group.name]===value;
-         return <button type="button" key={value} disabled={!enabled} className={selected?'selected':''} aria-pressed={selected} onClick={()=>{
-          const next=selected?prior:{...prior,[group.name]:value};
+         return <button type="button" key={value} disabled={!selected&&!enabled} className={selected?'selected':''} aria-pressed={selected} onClick={()=>{
+          if(selected){
+           setConfirmed(prior);
+           onVariant(null);
+           return;
+          }
+          const next={...prior,[group.name]:value};
           setConfirmed(next);
-          setChosen(next);
           const match=groups.every(g=>next[g.name])?matching(next).find((v:any)=>v.unlimited_stock||Number(v.stock)>0):null;
           onVariant(match);
          }}><span className="chpd-option-value" dir="rtl" lang="fa">{value}</span>{selected&&<Check className="chpd-variant-mark" size={13} aria-hidden="true"/>}</button>
