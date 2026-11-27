@@ -5,11 +5,11 @@ import StoreNameBadge from './StoreNameBadge';
 import HorizontalPinterestGallery from './HorizontalPinterestGallery';
 import AccordItem from './AccordItem';
 import TextEntries from './TextEntries';
-import {ProductCommunity} from './StorefrontCommunity';
+import StorefrontCommunity from './StorefrontCommunity';
 
 type Props={data:any;store:any;storeRules?:any[];storeFaqs?:any[];imageCount?:number;variant:any;onVariant:(v:any)=>void;qty:number;onQty:(n:number)=>void;onBuy:()=>void;onClose:()=>void;onStoreClick:()=>void;onCart?:()=>void;reviews:ReactNode;questions:ReactNode};
 const money=(n:any)=>`${Number(n||0).toLocaleString('fa-IR')} تومان`;
-export default function StorefrontProductDetail({data,store,storeRules=[],storeFaqs=[],imageCount:listingImageCount,variant,onVariant,qty,onQty,onBuy,onClose,onStoreClick,onCart,reviews,questions}:Props){
+export default function StorefrontProductDetail({data,store,storeRules=[],storeFaqs=[],imageCount:listingImageCount,variant,onVariant,qty,onQty,onBuy,onClose,onStoreClick,onCart}:Props){
  const product=data.product;
  const storeSlug=String(store?.slug||product?.store_slug||'').trim();
  const storeHref=storeSlug?`/store/${encodeURIComponent(storeSlug)}`:null;
@@ -241,8 +241,10 @@ export default function StorefrontProductDetail({data,store,storeRules=[],storeF
     <div className="chpd-spotlight-thumbs" dir="ltr" ref={trayRef}>{Array.from({length:imageCount},(_,i)=>{return <button data-photo-index={i} key={i} type="button" className={'chpd-spotlight-thumb'+(photo===i?' active':'')} onClick={()=>choosePhoto(i)} aria-label={`نمایش تصویر ${i+1}`} aria-pressed={photo===i}><img src={photoUrl(i)} alt="" loading="lazy"/></button>})}</div>
    </div>}
   </div>}
-  {panel&&<ProductCommunity kind={panel} productName={product.name} theme={theme}
-    onKindChange={openCommunity} onClose={closeCommunity} onToggleTheme={toggleTheme}
-    reviews={reviews} questions={questions}/>}
+  {panel&&<div className="chpd-panel" role="dialog" aria-modal="true" aria-label="نظرات و پرسش‌های محصول">
+   <div className="chpd-panel-content">
+    <StorefrontCommunity initialKind={panel} storeName={store?.name} onClose={closeCommunity} onKindChange={openCommunity}/>
+   </div>
+  </div>}
  </div>;
 }
