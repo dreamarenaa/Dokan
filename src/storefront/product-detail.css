@@ -849,15 +849,19 @@
   white-space:nowrap;
 }
 .chpd .chpd-buy-tool{
+  box-sizing:border-box;
   display:grid;
   place-items:center;
-  width:36px;
-  height:40px;
+  width:48px;
+  height:48px;
   padding:0;
-  border:0;
-  background:transparent;
-  color:inherit;
+  border:1px solid var(--pd-buy-bg);
+  border-radius:50%;
+  background:var(--pd-buy-bg);
+  color:var(--pd-buy-ink);
+  box-shadow:0 5px 22px #0002;
 }
+.chpd .chpd-buy-tool svg{width:22px;height:22px;}
 .chpd-price-unit{flex:none;}
 .chpd-buy-notice{
   position:absolute;
