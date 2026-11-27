@@ -807,17 +807,17 @@
   inset-inline:0;
   bottom:calc(12px + env(safe-area-inset-bottom));
   pointer-events:none;
-  width:min(100%, 620px);
+  width:85%;
   max-width:none;
   margin:0 auto;
   z-index:10;
   box-sizing:border-box;
   min-height:48px;
   display:grid;
-  grid-template-columns:auto minmax(0,1fr) auto;
+  grid-template-columns:minmax(0,1fr);
   gap:4px;
   align-items:center;
-  padding:3px 8px;
+  padding:0;
   border:0;
   background:transparent;
   color:var(--pd-fg);
@@ -862,20 +862,6 @@
   font-weight:750;
   white-space:nowrap;
 }
-.chpd .chpd-buy-tool{
-  box-sizing:border-box;
-  display:grid;
-  place-items:center;
-  width:48px;
-  height:48px;
-  padding:0;
-  border:1px solid var(--pd-buy-bg);
-  border-radius:50%;
-  background:var(--pd-buy-bg);
-  color:var(--pd-buy-ink);
-  box-shadow:0 5px 22px #0002;
-}
-.chpd .chpd-buy-tool svg{width:22px;height:22px;}
 .chpd-price-unit{flex:none;}
 .chpd-buy-notice{
   position:absolute;
