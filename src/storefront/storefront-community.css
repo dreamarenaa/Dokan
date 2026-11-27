@@ -378,3 +378,16 @@
 .chcm-page .chcm-reactions button{font-size:12px;line-height:1;align-items:center}
 .chcm-page .chcm-reactions button span{display:inline-flex;align-items:center;height:1em;line-height:1;font-size:inherit}
 .chcm-page .chcm-reactions button svg{display:block;width:1em;height:1em;flex:none;margin-bottom:6px}
+
+.chpd .chcm-embedded .chcm-list > .chcm-more{
+  background:transparent;
+  border:0;
+  box-shadow:none;
+  color:#f1f1f1;
+  font-size:12px;
+}
+.chpd .chcm-embedded .chcm-list > .chcm-entry:has(+ .chcm-more){border-bottom:0}
+.chpd .chcm-embedded .chcm-entry > .chcm-entry-bottom{
+  margin-inline:-12px;
+  padding-inline:12px;
+}
