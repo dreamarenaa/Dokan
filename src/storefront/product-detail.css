@@ -910,6 +910,25 @@
   color:var(--pd-bg)!important;
 }
 
+.chpd .chpd-main > .chpd-product-description-card,
 .chpd .chpd-main > .chpd-product-variants-card{margin-bottom:0!important}
-.chpd .chpd-product-variants-card + .chpd-detail{padding-top:0!important}
-.chpd .chpd-product-variants-card + .chpd-detail > .chpd-product-service-card:first-child{margin-top:0!important}
+
+.chpd .chpd-main > .chpd-product-service-card + .chpd-product-service-card{
+  margin-top:0!important;
+  border-top:0!important;
+}
+.chpd .chpd-main > .chpd-shipping-card{
+  width:100%;
+  box-sizing:border-box;
+  padding-inline:0;
+  border-radius:0;
+}
+.chpd .chpd-shipping-card > :not(.chpd-service-accordions){margin-inline:17px}
+.chpd .chpd-shipping-card .chpd-service-accordions{width:100%;gap:0}
+.chpd .chpd-shipping-card .chsf-accordion{
+  width:100%;
+  border-inline:0;
+  border-radius:0;
+}
+.chpd .chpd-shipping-card .chsf-accordion + .chsf-accordion{border-top:0}
+.chpd .chpd-shipping-card .chsf-accordion-trigger{width:100%;border-radius:0}
