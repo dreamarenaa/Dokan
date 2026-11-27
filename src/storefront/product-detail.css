@@ -933,6 +933,17 @@
 .chpd .chpd-shipping-card .chsf-accordion + .chsf-accordion{border-top:0}
 .chpd .chpd-shipping-card .chsf-accordion-trigger{width:100%;border-radius:0}
 
+.chpd > .chpd-product-header{
+  position:absolute;
+  inset:0 0 auto;
+  z-index:30;
+  background:transparent;
+  pointer-events:none;
+}
+.chpd > .chpd-product-header button{
+  background:var(--chpd-action)!important;
+  color:var(--chpd-action-ink)!important;
+}
 .chpd > .chpd-floating-header{
   position:absolute;
   inset:0 0 auto;
@@ -941,8 +952,4 @@
   background:var(--pd-bg);
   border-bottom:1px solid var(--pd-line);
   pointer-events:auto;
-}
-.chpd > .chpd-floating-header button{
-  background:var(--chpd-action)!important;
-  color:var(--chpd-action-ink)!important;
 }
