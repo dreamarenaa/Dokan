@@ -257,3 +257,18 @@
 
 .chpd .chpd-inline-feedback .chcm-tabs > [role="tab"],
 .chpd .chpd-inline-feedback .chcm-entry p{font-size:12px!important}
+
+.chpd .chpd-inline-feedback .chcm-tabs > button > svg{
+  width:12px;
+  height:12px;
+  flex:none;
+}
+.chpd .chcm-embedded .chcm-tabs:has(+ .chcm-compact-overview){margin-bottom:0}
+.chpd .chcm-embedded .chcm-tabs + .chcm-compact-overview{
+  margin-top:0;
+  border-top:0;
+}
+.chpd .chcm-embedded :is(.chcm-showcase-tools,.chcm-showcase-panel){
+  width:min(90%,38rem);
+  margin-inline:auto;
+}
