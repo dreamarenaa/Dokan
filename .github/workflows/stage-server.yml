@@ -7,36 +7,70 @@ on:
 permissions:
   contents: read
 
-concurrency:
-  group: dokan-server-prepare
-  cancel-in-progress: false
-
 jobs:
-  prepare:
+  build:
     if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          cache: npm
+      - name: Build and package release
+        run: |
+          npm ci --no-audit --no-fund
+          npm run build
+          npm prune --omit=dev --no-audit --no-fund
+          test -f dist/server.js
+          tar -czf dokan-release.tar.gz dist node_modules package.json package-lock.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dokan-release-${{ github.sha }}
+          path: dokan-release.tar.gz
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
+
+  prepare:
+    needs: build
     runs-on: [self-hosted, linux]
     timeout-minutes: 15
+    concurrency:
+      group: dokan-server-prepare
+      cancel-in-progress: false
     steps:
       - name: Verify Ubuntu runner
         run: |
           test "$RUNNER_NAME" = dokan-ubuntu
           test "$(id -un)" = dokan-runner
-      - uses: actions/checkout@v6
+      - uses: actions/download-artifact@v4
         with:
-          persist-credentials: false
-      - name: Build and stage release
+          name: dokan-release-${{ github.sha }}
+          path: ${{ runner.temp }}/dokan-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Stage prebuilt release
         shell: bash
+        env:
+          ARCHIVE_DIR: ${{ runner.temp }}/dokan-${{ github.run_id }}-${{ github.run_attempt }}
         run: |
-          node --version
-          npm ci --no-audit --no-fund
-          npm run build
+          stage=
+          cleanup() {
+            if [[ -n "$stage" ]]; then rm -rf -- "$stage"; fi
+            rm -f -- "$ARCHIVE_DIR/dokan-release.tar.gz"
+            rmdir -- "$ARCHIVE_DIR"
+          }
+          trap cleanup EXIT
           mkdir -p "$HOME/dokan/releases"
           release="$HOME/dokan/releases/$GITHUB_SHA"
           if [[ ! -d "$release" ]]; then
             stage="$(mktemp -d "$HOME/dokan/releases/.stage.XXXXXX")"
-            trap 'rm -rf -- "$stage"' EXIT
-            cp -a dist node_modules package.json package-lock.json "$stage/"
+            tar -xzf "$ARCHIVE_DIR/dokan-release.tar.gz" -C "$stage"
+            test -f "$stage/dist/server.js"
             mv -T -- "$stage" "$release"
+            stage=
           fi
           test -f "$release/dist/server.js"
           printf 'Release ready at %s\n' "$release"
