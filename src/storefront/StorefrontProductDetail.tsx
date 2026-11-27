@@ -13,25 +13,12 @@ export default function StorefrontProductDetail({data,store,storeRules=[],storeF
  const product=data.product;
  const storeSlug=String(store?.slug||product?.store_slug||'').trim();
  const storeHref=storeSlug?`/store/${encodeURIComponent(storeSlug)}`:null;
- const [panel,setPanel]=useState<'reviews'|'questions'|null>(null);
+ const [feedbackKind,setFeedbackKind]=useState<'reviews'|'questions'>('reviews');
+ const feedbackRef=useRef<HTMLElement>(null);
  const openCommunity=(kind:'reviews'|'questions')=>{
-  const state={...window.history.state,dokanProductCommunity:kind};
-  if(window.history.state?.dokanProductCommunity)window.history.replaceState(state,'');
-  else window.history.pushState(state,'');
-  setPanel(kind);
+  setFeedbackKind(kind);
+  feedbackRef.current?.scrollIntoView({behavior:'smooth',block:'start'});
  };
- const closeCommunity=()=>{
-  if(window.history.state?.dokanProductCommunity)window.history.back();
-  else setPanel(null);
- };
- useEffect(()=>{
-  const onPop=()=>{
-   const kind=window.history.state?.dokanProductCommunity;
-   setPanel(kind==='reviews'||kind==='questions'?kind:null);
-  };
-  window.addEventListener('popstate',onPop);
-  return()=>window.removeEventListener('popstate',onPop);
- },[]);
  const [infoExpanded,setInfoExpanded]=useState({rules:true,faqs:true});
  const [photo,setPhoto]=useState(0);
  const [spotlight,setSpotlight]=useState(false);
@@ -185,6 +172,9 @@ export default function StorefrontProductDetail({data,store,storeRules=[],storeF
         <AccordItem title="سؤالات متداول" expanded={infoExpanded.faqs} toggle={()=>toggleInfo('faqs')} disabled={false} content={faqs.length?<TextEntries defaultFirstExpanded entries={faqs.map((f:any,i:number)=>({id:Number(f.id)||i+1,title:f.question,body:f.answer}))}/>:<p className="chpd-service-muted">هنوز سؤال متداولی ثبت نشده است.</p>}/>
       </div>
     </section>
+    <section ref={feedbackRef} className="chpd-inline-feedback" aria-label="نظرات و پرسش‌های محصول">
+      <StorefrontCommunity embedded initialKind={feedbackKind} storeName={store?.name} onKindChange={setFeedbackKind}/>
+    </section>
    </div>
   </main>
   <footer className="chpd-footer chsf-header chpd-shop-footer" aria-label="خرید محصول">
@@ -240,11 +230,6 @@ export default function StorefrontProductDetail({data,store,storeRules=[],storeF
    {imageCount>1&&trayVisible&&<div className="chpd-spotlight-tray" onClick={e=>e.stopPropagation()}>
     <div className="chpd-spotlight-thumbs" dir="ltr" ref={trayRef}>{Array.from({length:imageCount},(_,i)=>{return <button data-photo-index={i} key={i} type="button" className={'chpd-spotlight-thumb'+(photo===i?' active':'')} onClick={()=>choosePhoto(i)} aria-label={`نمایش تصویر ${i+1}`} aria-pressed={photo===i}><img src={photoUrl(i)} alt="" loading="lazy"/></button>})}</div>
    </div>}
-  </div>}
-  {panel&&<div className="chpd-panel" role="dialog" aria-modal="true" aria-label="نظرات و پرسش‌های محصول">
-   <div className="chpd-panel-content">
-    <StorefrontCommunity initialKind={panel} storeName={store?.name} onClose={closeCommunity} onKindChange={openCommunity}/>
-   </div>
   </div>}
  </div>;
 }

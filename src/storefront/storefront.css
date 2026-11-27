@@ -1062,3 +1062,19 @@ html[data-theme="dark"] .chsf-page:has(#chsf-profile){
 html[data-theme="dark"] .chsf-page:has(#chsf-profile) .chsf-physical .chsf-hours .chsf-hours-pill{
   border:1px solid #f0f0f00a!important;
 }
+
+.chpd-inline-feedback{scroll-margin-top:12px;min-width:0}
+.chpd-inline-feedback .chcm-embedded{
+  min-height:0;
+  padding-bottom:0;
+}
+.chpd-inline-feedback .chcm-main{
+  max-width:none;
+  padding-inline:0;
+}
+html[data-theme="dark"] .chsf-page #chsf-support-panel>strong{
+  color:#fff;
+  background:#151515;
+  border-radius:8px;
+  padding:8px;
+}
