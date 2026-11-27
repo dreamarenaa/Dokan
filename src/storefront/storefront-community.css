@@ -45,8 +45,6 @@
 .chcm-page .chcm-toggle-track:before{content:'';position:absolute;top:3px;left:3px;width:19px;height:19px;border-radius:50%;background:#fff;transition:transform .2s}
 .chcm-page .chcm-filter-toggle input:checked+.chcm-toggle-track{background:var(--toggle-on,#1f1f1f)}
 .chcm-page .chcm-filter-toggle input:checked+.chcm-toggle-track:before{transform:translateX(18px);background:var(--toggle-on-thumb,#fff)}
-.chcm-page.chcm-dark .chcm-filter-toggle{--toggle-off:#1f1f1f;--toggle-on:#fff;--toggle-on-thumb:#1f1f1f}
-.chcm-page.chcm-dark .chcm-filter-toggle input:checked+.chcm-toggle-track{box-shadow:inset 0 0 0 1px #ddd}
 .chcm-page .chcm-filter-toggle input:focus-visible+.chcm-toggle-track{outline:2px solid var(--cm-text);outline-offset:3px}
 .chcm-page .chcm-filter-clear{width:100%;min-height:46px;border:1px solid var(--cm-line);border-radius:15px;background:var(--cm-bg);color:var(--cm-text);font-size:13px;font-weight:700}
 .chcm-page .chcm-rating-filters{margin-top:0}
@@ -351,7 +349,6 @@
   border:0!important;
 }
 .chcm-page[data-theme] .chcm-filters.chcm-showcase-panel :is(.chcm-sort-options,.chcm-choice,.chcm-rating-filters.chcm-rating-grid) button.selected,
-.chcm-page .chcm-filters.chcm-showcase-panel .chcm-filter-toggle:has(input:checked),
 .chcm-page .chcm-filters.chcm-showcase-panel .chcm-filter-clear:active{
   background:var(--filter-active)!important;
 }
