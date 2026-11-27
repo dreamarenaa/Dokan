@@ -801,6 +801,11 @@
   --pd-buy-action:#151515;
   --pd-buy-action-ink:#fff;
 }
+.chpd .chpd-main > .chpd-product-description-card{
+  width:100%;
+  box-sizing:border-box;
+  border-radius:0!important;
+}
 .chpd .chpd-main{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
 .chpd .chpd-buy-card{
   position:absolute;
