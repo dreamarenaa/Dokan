@@ -185,6 +185,7 @@ export default function StorefrontLanding({data,onProduct,onCart,productOpen}:Pr
   ]:[];
   const mapEmbed = hasLocation ? `https://www.openstreetmap.org/export/embed.html?bbox=${Number(store.longitude)-0.006}%2C${Number(store.latitude)-0.004}%2C${Number(store.longitude)+0.006}%2C${Number(store.latitude)+0.004}&layer=mapnik&marker=${coord}` : '';
   const hasCover = store.has_cover && !coverFailed;
+  if(productOpen)return null;
   return <div className="chsf-page" dir="rtl">
     <main id="chsf-top" className="chsf-layout">
       <div className={hasCover ? "chsf-cover" : "chsf-cover chsf-cover-blank"} aria-hidden={hasCover ? undefined : true}>
@@ -219,7 +220,6 @@ export default function StorefrontLanding({data,onProduct,onCart,productOpen}:Pr
         {!!faqs.length && <AccordItem title="سؤالات متداول" expanded={section==='faqs'} toggle={()=>setSection(x=>x==='faqs'?null:'faqs')} disabled={!faqs.length} content={<TextEntries entries={faqs.map(f=>({id:f.id,title:f.question,body:f.answer}))}/>}/>}
       </div>
       <StorefrontShowcase products={products} onProduct={onProduct}/>
-      {!productOpen && <>
       <div className="chsf-support" onKeyDown={event=>{if(event.key==='Escape'&&supportOpen){setSupportOpen(false);document.getElementById('chsf-support-button')?.focus();}}}>
         {supportOpen && <section className="chsf-support-panel" id="chsf-support-panel" aria-label="راه‌های ارتباط با پشتیبانی فروشگاه">
           <strong>ارتباط با پشتیبانی فروشگاه</strong>
@@ -237,7 +237,6 @@ export default function StorefrontLanding({data,onProduct,onCart,productOpen}:Pr
       <StorefrontBottomNav theme={theme} onCart={onCart} homeActive
         onProfile={()=>document.getElementById('chsf-profile')?.scrollIntoView({behavior:'smooth',block:'center'})}
         onToggleTheme={()=>setTheme(value=>value==='light'?'dark':'light')}/>
-      </>}
 
     </main>
   </div>;
