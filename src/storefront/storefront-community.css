@@ -244,3 +244,13 @@
   margin:8px 0 0;
   max-width:none;
 }
+
+.chpd .chpd-main > .chpd-shipping-card:has(+ .chpd-inline-feedback){margin-bottom:0!important;padding-bottom:0}
+.chpd .chpd-main > .chpd-inline-feedback{width:100%;margin:0;padding:0;border-radius:0}
+.chpd .chpd-inline-feedback .chcm-embedded{min-height:0;padding-bottom:0;border-radius:0;color-scheme:light}
+.chpd .chpd-inline-feedback .chcm-embedded.chcm-dark{color-scheme:dark}
+.chpd .chcm-embedded .chcm-main{max-width:none;margin:0;padding-top:0}
+.chpd .chcm-embedded .chcm-tabs{margin-top:0}
+.chpd .chcm-embedded :is(.chcm-tabs,.chcm-overview,.chcm-entry){border-radius:0!important}
+.chpd .chcm-embedded :is(input,textarea,select){color:var(--cm-text)}
+.chpd .chcm-embedded :is(input,textarea)::placeholder{color:var(--cm-muted)}
