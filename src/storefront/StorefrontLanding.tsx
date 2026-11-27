@@ -62,6 +62,7 @@ type StoreItem = {
 type Rule = {id: number;title: string;description: string};
 type Faq = {id: number;question: string;answer: string};
 type Props = {
+  productOpen?:boolean;
   data: {store: StoreInfo;products: StoreItem[];rules?: Rule[];faqs?: Faq[]};
   onProduct: (item: StoreItem) => void;
   onCart?: () => void;
@@ -138,7 +139,7 @@ function ProductImage({item,onRatio,onOpen,onShare,isFavorite,onFavorite}: {item
   </div>;
 }
 
-export default function StorefrontLanding({data,onProduct,onCart}:Props) {
+export default function StorefrontLanding({data,onProduct,onCart,productOpen}:Props) {
   const {store,products} = data;
   const ratedProducts=products.filter(item=>Number(item.review_count)>0&&Number(item.avg_rating)>0);
   const storeRatingCount=ratedProducts.reduce((sum,item)=>sum+Number(item.review_count),0);
@@ -218,6 +219,7 @@ export default function StorefrontLanding({data,onProduct,onCart}:Props) {
         {!!faqs.length && <AccordItem title="سؤالات متداول" expanded={section==='faqs'} toggle={()=>setSection(x=>x==='faqs'?null:'faqs')} disabled={!faqs.length} content={<TextEntries entries={faqs.map(f=>({id:f.id,title:f.question,body:f.answer}))}/>}/>}
       </div>
       <StorefrontShowcase products={products} onProduct={onProduct}/>
+      {!productOpen && <>
       <div className="chsf-support" onKeyDown={event=>{if(event.key==='Escape'&&supportOpen){setSupportOpen(false);document.getElementById('chsf-support-button')?.focus();}}}>
         {supportOpen && <section className="chsf-support-panel" id="chsf-support-panel" aria-label="راه‌های ارتباط با پشتیبانی فروشگاه">
           <strong>ارتباط با پشتیبانی فروشگاه</strong>
@@ -235,6 +237,7 @@ export default function StorefrontLanding({data,onProduct,onCart}:Props) {
       <StorefrontBottomNav theme={theme} onCart={onCart} homeActive
         onProfile={()=>document.getElementById('chsf-profile')?.scrollIntoView({behavior:'smooth',block:'center'})}
         onToggleTheme={()=>setTheme(value=>value==='light'?'dark':'light')}/>
+      </>}
 
     </main>
   </div>;
