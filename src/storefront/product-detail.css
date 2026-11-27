@@ -809,7 +809,7 @@
   box-sizing:border-box;
   border-radius:0!important;
 }
-.chpd .chpd-main{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
+.chpd .chpd-main{padding-bottom:0}
 .chpd .chpd-buy-card{
   position:absolute;
   inset-inline:0;
