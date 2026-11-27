@@ -250,7 +250,8 @@
 .chpd .chpd-inline-feedback .chcm-embedded{min-height:0;padding-bottom:0;border-radius:0;color-scheme:light}
 .chpd .chpd-inline-feedback .chcm-embedded.chcm-dark{color-scheme:dark}
 .chpd .chcm-embedded .chcm-main{max-width:none;margin:0;padding-top:0}
-.chpd .chcm-embedded .chcm-tabs{margin-top:0}
+.chpd .chcm-embedded .chcm-tabs{margin-block:0}
+.chpd .chcm-embedded .chcm-tabs + .chcm-showcase-tools{margin-top:0}
 .chpd .chcm-embedded :is(.chcm-tabs,.chcm-overview,.chcm-entry){border-radius:0!important}
 .chpd .chcm-embedded :is(input,textarea,select){color:var(--cm-text)}
 .chpd .chcm-embedded :is(input,textarea)::placeholder{color:var(--cm-muted)}
