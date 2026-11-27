@@ -268,9 +268,12 @@
   margin-top:0;
   border-top:0;
 }
+.chpd .chcm-embedded .chcm-main{padding-inline:0}
 .chpd .chcm-embedded :is(.chcm-showcase-tools,.chcm-showcase-panel){
-  width:min(90%,38rem);
-  margin-inline:auto;
+  width:100%;
+  max-width:none;
+  margin-inline:0;
+  border-radius:0;
 }
 
 .chpd .chcm-embedded .chcm-showcase-tools{
@@ -279,9 +282,10 @@
   padding:4px;
   background:var(--cm-surface);
   border:1px solid var(--cm-line);
-  border-radius:16px;
+  border-radius:0;
 }
 .chpd .chcm-embedded .chcm-showcase-tools .chcm-search{
+  border-radius:0;
   flex:1;
   min-width:0;
   background:transparent;
@@ -292,7 +296,7 @@
   flex:none;
   background:var(--cm-bg);
   border-color:var(--cm-line);
-  border-radius:12px;
+  border-radius:0;
 }
 .chpd .chcm-embedded .chcm-compact-overview{margin-bottom:18px;border-top:0}
 .chpd .chcm-embedded .chcm-list{gap:0}
