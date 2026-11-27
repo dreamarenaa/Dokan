@@ -827,7 +827,7 @@
   margin-inline:auto;
   z-index:10;
   box-sizing:border-box;
-  height:48px;
+  min-height:48px;
   display:grid;
   grid-template-columns:repeat(2,minmax(0,1fr));
   align-items:center;
@@ -840,18 +840,21 @@
 }
 .chpd .chpd-buy-card .chpd-add{
   box-sizing:border-box;
-  width:100%;
-  max-width:none;
+  width:fit-content;
+  max-width:100%;
+  justify-self:start;
   justify-content:center;
-  min-height:0;
-  height:40px;
+  min-height:40px;
+  height:auto;
   margin:0;
-  padding:0 6px;
+  padding:6px 12px;
   border:0;
   border-radius:999px;
   background:var(--pd-buy-action);
   color:var(--pd-buy-action-ink);
-  white-space:nowrap;
+  white-space:normal;
+  line-height:1.4;
+  text-align:center;
 }
 .chpd-buy-amount{
   display:flex;
