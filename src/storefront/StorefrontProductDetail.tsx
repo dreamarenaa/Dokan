@@ -168,9 +168,10 @@ export default function StorefrontProductDetail({data,store,storeRules=[],storeF
       <p className="chpd-description-text"><span className="chpd-description-bullet" aria-hidden="true">●</span><span>{product.description?.trim()||'توضیحی برای این محصول ثبت نشده است.'}</span></p>
     </section>
     {groups.length>0&&<section className="chpd-product-service-card chpd-product-variants-card" aria-label="ویژگی‌های محصول">
+      <div className="chpd-service-title"><SlidersHorizontal size={14} aria-hidden="true"/><b>ویژگی‌های محصول</b></div>
       <div className="chpd-choice chpd-choice-inline">
         {groups.length>0&&<div className="chpd-variant-groups">{groups.map((group,index)=><div className="chpd-variant-group" key={group.name}>
-        <b className="chpd-variant-label"><SlidersHorizontal size={17} aria-hidden="true"/><span>{group.name}</span></b><div className="chpd-variant-options">{group.values.map(value=>{
+        <b className="chpd-variant-label"><SlidersHorizontal size={14} aria-hidden="true"/><span>{group.name}</span></b><div className="chpd-variant-options">{group.values.map(value=>{
          const prior=Object.fromEntries(groups.slice(0,index).filter(g=>confirmed[g.name]).map(g=>[g.name,confirmed[g.name]]));
          const enabled=matching({...prior,[group.name]:value}).some((v:any)=>v.unlimited_stock||Number(v.stock)>0);
          const selected=confirmed[group.name]===value;
