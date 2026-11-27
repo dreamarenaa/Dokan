@@ -377,4 +377,4 @@
 .chcm-page .chcm-entry-actions .chcm-link{font-size:10px}
 .chcm-page .chcm-reactions button{font-size:12px;line-height:1;align-items:center}
 .chcm-page .chcm-reactions button span{display:inline-flex;align-items:center;height:1em;line-height:1;font-size:inherit}
-.chcm-page .chcm-reactions button svg{display:block;width:1em;height:1em;flex:none;transform:translateY(1px)}
+.chcm-page .chcm-reactions button svg{display:block;width:1em;height:1em;flex:none;margin-bottom:6px}
