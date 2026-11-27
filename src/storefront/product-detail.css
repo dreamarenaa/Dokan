@@ -801,25 +801,39 @@
   --pd-buy-action:#151515;
   --pd-buy-action-ink:#fff;
 }
-.chpd .chpd-main{padding-bottom:8px}
+.chpd .chpd-main{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
 .chpd .chpd-buy-card{
-  position:relative;
-  flex:none;
-  align-self:center;
+  position:absolute;
+  inset-inline:0;
+  bottom:calc(12px + env(safe-area-inset-bottom));
+  pointer-events:none;
   width:min(100%, 620px);
   max-width:none;
-  margin:0 auto calc(12px + env(safe-area-inset-bottom));
+  margin:0 auto;
   z-index:10;
   box-sizing:border-box;
   min-height:48px;
   display:grid;
-  grid-template-columns:auto minmax(0,1fr) auto auto;
+  grid-template-columns:auto minmax(0,1fr) auto;
   gap:4px;
   align-items:center;
   padding:3px 8px;
   border:0;
   background:transparent;
   color:var(--pd-fg);
+}
+.chpd .chpd-buy-card > *{pointer-events:auto}
+.chpd-purchase{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  align-items:center;
+  gap:4px;
+  min-height:48px;
+  padding:3px 4px 3px 8px;
+  border-radius:999px;
+  background:var(--pd-buy-bg);
+  color:var(--pd-buy-ink);
+  box-shadow:0 5px 22px #0002;
 }
 .chpd .chpd-buy-card .chpd-add{
   box-sizing:border-box;
