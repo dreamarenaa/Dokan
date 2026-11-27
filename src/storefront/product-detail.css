@@ -801,6 +801,7 @@
   --pd-buy-action:#151515;
   --pd-buy-action-ink:#fff;
 }
+.chpd .chpd-main > .chpd-product-variants-card,
 .chpd .chpd-main > .chpd-product-description-card{
   width:100%;
   box-sizing:border-box;
@@ -877,4 +878,34 @@
   background:var(--pd-bg);
   color:var(--pd-fg);
   text-align:center;
+}
+
+.chpd .chpd-product-variants-card .chpd-variant-group{min-width:0}
+.chpd .chpd-product-variants-card .chpd-variant-options{
+  display:flex;
+  flex-wrap:nowrap;
+  align-items:center;
+  width:100%;
+  min-width:0;
+  height:42px;
+  padding:4px;
+  gap:0!important;
+  overflow-x:auto;
+  scrollbar-width:none;
+  border-radius:999px;
+  background:var(--pd-soft);
+}
+.chpd .chpd-product-variants-card .chpd-variant-options button{
+  flex:1 0 auto;
+  margin-inline:4px;
+  height:34px!important;
+  border:0!important;
+  background:transparent!important;
+  color:var(--pd-fg)!important;
+}
+.chpd .chpd-product-variants-card .chpd-variant-options button:first-child{margin-inline-start:0}
+.chpd .chpd-product-variants-card .chpd-variant-options button:last-child{margin-inline-end:0}
+.chpd .chpd-product-variants-card .chpd-variant-options button.selected{
+  background:var(--pd-fg)!important;
+  color:var(--pd-bg)!important;
 }
