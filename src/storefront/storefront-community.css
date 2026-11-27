@@ -404,3 +404,7 @@
   margin-inline:-12px;
   padding-inline:12px;
 }
+
+.chpd .chcm-embedded .chcm-main > .chcm-footer{position:static;margin:0;padding:0}
+.chpd .chcm-embedded .chcm-list > .chcm-entry:last-of-type{padding-bottom:0}
+.chpd .chcm-embedded .chcm-list > .chcm-entry:last-of-type > .chcm-replies{margin-bottom:0!important}
