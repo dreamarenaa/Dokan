@@ -14,6 +14,18 @@ export default function StorefrontProductDetail({data,store,storeRules=[],storeF
  const storeSlug=String(store?.slug||product?.store_slug||'').trim();
  const storeHref=storeSlug?`/store/${encodeURIComponent(storeSlug)}`:null;
  const [feedbackKind,setFeedbackKind]=useState<'reviews'|'questions'>('reviews');
+ const scrollRef=useRef<HTMLElement>(null);
+ const galleryRef=useRef<HTMLElement>(null);
+ const [pastGallery,setPastGallery]=useState(false);
+ useEffect(()=>{
+  const root=scrollRef.current, gallery=galleryRef.current;
+  if(!root||!gallery)return;
+  const observer=new IntersectionObserver(([entry])=>{
+   setPastGallery(!entry.isIntersecting && entry.boundingClientRect.bottom<=root.getBoundingClientRect().top);
+  },{root});
+  observer.observe(gallery);
+  return ()=>observer.disconnect();
+ },[]);
  const feedbackRef=useRef<HTMLElement>(null);
  const openCommunity=(kind:'reviews'|'questions')=>{
   setFeedbackKind(kind);
@@ -118,11 +130,7 @@ export default function StorefrontProductDetail({data,store,storeRules=[],storeF
  const onSwipeEnd=(x:number)=>{if(touchStart.current===null)return;const delta=x-touchStart.current;touchStart.current=null;if(Math.abs(delta)>45)setPhoto(i=>Math.min(imageCount-1,Math.max(0,i+(delta>0?1:-1))));};
  const photoUrl=(i:number)=>i===0?`/api/public/products/${product.id}/image`:`/api/public/products/${product.id}/image?index=${i}`;
 
- return <div className={'chpd '+(theme==='dark'?'chpd-dark':'')} dir="rtl">
-  <main className="chpd-main">
-   <section className="chpd-gallery chpd-masonry-gallery" aria-label="گالری تصاویر محصول">
-    <HorizontalPinterestGallery key={product.id} count={imageCount} url={photoUrl} name={product.name} onOpen={i=>{choosePhoto(i);setTrayVisible(true);openSpotlight()}}/>
-    <div className="chpd-overlay-controls">
+ const header=<div className={'chpd-overlay-controls'+(pastGallery?' chpd-floating-header':'')}>
      <div className="chpd-overlay-right">
 
       <button type="button" aria-label="پروفایل فروشگاه" onClick={openStoreProfile}><UserRound/></button>
@@ -130,7 +138,13 @@ export default function StorefrontProductDetail({data,store,storeRules=[],storeF
       <button aria-label="اشتراک‌گذاری" onClick={copyProductLink}><Share2/></button>
      </div>
      <div className="chpd-overlay-left"><button aria-label="سبد خرید" onClick={()=>onCart?.()}><ShoppingBag/></button><button type="button" aria-label={theme==='dark'?'حالت روشن':'حالت تاریک'} onClick={toggleTheme}>{theme==='dark'?<Sun/>:<Moon/>}</button><button aria-label="بازگشت" onClick={onClose}><ArrowLeft/></button></div>
-    </div>
+    </div>;
+ return <div className={'chpd '+(theme==='dark'?'chpd-dark':'')} dir="rtl">
+  {pastGallery && !spotlight && header}
+  <main ref={scrollRef} className="chpd-main">
+   <section ref={galleryRef} className="chpd-gallery chpd-masonry-gallery" aria-label="گالری تصاویر محصول">
+    <HorizontalPinterestGallery key={product.id} count={imageCount} url={photoUrl} name={product.name} onOpen={i=>{choosePhoto(i);setTrayVisible(true);openSpotlight()}}/>
+    {!pastGallery && header}
     <div className="chpd-cover-badges">
      <StoreNameBadge name={store?.name||product.store_name||'فروشگاه'} href={storeHref} onClick={onStoreClick}/><span className="chsf-cover-rating"><Star size={16}/>{Number(data.social?.avg_rating||data.social?.rating||0)>0?Number(data.social?.avg_rating||data.social?.rating).toLocaleString('fa-IR',{maximumFractionDigits:1}):'بدون امتیاز'}</span>
     </div>
@@ -151,9 +165,11 @@ export default function StorefrontProductDetail({data,store,storeRules=[],storeF
          const enabled=matching({...prior,[group.name]:value}).some((v:any)=>v.unlimited_stock||Number(v.stock)>0);
          const selected=confirmed[group.name]===value;
          return <button type="button" key={value} disabled={!enabled} className={selected?'selected':''} aria-pressed={selected} onClick={()=>{
-          const next={...prior,[group.name]:value};setConfirmed(next);setChosen(next);
+          const next=selected?prior:{...prior,[group.name]:value};
+          setConfirmed(next);
+          setChosen(next);
           const match=groups.every(g=>next[g.name])?matching(next).find((v:any)=>v.unlimited_stock||Number(v.stock)>0):null;
-          if(match)onVariant(match);
+          onVariant(match);
          }}><span className="chpd-option-value" dir="rtl" lang="fa">{value}</span>{selected&&<Check className="chpd-variant-mark" size={13} aria-hidden="true"/>}</button>
         })}</div></div>)}</div>}
 
