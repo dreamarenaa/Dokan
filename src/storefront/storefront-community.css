@@ -140,7 +140,6 @@
 .chcm-page .chcm-replies{margin-top:12px;padding-top:12px;display:flex;flex-direction:column;gap:9px}
 .chcm-page .chcm-reply{margin:0;padding:12px;border:1px solid var(--cm-line);background:transparent;border-radius:12px;min-width:0}
 .chcm-page .chcm-reply .chcm-replies{margin:10px 0 0;padding:10px 0 0;border-top:1px solid var(--cm-line)}
-.chcm-page .chcm-reply-reference{font-size:11px;color:var(--cm-muted);margin-top:7px}
 .chcm-page .chcm-entry-actions{flex-wrap:wrap;gap:9px}
 
 /* v113: collapsible cards, one featured reply and flat subsequent replies */
@@ -148,7 +147,8 @@
 
 .chcm-page .chcm-card-toggle-wrap{display:flex;justify-content:flex-end;margin-top:7px}
 .chcm-page .chcm-card-toggle{display:inline-flex;align-items:center;gap:5px;border:0;background:transparent;color:var(--cm-muted);font-size:11px;padding:5px 0}
-.chcm-page .chcm-reply-count{display:inline-flex;align-items:center;gap:5px;color:var(--cm-muted);font-size:11px}
+.chcm-page .chcm-reply-count{display:inline-flex;align-items:center;gap:5px;color:#111111;font-size:10px}
+.chcm-page .chcm-reply-count svg{width:10px;height:10px;stroke:currentColor}
 .chcm-page .chcm-replies{gap:0}
 .chcm-page .chcm-reply-first{border:1px solid var(--cm-line);border-radius:12px;padding:12px;margin-bottom:6px;background:transparent}
 .chcm-page .chcm-reply-list{border:0!important;border-radius:0!important;border-bottom:1px solid var(--cm-line)!important;padding:12px 0!important;background:transparent!important}
@@ -163,7 +163,7 @@
 /* v118: every reply is its own bordered card, with flat chronological thread */
 .chcm-page .chcm-replies{display:flex;flex-direction:column;gap:9px;margin-top:12px;padding-top:0}
 .chcm-page .chcm-replies>.chcm-reply-card{margin:0!important;padding:12px!important;border:1px solid var(--cm-line)!important;border-radius:12px!important;background:transparent!important;box-shadow:none!important}
-.chcm-page .chcm-reply-reference{display:inline-flex;align-items:center;gap:5px;max-width:100%;width:fit-content;margin-top:8px;padding:4px 9px;border-radius:999px;border:1px solid var(--cm-line);background:var(--cm-surface);color:var(--cm-text);font-size:11px;line-height:1.5}
+.chcm-page .chcm-reply-reference{display:inline-flex;align-items:center;gap:5px;max-width:100%;width:fit-content;margin-top:8px;padding:4px 9px;border-radius:999px;border:0;background:#f1f1f1;color:#111111;font-size:10px;line-height:1.5}
 .chcm-page .chcm-reply-reference svg{flex-shrink:0}
 
 /* v119: separate the first reply card from its parent divider; place reply reference next to details */
