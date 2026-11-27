@@ -804,7 +804,9 @@ html[data-theme="dark"] .chsf-page:has(.chsf-identity) .chsf-cover-badges>span{b
   inset:auto!important;
   width:var(--chsf-logo-size)!important;
   height:var(--chsf-logo-size)!important;
-  margin:0!important;
+  box-sizing:border-box;
+  margin:calc(var(--chsf-logo-size) / 2) 0 0!important;
+  border:1px solid #f0f0f00a!important;
 }
 .chsf-page #chsf-profile .chsf-cover-badges{
   grid-area:1 / 1;
