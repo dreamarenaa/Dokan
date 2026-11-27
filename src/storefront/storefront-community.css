@@ -171,7 +171,10 @@
 .chcm-page .chcm-replies>.chcm-reply-card:first-child{margin-top:0!important}
 .chcm-page .chcm-card-toggle-wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
 .chcm-page .chcm-card-toggle-wrap .chcm-reply-reference{margin:0}
-.chcm-page .chcm-card-toggle-wrap .chcm-card-toggle{margin-inline-start:auto;font-size:12px}
+.chcm-page .chcm-detail-actions{display:inline-flex;align-items:center;gap:6px;margin-inline-start:auto;font-size:12px}
+.chcm-page .chcm-card-toggle-wrap .chcm-card-toggle{font-size:inherit}
+.chcm-page .chcm-rating-badge{width:fit-content;font-size:inherit;line-height:1;padding:2px 5px}
+.chcm-page .chcm-rating-badge .chcm-stars{display:inline-flex;align-items:center;line-height:1}
 
 /* v120 community card and compose refinements */
 .chcm-page .chcm-compact-score{display:flex;align-items:center;justify-content:flex-end;gap:9px;flex-wrap:nowrap}
@@ -371,5 +374,6 @@
 
 .chcm-page:not(.chcm-dark) .chcm-card-toggle-wrap .chcm-card-toggle{color:#1f1f1f}
 .chcm-page .chcm-entry-actions .chcm-link{font-size:10px}
-.chcm-page .chcm-reactions button span{font-size:12px}
-.chcm-page .chcm-reactions button svg{width:12px;height:12px}
+.chcm-page .chcm-reactions button{font-size:12px;line-height:1;align-items:center}
+.chcm-page .chcm-reactions button span{display:inline-flex;align-items:center;height:1em;line-height:1;font-size:inherit}
+.chcm-page .chcm-reactions button svg{display:block;width:1em;height:1em;flex:none;transform:translateY(1px)}
