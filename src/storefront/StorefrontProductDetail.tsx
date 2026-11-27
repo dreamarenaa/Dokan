@@ -188,6 +188,7 @@ export default function StorefrontProductDetail({data,store,storeRules=[],storeF
   <footer className="chpd-buy-card" aria-label="خرید محصول">
    <button type="button" className="chpd-buy-tool" aria-label="خانه" onClick={onStoreClick}><House size={20}/></button>
    {notice&&<div className="chpd-buy-notice" role="status" onClick={()=>setNotice('')}>{notice}</div>}
+   <div className="chpd-purchase">
     {inStock?<button type="button" className="chpd-add" aria-disabled={!valid} onClick={()=>{if(!valid){setNotice("لطفاً ویژگی‌های محصول را انتخاب کنید.");return;}onBuy();}}><ShoppingBag size={17}/><span>افزودن به سبد خرید</span></button>:<button type="button" className="chpd-add chpd-notify" onClick={()=>setNotice('امکان ثبت درخواست اطلاع‌رسانی موجودی هنوز فعال نشده است.')}><span>موجود شد خبرم کنید!</span></button>}
    <div className="chpd-buy-amount" aria-live="polite" aria-label={money(Number(variant?.sale_price??product.sale_price)*qty)}>
     <span>{Number(Number(variant?.sale_price??product.sale_price)*qty||0).toLocaleString('fa-IR')}</span>
@@ -198,6 +199,7 @@ export default function StorefrontProductDetail({data,store,storeRules=[],storeF
   <path d="M67.49,9.67h-19.33V0h9.66c2.67,0,5.09,1.08,6.84,2.83s2.83,4.17,2.83,6.84Z"/>
   <path d="M29,19.33V0H9.67c-2.67,0-5.09,1.08-6.84,2.83S0,6.99,0,9.66v19.34h19.33v9.66c0,5.34,4.33,9.67,9.67,9.67v-19.33h29c2.67,0,5.08-1.08,6.83-2.83s2.83-4.17,2.83-6.84H29ZM19.33,19.33h-9.66v-9.66h9.66v9.66Z"/>
 </svg>
+   </div>
    </div>
    <button type="button" className="chpd-buy-tool" aria-label={theme==='dark'?'حالت روشن':'حالت تاریک'} onClick={toggleTheme}>{theme==='dark'?<Sun size={20}/>:<Moon size={20}/>}</button>
   </footer>
