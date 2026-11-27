@@ -207,10 +207,10 @@ export default function StorefrontProductDetail({data,store,storeRules=[],storeF
         <AccordItem title="سؤالات متداول" expanded={infoExpanded.faqs} toggle={()=>toggleInfo('faqs')} disabled={false} content={faqs.length?<TextEntries entries={faqs.map((f:any,i:number)=>({id:Number(f.id)||i+1,title:f.question,body:f.answer}))}/>:<p className="chpd-service-muted">هنوز سؤال متداولی ثبت نشده است.</p>}/>
       </div>
     </section>
-   <div className="chpd-detail">
     <section ref={feedbackRef} className="chpd-inline-feedback" aria-label="نظرات و پرسش‌های محصول">
-      <StorefrontCommunity embedded initialKind={feedbackKind} storeName={store?.name} onKindChange={setFeedbackKind}/>
+      <StorefrontCommunity embedded productTheme={theme} initialKind={feedbackKind} storeName={store?.name} onKindChange={setFeedbackKind}/>
     </section>
+   <div className="chpd-detail">
     {showcase&&<div className="chsf-page" style={{paddingBottom:0}}>{showcase}</div>}
    </div>
   </main>
