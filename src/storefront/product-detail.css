@@ -968,12 +968,15 @@
   gap:6px!important;
   padding:12px 0 8px!important;
   margin-block:0!important;
-  font-size:15px;
+  font-size:var(--chpd-section-title-size,15px);
   line-height:1.5;
   border:0;
 }
 .chpd .chpd-service-title > b{font-size:inherit;font-weight:600}
-.chpd .chpd-service-title > svg{width:16px;height:16px;flex:none}
+.chpd .chpd-service-title > svg{width:var(--chpd-section-icon-size,16px);height:var(--chpd-section-icon-size,16px);flex:none}
+.chpd .chpd-product-description-card{--chpd-section-title-size:14px;--chpd-section-icon-size:14px}
+/* Preserve the first option's position after removing the visible heading. */
+.chpd .chpd-main > .chpd-product-variants-card{padding-top:calc(12px + 22.5px + 8px)!important}
 .chpd .chpd-main > .chpd-product-description-card .chpd-product-name{font-size:18px}
 .chpd .chpd-main > .chpd-shipping-card{padding-top:0;row-gap:0}
 .chpd .chpd-shipping-card > :nth-child(n+3){margin-top:19px}
