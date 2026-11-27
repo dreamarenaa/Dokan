@@ -33,7 +33,7 @@ export default function StorefrontProductDetail({data,store,storeRules=[],storeF
   setFeedbackKind(kind);
   feedbackRef.current?.scrollIntoView({behavior:'smooth',block:'start'});
  };
- const [infoExpanded,setInfoExpanded]=useState({rules:true,faqs:true});
+ const [infoExpanded,setInfoExpanded]=useState({rules:false,faqs:false});
  const [photo,setPhoto]=useState(0);
  const [spotlight,setSpotlight]=useState(false);
  const spotlightActive=useRef(false);
@@ -203,8 +203,8 @@ export default function StorefrontProductDetail({data,store,storeRules=[],storeF
       <div className="chpd-service-row"><b>آماده‌سازی سفارش</b><strong>{prepTime||'ثبت نشده'}</strong></div>
       {!groups.length && quantityControl}
       <div className="chpd-service-accordions">
-        <AccordItem icon={Scale} title="قوانین فروشگاه" expanded={infoExpanded.rules} toggle={()=>toggleInfo('rules')} disabled={false} content={rules.length?<TextEntries defaultFirstExpanded icon={Scale} entries={rules.map((r:any,i:number)=>({id:Number(r.id)||i+1,title:r.title,body:r.description}))}/>:<p className="chpd-service-muted">هنوز قانونی برای نمایش ثبت نشده است.</p>}/>
-        <AccordItem title="سؤالات متداول" expanded={infoExpanded.faqs} toggle={()=>toggleInfo('faqs')} disabled={false} content={faqs.length?<TextEntries defaultFirstExpanded entries={faqs.map((f:any,i:number)=>({id:Number(f.id)||i+1,title:f.question,body:f.answer}))}/>:<p className="chpd-service-muted">هنوز سؤال متداولی ثبت نشده است.</p>}/>
+        <AccordItem icon={Scale} title="قوانین فروشگاه" expanded={infoExpanded.rules} toggle={()=>toggleInfo('rules')} disabled={false} content={rules.length?<TextEntries icon={Scale} entries={rules.map((r:any,i:number)=>({id:Number(r.id)||i+1,title:r.title,body:r.description}))}/>:<p className="chpd-service-muted">هنوز قانونی برای نمایش ثبت نشده است.</p>}/>
+        <AccordItem title="سؤالات متداول" expanded={infoExpanded.faqs} toggle={()=>toggleInfo('faqs')} disabled={false} content={faqs.length?<TextEntries entries={faqs.map((f:any,i:number)=>({id:Number(f.id)||i+1,title:f.question,body:f.answer}))}/>:<p className="chpd-service-muted">هنوز سؤال متداولی ثبت نشده است.</p>}/>
       </div>
     </section>
    <div className="chpd-detail">
