@@ -160,8 +160,8 @@ export default function StorefrontProductDetail({data,store,storeRules=[],storeF
     </div>
    </section>
     <div className="chpd-product-summary">
-      <h1>{product.name}</h1>
-      <span className="chpd-summary-price">{unitPrice.toLocaleString('fa-IR')}{tomanIcon}<span className="sr-only">تومان</span></span>
+      <h1><Package size={14} aria-hidden="true"/><span>{product.name}</span></h1>
+      <span className="chpd-summary-price" role="img" aria-label={money(unitPrice)}>{unitPrice.toLocaleString('fa-IR')}{tomanIcon}</span>
     </div>
     <section className="chpd-product-service-card chpd-product-description-card" aria-label="توضیحات محصول">
       <div className="chpd-service-title"><FileText size={19}/><b>توضیحات محصول</b></div>
