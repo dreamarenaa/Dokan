@@ -768,12 +768,13 @@ html[data-theme="dark"] .chsf-page *{border-color:var(--chsf-line)}
 .chsf-page .chsf-bottom-nav button.active{
   box-sizing:border-box;
   justify-self:center;
-  width:48px;
-  height:48px;
-  flex:0 0 48px;
+  width:40px;
+  height:40px;
+  min-height:40px;
+  flex:0 0 40px;
   border-radius:50%;
-  background:var(--chsf-overlay-bg);
-  color:var(--chsf-nav-ink);
+  background:var(--chsf-nav-ink);
+  color:var(--chsf-overlay-bg);
 }
 .chsf-nav-home{font-weight:700!important}
 .chsf-nav-profile{display:flex;align-items:center;justify-content:flex-start;gap:2px}
