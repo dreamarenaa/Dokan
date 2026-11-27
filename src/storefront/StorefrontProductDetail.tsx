@@ -5,6 +5,7 @@ import StoreNameBadge from './StoreNameBadge';
 import HorizontalPinterestGallery from './HorizontalPinterestGallery';
 import AccordItem from './AccordItem';
 import TextEntries from './TextEntries';
+import {ProductCommunity} from './StorefrontCommunity';
 
 type Props={data:any;store:any;storeRules?:any[];storeFaqs?:any[];imageCount?:number;variant:any;onVariant:(v:any)=>void;qty:number;onQty:(n:number)=>void;onBuy:()=>void;onClose:()=>void;onStoreClick:()=>void;onCart?:()=>void;reviews:ReactNode;questions:ReactNode};
 const money=(n:any)=>`${Number(n||0).toLocaleString('fa-IR')} تومان`;
@@ -13,6 +14,24 @@ export default function StorefrontProductDetail({data,store,storeRules=[],storeF
  const storeSlug=String(store?.slug||product?.store_slug||'').trim();
  const storeHref=storeSlug?`/store/${encodeURIComponent(storeSlug)}`:null;
  const [panel,setPanel]=useState<'reviews'|'questions'|null>(null);
+ const openCommunity=(kind:'reviews'|'questions')=>{
+  const state={...window.history.state,dokanProductCommunity:kind};
+  if(window.history.state?.dokanProductCommunity)window.history.replaceState(state,'');
+  else window.history.pushState(state,'');
+  setPanel(kind);
+ };
+ const closeCommunity=()=>{
+  if(window.history.state?.dokanProductCommunity)window.history.back();
+  else setPanel(null);
+ };
+ useEffect(()=>{
+  const onPop=()=>{
+   const kind=window.history.state?.dokanProductCommunity;
+   setPanel(kind==='reviews'||kind==='questions'?kind:null);
+  };
+  window.addEventListener('popstate',onPop);
+  return()=>window.removeEventListener('popstate',onPop);
+ },[]);
  const [infoExpanded,setInfoExpanded]=useState({rules:true,faqs:true});
  const [photo,setPhoto]=useState(0);
  const [spotlight,setSpotlight]=useState(false);
@@ -127,8 +146,8 @@ export default function StorefrontProductDetail({data,store,storeRules=[],storeF
    </section>
    <div className="chpd-detail">
     <div className="chpd-feedback-links" aria-label="نظرات و پرسش‌های محصول">
-     <button type="button" className="chsf-cover-name chpd-feedback-button" onClick={()=>setPanel('reviews')}><MessageCircle size={16}/><span className="chpd-feedback-title">نظرات محصول</span><ArrowUpRight size={16}/></button>
-     <button type="button" className="chsf-cover-name chpd-feedback-button" onClick={()=>setPanel('questions')}><HelpCircle size={16}/><span className="chpd-feedback-title">پرسش و پاسخ</span><ArrowUpRight size={16}/></button>
+     <button type="button" className="chsf-cover-name chpd-feedback-button" onClick={()=>openCommunity('reviews')}><MessageCircle size={16}/><span className="chpd-feedback-title">نظرات محصول</span><ArrowUpRight size={16}/></button>
+     <button type="button" className="chsf-cover-name chpd-feedback-button" onClick={()=>openCommunity('questions')}><HelpCircle size={16}/><span className="chpd-feedback-title">پرسش و پاسخ</span><ArrowUpRight size={16}/></button>
     </div>
     <section className="chpd-product-service-card chpd-product-description-card" aria-label="توضیحات محصول">
       <div className="chpd-service-title"><FileText size={19}/><b>توضیحات محصول</b></div>
@@ -222,6 +241,8 @@ export default function StorefrontProductDetail({data,store,storeRules=[],storeF
     <div className="chpd-spotlight-thumbs" dir="ltr" ref={trayRef}>{Array.from({length:imageCount},(_,i)=>{return <button data-photo-index={i} key={i} type="button" className={'chpd-spotlight-thumb'+(photo===i?' active':'')} onClick={()=>choosePhoto(i)} aria-label={`نمایش تصویر ${i+1}`} aria-pressed={photo===i}><img src={photoUrl(i)} alt="" loading="lazy"/></button>})}</div>
    </div>}
   </div>}
-  {panel&&<div className="chpd-panel"><div className="chpd-panel-content">{panel==='reviews'?reviews:questions}</div><button className="chpd-panel-close" onClick={()=>setPanel(null)}>بستن <X size={18}/></button></div>}
+  {panel&&<ProductCommunity kind={panel} productName={product.name} theme={theme}
+    onKindChange={openCommunity} onClose={closeCommunity} onToggleTheme={toggleTheme}
+    reviews={reviews} questions={questions}/>}
  </div>;
 }
