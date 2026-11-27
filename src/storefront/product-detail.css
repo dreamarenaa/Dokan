@@ -813,8 +813,9 @@
   inset-inline:0;
   bottom:calc(12px + env(safe-area-inset-bottom));
   pointer-events:none;
-  width:var(--storefront-nav-width);
-  max-width:none;
+  width:max-content;
+  min-width:var(--storefront-nav-width);
+  max-width:calc(100% - 12px);
   margin:0 auto;
   z-index:10;
   box-sizing:border-box;
@@ -831,7 +832,7 @@
 .chpd .chpd-buy-card > *{pointer-events:auto}
 .chpd-purchase{
   display:grid;
-  grid-template-columns:minmax(0,1fr) auto;
+  grid-template-columns:minmax(0,1fr) max-content;
   align-items:center;
   gap:4px;
   min-height:48px;
@@ -855,12 +856,13 @@
   border-radius:999px;
   background:var(--pd-buy-ink);
   color:var(--pd-buy-action-ink); border:1px solid currentColor;
-  white-space:normal;
+  white-space:nowrap;
   line-height:1.4;
   text-align:center;
 }
 .chpd-buy-amount{
-  display:flex;
+  display:grid;
+  grid-template-columns:minmax(max-content,7fr) minmax(10px,3fr);
   align-items:center;
   justify-content:flex-end;
   gap:6px;
@@ -868,7 +870,7 @@
   font-weight:750;
   white-space:nowrap;
 }
-.chpd-price-unit{flex:none;}
+.chpd-price-unit{width:100%;height:24px;}
 .chpd-buy-notice{
   position:absolute;
   bottom:calc(100% + 8px);
@@ -897,6 +899,8 @@
 }
 .chpd .chpd-product-variants-card .chpd-variant-options button{
   flex:1 0 auto;
+  min-width:calc(50% - 4px)!important;
+  max-width:100%;
   margin-inline:4px;
   height:34px!important;
   border:0!important;
@@ -950,6 +954,6 @@
   z-index:30;
   padding:calc(8px + env(safe-area-inset-top,0px)) 12px 8px;
   background:var(--pd-bg);
-  border-bottom:1px solid var(--pd-line);
+  border-bottom:0;
   pointer-events:auto;
 }
