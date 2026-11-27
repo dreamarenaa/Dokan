@@ -232,9 +232,9 @@
 .chcm-page .chcm-compact-overview .chcm-overview-title strong{font-size:clamp(10px,2.65vw,13px)!important;white-space:nowrap!important}
 .chcm-page .chcm-compact-overview .chcm-compact-score{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:flex-end!important;gap:5px!important;white-space:nowrap!important;flex-shrink:0!important}
 .chcm-page .chcm-compact-overview .chcm-score-number{display:flex!important;flex-direction:row!important;white-space:nowrap!important;gap:3px!important}
-.chcm-page .chcm-compact-overview .chcm-score-number strong,.chcm-page .chcm-compact-overview .chcm-score-number span{font-size:clamp(11px,2.8vw,14px)!important;white-space:nowrap!important}
+.chcm-page .chcm-compact-overview .chcm-score-number strong,.chcm-page .chcm-compact-overview .chcm-score-number span{font-size:12px!important;white-space:nowrap!important}
 .chcm-page .chcm-compact-overview .chcm-compact-score .chcm-stars{display:flex!important;flex-wrap:nowrap!important;gap:1px!important}
-.chcm-page .chcm-compact-overview .chcm-compact-score .chcm-stars svg{width:clamp(10px,2.6vw,13px)!important;height:clamp(10px,2.6vw,13px)!important}
+.chcm-page .chcm-compact-overview .chcm-compact-score .chcm-stars svg{width:12px!important;height:12px!important}
 
 .chcm-embedded .chcm-footer{
   position:static;
@@ -357,3 +357,10 @@
 }
 .chcm-page .chcm-showcase-panel .chcm-rating-grid button::before,
 .chcm-page .chcm-showcase-panel .chcm-rating-grid button::after{content:none!important}
+
+.chcm-page :is(.chcm-stars,.chcm-solid-stars) svg.lucide-star{
+  width:12px!important;
+  height:12px!important;
+  stroke:coral;
+}
+.chcm-page :is(.chcm-stars,.chcm-solid-stars) svg.lucide-star:not([fill="none"]){fill:bisque}
