@@ -800,6 +800,9 @@ html[data-theme="dark"] .chsf-page:has(.chsf-identity) .chsf-cover-badges>span{b
   min-height:0!important;
   margin-block:calc(var(--chsf-logo-size) / -2) 0!important;
 }
+.chsf-page #chsf-profile.chsf-no-cover{
+  margin-block-end:calc(var(--chsf-logo-size) * -38 / 90)!important;
+}
 .chsf-page #chsf-profile .chsf-avatar{
   grid-area:1 / 2;
   align-self:end;
