@@ -74,7 +74,7 @@ export default function StorefrontProductDetail({data,store,storeRules=[],storeF
   setFeedbackKind(kind);
   feedbackRef.current?.scrollIntoView({behavior:'smooth',block:'start'});
  };
- const [infoExpanded,setInfoExpanded]=useState({rules:true,faqs:true});
+ const [infoExpanded,setInfoExpanded]=useState({rules:false,faqs:false});
  const [photo,setPhoto]=useState(0);
  const [spotlight,setSpotlight]=useState(false);
  const spotlightActive=useRef(false);
