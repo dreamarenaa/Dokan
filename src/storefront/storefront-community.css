@@ -452,3 +452,17 @@
 .chcm-page .chcm-rating-compose-row{font-size:12px}
 .chcm-page .chcm-rating-compose-row .chcm-stars svg{stroke:coral;fill:coral}
 .chcm-page .chcm-rating-hint{font-size:12px}
+
+.chpd.chpd-dark .chcm-embedded .chcm-showcase-panel{background:#151515!important;color:#fff}
+.chpd.chpd-dark .chcm-embedded .chcm-showcase-panel :is(.chcm-sort-select,.chcm-sort-options,.chcm-filter-accordion-head,.chcm-choice,.chcm-rating-filters,.chcm-filter-toggle,.chcm-filter-clear){background:#1f1f1f!important;color:#fff!important;border:0!important}
+.chpd.chpd-dark .chcm-embedded .chcm-showcase-panel :is(.chcm-sort-options,.chcm-choice,.chcm-rating-filters) button{background:#1f1f1f!important;color:#fff!important;border:0!important}
+.chpd.chpd-dark .chcm-embedded .chcm-showcase-panel :is(.chcm-sort-options,.chcm-choice,.chcm-rating-filters) button.selected{background:#fff!important;color:#1f1f1f!important}
+.chpd.chpd-dark .chcm-embedded .chcm-filter-toggle:has(input:checked) .chcm-toggle-track{background:#fff}
+.chpd.chpd-dark .chcm-embedded .chcm-filter-toggle:has(input:checked) .chcm-toggle-track:before{background:#151515;transform:translateX(18px)}
+.chcm-page.chcm-dark .chcm-showcase-panel{background:#151515;color:#fff}
+.chcm-page.chcm-dark .chcm-showcase-panel :is(.chcm-sort-select,.chcm-sort-options,.chcm-filter-accordion-head,.chcm-choice,.chcm-rating-filters,.chcm-filter-toggle,.chcm-filter-clear){background:#1f1f1f!important;color:#fff!important;border:0!important}
+.chcm-page.chcm-dark .chcm-showcase-panel :is(.chcm-sort-options,.chcm-choice,.chcm-rating-filters) button{background:#1f1f1f!important;color:#fff!important;border:0!important}
+.chcm-page.chcm-dark .chcm-showcase-panel :is(.chcm-sort-options,.chcm-choice,.chcm-rating-filters) button.selected{background:#fff!important;color:#1f1f1f!important}
+.chpd.chpd-dark .chcm-embedded .chcm-rating-hint{background:#1f1f1f;color:#fff}
+.chpd.chpd-dark .chcm-embedded .chcm-rating-hint svg{color:#fff}
+.chpd .chcm-embedded .chcm-list>article:last-child,.chpd .chcm-embedded .chcm-replies .chcm-reply:last-child{padding-bottom:0}
