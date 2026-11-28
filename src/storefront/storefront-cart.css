@@ -664,3 +664,5 @@
 
 .dokan-cart:not(.cart-dark) .cart-qty input{color:#f1f1f1!important;}
 .dokan-cart.cart-dark .cart-qty input{color:#1f1f1f!important;}
+
+.dokan-cart .chsf-header .chsf-platform-logo{width:42px;height:42px;object-fit:contain;}
