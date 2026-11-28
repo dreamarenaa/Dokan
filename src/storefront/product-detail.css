@@ -1253,3 +1253,40 @@
   outline:0!important;
   box-shadow:none!important;
 }
+
+
+/* The quantity capsule is 34px high and contains the cart action beside plus. */
+.chpd .chpd-cart-actions{
+  --cart-control-size:34px;
+  height:34px!important;
+  min-height:34px!important;
+  padding:0!important;
+  gap:2px!important;
+}
+.chpd .chpd-cart-actions .chpd-quantity-strip{
+  width:100%!important;
+  height:34px!important;
+  min-height:34px!important;
+  padding:0!important;
+  gap:2px!important;
+}
+.chpd .chpd-cart-actions .chpd-quantity-strip button{
+  width:26px!important;
+  height:26px!important;
+  min-width:26px!important;
+  min-height:26px!important;
+}
+.chpd .chpd-cart-actions .chpd-open-cart{
+  width:34px!important;
+  height:34px!important;
+  min-width:34px!important;
+  min-height:34px!important;
+}
+.chpd:not(.chpd-dark) .chpd-cart-actions .chpd-open-cart{
+  background:#1f1f1f!important;
+  color:#fff!important;
+}
+.chpd.chpd-dark .chpd-cart-actions .chpd-open-cart{
+  background:#fff!important;
+  color:#1f1f1f!important;
+}
