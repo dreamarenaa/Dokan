@@ -734,3 +734,14 @@
 .dokan-cart.cart-dark .cart-store:not(:last-child) {
   border-color:#1f1f1fb8!important;
 }
+
+
+/* Keep collapsed store headers clean, and size the cart logo to 64px. */
+.dokan-cart .cart-store-folded .cart-store-head {
+  border-bottom:unset!important;
+}
+.dokan-cart .chsf-header .chsf-platform-logo {
+  width:64px!important;
+  height:64px!important;
+  object-fit:contain;
+}
