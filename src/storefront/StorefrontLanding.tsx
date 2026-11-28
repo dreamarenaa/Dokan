@@ -185,8 +185,16 @@ export default function StorefrontLanding({data,onProduct,onCart,productOpen}:Pr
   ]:[];
   const mapEmbed = hasLocation ? `https://www.openstreetmap.org/export/embed.html?bbox=${Number(store.longitude)-0.006}%2C${Number(store.latitude)-0.004}%2C${Number(store.longitude)+0.006}%2C${Number(store.latitude)+0.004}&layer=mapnik&marker=${coord}` : '';
   const hasCover = store.has_cover && !coverFailed;
+  const endMarker=useRef<HTMLSpanElement>(null);
+  const [atBottom,setAtBottom]=useState(false);
+  useEffect(()=>{
+    if(productOpen||!endMarker.current)return;
+    const observer=new IntersectionObserver(([entry])=>setAtBottom(entry.isIntersecting),{rootMargin:'0px 0px 3px 0px'});
+    observer.observe(endMarker.current);
+    return ()=>observer.disconnect();
+  },[productOpen]);
   if(productOpen)return null;
-  return <div className="chsf-page" dir="rtl">
+  return <div className="chsf-page chsf-store-view" data-at-bottom={atBottom} dir="rtl">
     <main id="chsf-top" className="chsf-layout">
       <div className={hasCover ? "chsf-cover" : "chsf-cover chsf-cover-blank"} aria-hidden={hasCover ? undefined : true}>
         {hasCover && <img onError={()=>setCoverFailed(true)} src={`/api/storefront/stores/${store.id}/cover?v=${store.id}`} alt={`کاور ${store.name}`} className="chsf-cover-img"/>}
@@ -239,6 +247,7 @@ export default function StorefrontLanding({data,onProduct,onCart,productOpen}:Pr
         onToggleTheme={()=>setTheme(value=>value==='light'?'dark':'light')}/>
 
     </main>
+    <span ref={endMarker} className="chsf-store-end" aria-hidden="true"/>
   </div>;
 }
 
