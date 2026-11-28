@@ -857,7 +857,7 @@
   border:0;
   border-radius:999px;
   background:var(--pd-buy-ink);
-  color:var(--pd-buy-action-ink); border:1px solid currentColor;
+  color:var(--pd-buy-action-ink);
   white-space:nowrap;
   line-height:1.4;
   text-align:center;
