@@ -536,7 +536,7 @@
 }
 .chpd .chcm-embedded.chcm-dark .chcm-tabs button.selected,
 .chpd.chpd-dark .chcm-embedded .chcm-tabs button.selected{
-  border-bottom:2px solid #1f1f1f!important;
+  border-bottom:0!important;
 }
 .chpd .chcm-embedded.chcm-dark .chcm-footer>button,
 .chpd.chpd-dark .chcm-embedded .chcm-footer>button{
@@ -778,3 +778,23 @@
 
 .chcm-page .chcm-rating-grid button:first-child.selected{position:relative;top:3%!important}
 .chcm-page .chcm-rating-grid button:last-child.selected{position:relative;top:-3%!important}
+
+
+/* Keep both dark tabs borderless when either tab is inactive. */
+.chpd .chcm-embedded.chcm-dark .chcm-tabs button,
+.chpd .chcm-embedded.chcm-dark .chcm-tabs button.selected,
+.chpd .chcm-embedded.chcm-dark .chcm-tabs button:not(.selected),
+.chpd.chpd-dark .chcm-embedded .chcm-tabs button,
+.chpd.chpd-dark .chcm-embedded .chcm-tabs button.selected,
+.chpd.chpd-dark .chcm-embedded .chcm-tabs button:not(.selected){
+  border:0!important;
+  border-bottom:0!important;
+  box-shadow:none!important;
+}
+
+/* Add the requested 1% vertical spacing to active filter choices. */
+.chcm-page[data-theme] .chcm-filters.chcm-showcase-panel :is(.chcm-sort-options,.chcm-choice,.chcm-rating-filters.chcm-rating-grid) button.selected,
+.chcm-page .chcm-filters.chcm-showcase-panel .chcm-filter-clear:active{
+  margin-top:1%!important;
+  margin-bottom:1%!important;
+}
