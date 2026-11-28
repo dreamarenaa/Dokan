@@ -1079,3 +1079,14 @@ html[data-theme="dark"] .chsf-page #chsf-support-panel>strong{
   border-radius:8px;
   padding:8px;
 }
+
+.chsf-store-view{position:relative}
+.chsf-store-end{position:absolute;bottom:0;inset-inline-start:0;width:1px;height:1px;pointer-events:none}
+.chsf-store-view[data-at-bottom="true"]:has(#chsf-profile) .chsf-bottom-nav{
+  --chsf-navbar-bg:#1f1f1f;
+  --chsf-navbar-ink:#fff;
+  left:0;right:0;bottom:0;width:100%;transform:none;border-radius:0;
+  height:calc(48px + env(safe-area-inset-bottom,0px));padding-bottom:env(safe-area-inset-bottom,0px);
+}
+.chsf-store-view[data-at-bottom="true"] .chsf-support{bottom:calc(56px + env(safe-area-inset-bottom,0px))}
+.chsf-page .chsf-toast,.storefront .ch-cart-message{position:fixed;inset:50% auto auto 50%;transform:translate(-50%,-50%);width:max-content;max-width:calc(100% - 32px);margin:0;border-radius:14px}
