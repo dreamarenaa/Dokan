@@ -635,3 +635,8 @@
   box-shadow:none!important;
   outline:0;
 }
+
+
+/* Restore the original buyer and new-user badge colors. */
+.chcm-page .chcm-badge.chcm-new{background:#e5f6e9!important;color:#238447!important}
+.chcm-page .chcm-badge.chcm-buyer{background:#fff0de!important;color:coral!important}
