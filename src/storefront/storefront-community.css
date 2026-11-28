@@ -746,3 +746,21 @@
 /* Post review/question sheets reserve the requested space below their controls. */
 .chcm-page .chcm-dialog.chcm-review-compose{padding-bottom:48px!important}
 .chcm-page .chcm-dialog.chcm-question-compose{padding-bottom:64px!important}
+
+
+/* Selected rating filter is slightly inset and centered. */
+.chcm-page .chcm-filters.chcm-showcase-panel .chcm-rating-grid button.selected{
+  width:97%!important;
+  justify-self:center!important;
+  margin-inline:auto!important;
+}
+/* Keep the inactive questions tab borderless in night mode. */
+.chcm-page.chcm-dark .chcm-tabs button[role="tab"]:not(.selected),
+.chcm-page.chcm-dark .chcm-tabs button[role="tab"]:not(.selected)::before,
+.chcm-page.chcm-dark .chcm-tabs button[role="tab"]:not(.selected)::after{
+  border:0!important;
+  border-bottom:0!important;
+  box-shadow:none!important;
+}
+.chcm-page.chcm-dark .chcm-tabs button[role="tab"]:not(.selected)::before,
+.chcm-page.chcm-dark .chcm-tabs button[role="tab"]:not(.selected)::after{content:none!important}
