@@ -144,13 +144,6 @@ export default function StorefrontProductDetail({data,store,storeRules=[],storeF
  const onSwipeEnd=(x:number)=>{if(touchStart.current===null)return;const delta=x-touchStart.current;touchStart.current=null;if(Math.abs(delta)>45)setPhoto(i=>Math.min(imageCount-1,Math.max(0,i+(delta>0?1:-1))));};
  const photoUrl=(i:number)=>i===0?`/api/public/products/${product.id}/image`:`/api/public/products/${product.id}/image?index=${i}`;
 
- const quantityControl=inStock&&<div className="chpd-variant-group chpd-quantity-group"><b className="chpd-variant-label">تعداد</b>
-    <div className="chpd-quantity-strip" role="group" aria-label="تعداد محصول" aria-disabled={!inStock}>
-      <button type="button" aria-label="کم کردن تعداد" disabled={!inStock||qty<=1} onClick={()=>onQty(Math.max(1,qty-1))}><Minus/></button>
-      <b aria-live="polite">{(inStock?qty:1).toLocaleString('fa-IR')}</b>
-      <button type="button" aria-label="زیاد کردن تعداد" disabled={!inStock||!!variant&&!variant.unlimited_stock&&qty>=Number(variant.stock||0)} onClick={()=>onQty(qty+1)}><Plus/></button>
-    </div>
-      </div>;
  const tomanIcon=<svg className="chpd-price-unit" viewBox="0 0 67.66 125.53" width="10" height="19" fill="currentColor" aria-hidden="true">
   <rect x="28.83" y="86.99" width="9.66" height="9.67"/>
   <path d="M67.49,86.99v28.87c0,2.67-1.08,5.09-2.83,6.84s-4.17,2.83-6.84,2.83H9.84c-5.34,0-9.67-4.33-9.67-9.67v-28.87c2.67,0,5.09,1.08,6.84,2.83s2.83,4.17,2.83,6.84v19.2h47.98v-19.2c0-2.67,1.08-5.09,2.83-6.84s4.17-2.83,6.84-2.83Z"/>
@@ -161,7 +154,7 @@ export default function StorefrontProductDetail({data,store,storeRules=[],storeF
  const prices=(data.variants||[]).filter((v:any)=>v.sale_price!=null).map((v:any)=>Number(v.sale_price)).filter(Number.isFinite);
  const recordedPrice=Number(product.sale_price);
  const basePrice=recordedPrice>0?recordedPrice:(prices.length?Math.min(...prices):0);
- const purchasePrice=(valid?Number(variant.sale_price??basePrice):basePrice)*qty;
+ const purchasePrice=(valid?Number(variant.sale_price??basePrice):basePrice)*(valid?Math.max(1,qty):1);
  const header=<div className={'chpd-overlay-controls chpd-product-header'+(pastGallery?' chpd-floating-header':'')}>
      <div className="chpd-overlay-right">
 
@@ -208,7 +201,7 @@ export default function StorefrontProductDetail({data,store,storeRules=[],storeF
           onVariant(match);
          }}><span className="chpd-option-value" dir="rtl" lang="fa">{value}</span>{selected&&<Check className="chpd-variant-mark" size={13} aria-hidden="true"/>}</button>
         })}</div></div>)}
-        {quantityControl}</div>}
+        </div>}
 
       </div>
     </section>}
@@ -219,7 +212,6 @@ export default function StorefrontProductDetail({data,store,storeRules=[],storeF
       </div>
       <div className="chpd-service-row"><b>موجودی محصول</b><strong>{unlimited?<span className="chpd-unlimited"><InfinityIcon size={21} aria-label="نامحدود"/></span>:stock>0?`${stock.toLocaleString('fa-IR')} عدد`:'عدم موجودی'}</strong></div>
       <div className="chpd-service-row"><b>آماده‌سازی سفارش</b><strong>{prepTime||'ثبت نشده'}</strong></div>
-      {!groups.length && quantityControl}
       <div className="chpd-service-accordions">
         <AccordItem title="سؤالات متداول" expanded={infoExpanded.faqs} toggle={()=>toggleInfo('faqs')} disabled={false} content={faqs.length?<TextEntries entries={faqs.map((f:any,i:number)=>({id:Number(f.id)||i+1,title:f.question,body:f.answer}))}/>:<p className="chpd-service-muted">هنوز سؤال متداولی ثبت نشده است.</p>}/>
         <AccordItem icon={Scale} title="قوانین فروشگاه" expanded={infoExpanded.rules} toggle={()=>toggleInfo('rules')} disabled={false} content={rules.length?<TextEntries icon={Scale} entries={rules.map((r:any,i:number)=>({id:Number(r.id)||i+1,title:r.title,body:r.description}))}/>:<p className="chpd-service-muted">هنوز قانونی برای نمایش ثبت نشده است.</p>}/>
@@ -233,7 +225,14 @@ export default function StorefrontProductDetail({data,store,storeRules=[],storeF
   <footer className={atEnd?'chpd-buy-card chpd-buy-docked':'chpd-buy-card'} aria-label="خرید محصول">
    {notice&&<div className="chpd-buy-notice" role="status" onClick={()=>setNotice('')}>{notice}</div>}
    <div className="chpd-purchase">
-    {inStock?<button type="button" className="chpd-add" aria-disabled={!valid} onClick={()=>{if(!valid){setNotice("لطفاً ویژگی‌های محصول را انتخاب کنید.");return;}onBuy();}}><ShoppingBag size={17}/><span>افزودن به سبد خرید</span></button>:<button type="button" className="chpd-add chpd-notify" onClick={()=>setNotice('امکان ثبت درخواست اطلاع‌رسانی موجودی هنوز فعال نشده است.')}><span>موجود شد خبرم کنید!</span></button>}
+    {valid&&qty>0?<div className="chpd-cart-actions">
+      <div className="chpd-quantity-strip" role="group" aria-label="تعداد در سبد خرید">
+       <button type="button" aria-label="کم کردن تعداد" onClick={()=>onQty(qty-1)}><Minus size={16}/></button>
+       <b aria-live="polite">{qty.toLocaleString('fa-IR')}</b>
+       <button type="button" aria-label="زیاد کردن تعداد" disabled={qty>=(variant.unlimited_stock?9999:Number(variant.stock))} onClick={()=>onQty(qty+1)}><Plus size={16}/></button>
+      </div>
+      <button type="button" className="chpd-open-cart" aria-label="مشاهده سبد خرید" onClick={onCart}><ShoppingBag size={18}/></button>
+     </div>:inStock?<button type="button" className="chpd-add" aria-disabled={!valid} onClick={()=>{if(!valid){setNotice("لطفاً ویژگی‌های محصول را انتخاب کنید.");return;}onBuy();}}><ShoppingBag size={17}/><span>افزودن به سبد خرید</span></button>:<button type="button" className="chpd-add chpd-notify" onClick={()=>setNotice('امکان ثبت درخواست اطلاع‌رسانی موجودی هنوز فعال نشده است.')}><span>موجود شد خبرم کنید!</span></button>}
    <div className="chpd-buy-amount" aria-live="polite" aria-label={money(purchasePrice)}>
     <span>{purchasePrice.toLocaleString('fa-IR')}</span>
     {tomanIcon}
