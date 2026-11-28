@@ -605,7 +605,6 @@
   border:0!important;
   outline:0;
   background:transparent!important;
-  color:inherit!important;
   font:inherit;
   line-height:1;
   text-align:center;
@@ -662,3 +661,6 @@
   border:0;
   background:transparent;
 }
+
+.dokan-cart:not(.cart-dark) .cart-qty input{color:#f1f1f1!important;}
+.dokan-cart.cart-dark .cart-qty input{color:#1f1f1f!important;}
