@@ -519,3 +519,36 @@
   background:#151515!important;
   transform:translateX(18px);
 }
+
+
+/* Keep both embedded product tabs on the same night surface; only the active underline changes. */
+.chpd .chcm-embedded.chcm-dark .chcm-tabs,
+.chpd.chpd-dark .chcm-embedded .chcm-tabs{
+  background:#fff!important;
+  color:#151515!important;
+}
+.chpd .chcm-embedded.chcm-dark .chcm-tabs button,
+.chpd.chpd-dark .chcm-embedded .chcm-tabs button,
+.chpd .chcm-embedded.chcm-dark .chcm-tabs button.selected,
+.chpd.chpd-dark .chcm-embedded .chcm-tabs button.selected{
+  background:#fff!important;
+  color:#151515!important;
+}
+.chpd .chcm-embedded.chcm-dark .chcm-tabs button.selected,
+.chpd.chpd-dark .chcm-embedded .chcm-tabs button.selected{
+  border-bottom:2px solid #1f1f1f!important;
+}
+.chpd .chcm-embedded.chcm-dark .chcm-footer>button,
+.chpd.chpd-dark .chcm-embedded .chcm-footer>button{
+  background:#1f1f1f!important;
+  color:#fff!important;
+}
+.chpd .chcm-embedded.chcm-dark .chcm-compact-overview,
+.chpd.chpd-dark .chcm-embedded .chcm-compact-overview{
+  background:#fff!important;
+  color:#151515!important;
+}
+.chpd .chcm-embedded.chcm-dark .chcm-compact-overview *,
+.chpd.chpd-dark .chcm-embedded .chcm-compact-overview *{color:#151515!important}
+.chpd .chcm-embedded .chcm-rating-grid{display:grid!important;grid-template-columns:minmax(0,1fr)!important}
+.chpd.chpd-dark .chcm-embedded .chcm-rating-grid{display:grid!important;grid-template-columns:minmax(0,1fr)!important}
