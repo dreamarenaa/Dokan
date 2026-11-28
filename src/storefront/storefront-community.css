@@ -622,3 +622,16 @@
 .chcm-page.chcm-dark .chcm-filters.chcm-showcase-panel .chcm-filter-clear:focus{
   background:#1f1f1f!important;color:#fff!important;
 }
+
+/* Product review and question tabs have no borders, including the active state. */
+.chpd .chcm-embedded .chcm-tabs,
+.chpd .chcm-embedded .chcm-tabs button,
+.chpd .chcm-embedded .chcm-tabs button:hover,
+.chpd .chcm-embedded .chcm-tabs button:focus,
+.chpd .chcm-embedded .chcm-tabs button:focus-visible,
+.chpd .chcm-embedded .chcm-tabs button.selected{
+  border:0!important;
+  border-bottom:0!important;
+  box-shadow:none!important;
+  outline:0;
+}
