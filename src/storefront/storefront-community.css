@@ -410,3 +410,8 @@
 .chpd .chcm-embedded .chcm-list > .chcm-entry:last-of-type > .chcm-replies{margin-bottom:0!important}
 
 .chcm-page .chcm-toast{position:fixed;inset:50% auto auto 50%;transform:translate(-50%,-50%);margin:0;width:max-content;max-width:calc(100% - 32px);border-radius:14px}
+
+.chcm-page .chcm-list > .chcm-entry:last-of-type,
+.chcm-page .chcm-list > .chcm-entry:last-of-type .chcm-replies > .chcm-reply-card:last-of-type{
+  border-bottom:0!important;
+}
