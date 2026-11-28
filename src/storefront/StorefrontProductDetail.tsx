@@ -9,6 +9,29 @@ import StorefrontCommunity from './StorefrontCommunity';
 
 type Props={data:any;store:any;storeRules?:any[];storeFaqs?:any[];imageCount?:number;variant:any;onVariant:(v:any)=>void;qty:number;onQty:(n:number)=>void;onBuy:()=>void;onClose:()=>void;onStoreClick:()=>void;onCart?:()=>void;reviews:ReactNode;questions:ReactNode};
 const money=(n:any)=>`${Number(n||0).toLocaleString('fa-IR')} تومان`;
+function CartQuantity({qty,max,onQty}:{qty:number;max:number;onQty:(n:number)=>void}){
+ const [draft,setDraft]=useState<string|null>(null);
+ const number=draft===null||draft===''?qty:Number(draft);
+ const commit=(delta=0)=>{
+  const next=Math.max(0,Math.min(max,number+delta));
+  setDraft(null);
+  if(next!==qty)onQty(next);
+ };
+ return <div className="chpd-quantity-strip" role="group" aria-label="تعداد در سبد خرید">
+  <button type="button" aria-label="کم کردن تعداد" onPointerDown={e=>e.preventDefault()} onClick={()=>commit(-1)}><Minus size={16}/></button>
+  <input type="text" inputMode="numeric" dir="ltr" aria-label="تعداد محصول در سبد خرید"
+   value={draft??String(qty).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[Number(d)])}
+   onFocus={e=>e.currentTarget.select()}
+   onChange={e=>{
+    const value=e.target.value.replace(/[۰-۹]/g,d=>String(d.charCodeAt(0)-1776)).replace(/[٠-٩]/g,d=>String(d.charCodeAt(0)-1632));
+    if(/^\d*$/.test(value))setDraft(value);
+   }}
+   onBlur={()=>{if(draft!==null)commit()}}
+   onKeyDown={e=>{if(e.key==='Enter'){e.preventDefault();e.currentTarget.blur()}else if(e.key==='Escape'){setDraft(null);e.currentTarget.select()}}}
+  />
+  <button type="button" aria-label="زیاد کردن تعداد" disabled={number>=max} onPointerDown={e=>e.preventDefault()} onClick={()=>commit(1)}><Plus size={16}/></button>
+ </div>;
+}
 export default function StorefrontProductDetail({data,store,storeRules=[],storeFaqs=[],imageCount:listingImageCount,variant,onVariant,qty,onQty,onBuy,onClose,onStoreClick,onCart}:Props){
  const product=data.product;
  const storeSlug=String(store?.slug||product?.store_slug||'').trim();
@@ -226,11 +249,7 @@ export default function StorefrontProductDetail({data,store,storeRules=[],storeF
    {notice&&<div className="chpd-buy-notice" role="status" onClick={()=>setNotice('')}>{notice}</div>}
    <div className="chpd-purchase">
     {valid&&qty>0?<div className="chpd-cart-actions">
-      <div className="chpd-quantity-strip" role="group" aria-label="تعداد در سبد خرید">
-       <button type="button" aria-label="کم کردن تعداد" onClick={()=>onQty(qty-1)}><Minus size={16}/></button>
-       <b aria-live="polite">{qty.toLocaleString('fa-IR')}</b>
-       <button type="button" aria-label="زیاد کردن تعداد" disabled={qty>=(variant.unlimited_stock?9999:Number(variant.stock))} onClick={()=>onQty(qty+1)}><Plus size={16}/></button>
-      </div>
+      <CartQuantity key={variant.id} qty={qty} max={variant.unlimited_stock?9999:Number(variant.stock)} onQty={onQty}/>
       <button type="button" className="chpd-open-cart" aria-label="مشاهده سبد خرید" onClick={onCart}><ShoppingBag size={18}/></button>
      </div>:inStock?<button type="button" className="chpd-add" aria-disabled={!valid} onClick={()=>{if(!valid){setNotice("لطفاً ویژگی‌های محصول را انتخاب کنید.");return;}onBuy();}}><ShoppingBag size={17}/><span>افزودن به سبد خرید</span></button>:<button type="button" className="chpd-add chpd-notify" onClick={()=>setNotice('امکان ثبت درخواست اطلاع‌رسانی موجودی هنوز فعال نشده است.')}><span>موجود شد خبرم کنید!</span></button>}
    <div className="chpd-buy-amount" aria-live="polite" aria-label={money(purchasePrice)}>
