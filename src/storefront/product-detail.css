@@ -1381,3 +1381,12 @@
   max-width:90%!important;
   justify-self:center!important;
 }
+
+
+/* Inset the minus and plus controls by 4% from the outer edges. */
+.chpd .chpd-cart-actions .chpd-quantity-strip button[aria-label="کم کردن تعداد"]{
+  margin-inline-start:4%!important;
+}
+.chpd .chpd-cart-actions .chpd-quantity-strip button[aria-label="زیاد کردن تعداد"]{
+  margin-inline-end:4%!important;
+}
