@@ -730,3 +730,19 @@
 .chcm-page .chcm-badge.chcm-new *{color:#00a35c!important}
 .chcm-page .chcm-badge.chcm-buyer,
 .chcm-page .chcm-badge.chcm-buyer *{color:coral!important}
+
+
+/* Remove the light-mode underline from the active questions tab. */
+.chcm-page:not(.chcm-dark) .chcm-tabs button[role="tab"]:nth-child(2).selected{
+  border-bottom:0!important;
+  border-bottom-color:transparent!important;
+  box-shadow:none!important;
+}
+.chcm-page:not(.chcm-dark) .chcm-tabs button[role="tab"]:nth-child(2).selected::after{
+  content:none!important;
+  display:none!important;
+}
+
+/* Post review/question sheets reserve the requested space below their controls. */
+.chcm-page .chcm-dialog.chcm-review-compose{padding-bottom:48px!important}
+.chcm-page .chcm-dialog.chcm-question-compose{padding-bottom:64px!important}
