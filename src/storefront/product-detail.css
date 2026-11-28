@@ -1208,3 +1208,48 @@
 }
 .chpd .chpd-shipping-card .chsf-entry-body,
 .chpd .chpd-shipping-card .chsf-accordion-content{font-size:10px!important}
+
+
+/* Pin the photo controls in place for the entire product scroll. */
+.chpd > .chpd-product-header,
+.chpd > .chpd-floating-header{
+  position:fixed!important;
+  inset:0 0 auto!important;
+  width:100%;
+}
+
+/* One continuous quantity surface includes the cart icon to the left of plus. */
+.chpd .chpd-cart-actions{
+  box-sizing:border-box;
+  width:100%;
+  padding:4px;
+  gap:2px;
+  border-radius:999px;
+  background:var(--pd-soft);
+  color:var(--pd-fg);
+}
+.chpd.chpd-dark .chpd-cart-actions{
+  background:#1f1f1f!important;
+  color:#fff!important;
+}
+.chpd .chpd-cart-actions .chpd-quantity-strip{
+  width:100%!important;
+  min-width:0!important;
+  background:transparent!important;
+  color:inherit!important;
+}
+.chpd .chpd-cart-actions .chpd-open-cart{
+  background:transparent!important;
+  color:inherit!important;
+  border-radius:999px;
+}
+.chpd .chpd-cart-actions .chpd-quantity-strip input,
+.chpd .chpd-cart-actions .chpd-quantity-strip input:hover,
+.chpd .chpd-cart-actions .chpd-quantity-strip input:focus,
+.chpd .chpd-cart-actions .chpd-quantity-strip input:focus-visible,
+.chpd .chpd-cart-actions .chpd-quantity-strip input:active{
+  background:transparent!important;
+  border:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+}
