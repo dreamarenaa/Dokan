@@ -1342,3 +1342,17 @@
   min-width:40px!important;
   min-height:40px!important;
 }
+
+
+/* Separate the cart icon by 8px and keep the increment/decrement controls aligned. */
+.chpd .chpd-buy-card .chpd-cart-actions{gap:8px!important}
+.chpd .chpd-cart-actions .chpd-quantity-strip{
+  display:flex!important;
+  flex-direction:row!important;
+  direction:rtl!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+}
+.chpd .chpd-cart-actions .chpd-quantity-strip button[aria-label="کم کردن تعداد"]{order:1!important;flex:none!important}
+.chpd .chpd-cart-actions .chpd-quantity-strip input{order:2!important;flex:1 1 auto!important;min-width:0!important}
+.chpd .chpd-cart-actions .chpd-quantity-strip button[aria-label="زیاد کردن تعداد"]{order:3!important;flex:none!important}
