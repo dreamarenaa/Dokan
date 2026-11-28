@@ -1118,3 +1118,41 @@
 .chpd .chpd-product-variants-card .chpd-variant-groups{gap:4px}
 .chpd .chpd-shipping-card .chsf-entry-body,.chpd .chpd-shipping-card .chsf-accordion-content{font-size:11px!important}
 .chpd.chpd-dark .chpd-filters,.chpd.chpd-dark .chpd-showcase-panel{background:#151515!important;color:#fff}
+
+
+/* Product feature and shipping cards */
+.chpd:not(.chpd-dark) .chpd-product-variants-card{background:#fff!important}
+.chpd.chpd-dark .chpd-product-variants-card{background:#151515!important}
+.chpd .chpd-main > .chpd-product-variants-card{margin-bottom:0!important}
+.chpd .chpd-main > .chpd-shipping-card{margin-top:0!important}
+
+/* Two variant groups per row; wider option sets wrap, then scroll inside the group. */
+.chpd .chpd-product-variants-card .chpd-variant-groups{
+  display:flex!important;
+  flex-wrap:wrap!important;
+  align-items:stretch;
+  justify-content:flex-start!important;
+  gap:4px!important;
+  width:100%;
+}
+.chpd .chpd-product-variants-card .chpd-variant-groups > .chpd-variant-group:not(.chpd-quantity-group){
+  box-sizing:border-box;
+  flex:1 1 max-content;
+  width:max-content!important;
+  min-width:40%!important;
+  max-width:100%!important;
+  overflow:hidden;
+}
+.chpd .chpd-product-variants-card .chpd-variant-options{
+  box-sizing:border-box;
+  width:max-content!important;
+  min-width:100%!important;
+  max-width:100%!important;
+  overflow-x:auto!important;
+  overscroll-behavior-inline:contain;
+}
+.chpd .chpd-product-variants-card .chpd-variant-options button{flex:0 0 auto!important}
+
+/* FAQ and store rules start with their entries closed. */
+.chpd.chpd-dark .chpd-service-accordions .chsf-accordion,
+.chpd.chpd-dark .chpd-service-accordions .chsf-entry{border-color:#1f1f1fb8!important}
