@@ -1113,3 +1113,8 @@
 .chpd.chpd-dark .chpd-buy-docked .chpd-cart-actions .chpd-open-cart{background:#f1f1f1!important;color:#151515!important}
 .chpd .chpd-buy-docked{padding:0}
 .chpd .chpd-buy-notice{border-radius:14px}
+
+.chpd .chpd-cart-actions .chpd-quantity-strip{width:71%!important}
+.chpd .chpd-product-variants-card .chpd-variant-groups{gap:4px}
+.chpd .chpd-shipping-card .chsf-entry-body,.chpd .chpd-shipping-card .chsf-accordion-content{font-size:11px!important}
+.chpd.chpd-dark .chpd-filters,.chpd.chpd-dark .chpd-showcase-panel{background:#151515!important;color:#fff}
