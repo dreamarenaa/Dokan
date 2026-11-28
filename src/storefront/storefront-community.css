@@ -466,3 +466,56 @@
 .chpd.chpd-dark .chcm-embedded .chcm-rating-hint{background:#1f1f1f;color:#fff}
 .chpd.chpd-dark .chcm-embedded .chcm-rating-hint svg{color:#fff}
 .chpd .chcm-embedded .chcm-list>article:last-child,.chpd .chcm-embedded .chcm-replies .chcm-reply:last-child{padding-bottom:0}
+
+
+/* Product review tabs, rating, compose button and filter controls */
+.chpd .chcm-embedded .chcm-tabs{
+  background:#1f1f1f!important;
+  color:#fff!important;
+}
+.chpd .chcm-embedded .chcm-tabs button{
+  background:transparent!important;
+  color:#fff!important;
+  border-bottom:2px solid transparent!important;
+}
+.chpd .chcm-embedded .chcm-tabs button.selected{
+  background:#1f1f1f!important;
+  color:#fff!important;
+  border-bottom-color:#fff!important;
+}
+.chpd.chpd-dark .chcm-embedded .chcm-tabs{
+  background:#fff!important;
+  color:#1f1f1f!important;
+}
+.chpd.chpd-dark .chcm-embedded .chcm-tabs button{
+  background:transparent!important;
+  color:#1f1f1f!important;
+}
+.chpd.chpd-dark .chcm-embedded .chcm-tabs button.selected{
+  background:#fff!important;
+  color:#1f1f1f!important;
+  border-bottom-color:#1f1f1f!important;
+}
+.chpd.chpd-dark .chcm-embedded .chcm-footer>button{
+  background:#1f1f1f!important;
+  color:#fff!important;
+}
+.chpd.chpd-dark .chcm-embedded .chcm-compact-overview{
+  background:#fff!important;
+  color:#1f1f1f!important;
+}
+.chpd.chpd-dark .chcm-embedded .chcm-compact-overview *{color:#1f1f1f!important}
+.chpd .chcm-embedded .chcm-rating-grid{grid-template-columns:1fr!important}
+.chpd .chcm-embedded .chcm-rating-head-selected{font-size:12px;color:inherit}
+.chpd.chpd-dark .chcm-embedded .chcm-showcase-panel .chcm-rating-grid button.selected{
+  background:#fff!important;
+  color:#1f1f1f!important;
+}
+.chpd.chpd-dark .chcm-embedded .chcm-showcase-panel .chcm-rating-grid button.selected *{color:#1f1f1f!important}
+.chpd.chpd-dark .chcm-embedded .chcm-filter-toggle .chcm-toggle-track{background:#323232!important}
+.chpd.chpd-dark .chcm-embedded .chcm-filter-toggle .chcm-toggle-track:before{background:#fff!important}
+.chpd.chpd-dark .chcm-embedded .chcm-filter-toggle:has(input:checked) .chcm-toggle-track{background:#fff!important}
+.chpd.chpd-dark .chcm-embedded .chcm-filter-toggle:has(input:checked) .chcm-toggle-track:before{
+  background:#151515!important;
+  transform:translateX(18px);
+}
