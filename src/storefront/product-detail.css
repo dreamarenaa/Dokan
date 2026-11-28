@@ -1306,3 +1306,39 @@
   background:#1f1f1f!important;
   color:#fff!important;
 }
+
+
+/* Add and quantity action share the same exact control dimensions. */
+.chpd .chpd-buy-card .chpd-add,
+.chpd .chpd-buy-card .chpd-cart-actions{
+  box-sizing:border-box!important;
+  width:100%!important;
+  height:40px!important;
+  min-height:40px!important;
+  max-height:40px!important;
+}
+.chpd .chpd-buy-card .chpd-add{
+  justify-self:stretch!important;
+}
+.chpd .chpd-buy-card .chpd-cart-actions{
+  --cart-control-size:40px;
+  grid-template-columns:minmax(0,1fr) 40px!important;
+}
+.chpd .chpd-buy-card .chpd-cart-actions .chpd-quantity-strip{
+  box-sizing:border-box!important;
+  width:100%!important;
+  height:40px!important;
+  min-height:40px!important;
+}
+.chpd .chpd-buy-card .chpd-cart-actions .chpd-quantity-strip button{
+  width:30px!important;
+  height:30px!important;
+  min-width:30px!important;
+  min-height:30px!important;
+}
+.chpd .chpd-buy-card .chpd-cart-actions .chpd-open-cart{
+  width:40px!important;
+  height:40px!important;
+  min-width:40px!important;
+  min-height:40px!important;
+}
