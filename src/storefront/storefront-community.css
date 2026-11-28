@@ -691,3 +691,8 @@
 
 .chcm-page .chcm-badge.chcm-new{color:#00a35c!important}
 .chcm-page .chcm-badge.chcm-buyer{color:coral!important}
+
+
+/* Alerts use a strong theme contrast. */
+.chcm-page:not(.chcm-dark) .chcm-toast{background:#1f1f1f!important;color:#fff!important}
+.chcm-page.chcm-dark .chcm-toast{background:#fff!important;color:#1f1f1f!important}
