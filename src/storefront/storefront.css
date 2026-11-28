@@ -1096,3 +1096,7 @@ html[data-theme="dark"] .chsf-page #chsf-support-panel>strong{
 .chsf-page .chsf-support-panel strong{color:#fff}
 .chsf-page .chsf-support-button{color:#fff}
 html[data-theme="dark"] .chsf-support-panel{background:transparent;border:0;border-bottom:1px solid #151515}
+
+.chsf-page .chsf-support-panel{max-width:calc(100vw - 24px);width:max-content}
+.chsf-page:not([data-theme="dark"]) .chsf-support-panel{background:#151515;color:#fff}
+.chsf-page:not([data-theme="dark"]) .chsf-support-panel :is(strong,a,span,svg){color:#fff}
