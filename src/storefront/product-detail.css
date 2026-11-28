@@ -1168,3 +1168,28 @@
 .chpd.chpd-dark .chpd-product-variants-card{background:#151515!important}
 .chpd:not(.chpd-dark) .chpd-product-variants-card .chpd-variant-options{background:#f8f8f8!important}
 .chpd.chpd-dark .chpd-product-variants-card .chpd-variant-options{background:#1c1c1c!important}
+
+
+/* Add-to-cart dock colors: invert the card and action in light and dark themes. */
+.chpd:not(.chpd-dark) .chpd-buy-docked .chpd-purchase{
+  background:#151515!important;
+  color:#fff!important;
+  --pd-buy-ink:#fff;
+  --pd-buy-action-ink:#151515;
+}
+.chpd:not(.chpd-dark) .chpd-buy-docked .chpd-add,
+.chpd:not(.chpd-dark) .chpd-buy-docked .chpd-cart-actions .chpd-open-cart{
+  background:#fff!important;
+  color:#151515!important;
+}
+.chpd.chpd-dark .chpd-buy-docked .chpd-purchase{
+  background:#fff!important;
+  color:#151515!important;
+  --pd-buy-ink:#151515;
+  --pd-buy-action-ink:#fff;
+}
+.chpd.chpd-dark .chpd-buy-docked .chpd-add,
+.chpd.chpd-dark .chpd-buy-docked .chpd-cart-actions .chpd-open-cart{
+  background:#151515!important;
+  color:#fff!important;
+}
