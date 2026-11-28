@@ -1093,3 +1093,23 @@
   text-align:center;
   font-variant-numeric:tabular-nums;
 }
+
+/* Product page theme surfaces */
+.chpd{--pd-bg:#fff;--pd-line:#f1f1f182}
+.chpd.chpd-dark{--pd-bg:#151515;--pd-line:#1f1f1fb8}
+.chpd .chpd-main{background:var(--pd-bg)}
+.chpd .chpd-main>*{border-left:0!important;border-right:0!important}
+.chpd .chpd-product-variants-card{background:#f8f8f8!important}
+.chpd.chpd-dark .chpd-product-variants-card{background:#1c1c1c!important}
+.chpd .chpd-product-variants-card .chpd-variant-group{width:48%;min-width:0}
+.chpd .chpd-product-variants-card .chpd-variant-groups{display:flex;flex-wrap:wrap;gap:4px;justify-content:space-between}
+.chpd .chpd-product-variants-card .chpd-variant-label{font-size:12px}
+.chpd .chpd-quantity-strip input{background:transparent!important;box-shadow:none!important;border:0!important}
+.chpd-buy-docked .chpd-purchase{background:#fff!important}
+.chpd .chpd-buy-docked .chpd-add{background:#151515!important;color:#fff!important}
+.chpd .chpd-buy-docked .chpd-cart-actions .chpd-open-cart{background:#151515!important;color:#fff!important}
+.chpd.chpd-dark .chpd-buy-docked .chpd-purchase{background:#151515!important}
+.chpd.chpd-dark .chpd-buy-docked .chpd-add{background:#f1f1f1!important;color:#151515!important}
+.chpd.chpd-dark .chpd-buy-docked .chpd-cart-actions .chpd-open-cart{background:#f1f1f1!important;color:#151515!important}
+.chpd .chpd-buy-docked{padding:0}
+.chpd .chpd-buy-notice{border-radius:14px}
