@@ -74,7 +74,7 @@ export default function StorefrontProductDetail({data,store,storeRules=[],storeF
   setFeedbackKind(kind);
   feedbackRef.current?.scrollIntoView({behavior:'smooth',block:'start'});
  };
- const [infoExpanded,setInfoExpanded]=useState({rules:false,faqs:false});
+ const [infoExpanded,setInfoExpanded]=useState({rules:true,faqs:true});
  const [photo,setPhoto]=useState(0);
  const [spotlight,setSpotlight]=useState(false);
  const spotlightActive=useRef(false);
@@ -208,7 +208,7 @@ export default function StorefrontProductDetail({data,store,storeRules=[],storeF
       <div className="chpd-service-title"><SlidersHorizontal size={14} aria-hidden="true"/><b>ویژگی‌های محصول</b></div>
       <div className="chpd-choice chpd-choice-inline">
         {groups.length>0&&<div className="chpd-variant-groups">{groups.map((group,index)=><div className="chpd-variant-group" key={group.name}>
-        <b className="chpd-variant-label"><SlidersHorizontal size={14} aria-hidden="true"/><span>{group.name}</span></b><div className="chpd-variant-options">{group.values.map(value=>{
+        <b className="chpd-variant-label"><span className="chpd-description-bullet" aria-hidden="true">●</span><span>{group.name}</span></b><div className="chpd-variant-options">{group.values.map(value=>{
          const prior=Object.fromEntries(groups.slice(0,index).filter(g=>confirmed[g.name]).map(g=>[g.name,confirmed[g.name]]));
          const enabled=matching({...prior,[group.name]:value}).some((v:any)=>v.unlimited_stock||Number(v.stock)>0);
          const selected=confirmed[group.name]===value;
@@ -236,7 +236,7 @@ export default function StorefrontProductDetail({data,store,storeRules=[],storeF
       <div className="chpd-service-row"><b>موجودی محصول</b><strong>{unlimited?<span className="chpd-unlimited"><InfinityIcon size={21} aria-label="نامحدود"/></span>:stock>0?`${stock.toLocaleString('fa-IR')} عدد`:'عدم موجودی'}</strong></div>
       <div className="chpd-service-row"><b>آماده‌سازی سفارش</b><strong>{prepTime||'ثبت نشده'}</strong></div>
       <div className="chpd-service-accordions">
-        <AccordItem title="سؤالات متداول" expanded={infoExpanded.faqs} toggle={()=>toggleInfo('faqs')} disabled={false} content={faqs.length?<TextEntries entries={faqs.map((f:any,i:number)=>({id:Number(f.id)||i+1,title:f.question,body:f.answer}))}/>:<p className="chpd-service-muted">هنوز سؤال متداولی ثبت نشده است.</p>}/>
+        <AccordItem title="سؤالات متداول" expanded={infoExpanded.faqs} toggle={()=>toggleInfo('faqs')} disabled={false} content={faqs.length?<TextEntries defaultFirstExpanded entries={faqs.map((f:any,i:number)=>({id:Number(f.id)||i+1,title:f.question,body:f.answer}))}/>:<p className="chpd-service-muted">هنوز سؤال متداولی ثبت نشده است.</p>}/>
         <AccordItem icon={Scale} title="قوانین فروشگاه" expanded={infoExpanded.rules} toggle={()=>toggleInfo('rules')} disabled={false} content={rules.length?<TextEntries icon={Scale} entries={rules.map((r:any,i:number)=>({id:Number(r.id)||i+1,title:r.title,body:r.description}))}/>:<p className="chpd-service-muted">هنوز قانونی برای نمایش ثبت نشده است.</p>}/>
       </div>
     </section>
