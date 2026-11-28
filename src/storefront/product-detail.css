@@ -1156,3 +1156,8 @@
 /* FAQ and store rules start with their entries closed. */
 .chpd.chpd-dark .chpd-service-accordions .chsf-accordion,
 .chpd.chpd-dark .chpd-service-accordions .chsf-entry{border-color:#1f1f1fb8!important}
+
+
+/* Variant card colors */
+.chpd:not(.chpd-dark) .chpd-product-variants-card{background:#f8f8f8!important}
+.chpd.chpd-dark .chpd-product-variants-card{background:#1c1c1c!important}
