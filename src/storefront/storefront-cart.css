@@ -656,13 +656,32 @@
 .dokan-cart .chsf-cart-profile {
   justify-content:flex-start;
 }
+.dokan-cart .chsf-cart-header-left,
+.dokan-cart .chsf-cart-profile {
+  gap:8px;
+}
 .dokan-cart .chsf-cart-header-left .chsf-icon,
 .dokan-cart .chsf-cart-profile .chsf-icon {
+  width:36px;
+  height:36px;
+  padding:8px;
   border:0;
-  background:transparent;
+  border-radius:50%;
+  background:color-mix(in srgb,var(--cart-bg) 88%,transparent);
+  color:var(--cart-fg);
+  backdrop-filter:blur(6px);
+}
+.dokan-cart .chsf-cart-header-left .chsf-icon svg,
+.dokan-cart .chsf-cart-profile .chsf-icon svg {
+  width:20px;
+  height:20px;
+}
+.dokan-cart .chsf-header .chsf-platform-logo {
+  width:56px;
+  height:56px;
 }
 
 .dokan-cart:not(.cart-dark) .cart-qty input{color:#f1f1f1!important;}
 .dokan-cart.cart-dark .cart-qty input{color:#1f1f1f!important;}
 
-.dokan-cart .chsf-header .chsf-platform-logo{width:42px;height:42px;object-fit:contain;}
+.dokan-cart .chsf-header .chsf-platform-logo{width:56px;height:56px;object-fit:contain;}
