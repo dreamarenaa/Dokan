@@ -722,3 +722,15 @@
 .dokan-cart.cart-dark .cart-detail-inline .cart-detail-delete * {
   color:inherit!important;
 }
+
+
+/* Cart night theme: all remaining internal dividers use the requested border color. */
+.dokan-cart.cart-dark {
+  --cart-border:#1f1f1fb8!important;
+}
+.dokan-cart.cart-dark .cart-store-head,
+.dokan-cart.cart-dark .cart-line:not(:last-child),
+.dokan-cart.cart-dark .cart-store-foot,
+.dokan-cart.cart-dark .cart-store:not(:last-child) {
+  border-color:#1f1f1fb8!important;
+}
