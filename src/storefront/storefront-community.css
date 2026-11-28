@@ -660,3 +660,34 @@
 .chcm-page[data-theme] .chcm-filters.chcm-showcase-panel .chcm-rating-grid button.selected{
   background:var(--filter-active)!important;
 }
+
+
+/* Match the rating filter's full width to the sorting row. */
+.chcm-page .chcm-filters.chcm-showcase-panel .chcm-sort-select-wrap,
+.chcm-page .chcm-filters.chcm-showcase-panel .chcm-sort-select,
+.chcm-page .chcm-filters.chcm-showcase-panel .chcm-filter-accordion,
+.chcm-page .chcm-filters.chcm-showcase-panel .chcm-filter-accordion-head,
+.chcm-page .chcm-filters.chcm-showcase-panel .chcm-rating-grid{
+  width:100%!important;
+  max-width:none!important;
+  box-sizing:border-box;
+}
+.chcm-page .chcm-filters.chcm-showcase-panel .chcm-rating-grid button{width:100%!important}
+
+/* No separator or underline on either tab, selected or unselected. */
+.chcm-page .chcm-tabs,
+.chcm-page .chcm-tabs button,
+.chcm-page .chcm-tabs button:not(.selected),
+.chcm-page .chcm-tabs button.selected,
+.chcm-page .chcm-tabs button::before,
+.chcm-page .chcm-tabs button::after{
+  border:0!important;
+  border-bottom:0!important;
+  box-shadow:none!important;
+  outline:0!important;
+}
+.chcm-page .chcm-tabs button::before,
+.chcm-page .chcm-tabs button::after{content:none!important;background:none!important}
+
+.chcm-page .chcm-badge.chcm-new{color:#00a35c!important}
+.chcm-page .chcm-badge.chcm-buyer{color:coral!important}
