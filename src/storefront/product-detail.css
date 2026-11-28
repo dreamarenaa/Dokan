@@ -1193,3 +1193,8 @@
   background:#151515!important;
   color:#fff!important;
 }
+
+
+/* Product alerts follow the same light/dark contrast. */
+.chpd:not(.chpd-dark) :is(.chpd-toast,.chpd-buy-notice){background:#1f1f1f!important;color:#fff!important}
+.chpd.chpd-dark :is(.chpd-toast,.chpd-buy-notice){background:#fff!important;color:#1f1f1f!important}
