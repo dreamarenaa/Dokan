@@ -15,14 +15,23 @@ export default function StorefrontProductDetail({data,store,storeRules=[],storeF
  const storeHref=storeSlug?`/store/${encodeURIComponent(storeSlug)}`:null;
  const [feedbackKind,setFeedbackKind]=useState<'reviews'|'questions'>('reviews');
  const scrollRef=useRef<HTMLElement>(null);
- const endRef=useRef<HTMLDivElement>(null);
  const [atEnd,setAtEnd]=useState(false);
  useEffect(()=>{
-  const root=scrollRef.current, end=endRef.current;
-  if(!root||!end)return;
-  const observer=new IntersectionObserver(([entry])=>setAtEnd(entry.intersectionRatio>=1),{root,threshold:1});
-  observer.observe(end);
-  return ()=>observer.disconnect();
+  const root=scrollRef.current;
+  if(!root)return;
+  const syncDock=()=>{
+   const remaining=root.scrollHeight-root.clientHeight-root.scrollTop;
+   setAtEnd(remaining<=4);
+  };
+  syncDock();
+  root.addEventListener('scroll',syncDock,{passive:true});
+  const resize=new ResizeObserver(syncDock);
+  resize.observe(root);
+  for(const section of Array.from(root.children))resize.observe(section);
+  return ()=>{
+   root.removeEventListener('scroll',syncDock);
+   resize.disconnect();
+  };
  },[]);
  const galleryRef=useRef<HTMLElement>(null);
  const [pastGallery,setPastGallery]=useState(false);
@@ -219,7 +228,7 @@ export default function StorefrontProductDetail({data,store,storeRules=[],storeF
     <section ref={feedbackRef} className="chpd-inline-feedback" aria-label="نظرات و پرسش‌های محصول">
       <StorefrontCommunity embedded productTheme={theme} initialKind={feedbackKind} storeName={store?.name} onKindChange={setFeedbackKind}/>
     </section>
-   <div className="chpd-purchase-clearance" aria-hidden="true"><div ref={endRef}/></div>
+   <div className="chpd-purchase-clearance" aria-hidden="true"><div/></div>
   </main>
   <footer className={atEnd?'chpd-buy-card chpd-buy-docked':'chpd-buy-card'} aria-label="خرید محصول">
    {notice&&<div className="chpd-buy-notice" role="status" onClick={()=>setNotice('')}>{notice}</div>}
