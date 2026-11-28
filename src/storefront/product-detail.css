@@ -874,11 +874,13 @@
 }
 .chpd-price-unit{width:100%;height:24px;}
 .chpd-buy-notice{
-  position:absolute;
-  bottom:calc(100% + 8px);
-  inset-inline:8px;
+  position:fixed;
+  inset:50% auto auto 50%;
+  transform:translate(-50%,-50%);
+  width:max-content;
+  max-width:calc(100% - 32px);
   padding:8px 12px;
-  border-radius:12px;
+  border-radius:14px;
   background:var(--pd-bg);
   color:var(--pd-fg);
   text-align:center;
@@ -1061,6 +1063,10 @@
 .chpd-purchase-clearance > div{height:1px}
 .chpd .chpd-buy-card.chpd-buy-docked{bottom:0;width:100%;max-width:100%;margin:0}
 .chpd-buy-docked .chpd-purchase{
+  background:#1f1f1f;
+  color:#fff;
+  --pd-buy-ink:#fff;
+  --pd-buy-action-ink:#1f1f1f;
   border-radius:0;
   padding-bottom:calc(3px + env(safe-area-inset-bottom,0px));
 }
