@@ -640,3 +640,23 @@
 /* Restore the original buyer and new-user badge colors. */
 .chcm-page .chcm-badge.chcm-new{background:#e5f6e9!important;color:#238447!important}
 .chcm-page .chcm-badge.chcm-buyer{background:#fff0de!important;color:coral!important}
+
+
+/* Make product rating choices use the same row layout as sort options. */
+.chcm-page .chcm-filters.chcm-showcase-panel .chcm-rating-grid button{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  width:100%!important;
+  min-height:40px!important;
+  border:0!important;
+  border-radius:10px!important;
+  padding:8px 11px!important;
+  background:transparent!important;
+  color:var(--cm-text)!important;
+  font-size:13px!important;
+  text-align:right!important;
+}
+.chcm-page[data-theme] .chcm-filters.chcm-showcase-panel .chcm-rating-grid button.selected{
+  background:var(--filter-active)!important;
+}
