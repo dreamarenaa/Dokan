@@ -764,3 +764,14 @@
 }
 .chcm-page.chcm-dark .chcm-tabs button[role="tab"]:not(.selected)::before,
 .chcm-page.chcm-dark .chcm-tabs button[role="tab"]:not(.selected)::after{content:none!important}
+
+
+/* Edge rating options sit slightly inward only when selected. */
+.chcm-page .chcm-rating-grid button[aria-label="۵ ستاره"].selected{position:relative;top:3%!important}
+.chcm-page .chcm-rating-grid button[aria-label="بدون امتیاز"].selected{position:relative;top:-3%!important}
+
+/* Rating summary card stays borderless in both themes. */
+.chpd .chcm-embedded .chcm-compact-overview{
+  border:0!important;
+  box-shadow:none!important;
+}
