@@ -713,3 +713,20 @@
   padding:8px 11px!important;
   box-sizing:border-box!important;
 }
+
+
+/* Night review text area without any border. */
+.chcm-page.chcm-dark .chcm-dialog textarea,
+.chcm-page.chcm-dark .chcm-dialog textarea:hover,
+.chcm-page.chcm-dark .chcm-dialog textarea:focus,
+.chcm-page.chcm-dark .chcm-dialog textarea:focus-visible{
+  border:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+}
+
+/* Pin the requested badge text and icon colors in both themes. */
+.chcm-page .chcm-badge.chcm-new,
+.chcm-page .chcm-badge.chcm-new *{color:#00a35c!important}
+.chcm-page .chcm-badge.chcm-buyer,
+.chcm-page .chcm-badge.chcm-buyer *{color:coral!important}
