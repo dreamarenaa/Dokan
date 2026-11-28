@@ -1080,3 +1080,16 @@
 }
 .chpd-cart-actions .chpd-quantity-strip{width:100%;height:var(--cart-control-size);min-width:0;gap:4px}
 .chpd-cart-actions .chpd-open-cart{display:grid;place-items:center;justify-self:start;width:var(--cart-control-size);height:var(--cart-control-size);border:0;border-radius:50%;background:var(--pd-buy-ink);color:var(--pd-buy-action-ink);padding:0}
+
+.chpd .chpd-cart-actions .chpd-quantity-strip input{
+  flex:1 1 3ch;
+  width:3ch;
+  min-width:2ch;
+  padding:0;
+  border:0;
+  background:transparent;
+  color:inherit;
+  font:inherit;
+  text-align:center;
+  font-variant-numeric:tabular-nums;
+}
