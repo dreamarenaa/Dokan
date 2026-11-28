@@ -1390,3 +1390,8 @@
 .chpd .chpd-cart-actions .chpd-quantity-strip button[aria-label="زیاد کردن تعداد"]{
   margin-inline-end:4%!important;
 }
+
+
+/* Fully rounded product alerts. */
+.chpd .chpd-toast,
+.chpd .chpd-buy-notice{border-radius:999px!important}
