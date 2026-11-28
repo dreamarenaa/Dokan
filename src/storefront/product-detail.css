@@ -1290,3 +1290,19 @@
   background:#fff!important;
   color:#1f1f1f!important;
 }
+
+
+/* Keep the cart button separate from the quantity capsule with a 4px gap. */
+.chpd .chpd-cart-actions{
+  background:transparent!important;
+  padding:0!important;
+  gap:4px!important;
+}
+.chpd .chpd-cart-actions .chpd-quantity-strip{
+  background:var(--pd-soft)!important;
+  color:var(--pd-fg)!important;
+}
+.chpd.chpd-dark .chpd-cart-actions .chpd-quantity-strip{
+  background:#1f1f1f!important;
+  color:#fff!important;
+}
