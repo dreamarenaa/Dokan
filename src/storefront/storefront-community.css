@@ -798,3 +798,7 @@
   margin-top:1%!important;
   margin-bottom:1%!important;
 }
+
+
+/* Fully rounded community alerts. */
+.chcm-page .chcm-toast{border-radius:999px!important}
