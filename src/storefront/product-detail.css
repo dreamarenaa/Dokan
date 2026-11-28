@@ -1395,3 +1395,20 @@
 /* Fully rounded product alerts. */
 .chpd .chpd-toast,
 .chpd .chpd-buy-notice{border-radius:999px!important}
+
+
+/* Keep a 4px gap from the counter to the cart icon. */
+.chpd .chpd-buy-card .chpd-cart-actions{gap:4px!important}
+
+/* Fixed dock: add and quantity group are both 90%; floating stays full width. */
+.chpd .chpd-buy-card.chpd-buy-docked .chpd-add,
+.chpd .chpd-buy-card.chpd-buy-docked .chpd-cart-actions{
+  width:90%!important;
+  max-width:90%!important;
+  justify-self:center!important;
+}
+.chpd .chpd-buy-card:not(.chpd-buy-docked) .chpd-add,
+.chpd .chpd-buy-card:not(.chpd-buy-docked) .chpd-cart-actions{
+  width:100%!important;
+  max-width:100%!important;
+}
