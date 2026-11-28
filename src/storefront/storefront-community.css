@@ -696,3 +696,20 @@
 /* Alerts use a strong theme contrast. */
 .chcm-page:not(.chcm-dark) .chcm-toast{background:#1f1f1f!important;color:#fff!important}
 .chcm-page.chcm-dark .chcm-toast{background:#fff!important;color:#1f1f1f!important}
+
+
+/* Match selected rating option dimensions to the selected sort option. */
+.chcm-page .chcm-filters.chcm-showcase-panel .chcm-rating-grid button.selected{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  width:100%!important;
+  height:auto!important;
+  min-height:40px!important;
+  max-height:none!important;
+  margin:0!important;
+  border:0!important;
+  border-radius:10px!important;
+  padding:8px 11px!important;
+  box-sizing:border-box!important;
+}
