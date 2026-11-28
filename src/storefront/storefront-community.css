@@ -775,3 +775,6 @@
   border:0!important;
   box-shadow:none!important;
 }
+
+.chcm-page .chcm-rating-grid button:first-child.selected{position:relative;top:3%!important}
+.chcm-page .chcm-rating-grid button:last-child.selected{position:relative;top:-3%!important}
