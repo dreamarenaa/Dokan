@@ -1198,3 +1198,13 @@
 /* Product alerts follow the same light/dark contrast. */
 .chpd:not(.chpd-dark) :is(.chpd-toast,.chpd-buy-notice){background:#1f1f1f!important;color:#fff!important}
 .chpd.chpd-dark :is(.chpd-toast,.chpd-buy-notice){background:#fff!important;color:#1f1f1f!important}
+
+
+/* Keep the product controls pinned once they leave the cover image. */
+.chpd > .chpd-floating-header{
+  position:fixed!important;
+  inset:0 0 auto!important;
+  width:100%;
+}
+.chpd .chpd-shipping-card .chsf-entry-body,
+.chpd .chpd-shipping-card .chsf-accordion-content{font-size:10px!important}
