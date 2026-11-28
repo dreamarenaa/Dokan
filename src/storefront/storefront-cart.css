@@ -685,3 +685,40 @@
 .dokan-cart.cart-dark .cart-qty input{color:#1f1f1f!important;}
 
 .dokan-cart .chsf-header .chsf-platform-logo{width:56px;height:56px;object-fit:contain;}
+
+
+/* Cart: remove outside frames and keep only horizontal content dividers. */
+.dokan-cart,
+.dokan-cart * {
+  border:0!important;
+}
+.dokan-cart .cart-store-head {
+  border-bottom:1px solid var(--cart-border)!important;
+}
+.dokan-cart .cart-line:not(:last-child) {
+  border-bottom:1px solid var(--cart-border)!important;
+}
+.dokan-cart .cart-store-foot {
+  border-top:1px solid var(--cart-border)!important;
+}
+.dokan-cart .cart-store:not(:last-child) {
+  border-bottom:1px solid var(--cart-border)!important;
+}
+
+/* The global dark input treatment must not affect the cart counter. */
+:root[data-theme=dark] .dokan-cart .cart-qty input {
+  background:transparent!important;
+  color:#1f1f1f!important;
+  border:0!important;
+  border-color:transparent!important;
+  box-shadow:none!important;
+  outline:0!important;
+}
+
+/* Restore inherited text/icon color inside the dark cart controls. */
+.dokan-cart.cart-dark .cart-store-head .cart-store-shared-badge.ch-store-name-badge *,
+.dokan-cart.cart-dark .cart-detail-inline .cart-variant-pill *,
+.dokan-cart.cart-dark .cart-detail-inline .cart-qty *,
+.dokan-cart.cart-dark .cart-detail-inline .cart-detail-delete * {
+  color:inherit!important;
+}
