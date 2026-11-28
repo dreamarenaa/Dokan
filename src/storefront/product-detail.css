@@ -1356,3 +1356,28 @@
 .chpd .chpd-cart-actions .chpd-quantity-strip button[aria-label="کم کردن تعداد"]{order:1!important;flex:none!important}
 .chpd .chpd-cart-actions .chpd-quantity-strip input{order:2!important;flex:1 1 auto!important;min-width:0!important}
 .chpd .chpd-cart-actions .chpd-quantity-strip button[aria-label="زیاد کردن تعداد"]{order:3!important;flex:none!important}
+
+
+/* Final requested product alert and empty-state theme. */
+.chpd :is(.chpd-toast,.chpd-buy-notice,.chcm-embedded .chcm-toast){font-size:12px!important}
+.chpd:not(.chpd-dark) .chcm-embedded .chcm-empty,
+.chpd:not(.chpd-dark) .chcm-embedded .chcm-empty *{
+  background-color:#fff!important;
+  color:#151515!important;
+}
+.chpd.chpd-dark .chcm-embedded .chcm-empty,
+.chpd.chpd-dark .chcm-embedded .chcm-empty *{
+  background-color:#151515!important;
+  color:#fff!important;
+}
+
+/* Docked add action is inset; the floating add action stays full width. */
+.chpd .chpd-buy-card:not(.chpd-buy-docked) .chpd-add{
+  width:100%!important;
+  max-width:100%!important;
+}
+.chpd .chpd-buy-card.chpd-buy-docked .chpd-add{
+  width:90%!important;
+  max-width:90%!important;
+  justify-self:center!important;
+}
