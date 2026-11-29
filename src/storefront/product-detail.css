@@ -1462,3 +1462,37 @@
   transform:none!important;
   padding:calc(12px + env(safe-area-inset-top,0px)) 12px 0!important;
 }
+
+
+/* Keep the add icon inside a single, card-height circle on the left. */
+.chpd .chpd-buy-card .chpd-add:not(.chpd-notify) {
+  position:relative!important;
+  justify-content:center!important;
+  padding-left:44px!important;
+  padding-right:12px!important;
+  overflow:hidden;
+}
+.chpd .chpd-buy-card .chpd-add-icon {
+  position:absolute;
+  left:0;
+  top:50%;
+  width:40px;
+  height:40px;
+  transform:translateY(-50%);
+  display:grid;
+  place-items:center;
+  border-radius:50%;
+  background:var(--pd-buy-action-ink);
+  color:var(--pd-buy-ink);
+}
+.chpd .chpd-buy-card .chpd-add-icon svg {
+  display:block!important;
+  width:18px!important;
+  height:18px!important;
+  color:inherit!important;
+}
+.chpd .chpd-buy-card .chpd-add-label {
+  display:block;
+  min-width:0;
+  text-align:center;
+}
