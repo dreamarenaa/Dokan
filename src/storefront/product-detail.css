@@ -1705,3 +1705,17 @@
 .chpd .chpd-fixed-amount img{width:18px!important;height:18px!important}
 .chpd:not(.chpd-dark) .chpd-fixed-cart{background:#1f1f1f!important;color:#fff!important}
 .chpd.chpd-dark .chpd-fixed-cart{background:#fff!important;color:#1f1f1f!important}
+
+/* Main fixed add-to-cart card colors. */
+.chpd:not(.chpd-dark) .chpd-fixed-purchase-layout{
+  background:#1f1f1f!important;
+  color:#fff!important;
+  --pd-buy-ink:#fff;
+  --pd-buy-action-ink:#1f1f1f;
+}
+.chpd.chpd-dark .chpd-fixed-purchase-layout{
+  background:#fff!important;
+  color:#1f1f1f!important;
+  --pd-buy-ink:#1f1f1f;
+  --pd-buy-action-ink:#fff;
+}
