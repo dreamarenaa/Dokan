@@ -1731,3 +1731,18 @@
   padding:8px 0 0!important;
   background:var(--pd-bg)!important;
 }
+
+/* Keep the floating purchase menu at the bottom over a full-width page-colored backing. */
+.chpd .chpd-buy-card:not(.chpd-buy-docked){
+  bottom:0!important;
+  width:100%!important;
+  max-width:100%!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px))!important;
+  background:var(--pd-bg)!important;
+}
+.chpd .chpd-buy-card:not(.chpd-buy-docked) .chpd-purchase-layout{
+  width:100%!important;
+  min-width:0!important;
+}
