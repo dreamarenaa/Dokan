@@ -1498,3 +1498,52 @@
 }
 
 .chpd .chpd-buy-card.chpd-buy-docked .chpd-add{justify-self:start!important;}
+
+
+/* Purchase card and its separate cart button share one row. */
+.chpd .chpd-buy-card .chpd-purchase-layout {
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) 40px!important;
+  align-items:center!important;
+  gap:8px!important;
+  width:100%!important;
+  min-width:0!important;
+  direction:rtl!important;
+}
+.chpd .chpd-buy-card .chpd-purchase-layout .chpd-purchase {
+  width:100%!important;
+  min-width:0!important;
+}
+.chpd .chpd-buy-card .chpd-open-cart-external {
+  width:40px!important;
+  height:40px!important;
+  min-width:40px!important;
+  min-height:40px!important;
+  display:grid!important;
+  place-items:center!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:50%!important;
+  background:var(--pd-buy-ink)!important;
+  color:var(--pd-buy-action-ink)!important;
+  cursor:pointer;
+}
+.chpd .chpd-buy-card .chpd-open-cart-external svg {
+  width:19px!important;
+  height:19px!important;
+  display:block!important;
+}
+.chpd .chpd-buy-card .chpd-cart-actions {
+  display:flex!important;
+  grid-template-columns:minmax(0,1fr)!important;
+  width:100%!important;
+  max-width:100%!important;
+  min-width:0!important;
+  gap:0!important;
+}
+.chpd .chpd-buy-card .chpd-cart-actions .chpd-quantity-strip {
+  flex:1 1 auto!important;
+  width:100%!important;
+  min-width:0!important;
+}
+.chpd .chpd-buy-card .chpd-add-icon {display:none!important;}
