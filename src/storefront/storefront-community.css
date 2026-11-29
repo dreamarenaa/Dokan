@@ -804,3 +804,50 @@
 .chcm-page .chcm-toast{border-radius:999px!important}
 
 
+
+
+/* Embedded product filters: full-width, square and attached, including clear. */
+.chpd .chcm-embedded .chcm-filters.chcm-showcase-panel{
+  display:flex!important;
+  flex-direction:column!important;
+  gap:0!important;
+  width:100%!important;
+  max-width:none!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+}
+.chpd .chcm-embedded .chcm-filters.chcm-showcase-panel > *,
+.chpd .chcm-embedded .chcm-filters.chcm-showcase-panel :is(.chcm-sort-select-wrap,.chcm-sort-select,.chcm-sort-options,.chcm-filter-accordion,.chcm-filter-accordion-head,.chcm-rating-filters,.chcm-rating-grid,.chcm-choice,.chcm-filter-toggle,.chcm-filter-clear){
+  width:100%!important;
+  max-width:none!important;
+  min-width:0!important;
+  margin:0!important;
+  border-radius:0!important;
+  box-sizing:border-box!important;
+}
+.chpd .chcm-embedded .chcm-filters.chcm-showcase-panel .chcm-sort-options{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr)!important;
+  gap:0!important;
+  padding:0!important;
+}
+.chpd .chcm-embedded .chcm-filters.chcm-showcase-panel .chcm-rating-grid{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr)!important;
+  gap:0!important;
+  padding:0!important;
+}
+.chpd .chcm-embedded .chcm-filters.chcm-showcase-panel .chcm-choice{
+  display:flex!important;
+  flex-flow:column nowrap!important;
+  gap:0!important;
+  padding:0!important;
+}
+.chpd .chcm-embedded .chcm-filters.chcm-showcase-panel :is(.chcm-sort-options,.chcm-rating-grid,.chcm-choice) button{
+  width:100%!important;
+  max-width:none!important;
+  margin:0!important;
+  border-radius:0!important;
+}
