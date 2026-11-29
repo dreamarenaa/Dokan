@@ -1719,3 +1719,15 @@
   --pd-buy-ink:#1f1f1f;
   --pd-buy-action-ink:#fff;
 }
+
+/* The docked purchase menu sits on a page-colored footer strip. */
+.chpd .chpd-buy-card.chpd-buy-docked{
+  position:absolute!important;
+  inset-inline:0!important;
+  bottom:0!important;
+  width:100%!important;
+  max-width:100%!important;
+  margin:0!important;
+  padding:8px 0 0!important;
+  background:var(--pd-bg)!important;
+}
