@@ -1496,3 +1496,5 @@
   min-width:0;
   text-align:center;
 }
+
+.chpd .chpd-buy-card.chpd-buy-docked .chpd-add{justify-self:start!important;}
