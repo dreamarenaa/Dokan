@@ -44,7 +44,7 @@ export default function StorefrontProductDetail({data,store,storeRules=[],storeF
   if(!root)return;
   const syncDock=()=>{
    const remaining=root.scrollHeight-root.clientHeight-root.scrollTop;
-   setAtEnd(remaining<=4);
+   setAtEnd(remaining<=1);
   };
   syncDock();
   root.addEventListener('scroll',syncDock,{passive:true});
