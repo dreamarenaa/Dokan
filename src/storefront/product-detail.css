@@ -1558,3 +1558,15 @@
   position:relative;
   z-index:1;
 }
+
+/* Invert the translucent floating surfaces across light and night themes. */
+.chpd .chpd-buy-card.chpd-buy-floating .chpd-purchase,
+.chpd .chpd-buy-card.chpd-buy-floating .chpd-open-cart-external{
+  background:var(--pd-buy-bg)!important;
+  color:var(--pd-buy-ink)!important;
+  backdrop-filter:blur(6px)!important;
+}
+/* Keep all page content clear of the bottom backing and floating menu. */
+.chpd .chpd-purchase-clearance{
+  padding-top:calc(76px + env(safe-area-inset-bottom,0px))!important;
+}
