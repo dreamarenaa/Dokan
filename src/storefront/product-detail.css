@@ -1542,22 +1542,6 @@
 .chpd .chpd-buy-card.chpd-buy-floating .chpd-cart-actions .chpd-quantity-strip{
   width:100%!important;
 }
-/* At the page end, add only a backing layer; the menu keeps its exact position. */
-.chpd .chpd-buy-card.chpd-buy-at-end::before{
-  content:"";
-  position:fixed;
-  z-index:0;
-  inset-inline:0;
-  bottom:0;
-  height:calc(76px + env(safe-area-inset-bottom,0px));
-  background:var(--pd-bg);
-  pointer-events:none;
-}
-.chpd .chpd-buy-card.chpd-buy-at-end .chpd-buy-row,
-.chpd .chpd-buy-card.chpd-buy-at-end .chpd-buy-notice{
-  position:relative;
-  z-index:1;
-}
 
 /* Invert the translucent floating surfaces across light and night themes. */
 .chpd .chpd-buy-card.chpd-buy-floating .chpd-purchase,
