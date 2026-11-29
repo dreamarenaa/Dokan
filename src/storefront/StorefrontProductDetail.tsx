@@ -247,16 +247,15 @@ export default function StorefrontProductDetail({data,store,storeRules=[],storeF
   </main>
   <footer className={atEnd?'chpd-buy-card chpd-buy-docked':'chpd-buy-card'} aria-label="خرید محصول">
    {notice&&<div className="chpd-buy-notice" role="status" onClick={()=>setNotice('')}>{notice}</div>}
-   <div className="chpd-purchase">
+   <div className="chpd-purchase-layout"><div className="chpd-purchase">
     {valid&&qty>0?<div className="chpd-cart-actions">
       <CartQuantity key={variant.id} qty={qty} max={variant.unlimited_stock?9999:Number(variant.stock)} onQty={onQty}/>
-      <button type="button" className="chpd-open-cart" aria-label="مشاهده سبد خرید" onClick={onCart}><ShoppingBag size={18}/></button>
-     </div>:inStock?<button type="button" className="chpd-add" aria-disabled={!valid} onClick={()=>{if(!valid){setNotice("لطفاً ویژگی‌های محصول را انتخاب کنید.");return;}onBuy();}}><span className="chpd-add-icon" aria-hidden="true"><ShoppingBag size={18}/></span><span className="chpd-add-label">افزودن به سبد خرید</span></button>:<button type="button" className="chpd-add chpd-notify" onClick={()=>setNotice('امکان ثبت درخواست اطلاع‌رسانی موجودی هنوز فعال نشده است.')}><span>موجود شد خبرم کنید!</span></button>}
+     </div>:inStock?<button type="button" className="chpd-add" aria-disabled={!valid} onClick={()=>{if(!valid){setNotice("لطفاً ویژگی‌های محصول را انتخاب کنید.");return;}onBuy();}}><span className="chpd-add-label">افزودن به سبد خرید</span></button>:<button type="button" className="chpd-add chpd-notify" onClick={()=>setNotice('امکان ثبت درخواست اطلاع‌رسانی موجودی هنوز فعال نشده است.')}><span>موجود شد خبرم کنید!</span></button>}
    <div className="chpd-buy-amount" aria-live="polite" aria-label={money(purchasePrice)}>
     <span>{purchasePrice.toLocaleString('fa-IR')}</span>
     {tomanIcon}
    </div>
-   </div>
+   </div><button type="button" className="chpd-open-cart-external" aria-label="مشاهده سبد خرید" onClick={onCart}><ShoppingBag size={19}/></button></div>
   </footer>
   {spotlight&&<div className="chpd-spotlight chpd-smart-spotlight" role="dialog" aria-modal="true" aria-label="نمایش بزرگ تصویر">
     <div className="chpd-overlay-controls chpd-spotlight-controls">
