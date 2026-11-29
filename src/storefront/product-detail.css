@@ -1818,3 +1818,147 @@
   padding:4px 8px!important;
   gap:5px!important;
 }
+
+/* One shared floating add-to-cart menu in every scroll state. */
+.chpd .chpd-buy-card{
+  position:absolute!important;
+  inset-inline:0!important;
+  bottom:0!important;
+  width:100%!important;
+  max-width:100%!important;
+  min-width:0!important;
+  min-height:0!important;
+  margin:0!important;
+  padding:0 0 env(safe-area-inset-bottom,0px)!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  pointer-events:none!important;
+}
+.chpd .chpd-buy-card > *{pointer-events:auto!important}
+.chpd .chpd-single-cart-menu{
+  width:75%!important;
+  max-width:75%!important;
+  min-width:0!important;
+  height:48px!important;
+  display:grid!important;
+  grid-template-columns:minmax(0,3fr) minmax(0,1fr)!important;
+  align-items:stretch!important;
+  gap:0!important;
+  overflow:hidden!important;
+  border:0!important;
+  border-radius:999px!important;
+  background:#1f1f1f!important;
+  direction:ltr!important;
+}
+.chpd .chpd-single-cart-action{
+  min-width:0!important;
+  width:100%!important;
+  height:48px!important;
+}
+.chpd .chpd-single-add{
+  width:100%!important;
+  height:48px!important;
+  min-height:48px!important;
+  max-width:none!important;
+  margin:0!important;
+  padding:0 8px!important;
+  display:flex!important;
+  flex-flow:row nowrap!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:6px!important;
+  border:0!important;
+  border-radius:999px!important;
+  background:#fff!important;
+  color:#1f1f1f!important;
+  font-size:12px!important;
+  font-weight:700!important;
+  white-space:nowrap!important;
+}
+.chpd .chpd-single-add-icon{
+  display:block!important;
+  flex:none!important;
+  width:18px!important;
+  height:18px!important;
+  background:transparent!important;
+  color:inherit!important;
+}
+.chpd .chpd-single-cart-button{
+  width:100%!important;
+  height:48px!important;
+  min-width:0!important;
+  display:grid!important;
+  place-items:center!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:999px!important;
+  background:#1f1f1f!important;
+  color:#fff!important;
+}
+.chpd .chpd-single-cart-button svg{width:19px!important;height:19px!important}
+.chpd .chpd-single-cart-action .chpd-quantity-strip{
+  width:100%!important;
+  height:48px!important;
+  min-height:48px!important;
+  display:flex!important;
+  flex-flow:row nowrap!important;
+  align-items:center!important;
+  gap:0!important;
+  overflow:hidden!important;
+  border:0!important;
+  border-radius:999px!important;
+  background:#fff!important;
+  color:#1f1f1f!important;
+  direction:ltr!important;
+}
+.chpd .chpd-single-cart-action .chpd-quantity-strip button{
+  flex:0 0 38px!important;
+  width:38px!important;
+  height:48px!important;
+  min-height:48px!important;
+  display:grid!important;
+  place-items:center!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:999px!important;
+  background:transparent!important;
+  color:inherit!important;
+}
+.chpd .chpd-single-cart-action .chpd-quantity-strip input{
+  flex:1 1 auto!important;
+  width:0!important;
+  min-width:0!important;
+  height:48px!important;
+  padding:0!important;
+  border:0!important;
+  outline:0!important;
+  background:transparent!important;
+  color:inherit!important;
+  text-align:center!important;
+}
+.chpd .chpd-single-notify{font-size:11px!important}
+.chpd.chpd-dark .chpd-single-cart-menu{background:#fff!important}
+.chpd.chpd-dark .chpd-single-add{
+  background:#1f1f1f!important;
+  color:#fff!important;
+}
+.chpd.chpd-dark .chpd-single-cart-button{
+  background:#fff!important;
+  color:#1f1f1f!important;
+}
+.chpd.chpd-dark .chpd-single-cart-action .chpd-quantity-strip{
+  background:#1f1f1f!important;
+  color:#fff!important;
+}
+/* At the page end, the same menu gains a full-width page-tone backing. */
+.chpd .chpd-buy-card.chpd-buy-docked{
+  padding:8px 0 calc(8px + env(safe-area-inset-bottom,0px))!important;
+  background:#fff!important;
+}
+.chpd.chpd-dark .chpd-buy-card.chpd-buy-docked{
+  background:#151515!important;
+}
