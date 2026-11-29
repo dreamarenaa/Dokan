@@ -245,17 +245,19 @@ export default function StorefrontProductDetail({data,store,storeRules=[],storeF
     </section>
    <div className="chpd-purchase-clearance" aria-hidden="true"><div/></div>
   </main>
-  <footer className={atEnd?'chpd-buy-card chpd-buy-docked':'chpd-buy-card'} aria-label="خرید محصول">
+  <footer className={atEnd?'chpd-buy-card chpd-buy-docked':'chpd-buy-card chpd-buy-floating'} aria-label="خرید محصول">
    {notice&&<div className="chpd-buy-notice" role="status" onClick={()=>setNotice('')}>{notice}</div>}
-   <div className="chpd-purchase">
-    {valid&&qty>0?<div className="chpd-cart-actions">
-      <CartQuantity key={variant.id} qty={qty} max={variant.unlimited_stock?9999:Number(variant.stock)} onQty={onQty}/>
-      <button type="button" className="chpd-open-cart" aria-label="مشاهده سبد خرید" onClick={onCart}><ShoppingBag size={18}/></button>
-     </div>:inStock?<button type="button" className="chpd-add" aria-disabled={!valid} onClick={()=>{if(!valid){setNotice("لطفاً ویژگی‌های محصول را انتخاب کنید.");return;}onBuy();}}><ShoppingBag size={17}/><span>افزودن به سبد خرید</span></button>:<button type="button" className="chpd-add chpd-notify" onClick={()=>setNotice('امکان ثبت درخواست اطلاع‌رسانی موجودی هنوز فعال نشده است.')}><span>موجود شد خبرم کنید!</span></button>}
-   <div className="chpd-buy-amount" aria-live="polite" aria-label={money(purchasePrice)}>
-    <span>{purchasePrice.toLocaleString('fa-IR')}</span>
-    {tomanIcon}
-   </div>
+   <div className="chpd-buy-row">
+    <div className="chpd-purchase">
+     {valid&&qty>0?<div className="chpd-cart-actions">
+       <CartQuantity key={variant.id} qty={qty} max={variant.unlimited_stock?9999:Number(variant.stock)} onQty={onQty}/>
+       {atEnd&&<button type="button" className="chpd-open-cart" aria-label="مشاهده سبد خرید" onClick={onCart}><ShoppingBag size={18}/></button>}
+      </div>:inStock?<button type="button" className="chpd-add" aria-disabled={!valid} onClick={()=>{if(!valid){setNotice("لطفاً ویژگی‌های محصول را انتخاب کنید.");return;}onBuy();}}><ShoppingBag size={17}/><span>افزودن به سبد خرید</span></button>:<button type="button" className="chpd-add chpd-notify" onClick={()=>setNotice('امکان ثبت درخواست اطلاع‌رسانی موجودی هنوز فعال نشده است.')}><span>موجود شد خبرم کنید!</span></button>}
+     <div className="chpd-buy-amount" aria-live="polite" aria-label={money(purchasePrice)}>
+      <span>{purchasePrice.toLocaleString('fa-IR')}</span>{tomanIcon}
+     </div>
+    </div>
+    {!atEnd&&<button type="button" className="chpd-open-cart-external" aria-label="مشاهده سبد خرید" onClick={onCart}><ShoppingBag size={19}/></button>}
    </div>
   </footer>
   {spotlight&&<div className="chpd-spotlight chpd-smart-spotlight" role="dialog" aria-modal="true" aria-label="نمایش بزرگ تصویر">
