@@ -1605,3 +1605,103 @@
   min-width:40px!important;
   height:40px!important;
 }
+
+
+/* Rebuilt fixed purchase bar: add, cart, then price and currency icon. */
+.chpd .chpd-buy-card.chpd-buy-docked{
+  width:100%!important;
+  max-width:100%!important;
+  min-width:0!important;
+  border-radius:0!important;
+}
+.chpd .chpd-fixed-purchase-layout{
+  display:flex!important;
+  flex-flow:row nowrap!important;
+  align-items:stretch!important;
+  gap:4px!important;
+  width:100%!important;
+  min-width:0!important;
+  box-sizing:border-box!important;
+  padding:4px 8px calc(4px + env(safe-area-inset-bottom,0px))!important;
+  direction:ltr!important;
+  border-radius:0!important;
+  background:var(--pd-buy-bg)!important;
+  color:var(--pd-buy-ink)!important;
+}
+.chpd .chpd-fixed-add-slot{
+  flex:1 1 36%!important;
+  min-width:0!important;
+  height:48px!important;
+  display:flex!important;
+  align-items:stretch!important;
+}
+.chpd .chpd-fixed-add-slot .chpd-add,
+.chpd .chpd-fixed-add-slot .chpd-quantity-strip,
+.chpd .chpd-fixed-cart,
+.chpd .chpd-fixed-amount{
+  box-sizing:border-box!important;
+  height:48px!important;
+  min-height:48px!important;
+  border-radius:999px!important;
+}
+.chpd .chpd-fixed-add-slot .chpd-add{
+  width:100%!important;
+  max-width:none!important;
+  margin:0!important;
+  justify-self:stretch!important;
+  padding:4px 38px 4px 8px!important;
+  border-radius:999px!important;
+}
+.chpd .chpd-fixed-add-slot .chpd-add-icon{
+  left:8px!important;
+  width:24px!important;
+  height:24px!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:inherit!important;
+}
+.chpd .chpd-fixed-add-slot .chpd-add-icon svg{
+  width:18px!important;
+  height:18px!important;
+}
+.chpd .chpd-fixed-add-slot .chpd-add-label{
+  text-align:center!important;
+}
+.chpd .chpd-fixed-add-slot .chpd-quantity-strip{
+  display:flex!important;
+  width:100%!important;
+  min-width:0!important;
+  flex:1 1 auto!important;
+}
+.chpd .chpd-fixed-cart{
+  flex:0 0 48px!important;
+  width:48px!important;
+  min-width:48px!important;
+  display:grid!important;
+  place-items:center!important;
+  padding:0!important;
+  border:0!important;
+  cursor:pointer!important;
+  background:var(--pd-buy-ink)!important;
+  color:var(--pd-buy-action-ink)!important;
+}
+.chpd .chpd-fixed-amount{
+  flex:1 1 0!important;
+  min-width:0!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:flex-end!important;
+  gap:6px!important;
+  padding:0 8px!important;
+  overflow:hidden!important;
+  white-space:nowrap!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:var(--pd-buy-ink)!important;
+  direction:ltr!important;
+}
+.chpd .chpd-fixed-amount > *{flex:0 0 auto!important}
+.chpd .chpd-fixed-amount svg,
+.chpd .chpd-fixed-amount img{width:18px!important;height:18px!important}
+.chpd:not(.chpd-dark) .chpd-fixed-cart{background:#1f1f1f!important;color:#fff!important}
+.chpd.chpd-dark .chpd-fixed-cart{background:#fff!important;color:#1f1f1f!important}
