@@ -1503,7 +1503,7 @@
 /* Purchase card and its separate cart button share one row. */
 .chpd .chpd-buy-card .chpd-purchase-layout {
   display:grid!important;
-  grid-template-columns:minmax(0,1fr) 40px!important;
+  grid-template-columns:minmax(0,1fr) 48px!important;
   align-items:center!important;
   gap:8px!important;
   width:100%!important;
@@ -1515,10 +1515,10 @@
   min-width:0!important;
 }
 .chpd .chpd-buy-card .chpd-open-cart-external {
-  width:40px!important;
-  height:40px!important;
-  min-width:40px!important;
-  min-height:40px!important;
+  width:48px!important;
+  height:48px!important;
+  min-width:48px!important;
+  min-height:48px!important;
   display:grid!important;
   place-items:center!important;
   padding:0!important;
@@ -1546,4 +1546,22 @@
   width:100%!important;
   min-width:0!important;
 }
-.chpd .chpd-buy-card .chpd-add-icon {display:none!important;}
+
+
+
+/* Restore cart glyph in the add button and size the separate cart to the whole purchase card. */
+.chpd .chpd-buy-card .chpd-add-icon {
+  display:grid!important;
+  width:40px!important;
+  height:40px!important;
+}
+.chpd:not(.chpd-dark) .chpd-buy-card .chpd-open-cart-external,
+.chpd:not(.chpd-dark) .chpd-buy-card .chpd-add-icon {
+  background:#1f1f1f!important;
+  color:#fff!important;
+}
+.chpd.chpd-dark .chpd-buy-card .chpd-open-cart-external,
+.chpd.chpd-dark .chpd-buy-card .chpd-add-icon {
+  background:#fff!important;
+  color:#1f1f1f!important;
+}
