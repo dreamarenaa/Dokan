@@ -38,24 +38,7 @@ export default function StorefrontProductDetail({data,store,storeRules=[],storeF
  const storeHref=storeSlug?`/store/${encodeURIComponent(storeSlug)}`:null;
  const [feedbackKind,setFeedbackKind]=useState<'reviews'|'questions'>('reviews');
  const scrollRef=useRef<HTMLElement>(null);
- const [atEnd,setAtEnd]=useState(false);
- useEffect(()=>{
-  const root=scrollRef.current;
-  if(!root)return;
-  const syncDock=()=>{
-   const remaining=root.scrollHeight-root.clientHeight-root.scrollTop;
-   setAtEnd(remaining<=1);
-  };
-  syncDock();
-  root.addEventListener('scroll',syncDock,{passive:true});
-  const resize=new ResizeObserver(syncDock);
-  resize.observe(root);
-  for(const section of Array.from(root.children))resize.observe(section);
-  return ()=>{
-   root.removeEventListener('scroll',syncDock);
-   resize.disconnect();
-  };
- },[]);
+
  const galleryRef=useRef<HTMLElement>(null);
  const [pastGallery,setPastGallery]=useState(false);
  useEffect(()=>{
@@ -245,7 +228,7 @@ export default function StorefrontProductDetail({data,store,storeRules=[],storeF
     </section>
    <div className="chpd-purchase-clearance" aria-hidden="true"><div/></div>
   </main>
-  <footer className={'chpd-buy-card chpd-buy-floating'+(atEnd?' chpd-buy-at-end':'')} aria-label="خرید محصول">
+  <footer className="chpd-buy-card chpd-buy-floating" aria-label="خرید محصول">
    {notice&&<div className="chpd-buy-notice" role="status" onClick={()=>setNotice('')}>{notice}</div>}
    <div className="chpd-buy-row">
     <div className="chpd-purchase">
