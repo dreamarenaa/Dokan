@@ -802,3 +802,6 @@
 
 /* Fully rounded community alerts. */
 .chcm-page .chcm-toast{border-radius:999px!important}
+
+.chcm-reaction-mark{display:block;width:44px;height:13px;flex:none;object-fit:contain;}
+.chcm-dark .chcm-reaction-mark,.chpd.chpd-dark .chcm-reaction-mark{filter:invert(1);}
