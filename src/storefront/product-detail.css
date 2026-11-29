@@ -1554,3 +1554,9 @@
 .chpd .chpd-purchase-clearance{
   padding-top:calc(76px + env(safe-area-inset-bottom,0px))!important;
 }
+
+/* Restore the soft translucent white surface in night mode. */
+.chpd.chpd-dark .chpd-buy-card.chpd-buy-floating .chpd-purchase,
+.chpd.chpd-dark .chpd-buy-card.chpd-buy-floating .chpd-open-cart-external{
+  background:rgba(255,255,255,.74)!important;
+}
