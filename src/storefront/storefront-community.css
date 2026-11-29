@@ -803,10 +803,4 @@
 /* Fully rounded community alerts. */
 .chcm-page .chcm-toast{border-radius:999px!important}
 
-.chcm-reaction-mark{display:block;width:44px;height:13px;flex:none;object-fit:contain;}
-.chcm-dark .chcm-reaction-mark,.chpd.chpd-dark .chcm-reaction-mark{filter:invert(1);}
 
-.chcm-page .chcm-reactions button{gap:4px!important;}
-.chcm-page .chcm-reaction-icon{display:block;width:14px;height:14px;flex:none;object-fit:contain;}
-.chcm-page .chcm-reactions button.active.other{color:#d29338!important;}
-.chcm-dark .chcm-reaction-icon,.chpd.chpd-dark .chcm-reaction-icon{filter:invert(1);}
