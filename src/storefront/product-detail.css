@@ -1565,3 +1565,43 @@
   background:#fff!important;
   color:#1f1f1f!important;
 }
+
+
+/* Fill the floating purchase surface to the available space beside its cart button. */
+.chpd .chpd-buy-card:not(.chpd-buy-docked){
+  width:calc(100% - 24px)!important;
+  min-width:0!important;
+  max-width:calc(100% - 24px)!important;
+}
+.chpd .chpd-buy-card:not(.chpd-buy-docked) .chpd-purchase-layout{
+  width:100%!important;
+  grid-template-columns:minmax(0,1fr) 48px!important;
+}
+
+/* In the fixed dock, restore the cart control beside the quantity field. */
+.chpd .chpd-buy-card.chpd-buy-docked .chpd-purchase-layout{
+  width:100%!important;
+  grid-template-columns:minmax(0,1fr)!important;
+}
+.chpd .chpd-buy-card.chpd-buy-docked .chpd-purchase{
+  width:100%!important;
+  min-width:0!important;
+}
+.chpd .chpd-buy-card.chpd-buy-docked .chpd-cart-actions{
+  width:90%!important;
+  max-width:90%!important;
+  justify-self:start!important;
+  gap:4px!important;
+}
+.chpd .chpd-buy-card.chpd-buy-docked .chpd-cart-actions .chpd-quantity-strip{
+  flex:1 1 auto!important;
+  width:auto!important;
+  min-width:0!important;
+}
+.chpd .chpd-buy-card.chpd-buy-docked .chpd-cart-actions .chpd-open-cart{
+  display:grid!important;
+  flex:0 0 40px!important;
+  width:40px!important;
+  min-width:40px!important;
+  height:40px!important;
+}
