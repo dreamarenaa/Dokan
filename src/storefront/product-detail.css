@@ -1524,3 +1524,37 @@
 .chpd .chpd-buy-card.chpd-buy-docked .chpd-buy-row{
   width:100%!important;
 }
+
+/* Keep one floating purchase layout at all scroll positions. */
+.chpd .chpd-buy-card.chpd-buy-floating{
+  bottom:calc(20px + env(safe-area-inset-bottom,0px))!important;
+}
+.chpd .chpd-buy-card.chpd-buy-floating .chpd-purchase,
+.chpd .chpd-buy-card.chpd-buy-floating .chpd-open-cart-external{
+  background:color-mix(in srgb,var(--pd-bg) 88%,transparent)!important;
+  color:var(--pd-fg)!important;
+  backdrop-filter:blur(6px)!important;
+}
+.chpd .chpd-buy-card.chpd-buy-floating .chpd-cart-actions{
+  grid-template-columns:minmax(0,1fr)!important;
+  width:100%!important;
+}
+.chpd .chpd-buy-card.chpd-buy-floating .chpd-cart-actions .chpd-quantity-strip{
+  width:100%!important;
+}
+/* At the page end, add only a backing layer; the menu keeps its exact position. */
+.chpd .chpd-buy-card.chpd-buy-at-end::before{
+  content:"";
+  position:fixed;
+  z-index:0;
+  inset-inline:0;
+  bottom:0;
+  height:calc(76px + env(safe-area-inset-bottom,0px));
+  background:var(--pd-bg);
+  pointer-events:none;
+}
+.chpd .chpd-buy-card.chpd-buy-at-end .chpd-buy-row,
+.chpd .chpd-buy-card.chpd-buy-at-end .chpd-buy-notice{
+  position:relative;
+  z-index:1;
+}
