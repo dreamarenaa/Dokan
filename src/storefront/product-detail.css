@@ -1462,3 +1462,65 @@
   transform:none!important;
   padding:calc(12px + env(safe-area-inset-top,0px)) 12px 0!important;
 }
+
+/* Floating mode: a separate cart shortcut sits beside the purchase card. */
+.chpd .chpd-buy-card.chpd-buy-floating{
+  bottom:calc(20px + env(safe-area-inset-bottom,0px))!important;
+  width:max-content!important;
+  min-width:var(--storefront-nav-width)!important;
+  max-width:calc(100% - 16px)!important;
+  margin:0 auto!important;
+  background:transparent!important;
+}
+.chpd .chpd-buy-row{
+  display:flex!important;
+  flex-flow:row nowrap!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:8px!important;
+  width:100%!important;
+  min-width:0!important;
+}
+.chpd .chpd-buy-row .chpd-purchase{
+  flex:1 1 auto!important;
+  min-width:0!important;
+}
+.chpd .chpd-buy-card.chpd-buy-floating .chpd-purchase{
+  width:auto!important;
+}
+.chpd .chpd-buy-card .chpd-open-cart-external{
+  flex:0 0 48px!important;
+  width:48px!important;
+  min-width:48px!important;
+  height:48px!important;
+  display:grid!important;
+  place-items:center!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:50%!important;
+  cursor:pointer!important;
+  background:#1f1f1f!important;
+  color:#fff!important;
+}
+.chpd .chpd-buy-card .chpd-open-cart-external svg{
+  width:19px!important;
+  height:19px!important;
+}
+.chpd.chpd-dark .chpd-buy-card .chpd-open-cart-external{
+  background:#fff!important;
+  color:#1f1f1f!important;
+}
+/* The fixed card loses its backdrop; its action buttons keep their contrast. */
+.chpd .chpd-buy-card.chpd-buy-docked{
+  bottom:0!important;
+  padding:0!important;
+  background:transparent!important;
+}
+.chpd .chpd-buy-card.chpd-buy-docked .chpd-purchase{
+  background:transparent!important;
+  box-shadow:none!important;
+  border-radius:0!important;
+}
+.chpd .chpd-buy-card.chpd-buy-docked .chpd-buy-row{
+  width:100%!important;
+}
