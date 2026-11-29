@@ -1746,3 +1746,75 @@
   width:100%!important;
   min-width:0!important;
 }
+
+/* Floating and docked purchase cards use the requested theme contrast. */
+.chpd:not(.chpd-dark) .chpd-buy-card .chpd-purchase,
+.chpd:not(.chpd-dark) .chpd-fixed-purchase-layout{
+  background:#1f1f1f!important;
+  color:#fff!important;
+  --pd-buy-ink:#fff;
+  --pd-buy-action-ink:#1f1f1f;
+}
+.chpd.chpd-dark .chpd-buy-card .chpd-purchase,
+.chpd.chpd-dark .chpd-fixed-purchase-layout{
+  background:#fff!important;
+  color:#1f1f1f!important;
+  --pd-buy-ink:#1f1f1f;
+  --pd-buy-action-ink:#fff;
+}
+/* Backing matches the floating card dimensions and sits flush with the viewport bottom. */
+.chpd .chpd-buy-card:not(.chpd-buy-docked){
+  bottom:0!important;
+  width:calc(100% - 24px)!important;
+  max-width:calc(100% - 24px)!important;
+  min-width:0!important;
+  margin:0 auto!important;
+  padding:0!important;
+  background:transparent!important;
+}
+.chpd .chpd-buy-card:not(.chpd-buy-docked) .chpd-purchase-layout{
+  width:100%!important;
+  min-width:0!important;
+  background:#1f1f1f!important;
+  color:#fff!important;
+  --pd-buy-ink:#fff;
+  --pd-buy-action-ink:#1f1f1f;
+}
+.chpd.chpd-dark .chpd-buy-card:not(.chpd-buy-docked) .chpd-purchase-layout{
+  background:#fff!important;
+  color:#1f1f1f!important;
+  --pd-buy-ink:#1f1f1f;
+  --pd-buy-action-ink:#fff;
+}
+.chpd .chpd-buy-card.chpd-buy-docked{
+  background:transparent!important;
+}
+/* Keep the bag icon inline with the add label, without a badge or backing. */
+.chpd .chpd-buy-card .chpd-add:not(.chpd-notify){
+  padding:6px 12px!important;
+  gap:5px!important;
+  justify-content:center!important;
+}
+.chpd .chpd-buy-card .chpd-add-icon{
+  position:static!important;
+  inset:auto!important;
+  transform:none!important;
+  display:inline-flex!important;
+  flex:0 0 18px!important;
+  width:18px!important;
+  height:18px!important;
+  align-items:center!important;
+  justify-content:center!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:inherit!important;
+}
+.chpd .chpd-buy-card .chpd-add-icon svg{
+  display:block!important;
+  width:18px!important;
+  height:18px!important;
+}
+.chpd .chpd-fixed-add-slot .chpd-add:not(.chpd-notify){
+  padding:4px 8px!important;
+  gap:5px!important;
+}
