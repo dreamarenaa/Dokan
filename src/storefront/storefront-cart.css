@@ -745,3 +745,5 @@
   height:64px!important;
   object-fit:contain;
 }
+
+.dokan-cart .cart-empty p{font-size:12px!important;}
