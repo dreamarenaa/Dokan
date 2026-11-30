@@ -1100,3 +1100,9 @@ html[data-theme="dark"] .chsf-support-panel{background:transparent;border:0;bord
 .chsf-page .chsf-support-panel{max-width:calc(100vw - 24px);width:max-content}
 .chsf-page:not([data-theme="dark"]) .chsf-support-panel{background:#151515;color:#fff}
 .chsf-page:not([data-theme="dark"]) .chsf-support-panel :is(strong,a,span,svg){color:#fff}
+
+
+/* Use the requested translucent surface for the storefront filter board in both themes. */
+#chsf-products .chsf-filter-panel {
+  background: #1f1f1fb8 !important;
+}
