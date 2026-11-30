@@ -1100,3 +1100,29 @@ html[data-theme="dark"] .chsf-support-panel{background:transparent;border:0;bord
 .chsf-page .chsf-support-panel{max-width:calc(100vw - 24px);width:max-content}
 .chsf-page:not([data-theme="dark"]) .chsf-support-panel{background:#151515;color:#fff}
 .chsf-page:not([data-theme="dark"]) .chsf-support-panel :is(strong,a,span,svg){color:#fff}
+
+/* Filter board and all product-filter controls from sorting to clear. */
+html:not([data-theme="dark"]) .chsf-page #chsf-products .chsf-filter-panel {
+  background: #f1f1f182 !important;
+}
+html[data-theme="dark"] .chsf-page #chsf-products .chsf-filter-panel {
+  background: #1f1f1fb8 !important;
+}
+html:not([data-theme="dark"]) .chsf-page #chsf-products .chsf-filter-panel :is(
+  button,
+  input,
+  .chsf-filter-options,
+  .chsf-toggle-row
+) {
+  background: #fff !important;
+  color: #000 !important;
+}
+html[data-theme="dark"] .chsf-page #chsf-products .chsf-filter-panel :is(
+  button,
+  input,
+  .chsf-filter-options,
+  .chsf-toggle-row
+) {
+  background: #151515 !important;
+  color: #fff !important;
+}
