@@ -1165,3 +1165,137 @@ html[data-theme="dark"] .chsf-page:has(#chsf-profile) .chsf-physical .chsf-hours
 html[data-theme="dark"] .chsf-page .chsf-accordions > .chsf-accordion {
   border-bottom: 1px solid #1f1f1fb8 !important;
 }
+
+
+/* Fantasy seam: let the store identity overlap the first information card while keeping the logo in place. */
+.chsf-page .chsf-cover::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: clamp(28px, 6vw, 64px);
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(180deg, transparent 0%, var(--chsf-bg) 100%);
+}
+.chsf-page #chsf-profile {
+  position: relative;
+  z-index: 2;
+}
+.chsf-page #chsf-profile .chsf-avatar {
+  outline: 1px solid rgba(234, 205, 130, .72);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 6px rgba(234, 205, 130, .12), 0 0 24px rgba(234, 205, 130, .24), 0 8px 24px #0003;
+}
+.chsf-page #chsf-profile + .chsf-accordions {
+  position: relative;
+  z-index: 1;
+  margin-block-start: -8px !important;
+}
+.chsf-page #chsf-profile + .chsf-accordions > .chsf-accordion:first-child .chsf-accordion-trigger {
+  padding-block-start: 16px;
+}
+
+/* Shop filter appearance copied from PRODUCT-FILTER-REFERENCE.md; filter state and behavior stay unchanged. */
+.chsf-page #chsf-products .chsf-filter-panel {
+  font-size: 12px !important;
+}
+html:not([data-theme="dark"]) .chsf-page #chsf-products .chsf-filter-panel {
+  background: #f1f1f182 !important;
+}
+html[data-theme="dark"] .chsf-page #chsf-products .chsf-filter-panel {
+  background: #1f1f1fb8 !important;
+}
+.chsf-page #chsf-products .chsf-filter-panel :is(
+  .chsf-filter-select,
+  .chsf-price-label,
+  .chsf-price-fields,
+  .chsf-toggle-row,
+  .chsf-clear-filters,
+  .chsf-filter-options button
+) {
+  font-size: 12px !important;
+}
+html:not([data-theme="dark"]) .chsf-page #chsf-products .chsf-filter-panel :is(
+  .chsf-filter-select,
+  .chsf-price-fields input,
+  .chsf-filter-options
+) {
+  background: #fff !important;
+  color: #151515 !important;
+}
+html[data-theme="dark"] .chsf-page #chsf-products .chsf-filter-panel :is(
+  .chsf-filter-select,
+  .chsf-price-fields input,
+  .chsf-filter-options
+) {
+  background: #151515 !important;
+  color: #fff !important;
+}
+.chsf-page #chsf-products .chsf-filter-options {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+  gap: 0 !important;
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+.chsf-page #chsf-products .chsf-filter-options > button {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  min-height: 40px !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: 8px 11px !important;
+  border: 0 !important;
+  border-bottom: 1px solid #f1f1f182 !important;
+  border-radius: 0 !important;
+  font-size: 12px !important;
+}
+html[data-theme="dark"] .chsf-page #chsf-products .chsf-filter-options > button {
+  border-bottom-color: #1f1f1fb8 !important;
+}
+html:not([data-theme="dark"]) .chsf-page #chsf-products .chsf-filter-options > button.selected {
+  background: #f1f1f1 !important;
+  background-color: #f1f1f1 !important;
+  color: #151515 !important;
+}
+html[data-theme="dark"] .chsf-page #chsf-products .chsf-filter-options > button.selected {
+  background: #1f1f1f !important;
+  background-color: #1f1f1f !important;
+  color: #fff !important;
+}
+html:not([data-theme="dark"]) .chsf-page #chsf-products .chsf-clear-filters {
+  background: #f1f1f1 !important;
+  background-color: #f1f1f1 !important;
+  color: #151515 !important;
+}
+html[data-theme="dark"] .chsf-page #chsf-products .chsf-clear-filters {
+  background: #1f1f1f !important;
+  background-color: #1f1f1f !important;
+  color: #fff !important;
+}
+.chsf-page #chsf-products .chsf-clear-filters {
+  border-top: 0 !important;
+  font-size: 12px !important;
+}
+.chsf-page #chsf-products .chsf-product-tools {
+  width: 100% !important;
+  border-bottom: 1px solid #f1f1f182 !important;
+}
+html[data-theme="dark"] .chsf-page #chsf-products .chsf-product-tools {
+  border-bottom-color: #1f1f1fb8 !important;
+}
+.chsf-page #chsf-products .chsf-search {
+  border-bottom: 0 !important;
+}
+
+/* Product cards extend to the viewport edges; card layout and interactions remain unchanged. */
+.chsf-page #chsf-products .chsf-grid.chsf-masonry-columns {
+  width: 100vw !important;
+  max-width: 100vw !important;
+  margin-inline: calc(50% - 50vw) !important;
+}
