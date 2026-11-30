@@ -943,77 +943,86 @@
   color: #fff !important;
 }
 
-/* Filter board and every control, from sorting through clear filters, in both themes. */
-.chpd .chcm-embedded.chcm-page:not(.chcm-dark) .chcm-filters.chcm-showcase-panel,
-.chcm-page:not(.chcm-dark) .chcm-filters.chcm-showcase-panel {
-  background: #f1f1f182 !important;
-}
-.chpd .chcm-embedded.chcm-page.chcm-dark .chcm-filters.chcm-showcase-panel,
-.chpd.chpd-dark .chcm-embedded.chcm-page .chcm-filters.chcm-showcase-panel,
-.chcm-page.chcm-dark .chcm-filters.chcm-showcase-panel {
-  background: #1f1f1fb8 !important;
-}
-
+/* Review filters: translucent section boards in both themes. */
+.chcm-page:not(.chcm-dark) .chcm-filters.chcm-showcase-panel,
 .chcm-page:not(.chcm-dark) .chcm-filters.chcm-showcase-panel :is(
   .chcm-sort-select,
   .chcm-sort-options,
-  .chcm-sort-options button,
   .chcm-filter-accordion-head,
   .chcm-choice,
-  .chcm-choice button,
   .chcm-rating-filters,
-  .chcm-rating-grid button,
-  .chcm-filter-toggle,
-  .chcm-filter-clear
+  .chcm-filter-toggle
 ) {
-  background: #fff !important;
-  color: #000 !important;
+  background: #f1f1f182 !important;
+  color: #1f1f1f !important;
 }
-.chpd.chpd-dark .chcm-embedded .chcm-filters.chcm-showcase-panel :is(
-  .chcm-sort-select,
-  .chcm-sort-options,
-  .chcm-sort-options button,
-  .chcm-filter-accordion-head,
-  .chcm-choice,
-  .chcm-choice button,
-  .chcm-rating-filters,
-  .chcm-rating-grid button,
-  .chcm-filter-toggle,
-  .chcm-filter-clear
-),
+.chpd.chpd-dark .chcm-embedded .chcm-filters.chcm-showcase-panel,
+.chcm-page.chcm-dark .chcm-filters.chcm-showcase-panel,
 .chcm-page.chcm-dark .chcm-filters.chcm-showcase-panel :is(
   .chcm-sort-select,
   .chcm-sort-options,
-  .chcm-sort-options button,
   .chcm-filter-accordion-head,
   .chcm-choice,
-  .chcm-choice button,
   .chcm-rating-filters,
-  .chcm-rating-grid button,
-  .chcm-filter-toggle,
-  .chcm-filter-clear
+  .chcm-filter-toggle
+) {
+  background: #1f1f1fb8 !important;
+  color: #fff !important;
+}
+
+/* Filter option cards: dark in light mode, white in night mode. */
+.chcm-page:not(.chcm-dark) .chcm-filters.chcm-showcase-panel :is(
+  .chcm-sort-options button,
+  .chcm-choice button,
+  .chcm-rating-grid button
 ) {
   background: #151515 !important;
   color: #fff !important;
 }
-.chcm-page:not(.chcm-dark)[data-theme] .chcm-filters.chcm-showcase-panel :is(
+.chpd.chpd-dark .chcm-embedded .chcm-filters.chcm-showcase-panel :is(
+  .chcm-sort-options button,
+  .chcm-choice button,
+  .chcm-rating-grid button
+),
+.chcm-page.chcm-dark .chcm-filters.chcm-showcase-panel :is(
+  .chcm-sort-options button,
+  .chcm-choice button,
+  .chcm-rating-grid button
+) {
+  background: #fff !important;
+  color: #151515 !important;
+}
+
+/* Active filter choices use the requested contrast colors. */
+.chcm-page:not(.chcm-dark) .chcm-filters.chcm-showcase-panel :is(
   .chcm-sort-options,
   .chcm-choice,
-  .chcm-rating-filters
+  .chcm-rating-grid
 ) button.selected {
-  background: #fff !important;
-  color: #000 !important;
+  background: #1f1f1f !important;
+  color: #fff !important;
 }
 .chpd.chpd-dark .chcm-embedded .chcm-filters.chcm-showcase-panel :is(
   .chcm-sort-options,
   .chcm-choice,
-  .chcm-rating-filters
+  .chcm-rating-grid
 ) button.selected,
-.chcm-page.chcm-dark[data-theme] .chcm-filters.chcm-showcase-panel :is(
+.chcm-page.chcm-dark .chcm-filters.chcm-showcase-panel :is(
   .chcm-sort-options,
   .chcm-choice,
-  .chcm-rating-filters
+  .chcm-rating-grid
 ) button.selected {
-  background: #151515 !important;
+  background: #fff !important;
+  color: #151515 !important;
+}
+
+/* Clear filters has its own lighter action surface in light mode. */
+.chcm-page:not(.chcm-dark) .chcm-filters.chcm-showcase-panel .chcm-filter-clear {
+  background: #f1f1f1 !important;
+  color: #151515 !important;
+}
+.chpd.chpd-dark .chcm-embedded .chcm-filters.chcm-showcase-panel .chcm-filter-clear,
+.chcm-page.chcm-dark .chcm-filters.chcm-showcase-panel .chcm-filter-clear {
+  background: #1f1f1f !important;
   color: #fff !important;
 }
