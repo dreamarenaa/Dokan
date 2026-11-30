@@ -1138,3 +1138,15 @@
   background-color: #151515 !important;
   color: #fff !important;
 }
+
+/* Search field divider by theme; clear filters has no top border. */
+.chcm-page:not(.chcm-dark) .chcm-showcase-tools .chcm-search {
+  border-bottom: 1px solid #f1f1f182 !important;
+}
+.chcm-page.chcm-dark .chcm-showcase-tools .chcm-search {
+  border-bottom: 1px solid #1f1f1fb8 !important;
+}
+.chpd .chcm-embedded .chcm-filters.chcm-showcase-panel .chcm-filter-clear,
+.chcm-page .chcm-filters.chcm-showcase-panel .chcm-filter-clear {
+  border-top: 0 !important;
+}
