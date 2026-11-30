@@ -165,25 +165,58 @@
 در صفحهٔ محصول، CSS به‌تنهایی رنگ گزینهٔ انتخاب‌شده و پاکسازی را اعمال نمی‌کرد؛ کامپوننت این رنگ‌ها را هم مستقیماً با اولویت `important` روی دکمه می‌گذارد. همین کار بوردر پایین گزینه‌های امتیاز را در هر تم مستقیم تنظیم می‌کند:
 
 ```tsx
-const color = dark ? '#1f1f1f' : '#f1f1f1';
-const divider = dark
-  ? '1px solid #1f1f1fb8'
-  : '1px solid #f1f1f182';
+const filtersRef = useRef<HTMLElement | null>(null);
 
-selectedButtons.forEach(button => {
-  button.style.setProperty('background', color, 'important');
-  button.style.setProperty('background-color', color, 'important');
-});
+useLayoutEffect(() => {
+  const color = dark ? '#1f1f1f' : '#f1f1f1';
+  const divider = dark
+    ? '1px solid #1f1f1fb8'
+    : '1px solid #f1f1f182';
 
-ratingButtons.forEach(button => {
-  button.style.setProperty('border-bottom', divider, 'important');
-});
+  filtersRef.current
+    ?.querySelectorAll<HTMLButtonElement>(
+      '.chcm-sort-options button.selected, .chcm-choice button.selected, .chcm-rating-grid button.selected'
+    )
+    .forEach(button => {
+      button.style.setProperty('background', color, 'important');
+      button.style.setProperty('background-color', color, 'important');
+    });
 
-clearButton?.style.setProperty('background', color, 'important');
-clearButton?.style.setProperty('background-color', color, 'important');
+  filtersRef.current
+    ?.querySelectorAll<HTMLButtonElement>('.chcm-rating-grid > button')
+    .forEach(button => button.style.setProperty('border-bottom', divider, 'important'));
+
+  const clear = filtersRef.current?.querySelector<HTMLButtonElement>('.chcm-filter-clear');
+  if (clear) {
+    clear.style.setProperty('background', color, 'important');
+    clear.style.setProperty('background-color', color, 'important');
+  }
+}, [filterOpen, sortOpen, sort, ratingOpen, rating, statusOpen, answered, dark]);
 ```
 
-- کلیک روی مرتب‌سازی، گزینه را انتخاب و منو را می‌بندد.
-- کلیک روی امتیاز، امتیاز را انتخاب و منو را می‌بندد.
-- کلیک روی گزینه‌های پرسش، گزینه را انتخاب و منو را می‌بندد.
-- دکمهٔ پاکسازی مرتب‌سازی، امتیاز، وضعیت پرسش، دو سوییچ و عبارت جست‌وجو را پاک می‌کند.
+دکمهٔ پنل باید `ref={filtersRef}` داشته باشد. رفتار انتخاب‌ها در JSX:
+
+```tsx
+// مرتب‌سازی
+onClick={() => { setSort(v); setSortOpen(false); }}
+
+// امتیاز؛ انتخاب یا پاک‌کردن همان امتیاز و بستن منو
+onClick={() => {
+  setRating(current => current === n ? null : n);
+  setRatingOpen(false);
+}}
+
+// وضعیت پرسش
+onClick={() => { setAnswered(v); setStatusOpen(false); }}
+
+// پاکسازی همهٔ فیلترها
+onClick={() => {
+  setSort('new');
+  setBuyerOnly(false);
+  setRating(null);
+  setAnswered('all');
+  setSellerOnly(false);
+  setSearch('');
+  setSortOpen(false);
+}}
+```
