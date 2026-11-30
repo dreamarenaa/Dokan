@@ -1258,12 +1258,12 @@ html[data-theme="dark"] .chsf-page #chsf-products .chsf-filter-panel :is(
 html[data-theme="dark"] .chsf-page #chsf-products .chsf-filter-options > button {
   border-bottom-color: #1f1f1fb8 !important;
 }
-html:not([data-theme="dark"]) .chsf-page #chsf-products .chsf-filter-options > button.selected {
+html:not([data-theme="dark"]) .chsf-page #chsf-products .chsf-filter-panel .chsf-filter-options > button.selected {
   background: #f1f1f1 !important;
   background-color: #f1f1f1 !important;
   color: #151515 !important;
 }
-html[data-theme="dark"] .chsf-page #chsf-products .chsf-filter-options > button.selected {
+html[data-theme="dark"] .chsf-page #chsf-products .chsf-filter-panel .chsf-filter-options > button.selected {
   background: #1f1f1f !important;
   background-color: #1f1f1f !important;
   color: #fff !important;
