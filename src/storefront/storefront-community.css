@@ -1210,3 +1210,58 @@
   background-color: #1f1f1f !important;
   color: #fff !important;
 }
+
+
+/* Match product rating options to the other filter menus: one clear, full-width row per choice. */
+.chcm-page .chcm-filters.chcm-showcase-panel .chcm-filter-accordion .chcm-rating-filters.chcm-rating-grid {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+  gap: 4px !important;
+  margin: 5px 0 0 !important;
+  padding: 6px !important;
+  border: 1px solid var(--cm-line) !important;
+  border-radius: 15px !important;
+  box-shadow: 0 8px 24px #00000012 !important;
+}
+.chcm-page .chcm-filters.chcm-showcase-panel .chcm-filter-accordion .chcm-rating-filters.chcm-rating-grid > button,
+.chcm-page .chcm-filters.chcm-showcase-panel .chcm-filter-accordion .chcm-rating-filters.chcm-rating-grid > button.selected {
+  position: relative !important;
+  inset: auto !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  min-height: 40px !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: 8px 11px !important;
+  border: 0 !important;
+  border-radius: 10px !important;
+  text-align: right !important;
+}
+.chcm-page .chcm-filters.chcm-showcase-panel .chcm-rating-grid .chcm-rating-grid-content {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  width: 100% !important;
+  min-width: 0 !important;
+}
+/* Replace the former two-column grid's decorative inner dividers with the shared row dividers. */
+.chcm-page .chcm-filters.chcm-showcase-panel .chcm-rating-grid > button::before,
+.chcm-page .chcm-filters.chcm-showcase-panel .chcm-rating-grid > button::after {
+  content: none !important;
+  display: none !important;
+}
+.chpd .chcm-embedded.chcm-page .chcm-filters.chcm-showcase-panel .chcm-filter-accordion .chcm-rating-filters.chcm-rating-grid {
+  gap: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+.chpd .chcm-embedded.chcm-page .chcm-filters.chcm-showcase-panel .chcm-filter-accordion .chcm-rating-filters.chcm-rating-grid > button,
+.chpd .chcm-embedded.chcm-page .chcm-filters.chcm-showcase-panel .chcm-filter-accordion .chcm-rating-filters.chcm-rating-grid > button.selected {
+  border-radius: 0 !important;
+}
