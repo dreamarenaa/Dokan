@@ -1579,3 +1579,9 @@
 .chpd.chpd-dark .chpd-shipping-card .chpd-service-accordions > .chsf-accordion:last-child.is-open {
   border-bottom-color: #1f1f1fb8 !important;
 }
+
+
+/* Match the floating purchase menu's bottom edge gap to the 12px top edge spacing. */
+.chpd .chpd-buy-card.chpd-buy-floating {
+  bottom: calc(12px + env(safe-area-inset-bottom, 0px)) !important;
+}
