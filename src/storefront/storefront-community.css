@@ -1134,8 +1134,8 @@
   .chcm-choice button.selected,
   .chcm-rating-grid button.selected
 ) {
-  background: #151515 !important;
-  background-color: #151515 !important;
+  background: #1f1f1f !important;
+  background-color: #1f1f1f !important;
   color: #fff !important;
 }
 
