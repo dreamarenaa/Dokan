@@ -409,7 +409,7 @@
 .chsf-page .chsf-header{border-bottom:0!important;box-shadow:none!important;background:var(--chsf-bg)!important;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}
 .chsf-page .chsf-seller-brand{font-weight:800;letter-spacing:-.045em;text-align:center}
 .chsf-page .chsf-menu-anchor{position:relative}
-.chsf-page .chsf-menu-panel{position:absolute;z-index:30;top:calc(100% + 8px);right:0;min-width:160px;padding:6px;border:1px solid var(--chsf-line);border-radius:15px;background:var(--chsf-surface);box-shadow:0 10px 30px #00000012}
+.chsf-page .chsf-menu-panel{position:absolute;z-index:30;top:100%;right:0;min-width:160px;padding:6px;border:1px solid var(--chsf-line);border-radius:15px;background:var(--chsf-surface);box-shadow:0 10px 30px #00000012}
 .chsf-page .chsf-menu-panel button{display:flex;align-items:center;gap:10px;width:100%;border:0;border-radius:10px;background:transparent;color:var(--chsf-ink);padding:10px;text-align:right;font-size:13px}
 .chsf-page .chsf-menu-panel button:hover{background:var(--chsf-soft)}
 .chsf-page .chsf-section-title::before,.chsf-page .chsf-section-title::after{display:block!important;content:"";flex:1 1 0;min-width:0;height:1px;border:0!important;background:var(--chsf-line);opacity:.85;clip-path:polygon(0 0,100% 25%,100% 75%,0 100%)}
