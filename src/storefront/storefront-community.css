@@ -919,3 +919,26 @@
   background: #151515 !important;
   color: #fff !important;
 }
+
+/* Keep selected choices on the same theme surface as every other filter control. */
+.chcm-page:not(.chcm-dark)[data-theme] .chcm-filters.chcm-showcase-panel :is(
+  .chcm-sort-options,
+  .chcm-choice,
+  .chcm-rating-filters
+) button.selected {
+  background: #fff !important;
+  color: #000 !important;
+}
+.chpd.chpd-dark .chcm-embedded .chcm-filters.chcm-showcase-panel :is(
+  .chcm-sort-options,
+  .chcm-choice,
+  .chcm-rating-filters
+) button.selected,
+.chcm-page.chcm-dark[data-theme] .chcm-filters.chcm-showcase-panel :is(
+  .chcm-sort-options,
+  .chcm-choice,
+  .chcm-rating-filters
+) button.selected {
+  background: #151515 !important;
+  color: #fff !important;
+}
