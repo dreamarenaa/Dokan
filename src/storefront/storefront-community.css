@@ -1139,13 +1139,7 @@
   color: #fff !important;
 }
 
-/* Search field divider by theme; clear filters has no top border. */
-.chcm-page:not(.chcm-dark) .chcm-showcase-tools .chcm-search {
-  border-bottom: 1px solid #f1f1f182 !important;
-}
-.chcm-page.chcm-dark .chcm-showcase-tools .chcm-search {
-  border-bottom: 1px solid #1f1f1fb8 !important;
-}
+/* The search input stays borderless; its full-width divider belongs to the toolbar. */
 .chpd .chcm-embedded .chcm-filters.chcm-showcase-panel .chcm-filter-clear,
 .chcm-page .chcm-filters.chcm-showcase-panel .chcm-filter-clear {
   border-top: 0 !important;
@@ -1264,4 +1258,56 @@
 .chpd .chcm-embedded.chcm-page .chcm-filters.chcm-showcase-panel .chcm-filter-accordion .chcm-rating-filters.chcm-rating-grid > button,
 .chpd .chcm-embedded.chcm-page .chcm-filters.chcm-showcase-panel .chcm-filter-accordion .chcm-rating-filters.chcm-rating-grid > button.selected {
   border-radius: 0 !important;
+}
+
+
+/* Selected filter option and clear-filter surfaces in light and night themes. */
+.chcm-page:not(.chcm-dark) .chcm-filters.chcm-showcase-panel :is(
+  .chcm-sort-options button.selected,
+  .chcm-choice button.selected,
+  .chcm-rating-grid button.selected
+) {
+  background: #f1f1f1 !important;
+  background-color: #f1f1f1 !important;
+}
+.chcm-page:not(.chcm-dark) .chcm-filters.chcm-showcase-panel .chcm-filter-clear,
+.chcm-page:not(.chcm-dark) .chcm-filters.chcm-showcase-panel .chcm-filter-clear:is(:hover,:active,:focus,:focus-visible) {
+  background: #f1f1f1 !important;
+  background-color: #f1f1f1 !important;
+}
+.chpd.chpd-dark .chcm-embedded .chcm-filters.chcm-showcase-panel .chcm-filter-clear,
+.chpd.chpd-dark .chcm-embedded .chcm-filters.chcm-showcase-panel .chcm-filter-clear:is(:hover,:active,:focus,:focus-visible),
+.chcm-page.chcm-dark .chcm-filters.chcm-showcase-panel .chcm-filter-clear,
+.chcm-page.chcm-dark .chcm-filters.chcm-showcase-panel .chcm-filter-clear:is(:hover,:active,:focus,:focus-visible) {
+  background: #1f1f1f !important;
+  background-color: #1f1f1f !important;
+}
+
+/* Post review and question dialogs use the requested night surfaces. */
+.chpd.chpd-dark .chcm-embedded.chcm-page .chcm-dialog:is(.chcm-review-compose,.chcm-question-compose),
+.chcm-page.chcm-dark .chcm-dialog:is(.chcm-review-compose,.chcm-question-compose) {
+  background: #151515 !important;
+  background-color: #151515 !important;
+  color: #fff !important;
+}
+.chpd.chpd-dark .chcm-embedded.chcm-page .chcm-dialog:is(.chcm-review-compose,.chcm-question-compose) .chcm-compose-label textarea,
+.chcm-page.chcm-dark .chcm-dialog:is(.chcm-review-compose,.chcm-question-compose) .chcm-compose-label textarea {
+  background: #1f1f1f !important;
+  background-color: #1f1f1f !important;
+  color: #fff !important;
+  caret-color: #fff !important;
+}
+
+/* Full-width theme divider between each product-rating option. */
+.chcm-page:not(.chcm-dark) .chcm-filters.chcm-showcase-panel .chcm-rating-grid > button {
+  border-bottom: 1px solid #f1f1f182 !important;
+}
+.chpd.chpd-dark .chcm-embedded .chcm-filters.chcm-showcase-panel .chcm-rating-grid > button,
+.chcm-page.chcm-dark .chcm-filters.chcm-showcase-panel .chcm-rating-grid > button {
+  border-bottom: 1px solid #1f1f1fb8 !important;
+}
+
+/* Remove the input's own edge; the toolbar retains its full-width divider. */
+.chcm-page .chcm-showcase-tools .chcm-search {
+  border-bottom: 0 !important;
 }
