@@ -1060,3 +1060,23 @@
   border-top: 1px solid #1f1f1fb8 !important;
   border-bottom: 0 !important;
 }
+
+/* Remove the clear action's top edge and the search toolbar's bottom divider. */
+.chpd .chcm-embedded .chcm-filters.chcm-showcase-panel .chcm-filter-clear,
+.chcm-page .chcm-filters.chcm-showcase-panel .chcm-filter-clear {
+  border-top: 0 !important;
+  border-bottom: 0 !important;
+}
+.chpd .chcm-embedded .chcm-showcase-tools,
+.chcm-page .chcm-showcase-tools {
+  border-bottom: 0 !important;
+}
+.chcm-page:not(.chcm-dark) .chcm-filters.chcm-showcase-panel .chcm-filter-clear {
+  background: #f1f1f1 !important;
+  color: #151515 !important;
+}
+.chpd.chpd-dark .chcm-embedded .chcm-filters.chcm-showcase-panel .chcm-filter-clear,
+.chcm-page.chcm-dark .chcm-filters.chcm-showcase-panel .chcm-filter-clear {
+  background: #1f1f1f !important;
+  color: #fff !important;
+}
