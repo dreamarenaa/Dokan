@@ -1126,31 +1126,3 @@ html[data-theme="dark"] .chsf-page #chsf-products .chsf-filter-panel :is(
   background: #151515 !important;
   color: #fff !important;
 }
-
-/* Give header controls the same clear space above and below. */
-.chsf-page .chsf-header {
-  box-sizing: border-box;
-  align-items: center !important;
-  padding-block: 0 !important;
-}
-.chsf-page .chsf-header-side {
-  height: 100%;
-  align-items: center !important;
-}
-.chsf-page .chsf-header .chsf-icon {
-  width: 34px !important;
-  height: 34px !important;
-  margin-block: 0 !important;
-  align-self: center !important;
-}
-.chpd .chpd-header {
-  box-sizing: border-box;
-  align-items: center !important;
-  padding-block: 0 !important;
-}
-.chpd .chpd-header button {
-  width: 34px !important;
-  height: 34px !important;
-  margin-block: 0 !important;
-  align-self: center !important;
-}
