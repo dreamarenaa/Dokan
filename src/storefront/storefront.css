@@ -1347,3 +1347,10 @@ html[data-theme="dark"] .chsf-page #chsf-products .chsf-product-tools {
 @media (max-width: 370px) {
   .chsf-page #chsf-top { --chsf-cover-height: 190px; }
 }
+
+
+/* Background only for the existing store name and rating area. */
+.chsf-page #chsf-profile .chsf-cover-badges {
+  background: #1f1f1f !important;
+  border-radius: 0 !important;
+}
