@@ -1093,8 +1093,8 @@
   .chcm-choice button,
   .chcm-rating-grid button
 ) {
-  background: #f1f1f1 !important;
-  background-color: #f1f1f1 !important;
+  background: #fff !important;
+  background-color: #fff !important;
   color: #151515 !important;
   border-bottom: 1px solid #f1f1f182 !important;
 }
@@ -1108,8 +1108,8 @@
   .chcm-choice button,
   .chcm-rating-grid button
 ) {
-  background: #1f1f1f !important;
-  background-color: #1f1f1f !important;
+  background: #151515 !important;
+  background-color: #151515 !important;
   color: #fff !important;
   border-bottom: 1px solid #1f1f1fb8 !important;
 }
@@ -1120,8 +1120,8 @@
   .chcm-choice button.selected,
   .chcm-rating-grid button.selected
 ) {
-  background: #fff !important;
-  background-color: #fff !important;
+  background: #f1f1f1 !important;
+  background-color: #f1f1f1 !important;
   color: #151515 !important;
 }
 .chpd.chpd-dark .chcm-embedded .chcm-filters.chcm-showcase-panel :is(
