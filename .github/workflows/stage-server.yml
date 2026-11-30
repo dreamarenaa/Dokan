@@ -113,7 +113,7 @@ jobs:
           test "$current" = "$releases/$GITHUB_SHA"
           test -f "$current/dist/server.js"
 
-          candidates="$(find "$releases" -mindepth 1 -maxdepth 1 -type d -printf '%T@ %f\\n' | sort -nr)"
+          candidates="$(find "$releases" -mindepth 1 -maxdepth 1 -type d -printf '%T@ %f\n' | sort -nr)"
           kept=0
           removed=0
           while read -r _ revision; do
@@ -126,4 +126,4 @@ jobs:
             rm -rf -- "$releases/$revision"
             removed=$((removed + 1))
           done <<< "$candidates"
-          printf 'Kept active release and %d previous release. Removed %d old releases.\\n' "$kept" "$removed"
+          printf 'Kept active release and %d previous release. Removed %d old releases.\n' "$kept" "$removed"
