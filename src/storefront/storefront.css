@@ -1299,3 +1299,97 @@ html[data-theme="dark"] .chsf-page #chsf-products .chsf-product-tools {
   max-width: 100vw !important;
   margin-inline: calc(50% - 50vw) !important;
 }
+
+
+/* Cover identity update: keep the logo and store badges fully on the cover, then join the information cards to its edge. */
+.chsf-page #chsf-top {
+  --chsf-cover-height: clamp(155px, 24vw, 260px);
+}
+.chsf-page #chsf-top > .chsf-cover {
+  height: var(--chsf-cover-height) !important;
+  width: 100vw !important;
+  max-width: 100vw !important;
+  margin-inline: calc(50% - 50vw) !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+}
+.chsf-page #chsf-profile {
+  display: block !important;
+  height: var(--chsf-cover-height) !important;
+  min-height: var(--chsf-cover-height) !important;
+  margin-block-start: calc(-1 * var(--chsf-cover-height)) !important;
+  padding: 0 !important;
+  position: relative !important;
+  z-index: 3 !important;
+  overflow: visible !important;
+}
+.chsf-page #chsf-profile .chsf-avatar {
+  top: auto !important;
+  bottom: 14px !important;
+  inset-inline-start: clamp(14px, 3vw, 32px) !important;
+  width: clamp(84px, 14.4vw, 166px) !important;
+  height: clamp(84px, 14.4vw, 166px) !important;
+  transform: none !important;
+  border: 3px solid var(--chsf-bg) !important;
+  outline: 0 !important;
+  outline-offset: 0 !important;
+  box-shadow: 0 8px 24px #0004 !important;
+}
+.chsf-page #chsf-profile .chsf-cover-badges {
+  inset-block: auto 16px !important;
+  inset-inline: auto 16px !important;
+  z-index: 4 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  justify-content: flex-end !important;
+  gap: 7px !important;
+  width: max-content !important;
+  max-width: calc(100% - clamp(84px, 14.4vw, 166px) - 48px) !important;
+}
+.chsf-page #chsf-profile .chsf-cover-badges > span {
+  width: fit-content;
+  max-width: 100%;
+  border: 0 !important;
+  box-shadow: none !important;
+  background: color-mix(in srgb, var(--chsf-bg) 84%, transparent) !important;
+  color: var(--chsf-ink) !important;
+  backdrop-filter: blur(8px);
+}
+.chsf-page #chsf-profile + .chsf-accordions {
+  margin-block-start: 0 !important;
+  padding-block-start: 0 !important;
+  position: relative;
+  z-index: 4;
+}
+.chsf-page #chsf-profile + .chsf-accordions > .chsf-accordion:first-child {
+  border-top: 1px solid #f1f1f182 !important;
+}
+html[data-theme="dark"] .chsf-page #chsf-profile + .chsf-accordions > .chsf-accordion:first-child {
+  border-top: 1px solid #1f1f1fb8 !important;
+}
+@media (max-width: 660px) {
+  .chsf-page #chsf-top { --chsf-cover-height: 165px; }
+  .chsf-page #chsf-profile .chsf-avatar {
+    bottom: 11px !important;
+    inset-inline-start: 12px !important;
+    width: 90px !important;
+    height: 90px !important;
+  }
+  .chsf-page #chsf-profile .chsf-cover-badges {
+    inset-block-end: 11px !important;
+    inset-inline-end: 12px !important;
+    max-width: calc(100% - 90px - 34px) !important;
+    gap: 5px !important;
+  }
+}
+@media (max-width: 370px) {
+  .chsf-page #chsf-top { --chsf-cover-height: 145px; }
+  .chsf-page #chsf-profile .chsf-avatar {
+    width: 78px !important;
+    height: 78px !important;
+  }
+  .chsf-page #chsf-profile .chsf-cover-badges {
+    max-width: calc(100% - 78px - 30px) !important;
+  }
+}
