@@ -1026,3 +1026,46 @@
   background: #1f1f1f !important;
   color: #fff !important;
 }
+
+/* Give every visible filter card the theme divider; clear has both edges. */
+.chcm-page:not(.chcm-dark) .chcm-filters.chcm-showcase-panel :is(
+  .chcm-sort-select,
+  .chcm-sort-options button,
+  .chcm-filter-accordion-head,
+  .chcm-choice button,
+  .chcm-rating-grid button,
+  .chcm-filter-toggle
+) {
+  border-bottom: 1px solid #f1f1f182 !important;
+}
+.chpd.chpd-dark .chcm-embedded .chcm-filters.chcm-showcase-panel :is(
+  .chcm-sort-select,
+  .chcm-sort-options button,
+  .chcm-filter-accordion-head,
+  .chcm-choice button,
+  .chcm-rating-grid button,
+  .chcm-filter-toggle
+),
+.chcm-page.chcm-dark .chcm-filters.chcm-showcase-panel :is(
+  .chcm-sort-select,
+  .chcm-sort-options button,
+  .chcm-filter-accordion-head,
+  .chcm-choice button,
+  .chcm-rating-grid button,
+  .chcm-filter-toggle
+) {
+  border-bottom: 1px solid #1f1f1fb8 !important;
+}
+.chcm-page:not(.chcm-dark) .chcm-filters.chcm-showcase-panel .chcm-filter-clear {
+  background: #f1f1f1 !important;
+  color: #151515 !important;
+  border-top: 1px solid #f1f1f182 !important;
+  border-bottom: 1px solid #f1f1f182 !important;
+}
+.chpd.chpd-dark .chcm-embedded .chcm-filters.chcm-showcase-panel .chcm-filter-clear,
+.chcm-page.chcm-dark .chcm-filters.chcm-showcase-panel .chcm-filter-clear {
+  background: #1f1f1f !important;
+  color: #fff !important;
+  border-top: 1px solid #1f1f1fb8 !important;
+  border-bottom: 1px solid #1f1f1fb8 !important;
+}
