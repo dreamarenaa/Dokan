@@ -1173,3 +1173,40 @@
 .chcm-page .chcm-filters.chcm-showcase-panel .chcm-filter-clear {
   border-top: 0 !important;
 }
+
+/* Keep rating options' vertical margins identical to the sorting options. */
+.chcm-page .chcm-filters.chcm-showcase-panel .chcm-rating-grid button {
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+}
+
+/* All filter controls use 12px text. */
+.chcm-page .chcm-filters.chcm-showcase-panel :is(
+  .chcm-sort-select,
+  .chcm-sort-options button,
+  .chcm-filter-accordion-head,
+  .chcm-choice button,
+  .chcm-rating-grid button,
+  .chcm-filter-toggle,
+  .chcm-filter-clear
+) {
+  font-size: 12px !important;
+}
+
+/* Remove only the search box edge; retain the full-width toolbar divider. */
+.chcm-page .chcm-showcase-tools .chcm-search {
+  border-bottom: 0 !important;
+}
+
+/* Keep the clear action surface fixed across interaction states. */
+.chcm-page:not(.chcm-dark) .chcm-filters.chcm-showcase-panel .chcm-filter-clear:is(:hover,:active,:focus,:focus-visible) {
+  background: #f1f1f1 !important;
+  background-color: #f1f1f1 !important;
+  color: #151515 !important;
+}
+.chpd.chpd-dark .chcm-embedded .chcm-filters.chcm-showcase-panel .chcm-filter-clear:is(:hover,:active,:focus,:focus-visible),
+.chcm-page.chcm-dark .chcm-filters.chcm-showcase-panel .chcm-filter-clear:is(:hover,:active,:focus,:focus-visible) {
+  background: #1f1f1f !important;
+  background-color: #1f1f1f !important;
+  color: #fff !important;
+}
