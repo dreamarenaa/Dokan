@@ -34,15 +34,15 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           mapfile -t artifact_ids < <(
-            gh api --paginate "/repos/${GITHUB_REPOSITORY}/actions/artifacts?per_page=100" \\
-              --jq '.artifacts[] | select(.name | startswith("dokan-release-")) | [.created_at, (.id | tostring)] | @tsv' \\
-              | sort -r \\
+            gh api --paginate "/repos/${GITHUB_REPOSITORY}/actions/artifacts?per_page=100" \
+              --jq '.artifacts[] | select(.name | startswith("dokan-release-")) | [.created_at, (.id | tostring)] | @tsv' \
+              | sort -r \
               | cut -f2
           )
           for artifact_id in "${artifact_ids[@]:1}"; do
             gh api --method DELETE "/repos/${GITHUB_REPOSITORY}/actions/artifacts/${artifact_id}"
           done
-          printf 'Retained %s previous release artifact(s).\\n' "$(( ${#artifact_ids[@]} > 0 ? 1 : 0 ))"
+          printf 'Retained %s previous release artifact(s).\n' "$(( ${#artifact_ids[@]} > 0 ? 1 : 0 ))"
       - uses: actions/upload-artifact@v4
         with:
           name: dokan-release-${{ github.sha }}
