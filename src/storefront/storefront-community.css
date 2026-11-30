@@ -856,3 +856,9 @@
 .chpd .chcm-embedded .chcm-filters.chcm-showcase-panel .chcm-filter-clear{
   border-top:1px solid var(--cm-line)!important;
 }
+ 
+/* Match the clear-filters divider at the actual end of each review or question thread. */
+.chcm-page .chcm-list > .chcm-entry:last-of-type:not(:has(> .chcm-replies > .chcm-reply-card)),
+.chcm-page .chcm-list > .chcm-entry:last-of-type > .chcm-replies > .chcm-reply-card:last-of-type {
+  border-bottom: 1px solid var(--cm-line) !important;
+}
