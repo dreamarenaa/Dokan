@@ -6,13 +6,15 @@ on:
 
 permissions:
   contents: read
-  actions: write
 
 jobs:
-  build:
+  deploy:
     if: github.ref == 'refs/heads/main'
-    runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    runs-on: [self-hosted, linux]
+    timeout-minutes: 30
+    concurrency:
+      group: dokan-server-prepare
+      cancel-in-progress: false
     steps:
       - uses: actions/checkout@v6
         with:
@@ -21,69 +23,29 @@ jobs:
         with:
           node-version: '24'
           cache: npm
-      - name: Build and package release
+      - name: Verify Ubuntu runner
+        run: |
+          test "$RUNNER_NAME" = dokan-ubuntu
+          test "$(id -un)" = dokan-runner
+      - name: Build and stage release
+        shell: bash
         run: |
           npm ci --no-audit --no-fund
           npm run build
           npm prune --omit=dev --no-audit --no-fund
           test -f dist/server.js
-          tar -czf dokan-release.tar.gz dist node_modules package.json package-lock.json
-      - name: Keep only the latest previous release artifact
-        shell: bash
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          mapfile -t artifact_ids < <(
-            gh api --paginate "/repos/${GITHUB_REPOSITORY}/actions/artifacts?per_page=100" \
-              --jq '.artifacts[] | select(.name | startswith("dokan-release-")) | [.created_at, (.id | tostring)] | @tsv' \
-              | sort -r \
-              | cut -f2
-          )
-          for artifact_id in "${artifact_ids[@]:1}"; do
-            gh api --method DELETE "/repos/${GITHUB_REPOSITORY}/actions/artifacts/${artifact_id}"
-          done
-          printf 'Retained %s previous release artifact(s).\n' "$(( ${#artifact_ids[@]} > 0 ? 1 : 0 ))"
-      - uses: actions/upload-artifact@v4
-        with:
-          name: dokan-release-${{ github.sha }}
-          path: dokan-release.tar.gz
-          if-no-files-found: error
-          compression-level: 0
-          retention-days: 7
 
-  prepare:
-    needs: build
-    runs-on: [self-hosted, linux]
-    timeout-minutes: 15
-    concurrency:
-      group: dokan-server-prepare
-      cancel-in-progress: false
-    steps:
-      - name: Verify Ubuntu runner
-        run: |
-          test "$RUNNER_NAME" = dokan-ubuntu
-          test "$(id -un)" = dokan-runner
-      - uses: actions/download-artifact@v4
-        with:
-          name: dokan-release-${{ github.sha }}
-          path: ${{ runner.temp }}/dokan-${{ github.run_id }}-${{ github.run_attempt }}
-      - name: Stage prebuilt release
-        shell: bash
-        env:
-          ARCHIVE_DIR: ${{ runner.temp }}/dokan-${{ github.run_id }}-${{ github.run_attempt }}
-        run: |
-          stage=
-          cleanup() {
-            if [[ -n "$stage" ]]; then rm -rf -- "$stage"; fi
-            rm -f -- "$ARCHIVE_DIR/dokan-release.tar.gz"
-            rmdir -- "$ARCHIVE_DIR"
-          }
-          trap cleanup EXIT
-          mkdir -p "$HOME/dokan/releases"
-          release="$HOME/dokan/releases/$GITHUB_SHA"
+          app="$HOME/dokan"
+          releases="$app/releases"
+          mkdir -p "$releases"
+          release="$releases/$GITHUB_SHA"
           if [[ ! -d "$release" ]]; then
-            stage="$(mktemp -d "$HOME/dokan/releases/.stage.XXXXXX")"
-            tar -xzf "$ARCHIVE_DIR/dokan-release.tar.gz" -C "$stage"
+            stage="$(mktemp -d "$releases/.stage.XXXXXX")"
+            cleanup() {
+              if [[ -n "$stage" ]]; then rm -rf -- "$stage"; fi
+            }
+            trap cleanup EXIT
+            cp -a dist node_modules package.json package-lock.json "$stage/"
             test -f "$stage/dist/server.js"
             mv -T -- "$stage" "$release"
             stage=
@@ -143,7 +105,7 @@ jobs:
             sudo -n /usr/bin/systemctl restart dokan.service
             exit 1
           fi
-      - name: Keep only the active release and two older releases
+      - name: Keep only the active release and one previous release
         shell: bash
         run: |
           releases="$HOME/dokan/releases"
@@ -151,17 +113,17 @@ jobs:
           test "$current" = "$releases/$GITHUB_SHA"
           test -f "$current/dist/server.js"
 
-          candidates="$(find "$releases" -mindepth 1 -maxdepth 1 -type d -printf '%T@ %f\n' | sort -nr)"
+          candidates="$(find "$releases" -mindepth 1 -maxdepth 1 -type d -printf '%T@ %f\\n' | sort -nr)"
           kept=0
           removed=0
           while read -r _ revision; do
             [[ "$revision" =~ ^[0-9a-f]{40}$ ]] || continue
             [[ "$revision" != "$GITHUB_SHA" ]] || continue
-            if (( kept < 2 )); then
+            if (( kept < 1 )); then
               kept=$((kept + 1))
               continue
             fi
             rm -rf -- "$releases/$revision"
             removed=$((removed + 1))
           done <<< "$candidates"
-          printf 'Kept active release and %d older releases. Removed %d old releases.\n' "$kept" "$removed"
+          printf 'Kept active release and %d previous release. Removed %d old releases.\\n' "$kept" "$removed"
