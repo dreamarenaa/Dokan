@@ -862,3 +862,60 @@
 .chcm-page .chcm-list > .chcm-entry:last-of-type > .chcm-replies > .chcm-reply-card:last-of-type {
   border-bottom: 1px solid var(--cm-line) !important;
 }
+
+/* Filter board and every control, from sorting through clear filters, in both themes. */
+.chpd .chcm-embedded.chcm-page:not(.chcm-dark) .chcm-filters.chcm-showcase-panel,
+.chcm-page:not(.chcm-dark) .chcm-filters.chcm-showcase-panel {
+  background: #f1f1f182 !important;
+}
+.chpd .chcm-embedded.chcm-page.chcm-dark .chcm-filters.chcm-showcase-panel,
+.chpd.chpd-dark .chcm-embedded.chcm-page .chcm-filters.chcm-showcase-panel,
+.chcm-page.chcm-dark .chcm-filters.chcm-showcase-panel {
+  background: #1f1f1fb8 !important;
+}
+
+.chcm-page:not(.chcm-dark) .chcm-filters.chcm-showcase-panel :is(
+  .chcm-sort-select,
+  .chcm-sort-options,
+  .chcm-sort-options button,
+  .chcm-filter-accordion-head,
+  .chcm-choice,
+  .chcm-choice button,
+  .chcm-rating-filters,
+  .chcm-rating-grid button,
+  .chcm-filter-toggle,
+  .chcm-filter-clear
+),
+.chcm-page:not(.chcm-dark) .chcm-filters.chcm-showcase-panel .chcm-rating-grid button.selected {
+  background: #fff !important;
+  color: #000 !important;
+}
+.chcm-page.chcm-dark .chcm-filters.chcm-showcase-panel :is(
+  .chcm-sort-select,
+  .chcm-sort-options,
+  .chcm-sort-options button,
+  .chcm-filter-accordion-head,
+  .chcm-choice,
+  .chcm-choice button,
+  .chcm-rating-filters,
+  .chcm-rating-grid button,
+  .chcm-filter-toggle,
+  .chcm-filter-clear
+),
+.chcm-page.chcm-dark .chcm-filters.chcm-showcase-panel .chcm-rating-grid button.selected,
+.chpd.chpd-dark .chcm-embedded .chcm-filters.chcm-showcase-panel :is(
+  .chcm-sort-select,
+  .chcm-sort-options,
+  .chcm-sort-options button,
+  .chcm-filter-accordion-head,
+  .chcm-choice,
+  .chcm-choice button,
+  .chcm-rating-filters,
+  .chcm-rating-grid button,
+  .chcm-filter-toggle,
+  .chcm-filter-clear
+),
+.chpd.chpd-dark .chcm-embedded .chcm-filters.chcm-showcase-panel .chcm-rating-grid button.selected {
+  background: #151515 !important;
+  color: #fff !important;
+}
