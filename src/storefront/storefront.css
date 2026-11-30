@@ -1126,3 +1126,24 @@ html[data-theme="dark"] .chsf-page #chsf-products .chsf-filter-panel :is(
   background: #151515 !important;
   color: #fff !important;
 }
+
+/* Storefront information accordions: full-width, square cards with theme dividers. */
+.chsf-page .chsf-accordions {
+  width: 100% !important;
+  grid-column: 1 / -1 !important;
+}
+.chsf-page .chsf-accordions > .chsf-accordion {
+  width: 100% !important;
+  max-width: none !important;
+  border-radius: 0 !important;
+  border-bottom: 1px solid #f1f1f182 !important;
+}
+html[data-theme="dark"] .chsf-page .chsf-accordions > .chsf-accordion {
+  border-bottom: 1px solid #1f1f1fb8 !important;
+}
+.chsf-page:has(#chsf-profile) .chsf-physical .chsf-hours .chsf-hours-pill {
+  border-bottom: 1px solid #f1f1f182 !important;
+}
+html[data-theme="dark"] .chsf-page:has(#chsf-profile) .chsf-physical .chsf-hours .chsf-hours-pill {
+  border-bottom: 1px solid #1f1f1fb8 !important;
+}
