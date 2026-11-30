@@ -1311,3 +1311,20 @@
 .chcm-page .chcm-showcase-tools .chcm-search {
   border-bottom: 0 !important;
 }
+
+
+/* Keep validation feedback inside the form while matching the site's pill alert style. */
+.chcm-page .chcm-dialog .chcm-notice {
+  display: flex !important;
+  align-items: center !important;
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 10px 12px !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  background: var(--cm-text) !important;
+  color: var(--cm-bg) !important;
+  font-size: 12px !important;
+  line-height: 1.7 !important;
+  box-shadow: 0 8px 30px #0003 !important;
+}
