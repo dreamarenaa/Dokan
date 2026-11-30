@@ -1100,9 +1100,33 @@ html[data-theme="dark"] .chsf-support-panel{background:transparent;border:0;bord
 .chsf-page .chsf-support-panel{max-width:calc(100vw - 24px);width:max-content}
 .chsf-page:not([data-theme="dark"]) .chsf-support-panel{background:#151515;color:#fff}
 .chsf-page:not([data-theme="dark"]) .chsf-support-panel :is(strong,a,span,svg){color:#fff}
-
-
-/* Use the requested translucent surface for the storefront filter board in both themes. */
-#chsf-products .chsf-filter-panel {
+ 
+/* Filter panel surface and all controls from sorting through clear filters. */
+html:not([data-theme="dark"]) #chsf-products .chsf-filter-panel {
+  background: #f1f1f182 !important;
+}
+html[data-theme="dark"] #chsf-products .chsf-filter-panel {
   background: #1f1f1fb8 !important;
+}
+html:not([data-theme="dark"]) #chsf-products .chsf-filter-panel :is(
+  .chsf-filter-select,
+  .chsf-filter-options,
+  .chsf-filter-options button,
+  .chsf-price-fields input,
+  .chsf-toggle-row,
+  .chsf-clear-filters
+) {
+  background: #fff !important;
+  color: #000 !important;
+}
+html[data-theme="dark"] #chsf-products .chsf-filter-panel :is(
+  .chsf-filter-select,
+  .chsf-filter-options,
+  .chsf-filter-options button,
+  .chsf-price-fields input,
+  .chsf-toggle-row,
+  .chsf-clear-filters
+) {
+  background: #151515 !important;
+  color: #fff !important;
 }
