@@ -792,12 +792,7 @@
   box-shadow:none!important;
 }
 
-/* Add the requested 1% vertical spacing to active filter choices. */
-.chcm-page[data-theme] .chcm-filters.chcm-showcase-panel :is(.chcm-sort-options,.chcm-choice,.chcm-rating-filters.chcm-rating-grid) button.selected,
-.chcm-page .chcm-filters.chcm-showcase-panel .chcm-filter-clear:active{
-  margin-top:1%!important;
-  margin-bottom:1%!important;
-}
+/* Removed the extra 1% margin from selected options and clear action. */
 
 
 /* Fully rounded community alerts. */
@@ -1089,5 +1084,57 @@
 .chpd.chpd-dark .chcm-embedded .chcm-filters.chcm-showcase-panel .chcm-filter-clear:is(:hover,:active,:focus,:focus-visible),
 .chcm-page.chcm-dark .chcm-filters.chcm-showcase-panel .chcm-filter-clear:is(:hover,:active,:focus,:focus-visible) {
   background: #1f1f1f !important;
+  color: #fff !important;
+}
+
+/* Open filter option cards: theme surface and divider. */
+.chcm-page:not(.chcm-dark) .chcm-filters.chcm-showcase-panel :is(
+  .chcm-sort-options button,
+  .chcm-choice button,
+  .chcm-rating-grid button
+) {
+  background: #f1f1f1 !important;
+  background-color: #f1f1f1 !important;
+  color: #151515 !important;
+  border-bottom: 1px solid #f1f1f182 !important;
+}
+.chpd.chpd-dark .chcm-embedded .chcm-filters.chcm-showcase-panel :is(
+  .chcm-sort-options button,
+  .chcm-choice button,
+  .chcm-rating-grid button
+),
+.chcm-page.chcm-dark .chcm-filters.chcm-showcase-panel :is(
+  .chcm-sort-options button,
+  .chcm-choice button,
+  .chcm-rating-grid button
+) {
+  background: #1f1f1f !important;
+  background-color: #1f1f1f !important;
+  color: #fff !important;
+  border-bottom: 1px solid #1f1f1fb8 !important;
+}
+
+/* Active option cards invert to the requested solid theme colors. */
+.chcm-page:not(.chcm-dark) .chcm-filters.chcm-showcase-panel :is(
+  .chcm-sort-options button.selected,
+  .chcm-choice button.selected,
+  .chcm-rating-grid button.selected
+) {
+  background: #fff !important;
+  background-color: #fff !important;
+  color: #151515 !important;
+}
+.chpd.chpd-dark .chcm-embedded .chcm-filters.chcm-showcase-panel :is(
+  .chcm-sort-options button.selected,
+  .chcm-choice button.selected,
+  .chcm-rating-grid button.selected
+),
+.chcm-page.chcm-dark .chcm-filters.chcm-showcase-panel :is(
+  .chcm-sort-options button.selected,
+  .chcm-choice button.selected,
+  .chcm-rating-grid button.selected
+) {
+  background: #151515 !important;
+  background-color: #151515 !important;
   color: #fff !important;
 }
