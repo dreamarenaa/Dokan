@@ -204,7 +204,12 @@ export default function StorefrontLanding({data,onProduct,onCart,productOpen}:Pr
         {!!faqs.length && <AccordItem title="سؤالات متداول" expanded={section==='faqs'} toggle={()=>setSection(x=>x==='faqs'?null:'faqs')} disabled={!faqs.length} content={<TextEntries entries={faqs.map(f=>({id:f.id,title:f.question,body:f.answer}))}/>}/>}
       </div>
       <StorefrontShowcase products={products} onProduct={onProduct}/>
-      <div className="chsf-support" onKeyDown={event=>{if(event.key==='Escape'&&supportOpen){setSupportOpen(false);document.getElementById('chsf-support-button')?.focus();}}}>
+      <StorefrontBottomNav theme={theme} onCart={onCart} homeActive
+        onProfile={()=>document.getElementById('chsf-profile')?.scrollIntoView({behavior:'smooth',block:'center'})}
+        onToggleTheme={()=>setTheme(value=>value==='light'?'dark':'light')}/>
+
+    </main>
+    <div className="chsf-support" onKeyDown={event=>{if(event.key==='Escape'&&supportOpen){setSupportOpen(false);document.getElementById('chsf-support-button')?.focus();}}}>
         {supportOpen && <section className="chsf-support-panel" id="chsf-support-panel" aria-label="راه‌های ارتباط با پشتیبانی فروشگاه">
           <strong>ارتباط با پشتیبانی فروشگاه</strong>
           {phones.map(({label,kind,digits})=><a key={label} href={`tel:${digits}`}>{kind==='landline'?<DeskTelephoneIcon/>:<MobileContactIcon/>}<span>{label}</span></a>)}
@@ -218,11 +223,6 @@ export default function StorefrontLanding({data,onProduct,onCart,productOpen}:Pr
           {supportOpen?<X size={22}/>:<Headset size={22}/>}
         </button>
       </div>
-            <StorefrontBottomNav theme={theme} onCart={onCart} homeActive
-        onProfile={()=>document.getElementById('chsf-profile')?.scrollIntoView({behavior:'smooth',block:'center'})}
-        onToggleTheme={()=>setTheme(value=>value==='light'?'dark':'light')}/>
-
-    </main>
     <span ref={endMarker} className="chsf-store-end" aria-hidden="true"/>
   </div>;
 }

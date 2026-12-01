@@ -2580,3 +2580,22 @@ html[data-theme="dark"] .chsf-page #chsf-products .chsf-clear-filters {
   background: #1f1f1f !important;
   background-color: #1f1f1f !important;
 }
+
+
+/* Keep support fixed to the viewport, outside the scrolling content column. */
+.chsf-page:has(#chsf-profile) > .chsf-support {
+  position: fixed !important;
+  right: max(0px, calc((100% - var(--chsf-shop-nav-width, 52.5%)) / 2 - 54px)) !important;
+  bottom: calc(12px + env(safe-area-inset-bottom, 0px)) !important;
+  z-index: 101 !important;
+}
+.chsf-store-view[data-at-bottom="true"]:has(#chsf-profile) > .chsf-support {
+  position: fixed !important;
+  right: max(0px, calc((100% - var(--chsf-shop-nav-width, 52.5%)) / 2 - 54px)) !important;
+  bottom: calc(12px + env(safe-area-inset-bottom, 0px)) !important;
+}
+
+/* Raise the centered logo by ten percent of its own height. */
+.chsf-page #chsf-profile .chsf-avatar {
+  transform: translate(-50%, -10%) !important;
+}
