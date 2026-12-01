@@ -1740,3 +1740,16 @@ html[data-theme="dark"] .chsf-page .chsf-store-badges {
 .chsf-page .chsf-accordions {
   margin-top: 12px !important;
 }
+
+
+/* Badge strip background in both cover states. */
+html:not([data-theme="dark"]) .chsf-page .chsf-store-badges,
+html:not([data-theme="dark"]) .chsf-page:has(#chsf-profile.chsf-no-cover) .chsf-store-badges {
+  background: #fff !important;
+  background-color: #fff !important;
+}
+html[data-theme="dark"] .chsf-page .chsf-store-badges,
+html[data-theme="dark"] .chsf-page:has(#chsf-profile.chsf-no-cover) .chsf-store-badges {
+  background: #151515 !important;
+  background-color: #151515 !important;
+}
