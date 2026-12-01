@@ -1792,65 +1792,6 @@ html[data-theme="dark"] .chsf-page:has(#chsf-profile.chsf-no-cover) .chsf-store-
   width: 25px !important;
   height: 25px !important;
 }
-/* Product-page search/filter toolbar, adapted to a flush, square storefront row. */
-.chsf-page #chsf-products .chsf-product-tools {
-  display: flex !important;
-  align-items: center !important;
-  gap: 4px !important;
-  width: 100vw !important;
-  max-width: 100vw !important;
-  margin: 0 0 15px !important;
-  margin-inline: calc(50% - 50vw) !important;
-  padding: 4px !important;
-  border: 0 !important;
-  border-bottom: 1px solid var(--chsf-line) !important;
-  border-radius: 0 !important;
-  background: var(--chsf-bg) !important;
-}
-.chsf-page #chsf-products .chsf-search {
-  flex: 1 1 auto !important;
-  width: auto !important;
-  min-width: 0 !important;
-  min-height: 45px !important;
-  height: 45px !important;
-  padding: 7px 8px !important;
-  border: 0 !important;
-  border-radius: 0 !important;
-  background: transparent !important;
-}
-.chsf-page #chsf-products .chsf-search input {
-  min-width: 0 !important;
-  border: 0 !important;
-  border-radius: 0 !important;
-  background: transparent !important;
-}
-.chsf-page #chsf-products .chsf-filter-open {
-  flex: none !important;
-  height: 34px !important;
-  min-height: 34px !important;
-  margin: 0 !important;
-  padding: 0 14px !important;
-  border: 0 !important;
-  border-radius: 0 !important;
-}
-html:not([data-theme="dark"]) .chsf-page #chsf-products .chsf-filter-open {
-  background: #f1f1f1 !important;
-}
-html[data-theme="dark"] .chsf-page #chsf-products .chsf-filter-open {
-  background: #1f1f1f !important;
-}
-.chsf-page #chsf-products .chsf-filter-panel {
-  width: 100vw !important;
-  max-width: 100vw !important;
-  margin: -15px 0 19px !important;
-  margin-inline: calc(50% - 50vw) !important;
-  padding: 12px !important;
-  border-radius: 0 !important;
-  border-inline: 0 !important;
-}
-.chsf-page #chsf-products :is(.chsf-filter-select,.chsf-filter-options,.chsf-filter-options button,.chsf-price-fields input,.chsf-toggle-row,.chsf-clear-filters) {
-  border-radius: 0 !important;
-}
 /* Keep a single pill-shaped floating menu visible throughout the page. */
 .chsf-page .chsf-bottom-nav {
   position: fixed !important;
@@ -1872,4 +1813,32 @@ html[data-theme="dark"] .chsf-page #chsf-products .chsf-filter-open {
   padding-bottom: 0 !important;
   border-radius: 999px !important;
   transform: translateX(-50%) !important;
+}
+
+
+/* Shape only: make the expanded shop filter board full-bleed and square. */
+.chsf-page #chsf-products .chsf-filter-panel {
+  box-sizing: border-box !important;
+  width: 100vw !important;
+  max-width: 100vw !important;
+  margin-inline: calc(50% - 50vw) !important;
+  padding: 0 !important;
+  gap: 0 !important;
+  border-inline: 0 !important;
+  border-radius: 0 !important;
+}
+.chsf-page #chsf-products .chsf-filter-panel > * {
+  width: 100% !important;
+  min-width: 0 !important;
+  border-radius: 0 !important;
+}
+.chsf-page #chsf-products .chsf-filter-panel :is(
+  .chsf-filter-select,
+  .chsf-filter-options,
+  .chsf-filter-options button,
+  .chsf-price-fields input,
+  .chsf-toggle-row,
+  .chsf-clear-filters
+) {
+  border-radius: 0 !important;
 }
