@@ -2268,3 +2268,58 @@ html[data-theme="dark"] .chsf-store-view[data-at-bottom="true"] .chsf-bottom-nav
   height: 48px !important;
   min-height: 48px !important;
 }
+
+
+/* Drive the supplied mark from the floating menu's contrast color in both themes. */
+.chsf-page .chsf-bottom-nav .chsf-home-logo {
+  display: block !important;
+  width: 22px !important;
+  height: 22px !important;
+  background-color: var(--chsf-navbar-ink) !important;
+  -webkit-mask: url("/storefront-home-logo.svg") center / contain no-repeat !important;
+  mask: url("/storefront-home-logo.svg") center / contain no-repeat !important;
+  filter: none !important;
+}
+
+/* The shop pill is one quarter narrower than the product page pill. */
+.chsf-page:has(#chsf-profile) {
+  --chsf-shop-nav-width: 52.5%;
+  --chsf-support-button-bg: var(--chsf-navbar-bg);
+  --chsf-support-ink: var(--chsf-navbar-ink);
+}
+.chsf-page .chsf-bottom-nav {
+  width: var(--chsf-shop-nav-width) !important;
+  min-width: var(--chsf-shop-nav-width) !important;
+  max-width: calc(100% - 16px) !important;
+  border: 0 !important;
+  border-width: 0 !important;
+  border-style: none !important;
+}
+.chsf-page .chsf-appearance-button {
+  left: max(0px, calc((100% - var(--chsf-shop-nav-width)) / 2 - 54px)) !important;
+  border: 0 !important;
+  border-width: 0 !important;
+  border-style: none !important;
+}
+
+/* Remove the support button's ring and match its surface and icon to the menu. */
+.chsf-page:has(#chsf-profile) .chsf-support-button {
+  background: var(--chsf-navbar-bg) !important;
+  color: var(--chsf-navbar-ink) !important;
+  border: 0 !important;
+  border-width: 0 !important;
+  border-style: none !important;
+  outline: 0 !important;
+}
+.chsf-page:has(#chsf-profile) .chsf-support-button svg {
+  color: var(--chsf-navbar-ink) !important;
+  stroke: currentColor !important;
+}
+.chsf-store-view[data-at-bottom="true"] .chsf-bottom-nav {
+  width: var(--chsf-shop-nav-width) !important;
+  min-width: var(--chsf-shop-nav-width) !important;
+  max-width: calc(100% - 16px) !important;
+}
+.chsf-store-view[data-at-bottom="true"] .chsf-appearance-button {
+  left: max(0px, calc((100% - var(--chsf-shop-nav-width)) / 2 - 54px)) !important;
+}
