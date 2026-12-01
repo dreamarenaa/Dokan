@@ -1682,3 +1682,27 @@ html[data-theme="dark"] .chsf-page #chsf-top > .chsf-cover {
   font-size: 9px !important;
   line-height: 1.3 !important;
 }
+
+
+/* Badge strip: full bleed, compact, and themed by whether a cover image exists. */
+.chsf-page .chsf-store-badges {
+  width: 100vw !important;
+  max-width: 100vw !important;
+  margin-inline: calc(50% - 50vw) !important;
+  min-height: 0 !important;
+  height: auto !important;
+  padding: 4px 8px !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  direction: rtl !important;
+  background: var(--chsf-bg) !important;
+}
+.chsf-page:has(#chsf-profile.chsf-no-cover) .chsf-store-badges {
+  background: var(--chsf-soft) !important;
+}
+.chsf-page .chsf-store-badges > .chsf-cover-name,
+.chsf-page .chsf-store-badges > .chsf-cover-rating {
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+}
