@@ -1557,3 +1557,10 @@ html[data-theme="dark"] #chsf-top#chsf-top :is(*, *::before, *::after) {
 @media (max-width: 370px) {
   .chsf-page #chsf-top { --chsf-cover-height: 145px; }
 }
+
+
+/* Prevent the inherited grid row-gap from adding extra space under the badges. */
+.chsf-page #chsf-profile.chsf-identity:not(.chsf-no-cover) {
+  row-gap: 0 !important;
+  column-gap: 8px !important;
+}
