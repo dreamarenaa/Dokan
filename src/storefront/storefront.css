@@ -2323,3 +2323,55 @@ html[data-theme="dark"] .chsf-store-view[data-at-bottom="true"] .chsf-bottom-nav
 .chsf-store-view[data-at-bottom="true"] .chsf-appearance-button {
   left: max(0px, calc((100% - var(--chsf-shop-nav-width)) / 2 - 54px)) !important;
 }
+
+
+/* Keep the footer controls visually fixed when the page-end marker is reached. */
+.chsf-store-view[data-at-bottom="true"]:has(#chsf-profile) .chsf-bottom-nav {
+  --chsf-navbar-bg: #151515d9 !important;
+  --chsf-navbar-ink: #fff !important;
+  position: absolute !important;
+  left: 50% !important;
+  right: auto !important;
+  bottom: calc(12px + env(safe-area-inset-bottom, 0px)) !important;
+  width: var(--chsf-shop-nav-width, 52.5%) !important;
+  min-width: var(--chsf-shop-nav-width, 52.5%) !important;
+  max-width: calc(100% - 16px) !important;
+  height: 48px !important;
+  padding-bottom: 0 !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  transform: translateX(-50%) !important;
+}
+html[data-theme="dark"] .chsf-store-view[data-at-bottom="true"]:has(#chsf-profile) .chsf-bottom-nav {
+  --chsf-navbar-bg: #ffffffbd !important;
+  --chsf-navbar-ink: #151515 !important;
+}
+.chsf-store-view[data-at-bottom="true"]:has(#chsf-profile) .chsf-appearance-button {
+  position: absolute !important;
+  left: max(0px, calc((100% - var(--chsf-shop-nav-width, 52.5%)) / 2 - 54px)) !important;
+  right: auto !important;
+  bottom: calc(12px + env(safe-area-inset-bottom, 0px)) !important;
+  width: 48px !important;
+  min-width: 48px !important;
+  height: 48px !important;
+  min-height: 48px !important;
+  background: var(--chsf-navbar-bg) !important;
+  color: var(--chsf-navbar-ink) !important;
+  border: 0 !important;
+}
+
+/* Keep support at its normal viewport position instead of moving up at page end. */
+.chsf-store-view[data-at-bottom="true"] .chsf-support {
+  position: fixed !important;
+  right: max(4px, calc(15vw - 52px)) !important;
+  bottom: calc(12px + env(safe-area-inset-bottom, 0px)) !important;
+}
+
+/* Reserve only the floating menu's footprint at the bottom of the content.
+   This lets the page end at the menu instead of leaving a long blank scroll area. */
+.chsf-page.chsf-store-view {
+  padding-bottom: 0 !important;
+}
+.chsf-page.chsf-store-view > .chsf-layout {
+  padding-bottom: calc(60px + env(safe-area-inset-bottom, 0px)) !important;
+}
