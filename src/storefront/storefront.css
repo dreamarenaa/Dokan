@@ -1299,3 +1299,51 @@ html[data-theme="dark"] .chsf-page #chsf-products .chsf-product-tools {
   max-width: 100vw !important;
   margin-inline: calc(50% - 50vw) !important;
 }
+
+
+/* Square off only the cover's lower edge; keep the store logo and badges in their current columns. */
+.chsf-page #chsf-top {
+  --chsf-cover-height: clamp(155px, 24vw, 260px);
+}
+.chsf-page #chsf-top > .chsf-cover {
+  height: var(--chsf-cover-height) !important;
+  border-radius: 34px 34px 0 0 !important;
+}
+.chsf-page #chsf-profile.chsf-identity {
+  --chsf-logo-size: clamp(84px, 14.4vw, 166px);
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) var(--chsf-logo-size) !important;
+  grid-template-rows: minmax(0, 1fr) !important;
+  align-items: stretch !important;
+  height: var(--chsf-cover-height) !important;
+  min-height: 0 !important;
+  margin-block: calc(-1 * var(--chsf-cover-height)) 0 !important;
+  padding: 0 !important;
+}
+.chsf-page #chsf-profile .chsf-avatar {
+  grid-area: 1 / 2 !important;
+  position: relative !important;
+  inset: auto !important;
+  align-self: end !important;
+  width: var(--chsf-logo-size) !important;
+  height: var(--chsf-logo-size) !important;
+  margin: 0 0 4px !important;
+  transform: none !important;
+}
+.chsf-page #chsf-profile .chsf-cover-badges {
+  grid-area: 1 / 1 !important;
+  align-self: end !important;
+  height: var(--chsf-logo-size) !important;
+  margin: 0 0 4px !important;
+  align-items: center !important;
+}
+@media (max-width: 660px) {
+  .chsf-page #chsf-top { --chsf-cover-height: 165px; }
+  .chsf-page #chsf-top > .chsf-cover { border-radius: 26px 26px 0 0 !important; }
+  .chsf-page #chsf-profile.chsf-identity { --chsf-logo-size: 90px; }
+}
+@media (max-width: 370px) {
+  .chsf-page #chsf-top { --chsf-cover-height: 145px; }
+  .chsf-page #chsf-top > .chsf-cover { border-radius: 22px 22px 0 0 !important; }
+  .chsf-page #chsf-profile.chsf-identity { --chsf-logo-size: 78px; }
+}
