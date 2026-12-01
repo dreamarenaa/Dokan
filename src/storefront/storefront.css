@@ -2213,3 +2213,58 @@ html[data-theme="dark"] .chsf-store-view[data-at-bottom="true"] .chsf-bottom-nav
   background: var(--chsf-navbar-bg) !important;
   color: var(--chsf-navbar-ink) !important;
 }
+
+
+/* Final floating shop menu sizing and theme colors. */
+.chsf-page:has(#chsf-profile) {
+  --chsf-navbar-bg: #151515d9;
+  --chsf-navbar-ink: #fff;
+}
+html[data-theme="dark"] .chsf-page:has(#chsf-profile) {
+  --chsf-navbar-bg: #ffffffbd;
+  --chsf-navbar-ink: #151515;
+}
+.chsf-page .chsf-bottom-nav,
+.chsf-page .chsf-appearance-button {
+  height: 48px !important;
+  min-height: 48px !important;
+  border: 0 !important;
+  border-width: 0 !important;
+  border-style: none !important;
+  background: var(--chsf-navbar-bg) !important;
+  color: var(--chsf-navbar-ink) !important;
+}
+.chsf-page .chsf-bottom-nav {
+  width: max-content !important;
+  min-width: var(--storefront-nav-width, 70%) !important;
+  max-width: calc(100% - 16px) !important;
+}
+.chsf-page .chsf-bottom-nav :is(button, a),
+.chsf-page .chsf-appearance-button {
+  border: 0 !important;
+  border-width: 0 !important;
+  border-style: none !important;
+}
+.chsf-page .chsf-appearance-button {
+  left: max(0px, calc((100% - var(--storefront-nav-width, 70%)) / 2 - 54px)) !important;
+  width: 48px !important;
+  min-width: 48px !important;
+  height: 48px !important;
+  min-height: 48px !important;
+}
+.chsf-store-view[data-at-bottom="true"] .chsf-bottom-nav {
+  --chsf-navbar-bg: #151515d9;
+  --chsf-navbar-ink: #fff;
+  height: 48px !important;
+  min-height: 48px !important;
+}
+html[data-theme="dark"] .chsf-store-view[data-at-bottom="true"] .chsf-bottom-nav {
+  --chsf-navbar-bg: #ffffffbd;
+  --chsf-navbar-ink: #151515;
+}
+.chsf-store-view[data-at-bottom="true"] .chsf-appearance-button {
+  background: var(--chsf-navbar-bg) !important;
+  color: var(--chsf-navbar-ink) !important;
+  height: 48px !important;
+  min-height: 48px !important;
+}
