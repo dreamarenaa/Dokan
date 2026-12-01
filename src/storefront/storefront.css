@@ -3120,3 +3120,20 @@ html[data-theme="dark"] .chsf-page #chsf-products .chsf-product-tools.chsf-filte
   max-width: none !important;
   margin: 0 !important;
 }
+
+
+/* Drive the toolbar divider directly from the filter button's expanded state. */
+.chsf-page #chsf-products .chsf-product-tools:has(> .chsf-filter-open[aria-expanded="false"]) {
+  border-bottom: 0 !important;
+  border-bottom-width: 0 !important;
+  border-block-end: 0 !important;
+  box-shadow: none !important;
+}
+.chsf-page #chsf-products .chsf-product-tools:has(> .chsf-filter-open[aria-expanded="true"]) {
+  border-bottom: 1px solid #f1f1f182 !important;
+  border-block-end: 1px solid #f1f1f182 !important;
+}
+html[data-theme="dark"] .chsf-page #chsf-products .chsf-product-tools:has(> .chsf-filter-open[aria-expanded="true"]) {
+  border-bottom-color: #1f1f1fb8 !important;
+  border-block-end-color: #1f1f1fb8 !important;
+}
