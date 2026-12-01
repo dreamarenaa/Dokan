@@ -2470,3 +2470,48 @@ html[data-theme="dark"] .chsf-store-view[data-at-bottom="true"]:has(#chsf-profil
 .chsf-page.chsf-store-view > .chsf-layout {
   padding-bottom: calc(72px + env(safe-area-inset-bottom, 0px)) !important;
 }
+
+
+/* Restore support as a separate companion button on the right of the menu. */
+.chsf-page .chsf-bottom-nav {
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+}
+.chsf-page:has(#chsf-profile) .chsf-support {
+  position: fixed !important;
+  right: max(0px, calc((100% - var(--chsf-shop-nav-width, 52.5%)) / 2 - 54px)) !important;
+  bottom: calc(12px + env(safe-area-inset-bottom, 0px)) !important;
+  z-index: 101 !important;
+}
+.chsf-store-view[data-at-bottom="true"]:has(#chsf-profile) .chsf-support {
+  position: fixed !important;
+  right: max(0px, calc((100% - var(--chsf-shop-nav-width, 52.5%)) / 2 - 54px)) !important;
+  bottom: calc(12px + env(safe-area-inset-bottom, 0px)) !important;
+}
+
+/* Place the store logo at the center of the cover. */
+.chsf-page #chsf-profile.chsf-identity {
+  grid-template-columns: minmax(0, 1fr) !important;
+  grid-template-rows: minmax(0, 1fr) !important;
+}
+.chsf-page #chsf-profile .chsf-avatar {
+  position: absolute !important;
+  left: 50% !important;
+  right: auto !important;
+  top: 50% !important;
+  bottom: auto !important;
+  grid-area: auto !important;
+  align-self: center !important;
+  justify-self: center !important;
+  margin: 0 !important;
+  transform: translate(-50%, -50%) !important;
+}
+
+/* Keep the floating pill completely borderless. */
+.chsf-page .chsf-bottom-nav,
+.chsf-page .chsf-bottom-nav::before,
+.chsf-page .chsf-bottom-nav::after {
+  border: 0 !important;
+  border-width: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+}

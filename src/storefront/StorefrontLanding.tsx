@@ -3,7 +3,7 @@ import {
   ArrowLeft, ChevronDown, ChevronUp, CircleHelp, Headset, X, Scale,
   Heart, Instagram, Menu, Moon, Search,
   Send, Share2, ShoppingBag, Star, Store, Sun,
-  MessageCircle, Navigation, Image as ImageIcon, Check, SlidersHorizontal, Tag, PackageX, House, UserRound,
+  MessageCircle, Navigation, Image as ImageIcon, Check, SlidersHorizontal, Tag, PackageX, Flame, UserRound,
 } from 'lucide-react';
 import './storefront.css';
 import AccordItem from './AccordItem';
@@ -204,10 +204,6 @@ export default function StorefrontLanding({data,onProduct,onCart,productOpen}:Pr
         {!!faqs.length && <AccordItem title="سؤالات متداول" expanded={section==='faqs'} toggle={()=>setSection(x=>x==='faqs'?null:'faqs')} disabled={!faqs.length} content={<TextEntries entries={faqs.map(f=>({id:f.id,title:f.question,body:f.answer}))}/>}/>}
       </div>
       <StorefrontShowcase products={products} onProduct={onProduct}/>
-      <StorefrontBottomNav theme={theme} onCart={onCart} homeActive
-        onProfile={()=>document.getElementById('chsf-profile')?.scrollIntoView({behavior:'smooth',block:'center'})}
-        onToggleTheme={()=>setTheme(value=>value==='light'?'dark':'light')}
-        supportControl={
       <div className="chsf-support" onKeyDown={event=>{if(event.key==='Escape'&&supportOpen){setSupportOpen(false);document.getElementById('chsf-support-button')?.focus();}}}>
         {supportOpen && <section className="chsf-support-panel" id="chsf-support-panel" aria-label="راه‌های ارتباط با پشتیبانی فروشگاه">
           <strong>ارتباط با پشتیبانی فروشگاه</strong>
@@ -222,7 +218,9 @@ export default function StorefrontLanding({data,onProduct,onCart,productOpen}:Pr
           {supportOpen?<X size={22}/>:<Headset size={22}/>}
         </button>
       </div>
-        }/>
+            <StorefrontBottomNav theme={theme} onCart={onCart} homeActive
+        onProfile={()=>document.getElementById('chsf-profile')?.scrollIntoView({behavior:'smooth',block:'center'})}
+        onToggleTheme={()=>setTheme(value=>value==='light'?'dark':'light')}/>
 
     </main>
     <span ref={endMarker} className="chsf-store-end" aria-hidden="true"/>
@@ -307,22 +305,20 @@ export function StorefrontShowcase({products,onProduct,heading='محصولات �
   </>;
 }
 
-export function StorefrontBottomNav({theme,onCart,onHome,onProfile,onToggleTheme,homeActive=false,supportControl}:{
+export function StorefrontBottomNav({theme,onCart,onHome,onProfile,onToggleTheme,homeActive=false}:{
   theme:'light'|'dark';
   onCart?:()=>void;
   onHome?:()=>void;
   onProfile:()=>void;
   onToggleTheme:()=>void;
   homeActive?:boolean;
-  supportControl?:ReactNode;
 }){
   return <>
     <nav className="chsf-bottom-nav" aria-label="پیمایش فروشگاه">
       <button type="button" aria-label="سبد خرید" onClick={onCart}><ShoppingBag size={21}/></button>
-      {onHome?<button type="button" aria-label="خانه" onClick={onHome}><span className="chsf-home-logo" aria-hidden="true"/></button>:
-        <a className={homeActive?'chsf-nav-home':undefined} href="#chsf-top" aria-label="خانه"><span className="chsf-home-logo" aria-hidden="true"/></a>}
+      {onHome?<button type="button" aria-label="خانه" onClick={onHome}><Flame size={22}/></button>:
+        <a className={homeActive?'chsf-nav-home':undefined} href="#chsf-top" aria-label="خانه"><Flame size={22}/></a>}
       <button type="button" aria-label="پروفایل فروشگاه" onClick={onProfile}><UserRound size={21}/></button>
-      {supportControl}
     </nav>
     <button className="chsf-appearance-button" type="button" aria-label={theme==='light'?'حالت تاریک':'حالت روشن'} onClick={onToggleTheme}>
       {theme==='light'?<Moon size={18}/>:<Sun size={18}/>}
