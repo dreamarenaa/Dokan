@@ -2663,3 +2663,65 @@ html[data-theme="dark"] .chsf-page.chsf-page #chsf-products .chsf-product-tools 
   border-bottom: 1px solid #1f1f1fb8 !important;
   border-block-end: 1px solid #1f1f1fb8 !important;
 }
+
+
+/* Keep the support button separate at the page edge, away from the menu. */
+.chsf-page:has(#chsf-profile) > .chsf-support,
+.chsf-store-view[data-at-bottom="true"]:has(#chsf-profile) > .chsf-support {
+  right: 4px !important;
+  bottom: calc(12px + env(safe-area-inset-bottom, 0px)) !important;
+  position: fixed !important;
+}
+
+/* The sorting control has no bottom divider. */
+.chsf-page #chsf-products .chsf-filter-panel > .chsf-filter-select-wrap:first-child > .chsf-filter-select {
+  border-bottom: 0 !important;
+  border-block-end: 0 !important;
+}
+
+/* Stack min/max price fields and share one horizontal divider at their seam. */
+.chsf-page #chsf-products .chsf-filter-panel .chsf-price-fields {
+  flex-direction: column !important;
+  align-items: stretch !important;
+  gap: 0 !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+}
+.chsf-page #chsf-products .chsf-filter-panel .chsf-price-fields input {
+  display: block !important;
+  flex: 0 0 44px !important;
+  width: 100% !important;
+  height: 44px !important;
+  min-height: 44px !important;
+  margin: 0 !important;
+  border: 0 !important;
+  border-top: 1px solid #f1f1f182 !important;
+  border-bottom: 1px solid #f1f1f182 !important;
+}
+.chsf-page #chsf-products .chsf-filter-panel .chsf-price-fields input + input {
+  margin-top: -1px !important;
+}
+html[data-theme="dark"] .chsf-page #chsf-products .chsf-filter-panel .chsf-price-fields input {
+  border-top-color: #1f1f1fb8 !important;
+  border-bottom-color: #1f1f1fb8 !important;
+}
+
+/* Remove every edge from clear-filters while keeping its theme surface. */
+.chsf-page #chsf-products .chsf-filter-panel .chsf-clear-filters {
+  border: 0 !important;
+  border-top: 0 !important;
+  border-right: 0 !important;
+  border-bottom: 0 !important;
+  border-left: 0 !important;
+  border-block: 0 !important;
+  box-shadow: none !important;
+}
+html:not([data-theme="dark"]) .chsf-page #chsf-products .chsf-filter-panel .chsf-clear-filters {
+  background: #f1f1f1 !important;
+  background-color: #f1f1f1 !important;
+}
+html[data-theme="dark"] .chsf-page #chsf-products .chsf-filter-panel .chsf-clear-filters {
+  background: #1f1f1f !important;
+  background-color: #1f1f1f !important;
+}
