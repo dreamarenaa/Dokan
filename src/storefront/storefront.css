@@ -2043,3 +2043,35 @@ html:not([data-theme="dark"]) .chsf-page #chsf-products .chsf-filter-open {
 html[data-theme="dark"] .chsf-page #chsf-products .chsf-filter-open {
   background: #1f1f1f !important;
 }
+
+
+/* Join the FAQ cards, filter controls, and catalog into one edge-to-edge stack. */
+.chsf-page #chsf-top > .chsf-accordions {
+  margin-block: 0 !important;
+}
+.chsf-page #chsf-top > .chsf-showcase {
+  margin-block: 0 !important;
+  padding: 0 !important;
+}
+.chsf-page #chsf-products .chsf-filter-panel {
+  margin-bottom: 0 !important;
+  border-bottom: 1px solid #f1f1f182 !important;
+}
+html[data-theme="dark"] .chsf-page #chsf-products .chsf-filter-panel {
+  border-bottom-color: #1f1f1fb8 !important;
+}
+/* Remove the badge strip's upper edge; keep its lower divider. */
+.chsf-page #chsf-top > .chsf-store-badges,
+.chsf-page .chsf-store-badges {
+  border-top: 0 !important;
+  border-top-width: 0 !important;
+  border-top-style: none !important;
+  border-block-start: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+}
+.chsf-page #chsf-top > .chsf-store-badges::before,
+.chsf-page #chsf-top > .chsf-store-badges::after {
+  content: none !important;
+  display: none !important;
+}
