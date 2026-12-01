@@ -1706,3 +1706,37 @@ html[data-theme="dark"] .chsf-page #chsf-top > .chsf-cover {
   outline: 0 !important;
   box-shadow: none !important;
 }
+
+
+/* Cover and logo surfaces follow the active page theme. */
+html:not([data-theme="dark"]) .chsf-page #chsf-top > .chsf-cover,
+html:not([data-theme="dark"]) .chsf-page #chsf-profile .chsf-avatar {
+  background: #fff !important;
+}
+html[data-theme="dark"] .chsf-page #chsf-top > .chsf-cover,
+html[data-theme="dark"] .chsf-page #chsf-profile .chsf-avatar {
+  background: #151515 !important;
+}
+.chsf-page #chsf-top > .chsf-cover {
+  border-bottom: 0 !important;
+}
+/* Keep the badge strip borderless on top and use the storefront divider at the bottom. */
+.chsf-page .chsf-store-badges {
+  border-top: 0 !important;
+  border-bottom: 1px solid #f1f1f182 !important;
+}
+html[data-theme="dark"] .chsf-page .chsf-store-badges {
+  border-bottom-color: #1f1f1fb8 !important;
+}
+/* Lower the logo toward the badge strip, leaving a small consistent gap. */
+.chsf-page #chsf-profile.chsf-identity {
+  grid-template-rows: minmax(0, 1fr) 72px !important;
+}
+.chsf-page #chsf-profile .chsf-avatar {
+  grid-area: 2 / 2 !important;
+  align-self: end !important;
+  margin: 0 0 4px !important;
+}
+.chsf-page .chsf-accordions {
+  margin-top: 12px !important;
+}
