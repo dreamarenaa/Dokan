@@ -3186,3 +3186,33 @@ html[data-theme="dark"] .chsf-page #chsf-products .chsf-product-tools:has(> .chs
   z-index: 101 !important;
   transform: none !important;
 }
+
+
+/* The whole search-and-filter card spans the viewport; only its open state
+   receives the full-width theme divider. */
+.chsf-page #chsf-products .chsf-product-tools {
+  box-sizing: border-box !important;
+  width: 100vw !important;
+  min-width: 100vw !important;
+  max-width: 100vw !important;
+  margin-inline: calc(50% - 50vw) !important;
+  border-bottom: unset !important;
+  border-block-end: unset !important;
+  box-shadow: none !important;
+}
+.chsf-page #chsf-products .chsf-product-tools.chsf-filters-closed {
+  border-bottom: unset !important;
+  border-bottom-width: unset !important;
+  border-bottom-style: unset !important;
+  border-block-end: unset !important;
+  border-block-end-width: unset !important;
+  border-block-end-style: unset !important;
+}
+.chsf-page #chsf-products .chsf-product-tools.chsf-filters-open {
+  border-bottom: 1px solid #f1f1f182 !important;
+  border-block-end: 1px solid #f1f1f182 !important;
+}
+html[data-theme="dark"] .chsf-page #chsf-products .chsf-product-tools.chsf-filters-open {
+  border-bottom-color: #1f1f1fb8 !important;
+  border-block-end-color: #1f1f1fb8 !important;
+}
