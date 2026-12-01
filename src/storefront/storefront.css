@@ -2777,3 +2777,60 @@ html[data-theme="dark"] .chsf-page #chsf-products .chsf-filter-panel .chsf-clear
   overflow: hidden !important;
   text-overflow: ellipsis !important;
 }
+
+
+/* Restore the side-by-side price fields with one vertical divider. */
+.chsf-page #chsf-products .chsf-filter-panel .chsf-price-fields {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: stretch !important;
+  gap: 0 !important;
+  min-height: 44px !important;
+  padding: 0 !important;
+  border: 0 !important;
+}
+.chsf-page #chsf-products .chsf-filter-panel .chsf-price-fields input {
+  display: block !important;
+  flex: 1 1 50% !important;
+  width: 50% !important;
+  height: 44px !important;
+  min-height: 44px !important;
+  margin: 0 !important;
+  border: 0 !important;
+  border-top: 1px solid #f1f1f182 !important;
+  border-bottom: 1px solid #f1f1f182 !important;
+  border-radius: 0 !important;
+}
+.chsf-page #chsf-products .chsf-filter-panel .chsf-price-fields input:first-of-type {
+  border-left: 1px solid #f1f1f182 !important;
+  border-right: 0 !important;
+}
+.chsf-page #chsf-products .chsf-filter-panel .chsf-price-fields input:last-of-type {
+  border-left: 0 !important;
+  border-right: 0 !important;
+}
+html[data-theme="dark"] .chsf-page #chsf-products .chsf-filter-panel .chsf-price-fields input {
+  border-top-color: #1f1f1fb8 !important;
+  border-bottom-color: #1f1f1fb8 !important;
+}
+html[data-theme="dark"] .chsf-page #chsf-products .chsf-filter-panel .chsf-price-fields input:first-of-type {
+  border-left-color: #1f1f1fb8 !important;
+}
+
+/* Place support opposite appearance, beside the menu with the same gap. */
+.chsf-page:has(#chsf-profile) > .chsf-support,
+.chsf-store-view[data-at-bottom="true"]:has(#chsf-profile) > .chsf-support {
+  right: max(0px, calc((100% - var(--chsf-shop-nav-width, 52.5%)) / 2 - 54px)) !important;
+}
+
+/* Remove the bottom border from the entire search-and-filter toolbar. */
+.chsf-page.chsf-page #chsf-products .chsf-product-tools,
+.chsf-page.chsf-page #chsf-products .chsf-search,
+.chsf-page.chsf-page #chsf-products .chsf-filter-open {
+  border-bottom: 0 !important;
+  border-bottom-width: 0 !important;
+  border-bottom-style: none !important;
+  border-block-end: 0 !important;
+  border-block-end-width: 0 !important;
+  box-shadow: none !important;
+}
