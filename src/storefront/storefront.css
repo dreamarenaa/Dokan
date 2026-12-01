@@ -2599,3 +2599,67 @@ html[data-theme="dark"] .chsf-page #chsf-products .chsf-clear-filters {
 .chsf-page #chsf-profile .chsf-avatar {
   transform: translate(-50%, -10%) !important;
 }
+
+
+/* Exact requested cover-logo offset. */
+.chsf-page #chsf-profile.chsf-identity .chsf-avatar {
+  transform: translate(-50%, -45%) !important;
+}
+
+/* Place support directly against the floating menu surface. */
+.chsf-page:has(#chsf-profile) > .chsf-support,
+.chsf-store-view[data-at-bottom="true"]:has(#chsf-profile) > .chsf-support {
+  right: max(0px, calc((100% - var(--chsf-shop-nav-width, 52.5%)) / 2 - 48px)) !important;
+  bottom: calc(12px + env(safe-area-inset-bottom, 0px)) !important;
+}
+.chsf-page:has(#chsf-profile) .chsf-support-button {
+  background: var(--chsf-navbar-bg) !important;
+}
+
+/* Remove price heading and separator in the panel; make the two price fields touch. */
+.chsf-page #chsf-products .chsf-filter-panel .chsf-price-fields {
+  display: flex !important;
+  gap: 0 !important;
+  min-height: 44px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+}
+.chsf-page #chsf-products .chsf-filter-panel .chsf-price-fields input {
+  box-sizing: border-box !important;
+  flex: 1 1 50% !important;
+  width: 50% !important;
+  min-width: 0 !important;
+  height: 44px !important;
+  min-height: 44px !important;
+  margin: 0 !important;
+  padding: 8px 10px !important;
+  border-top: 1px solid #f1f1f182 !important;
+  border-bottom: 1px solid #f1f1f182 !important;
+  border-radius: 0 !important;
+}
+.chsf-page #chsf-products .chsf-filter-panel .chsf-price-fields input:first-of-type {
+  border-left: 0 !important;
+  border-right: 1px solid #f1f1f182 !important;
+}
+.chsf-page #chsf-products .chsf-filter-panel .chsf-price-fields input:last-of-type {
+  border-left: 0 !important;
+  border-right: 0 !important;
+}
+html[data-theme="dark"] .chsf-page #chsf-products .chsf-filter-panel .chsf-price-fields input {
+  border-top-color: #1f1f1fb8 !important;
+  border-bottom-color: #1f1f1fb8 !important;
+}
+html[data-theme="dark"] .chsf-page #chsf-products .chsf-filter-panel .chsf-price-fields input:first-of-type {
+  border-right-color: #1f1f1fb8 !important;
+}
+
+/* Restore a full-width bottom divider under search and filter controls. */
+html:not([data-theme="dark"]) .chsf-page.chsf-page #chsf-products .chsf-product-tools {
+  border-bottom: 1px solid #f1f1f182 !important;
+  border-block-end: 1px solid #f1f1f182 !important;
+}
+html[data-theme="dark"] .chsf-page.chsf-page #chsf-products .chsf-product-tools {
+  border-bottom: 1px solid #1f1f1fb8 !important;
+  border-block-end: 1px solid #1f1f1fb8 !important;
+}
