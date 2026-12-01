@@ -2868,3 +2868,215 @@ html[data-theme="dark"] .chsf-page #chsf-products .chsf-filter-panel .chsf-price
 .chsf-page #chsf-profile.chsf-store-badges {
   justify-content: flex-start !important;
 }
+
+
+/* Restore the logo as a centered overlay on the cover; keep its established 72px size. */
+.chsf-page #chsf-profile.chsf-identity {
+  --chsf-logo-size: 72px;
+  position: relative !important;
+  display: block !important;
+  box-sizing: border-box !important;
+  width: 100% !important;
+  height: var(--chsf-cover-height) !important;
+  min-height: 0 !important;
+  margin-block: calc(-1 * var(--chsf-cover-height)) 0 !important;
+  padding: 0 !important;
+  pointer-events: none !important;
+}
+.chsf-page #chsf-profile.chsf-identity > .chsf-avatar {
+  position: absolute !important;
+  left: 50% !important;
+  right: auto !important;
+  top: 50% !important;
+  bottom: auto !important;
+  width: var(--chsf-logo-size) !important;
+  height: var(--chsf-logo-size) !important;
+  margin: 0 !important;
+  transform: translate(-50%, -50%) !important;
+  pointer-events: auto !important;
+}
+@media (max-width: 660px) {
+  .chsf-page #chsf-profile.chsf-identity { --chsf-logo-size: 72px; }
+}
+
+/* Match shop filters to the product page filter reference. */
+.chsf-page #chsf-products .chsf-filter-panel {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 0 !important;
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+}
+html:not([data-theme="dark"]) .chsf-page #chsf-products .chsf-filter-panel {
+  background: #f1f1f182 !important;
+  color: #151515 !important;
+}
+html[data-theme="dark"] .chsf-page #chsf-products .chsf-filter-panel {
+  background: #1f1f1fb8 !important;
+  color: #fff !important;
+}
+.chsf-page #chsf-products .chsf-filter-panel :is(
+  .chsf-filter-select-wrap,
+  .chsf-price-fields,
+  .chsf-toggle-row,
+  .chsf-clear-filters
+) {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  border-radius: 0 !important;
+  font-size: 12px !important;
+}
+.chsf-page #chsf-products .chsf-filter-panel .chsf-filter-select {
+  width: 100% !important;
+  min-height: 40px !important;
+  margin: 0 !important;
+  border: 0 !important;
+  border-bottom: 1px solid #f1f1f182 !important;
+  border-radius: 0 !important;
+  font-size: 12px !important;
+}
+html[data-theme="dark"] .chsf-page #chsf-products .chsf-filter-panel .chsf-filter-select {
+  border-bottom-color: #1f1f1fb8 !important;
+}
+.chsf-page #chsf-products .chsf-filter-panel .chsf-filter-options {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+  gap: 0 !important;
+  width: 100% !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+}
+.chsf-page #chsf-products .chsf-filter-panel .chsf-filter-options > button {
+  box-sizing: border-box !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  width: 100% !important;
+  min-height: 40px !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: 8px 11px !important;
+  border: 0 !important;
+  border-bottom: 1px solid #f1f1f182 !important;
+  border-radius: 0 !important;
+  font-size: 12px !important;
+}
+html:not([data-theme="dark"]) .chsf-page #chsf-products .chsf-filter-panel .chsf-filter-options > button {
+  background: #fff !important;
+  background-color: #fff !important;
+  color: #151515 !important;
+}
+html[data-theme="dark"] .chsf-page #chsf-products .chsf-filter-panel .chsf-filter-options > button {
+  background: #151515 !important;
+  background-color: #151515 !important;
+  color: #fff !important;
+  border-bottom-color: #1f1f1fb8 !important;
+}
+html:not([data-theme="dark"]) .chsf-page #chsf-products .chsf-filter-panel .chsf-filter-options > button.selected {
+  background: #f1f1f1 !important;
+  background-color: #f1f1f1 !important;
+  color: #151515 !important;
+}
+html[data-theme="dark"] .chsf-page #chsf-products .chsf-filter-panel .chsf-filter-options > button.selected {
+  background: #1f1f1f !important;
+  background-color: #1f1f1f !important;
+  color: #fff !important;
+  border-bottom-color: #1f1f1fb8 !important;
+}
+.chsf-page #chsf-products .chsf-filter-panel .chsf-toggle-row {
+  min-height: 40px !important;
+  padding: 8px 11px !important;
+  border: 0 !important;
+  border-bottom: 1px solid #f1f1f182 !important;
+  font-size: 12px !important;
+}
+html:not([data-theme="dark"]) .chsf-page #chsf-products .chsf-filter-panel .chsf-toggle-row {
+  background: #fff !important;
+  color: #151515 !important;
+}
+html[data-theme="dark"] .chsf-page #chsf-products .chsf-filter-panel .chsf-toggle-row {
+  background: #151515 !important;
+  color: #fff !important;
+  border-bottom-color: #1f1f1fb8 !important;
+}
+.chsf-page #chsf-products .chsf-filter-panel > .chsf-toggle-row:first-of-type {
+  border-top: 1px solid #f1f1f182 !important;
+}
+html[data-theme="dark"] .chsf-page #chsf-products .chsf-filter-panel > .chsf-toggle-row:first-of-type {
+  border-top-color: #1f1f1fb8 !important;
+}
+.chsf-page #chsf-products .chsf-filter-panel .chsf-clear-filters {
+  min-height: 40px !important;
+  padding: 8px 11px !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  font-size: 12px !important;
+}
+html:not([data-theme="dark"]) .chsf-page #chsf-products .chsf-filter-panel .chsf-clear-filters {
+  background: #f1f1f1 !important;
+  background-color: #f1f1f1 !important;
+  color: #151515 !important;
+}
+html[data-theme="dark"] .chsf-page #chsf-products .chsf-filter-panel .chsf-clear-filters {
+  background: #1f1f1f !important;
+  background-color: #1f1f1f !important;
+  color: #fff !important;
+}
+
+/* The toolbar has no lower rule while filters are closed; when open, its
+   full-width divider separates it from the expanded product-page-style panel. */
+.chsf-page #chsf-products .chsf-product-tools,
+.chsf-page #chsf-products .chsf-product-tools .chsf-search,
+.chsf-page #chsf-products .chsf-product-tools .chsf-filter-open {
+  border-bottom: 0 !important;
+  border-block-end: 0 !important;
+  box-shadow: none !important;
+}
+.chsf-page #chsf-products .chsf-product-tools:has(+ .chsf-filter-panel) {
+  border-bottom: 1px solid #f1f1f182 !important;
+  border-block-end: 1px solid #f1f1f182 !important;
+}
+html[data-theme="dark"] .chsf-page #chsf-products .chsf-product-tools:has(+ .chsf-filter-panel) {
+  border-bottom-color: #1f1f1fb8 !important;
+  border-block-end-color: #1f1f1fb8 !important;
+}
+.chsf-page #chsf-products .chsf-product-tools .chsf-search input {
+  border: 0 !important;
+  border-bottom: 0 !important;
+  box-shadow: none !important;
+}
+
+/* Divider between the About store heading and its expanded text. */
+.chsf-page .chsf-accordions > .chsf-accordion:first-child > .chsf-accordion-content {
+  border-top: 1px solid #f1f1f182 !important;
+}
+html[data-theme="dark"] .chsf-page .chsf-accordions > .chsf-accordion:first-child > .chsf-accordion-content {
+  border-top-color: #1f1f1fb8 !important;
+}
+
+/* Support uses exactly the floating menu's theme surface, contrast, and control shape. */
+.chsf-page:has(#chsf-profile) .chsf-support-button {
+  box-sizing: border-box !important;
+  width: 48px !important;
+  min-width: 48px !important;
+  height: 48px !important;
+  min-height: 48px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  outline: 0 !important;
+  box-shadow: 0 5px 22px #0002 !important;
+  background: var(--chsf-navbar-bg) !important;
+  color: var(--chsf-navbar-ink) !important;
+}
+.chsf-page:has(#chsf-profile) .chsf-support-button svg {
+  width: 18px !important;
+  height: 18px !important;
+  color: var(--chsf-navbar-ink) !important;
+  stroke: currentColor !important;
+}
