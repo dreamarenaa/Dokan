@@ -3137,3 +3137,52 @@ html[data-theme="dark"] .chsf-page #chsf-products .chsf-product-tools:has(> .chs
   border-bottom-color: #1f1f1fb8 !important;
   border-block-end-color: #1f1f1fb8 !important;
 }
+
+
+/* Restore the filter board and every expanded option row to full viewport width. */
+.chsf-page #chsf-products .chsf-filter-panel {
+  box-sizing: border-box !important;
+  display: flex !important;
+  flex-direction: column !important;
+  width: 100vw !important;
+  min-width: 100vw !important;
+  max-width: 100vw !important;
+  margin-block: 0 19px !important;
+  margin-inline: calc(50% - 50vw) !important;
+  padding: 0 !important;
+}
+.chsf-page #chsf-products .chsf-filter-panel > *,
+.chsf-page #chsf-products .chsf-filter-panel .chsf-filter-select-wrap,
+.chsf-page #chsf-products .chsf-filter-panel .chsf-price-fields,
+.chsf-page #chsf-products .chsf-filter-panel .chsf-toggle-row,
+.chsf-page #chsf-products .chsf-filter-panel .chsf-clear-filters,
+.chsf-page #chsf-products .chsf-filter-panel .chsf-filter-options {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  min-width: 100% !important;
+  max-width: none !important;
+  flex: 0 0 100% !important;
+}
+.chsf-page #chsf-products .chsf-filter-panel .chsf-filter-options {
+  position: static !important;
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+}
+.chsf-page #chsf-products .chsf-filter-panel .chsf-filter-options > button {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  min-width: 100% !important;
+  max-width: none !important;
+  flex: 0 0 100% !important;
+}
+
+/* Keep support fixed over the storefront background, including at the page end. */
+.chsf-page:has(#chsf-profile) > .chsf-support,
+.chsf-store-view[data-at-bottom="true"]:has(#chsf-profile) > .chsf-support {
+  position: fixed !important;
+  top: auto !important;
+  right: max(0px, calc((100% - var(--chsf-shop-nav-width, 52.5%)) / 2 - 54px)) !important;
+  bottom: calc(12px + env(safe-area-inset-bottom, 0px)) !important;
+  z-index: 101 !important;
+  transform: none !important;
+}
