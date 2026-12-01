@@ -2178,3 +2178,38 @@ html[data-theme="dark"] .chsf-page:has(#chsf-profile) {
   border-radius: 999px !important;
   transform: translateX(-50%) !important;
 }
+
+
+/* Use the supplied storefront logo in the floating home control. */
+.chsf-page .chsf-bottom-nav .chsf-home-logo {
+  display: block !important;
+  width: 22px !important;
+  height: 22px !important;
+  object-fit: contain !important;
+}
+html:not([data-theme="dark"]) .chsf-page .chsf-bottom-nav .chsf-home-logo {
+  filter: brightness(0) invert(1) !important;
+}
+html[data-theme="dark"] .chsf-page .chsf-bottom-nav .chsf-home-logo {
+  filter: brightness(0) !important;
+}
+
+/* At the document end, anchor the same floating controls to the page edge.
+   Absolute positioning keeps them out of document flow and prevents extra scroll height. */
+.chsf-store-view[data-at-bottom="true"] .chsf-bottom-nav,
+.chsf-store-view[data-at-bottom="true"] .chsf-appearance-button {
+  position: absolute !important;
+  bottom: calc(12px + env(safe-area-inset-bottom, 0px)) !important;
+}
+.chsf-store-view[data-at-bottom="true"] .chsf-bottom-nav {
+  --chsf-navbar-bg: #151515d9;
+  --chsf-navbar-ink: #fff;
+}
+html[data-theme="dark"] .chsf-store-view[data-at-bottom="true"] .chsf-bottom-nav {
+  --chsf-navbar-bg: #ffffffed;
+  --chsf-navbar-ink: #151515;
+}
+.chsf-store-view[data-at-bottom="true"] .chsf-appearance-button {
+  background: var(--chsf-navbar-bg) !important;
+  color: var(--chsf-navbar-ink) !important;
+}

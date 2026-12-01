@@ -316,8 +316,8 @@ export function StorefrontBottomNav({theme,onCart,onHome,onProfile,onToggleTheme
   return <>
     <nav className="chsf-bottom-nav" aria-label="پیمایش فروشگاه">
       <button type="button" aria-label="سبد خرید" onClick={onCart}><ShoppingBag size={21}/></button>
-      {onHome?<button type="button" aria-label="خانه" onClick={onHome}><House size={22}/></button>:
-        <a className={homeActive?'chsf-nav-home':undefined} href="#chsf-top" aria-label="خانه"><House size={22}/></a>}
+      {onHome?<button type="button" aria-label="خانه" onClick={onHome}><img className="chsf-home-logo" src="/storefront-home-logo.svg" alt=""/></button>:
+        <a className={homeActive?'chsf-nav-home':undefined} href="#chsf-top" aria-label="خانه"><img className="chsf-home-logo" src="/storefront-home-logo.svg" alt=""/></a>}
       <button type="button" aria-label="پروفایل فروشگاه" onClick={onProfile}><UserRound size={21}/></button>
     </nav>
     <button className="chsf-appearance-button" type="button" aria-label={theme==='light'?'حالت تاریک':'حالت روشن'} onClick={onToggleTheme}>
