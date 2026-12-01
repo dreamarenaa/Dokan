@@ -2375,3 +2375,49 @@ html[data-theme="dark"] .chsf-store-view[data-at-bottom="true"]:has(#chsf-profil
 .chsf-page.chsf-store-view > .chsf-layout {
   padding-bottom: calc(60px + env(safe-area-inset-bottom, 0px)) !important;
 }
+
+
+/* Attach support symmetrically to the right of the shop menu, matching appearance. */
+.chsf-page:has(#chsf-profile) .chsf-support {
+  right: max(0px, calc((100% - var(--chsf-shop-nav-width, 52.5%)) / 2 - 54px)) !important;
+  bottom: calc(12px + env(safe-area-inset-bottom, 0px)) !important;
+}
+.chsf-store-view[data-at-bottom="true"]:has(#chsf-profile) .chsf-support {
+  right: max(0px, calc((100% - var(--chsf-shop-nav-width, 52.5%)) / 2 - 54px)) !important;
+  bottom: calc(12px + env(safe-area-inset-bottom, 0px)) !important;
+}
+.chsf-page:has(#chsf-profile) .chsf-support-button {
+  width: 48px !important;
+  min-width: 48px !important;
+  height: 48px !important;
+  min-height: 48px !important;
+  margin: 0 !important;
+}
+
+/* Remove every outline around the pill and its controls, including the active home state. */
+.chsf-page .chsf-bottom-nav,
+.chsf-page .chsf-bottom-nav::before,
+.chsf-page .chsf-bottom-nav::after,
+.chsf-page .chsf-bottom-nav :is(button, a),
+.chsf-page .chsf-appearance-button,
+.chsf-page .chsf-support-button {
+  border: 0 !important;
+  border-width: 0 !important;
+  border-style: none !important;
+  outline: 0 !important;
+}
+.chsf-page .chsf-bottom-nav {
+  box-shadow: none !important;
+}
+.chsf-page .chsf-bottom-nav .chsf-nav-home,
+.chsf-page .chsf-bottom-nav button.active {
+  background: transparent !important;
+  color: var(--chsf-navbar-ink) !important;
+  box-shadow: none !important;
+}
+.chsf-page .chsf-bottom-nav :is(button, a) {
+  color: var(--chsf-navbar-ink) !important;
+}
+.chsf-page .chsf-bottom-nav .chsf-home-logo {
+  background-color: var(--chsf-navbar-ink) !important;
+}
