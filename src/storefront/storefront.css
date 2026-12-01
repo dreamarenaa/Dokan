@@ -1369,3 +1369,14 @@ html[data-theme="dark"] .chsf-page #chsf-products .chsf-product-tools {
 .chsf-page #chsf-profile .chsf-cover-badges {
   margin-bottom: 5px !important;
 }
+
+
+/* Center the logo vertically in the cover and keep the badges aligned on the same row. */
+.chsf-page #chsf-profile .chsf-avatar {
+  align-self: center !important;
+  margin: 0 !important;
+}
+.chsf-page #chsf-profile .chsf-cover-badges {
+  align-self: center !important;
+  margin: 0 !important;
+}
