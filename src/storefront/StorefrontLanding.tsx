@@ -219,7 +219,7 @@ export default function StorefrontLanding({data,onProduct,onCart,productOpen}:Pr
           })}
           {!phones.length && !socials.some(({value,key})=>safeExternalUrl(value,key)) && <p>راه ارتباطی ثبت نشده است.</p>}
         </section>}
-        <button id="chsf-support-button" type="button" className="chsf-support-button" title="ارتباط با پشتیبانی فروشگاه" aria-label={supportOpen?'بستن راه‌های ارتباط با پشتیبانی فروشگاه':'ارتباط با پشتیبانی فروشگاه'} aria-expanded={supportOpen} aria-controls={supportOpen?'chsf-support-panel':undefined} onClick={()=>setSupportOpen(open=>!open)}>
+        <button id="chsf-support-button" type="button" className="chsf-support-button chsf-appearance-button" title="ارتباط با پشتیبانی فروشگاه" aria-label={supportOpen?'بستن راه‌های ارتباط با پشتیبانی فروشگاه':'ارتباط با پشتیبانی فروشگاه'} aria-expanded={supportOpen} aria-controls={supportOpen?'chsf-support-panel':undefined} onClick={()=>setSupportOpen(open=>!open)}>
           {supportOpen?<X size={22}/>:<Headset size={22}/>}
         </button>
       </div>

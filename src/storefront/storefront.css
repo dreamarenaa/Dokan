@@ -3227,3 +3227,53 @@ html[data-theme="dark"] .chsf-page #chsf-products .chsf-product-tools.chsf-filte
   margin-top: 0 !important;
   margin-block-start: 0 !important;
 }
+
+
+/* The support trigger copies the appearance control's exact button treatment,
+   while staying fixed on the opposite side of the floating menu. */
+.chsf-page:has(#chsf-profile) .chsf-support-button.chsf-appearance-button {
+  position: fixed !important;
+  left: auto !important;
+  right: max(0px, calc((100% - var(--chsf-shop-nav-width, 52.5%)) / 2 - 54px)) !important;
+  bottom: calc(12px + env(safe-area-inset-bottom, 0px)) !important;
+  z-index: 101 !important;
+  display: grid !important;
+  place-items: center !important;
+  box-sizing: border-box !important;
+  width: 48px !important;
+  min-width: 48px !important;
+  height: 48px !important;
+  min-height: 48px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  outline: 0 !important;
+  box-shadow: 0 5px 22px #0002 !important;
+  background: var(--chsf-navbar-bg) !important;
+  color: var(--chsf-navbar-ink) !important;
+  transform: none !important;
+}
+
+/* Explicitly remove the whole toolbar's lower edge only while filters are closed. */
+.chsf-page #chsf-products .chsf-product-tools:has(> .chsf-filter-open[aria-expanded="false"]),
+.chsf-page #chsf-products .chsf-product-tools.chsf-filters-closed {
+  border-bottom: 0 !important;
+  border-bottom-width: 0 !important;
+  border-bottom-style: none !important;
+  border-block-end: 0 !important;
+  border-block-end-width: 0 !important;
+  border-block-end-style: none !important;
+  box-shadow: none !important;
+}
+.chsf-page #chsf-products .chsf-product-tools:has(> .chsf-filter-open[aria-expanded="false"])::before,
+.chsf-page #chsf-products .chsf-product-tools:has(> .chsf-filter-open[aria-expanded="false"])::after {
+  content: none !important;
+  display: none !important;
+}
+.chsf-page #chsf-products .chsf-product-tools:has(> .chsf-filter-open[aria-expanded="false"]) :is(.chsf-search, .chsf-filter-open) {
+  border-bottom: 0 !important;
+  border-bottom-width: 0 !important;
+  border-bottom-style: none !important;
+  border-block-end: 0 !important;
+  box-shadow: none !important;
+}
