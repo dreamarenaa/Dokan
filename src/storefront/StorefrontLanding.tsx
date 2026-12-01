@@ -1,7 +1,7 @@
 import {useEffect, useMemo, useRef, useState, type ReactNode, type ChangeEvent} from 'react';
 import {
-  ArrowLeft, ChevronDown, ChevronUp, CircleHelp, Clock3, Headset, X, Scale,
-  Heart, Instagram, MapPin, Menu, Moon, Search,
+  ArrowLeft, ChevronDown, ChevronUp, CircleHelp, Headset, X, Scale,
+  Heart, Instagram, Menu, Moon, Search,
   Send, Share2, ShoppingBag, Star, Store, Sun,
   MessageCircle, Navigation, Image as ImageIcon, Check, SlidersHorizontal, Tag, PackageX, House, UserRound,
 } from 'lucide-react';
@@ -68,10 +68,6 @@ type Props = {
   onCart?: () => void;
 };
 
-const weekdays: Array<[string,string]> = [
-  ['sat','شنبه'],['sun','یکشنبه'],['mon','دوشنبه'],['tue','سه‌شنبه'],
-  ['wed','چهارشنبه'],['thu','پنجشنبه'],['fri','جمعه'],
-];
 const persian = (n: number) => n.toLocaleString('fa-IR');
 const money = (n: number) => `${persian(n)} تومان`;
 const priceLabel = (p: StoreItem) => {
@@ -101,8 +97,6 @@ function safeExternalUrl(raw: unknown, service: string): string | null {
     return ['https:', 'http:'].includes(url.protocol) ? url.href : null;
   } catch { return null; }
 }
-const validCoordinate = (value: unknown, limit: number) => value !== '' && value !== null && value !== undefined &&
-  Number.isFinite(Number(value)) && Math.abs(Number(value)) <= limit;
 function ShopIconButton({children,label,onClick,disabled=false}: {children: ReactNode; label: string; onClick?: ()=>void;disabled?:boolean}) {
   return <button className="chsf-icon" aria-label={label} title={label} type="button" disabled={disabled} onClick={onClick}>{children}</button>;
 }
@@ -147,7 +141,7 @@ export default function StorefrontLanding({data,onProduct,onCart,productOpen}:Pr
   const [theme,setTheme] = useState<'light'|'dark'>(()=>localStorage.getItem('sc_theme')==='dark'?'dark':'light');
   const [menuOpen,setMenuOpen] = useState(false);
   const [supportOpen,setSupportOpen] = useState(false);
-  const [section,setSection] = useState<'physical'|'rules'|'faqs'|null>(null);
+  const [section,setSection] = useState<'rules'|'faqs'|null>(null);
   const [coverFailed,setCoverFailed] = useState(false);
   useEffect(()=>{
     const previous = document.documentElement.dataset.theme;
@@ -158,8 +152,6 @@ export default function StorefrontLanding({data,onProduct,onCart,productOpen}:Pr
     return ()=>{document.documentElement.dataset.theme=previous;};
   },[theme]);
 
-  const hasLocation = validCoordinate(store.latitude,90) && validCoordinate(store.longitude,180);
-  const hasPhysical = !!store.physical_address?.trim() || hasLocation || weekdays.some(([id])=>!!store.working_hours?.[id]);
   const rules = (data.rules ?? []).filter(r=>r.title?.trim() && r.description?.trim());
   const faqs = (data.faqs ?? []).filter(f=>f.question?.trim() && f.answer?.trim());
   const phones = [
@@ -176,14 +168,6 @@ export default function StorefrontLanding({data,onProduct,onCart,productOpen}:Pr
     {name:'بله',value:store.social_bale,key:'bale',Icon:MessageCircle},
     {name:'ایتا',value:store.social_eitaa,key:'eitaa',Icon:Send},
   ];
-  const coord = hasLocation?`${Number(store.latitude)},${Number(store.longitude)}`:'';
-  const mapUrls = hasLocation? [
-    {title:'نشان',url:`https://nshn.ir/?lat=${store.latitude}&lng=${store.longitude}`},
-    {title:'بلد',url:`https://balad.ir/location?latitude=${store.latitude}&longitude=${store.longitude}`},
-    {title:'گوگل مپ',url:`https://www.google.com/maps/dir/?api=1&destination=${coord}`},
-    {title:'ویز',url:`https://waze.com/ul?ll=${coord}&navigate=yes`},
-  ]:[];
-  const mapEmbed = hasLocation ? `https://www.openstreetmap.org/export/embed.html?bbox=${Number(store.longitude)-0.006}%2C${Number(store.latitude)-0.004}%2C${Number(store.longitude)+0.006}%2C${Number(store.latitude)+0.004}&layer=mapnik&marker=${coord}` : '';
   const hasCover = store.has_cover && !coverFailed;
   const endMarker=useRef<HTMLSpanElement>(null);
   const [atBottom,setAtBottom]=useState(false);
@@ -213,16 +197,6 @@ export default function StorefrontLanding({data,onProduct,onCart,productOpen}:Pr
           
           {store.tagline?.trim() && <p>{store.tagline}</p>}
           <p>{store.description?.trim()||'درباره فروشگاه اطلاعاتی ثبت نشده است.'}</p>
-        </div>}/>}
-        {hasPhysical && <AccordItem icon={MapPin} title="فروشگاه حضوری" expanded={section==='physical'} toggle={()=>setSection(x=>x==='physical'?null:'physical')} disabled={!hasPhysical} content={<div className="chsf-physical">
-          <div className="chsf-map-column">{hasLocation && <div className="chsf-map"><iframe title="نقشه فروشگاه" src={mapEmbed} loading="lazy" referrerPolicy="no-referrer"/></div>}
-          {store.physical_address&&<p className="chsf-address"><MapPin size={15}/>{store.physical_address}</p>}
-          <div className="chsf-map-links">{mapUrls.map(({title,url})=><a key={title} href={url} target="_blank" rel="noopener noreferrer" className="chsf-badge"><MapPin size={19}/>{title}</a>)}</div>
-          </div>
-          <div className="chsf-hours" aria-label="ساعات کاری">{weekdays.filter(([key])=>!!store.working_hours?.[key]).map(([key,label])=>{
-            const h=store.working_hours?.[key];
-            return <span key={key} className={'chsf-hours-pill'+(!h?' chsf-disabled':'')}><Clock3 size={17}/><span>{label}</span><span className="chsf-hours-value">{!h?'ثبت نشده':h.closed?'تعطیل':(h.from&&h.to?`${h.from} تا ${h.to}`:'نامشخص')}</span></span>;
-          })}</div>
         </div>}/>}
         {!!rules.length && <AccordItem icon={Scale} title="قوانین فروشگاه" expanded={section==='rules'} toggle={()=>setSection(x=>x==='rules'?null:'rules')} disabled={!rules.length} content={<TextEntries icon={Scale} entries={rules.map(r=>({id:r.id,title:r.title,body:r.description}))}/>}/>}
         {!!faqs.length && <AccordItem title="سؤالات متداول" expanded={section==='faqs'} toggle={()=>setSection(x=>x==='faqs'?null:'faqs')} disabled={!faqs.length} content={<TextEntries entries={faqs.map(f=>({id:f.id,title:f.question,body:f.answer}))}/>}/>}
