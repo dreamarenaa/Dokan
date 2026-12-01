@@ -1753,3 +1753,12 @@ html[data-theme="dark"] .chsf-page:has(#chsf-profile.chsf-no-cover) .chsf-store-
   background: #151515 !important;
   background-color: #151515 !important;
 }
+
+
+/* Remove every gap between the badge background strip and the store cards. */
+.chsf-page .chsf-store-badges {
+  margin-bottom: 0 !important;
+}
+.chsf-page .chsf-accordions {
+  margin-top: 0 !important;
+}
