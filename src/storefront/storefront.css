@@ -2834,3 +2834,37 @@ html[data-theme="dark"] .chsf-page #chsf-products .chsf-filter-panel .chsf-price
   border-block-end-width: 0 !important;
   box-shadow: none !important;
 }
+
+
+/* Restore the sorting row's bottom divider in the page border colors. */
+.chsf-page #chsf-products .chsf-filter-panel > .chsf-filter-select-wrap:first-child > .chsf-filter-select {
+  border-bottom: 1px solid #f1f1f182 !important;
+  border-block-end: 1px solid #f1f1f182 !important;
+}
+html[data-theme="dark"] .chsf-page #chsf-products .chsf-filter-panel > .chsf-filter-select-wrap:first-child > .chsf-filter-select {
+  border-bottom-color: #1f1f1fb8 !important;
+  border-block-end-color: #1f1f1fb8 !important;
+}
+
+/* Leave only the vertical divider between the inline min and max fields. */
+.chsf-page #chsf-products .chsf-filter-panel .chsf-price-fields {
+  flex-direction: row !important;
+  gap: 0 !important;
+  border: 0 !important;
+}
+.chsf-page #chsf-products .chsf-filter-panel .chsf-price-fields input {
+  border: 0 !important;
+  border-block: 0 !important;
+}
+.chsf-page #chsf-products .chsf-filter-panel .chsf-price-fields input:first-of-type {
+  border-left: 1px solid #f1f1f182 !important;
+  border-right: 0 !important;
+}
+html[data-theme="dark"] .chsf-page #chsf-products .chsf-filter-panel .chsf-price-fields input:first-of-type {
+  border-left-color: #1f1f1fb8 !important;
+}
+
+/* Keep the logo's existing size and vertical alignment; align the badge row to the right. */
+.chsf-page #chsf-profile.chsf-store-badges {
+  justify-content: flex-start !important;
+}
