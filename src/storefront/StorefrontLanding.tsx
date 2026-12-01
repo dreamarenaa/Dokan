@@ -181,7 +181,9 @@ export default function StorefrontLanding({data,onProduct,onCart,productOpen}:Pr
   return <div className="chsf-page chsf-store-view" data-at-bottom={atBottom} dir="rtl">
     <main id="chsf-top" className="chsf-layout">
       <div className={hasCover ? "chsf-cover" : "chsf-cover chsf-cover-blank"} aria-hidden={hasCover ? undefined : true}>
-        {hasCover && <img onError={()=>setCoverFailed(true)} src={`/api/storefront/stores/${store.id}/cover?v=${store.id}`} alt={`کاور ${store.name}`} className="chsf-cover-img"/>}
+        {hasCover
+          ? <img onError={()=>setCoverFailed(true)} src={`/api/storefront/stores/${store.id}/cover?v=${store.id}`} alt={`کاور ${store.name}`} className="chsf-cover-img"/>
+          : <div className="chsf-cover-empty" aria-hidden="true"><ImageIcon size={25}/></div>}
       </div>
       <section className={'chsf-identity'+(!hasCover?' chsf-no-cover':'')} id="chsf-profile" aria-label="هویت فروشگاه">
         <div className={'chsf-avatar'+(!store.has_logo?' chsf-avatar-empty':'')}>
