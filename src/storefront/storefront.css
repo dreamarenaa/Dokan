@@ -3080,3 +3080,43 @@ html[data-theme="dark"] .chsf-page .chsf-accordions > .chsf-accordion:first-chil
   color: var(--chsf-navbar-ink) !important;
   stroke: currentColor !important;
 }
+
+
+/* Apply the requested logo and store-name offsets. */
+.chsf-page #chsf-profile.chsf-identity > .chsf-avatar {
+  margin-top: 21% !important;
+  margin-left: 40% !important;
+}
+.chsf-page .chsf-store-badges > .chsf-cover-name {
+  margin-right: 24% !important;
+}
+
+/* The cover has no lower border. */
+.chsf-page #chsf-top > .chsf-cover {
+  border-bottom: unset !important;
+  border-block-end: unset !important;
+}
+
+/* Give the toolbar an explicit closed/open state: closed has no divider,
+   expanded filters have the theme divider below the full-width toolbar. */
+.chsf-page #chsf-products .chsf-product-tools.chsf-filters-closed {
+  border-bottom: unset !important;
+  border-block-end: unset !important;
+}
+.chsf-page #chsf-products .chsf-product-tools.chsf-filters-open {
+  border-bottom: 1px solid #f1f1f182 !important;
+  border-block-end: 1px solid #f1f1f182 !important;
+}
+html[data-theme="dark"] .chsf-page #chsf-products .chsf-product-tools.chsf-filters-open {
+  border-bottom-color: #1f1f1fb8 !important;
+  border-block-end-color: #1f1f1fb8 !important;
+}
+
+/* The clear-filters button spans the full panel, edge to edge. */
+.chsf-page #chsf-products .chsf-filter-panel .chsf-clear-filters {
+  display: block !important;
+  box-sizing: border-box !important;
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+}
