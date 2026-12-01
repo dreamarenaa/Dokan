@@ -2725,3 +2725,55 @@ html[data-theme="dark"] .chsf-page #chsf-products .chsf-filter-panel .chsf-clear
   background: #1f1f1f !important;
   background-color: #1f1f1f !important;
 }
+
+
+/* Square corners for the product cards and their image surfaces. */
+.chsf-page #chsf-products .chsf-product,
+.chsf-page #chsf-products .chsf-product-image,
+.chsf-page #chsf-products .chsf-product-image-link,
+.chsf-page #chsf-products .chsf-product-image-link img {
+  border-radius: 0 !important;
+}
+
+/* Place the store logo first on the right, immediately before the store-name badge. */
+.chsf-page #chsf-profile.chsf-store-badges {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  direction: rtl !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  min-height: 88px !important;
+  padding: 8px 14px !important;
+}
+.chsf-page #chsf-profile.chsf-store-badges > .chsf-avatar {
+  position: relative !important;
+  inset: auto !important;
+  left: auto !important;
+  right: auto !important;
+  top: auto !important;
+  bottom: auto !important;
+  grid-area: auto !important;
+  align-self: center !important;
+  justify-self: center !important;
+  flex: 0 0 72px !important;
+  width: 72px !important;
+  height: 72px !important;
+  margin: 0 !important;
+  transform: none !important;
+}
+.chsf-page #chsf-profile.chsf-store-badges > .chsf-cover-name,
+.chsf-page #chsf-profile.chsf-store-badges > .chsf-cover-rating {
+  display: inline-flex !important;
+  flex: 0 1 auto !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 4px !important;
+  min-width: 0 !important;
+  max-width: 36vw !important;
+  margin: 0 !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}

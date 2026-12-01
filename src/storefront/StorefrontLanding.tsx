@@ -185,12 +185,10 @@ export default function StorefrontLanding({data,onProduct,onCart,productOpen}:Pr
           ? <img onError={()=>setCoverFailed(true)} src={`/api/storefront/stores/${store.id}/cover?v=${store.id}`} alt={`کاور ${store.name}`} className="chsf-cover-img"/>
           : <div className="chsf-cover-empty" aria-hidden="true"><ImageIcon size={25}/></div>}
       </div>
-      <section className={'chsf-identity'+(!hasCover?' chsf-no-cover':'')} id="chsf-profile" aria-label="هویت فروشگاه">
+      <div className={'chsf-store-badges'+(!hasCover?' chsf-no-cover':'')} id="chsf-profile" aria-label="نام و امتیاز فروشگاه">
         <div className={'chsf-avatar'+(!store.has_logo?' chsf-avatar-empty':'')}>
           {store.has_logo ? <img src={`/api/storefront/stores/${store.id}/logo`} alt={`لوگوی ${store.name}`}/> : <Store size={28}/>}
         </div>
-      </section>
-      <div className="chsf-store-badges" aria-label="نام و امتیاز فروشگاه">
         <span className="chsf-cover-name"><Store size={16}/>{store.name}</span>
         <span className="chsf-cover-rating"><Star size={16}/>{storeRating>0?storeRating.toLocaleString('fa-IR',{maximumFractionDigits:1}):'هنوز امتیازی ثبت نشده'}</span>
       </div>
