@@ -1564,3 +1564,29 @@ html[data-theme="dark"] #chsf-top#chsf-top :is(*, *::before, *::after) {
   row-gap: 0 !important;
   column-gap: 8px !important;
 }
+
+
+/* Requested shop badge colors and a bottom divider on the cover. */
+html:not([data-theme="dark"]) .chsf-page #chsf-profile .chsf-cover-name,
+html:not([data-theme="dark"]) .chsf-page #chsf-profile .chsf-cover-rating {
+  background: #1f1f1f !important;
+  background-color: #1f1f1f !important;
+  color: #fff !important;
+  border-color: #f1f1f182 !important;
+}
+html[data-theme="dark"] .chsf-page #chsf-profile .chsf-cover-name,
+html[data-theme="dark"] .chsf-page #chsf-profile .chsf-cover-rating {
+  background: #fff !important;
+  background-color: #fff !important;
+  color: #151515 !important;
+  border-color: #1f1f1fb8 !important;
+}
+html[data-theme="dark"] .chsf-page #chsf-profile .chsf-avatar {
+  border-color: #1f1f1fb8 !important;
+}
+html:not([data-theme="dark"]) .chsf-page #chsf-top > .chsf-cover {
+  border-bottom: 1px solid #f1f1f182 !important;
+}
+html[data-theme="dark"] .chsf-page #chsf-top > .chsf-cover {
+  border-bottom: 1px solid #1f1f1fb8 !important;
+}
