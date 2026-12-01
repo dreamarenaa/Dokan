@@ -240,6 +240,19 @@ export function StorefrontShowcase({products,onProduct,heading='محصولات �
   const [minPrice,setMinPrice] = useState('');
   const [maxPrice,setMaxPrice] = useState('');
   const [filterOpen,setFilterOpen] = useState(false);
+  const productToolsRef=useRef<HTMLDivElement|null>(null);
+  useEffect(()=>{
+    const toolbar=productToolsRef.current;
+    if(!toolbar)return;
+    if(filterOpen){
+      toolbar.style.removeProperty('border-bottom');
+      toolbar.style.removeProperty('border-block-end');
+    }else{
+      toolbar.style.setProperty('border-bottom','none','important');
+      toolbar.style.setProperty('border-block-end','none','important');
+      toolbar.style.setProperty('box-shadow','none','important');
+    }
+  },[filterOpen]);
   const [imageRatios,setImageRatios] = useState<Record<number,number>>({});
   const [openSelect,setOpenSelect] = useState<'sort'|'category'|null>(null);
   const [favorites,setFavorites] = useState<number[]>([]);
@@ -282,7 +295,7 @@ export function StorefrontShowcase({products,onProduct,heading='محصولات �
   return <>
       <section className="chsf-showcase" id="chsf-products">
         <div className="chsf-section-title chsf-tab-bar"><h2 className="chsf-showcase-heading">{heading}</h2></div>
-        <div className={'chsf-product-tools'+(filterOpen?' chsf-filters-open':' chsf-filters-closed')}>
+        <div ref={productToolsRef} className={'chsf-product-tools'+(filterOpen?' chsf-filters-open':' chsf-filters-closed')}>
           <label className="chsf-search"><Search size={17}/><input aria-label="جست‌وجوی محصولات" placeholder="جست‌وجو در محصولات" type="text" value={query} onChange={(e:ChangeEvent<HTMLInputElement>)=>setQuery(e.target.value)}/></label>
 
           <button type="button" className="chsf-filter-open" aria-expanded={filterOpen} onClick={()=>setFilterOpen(x=>!x)}><SlidersHorizontal size={17}/> فیلترها <ChevronDown size={16}/></button>
