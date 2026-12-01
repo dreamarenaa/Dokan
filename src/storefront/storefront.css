@@ -1347,3 +1347,14 @@ html[data-theme="dark"] .chsf-page #chsf-products .chsf-product-tools {
   .chsf-page #chsf-top > .chsf-cover { border-radius: 22px 22px 0 0 !important; }
   .chsf-page #chsf-profile.chsf-identity { --chsf-logo-size: 78px; }
 }
+
+
+/* Remove the cover fade and enlarge the logo by 25% while keeping its bottom edge fixed. */
+.chsf-page .chsf-cover::after {
+  content: none !important;
+  display: none !important;
+}
+.chsf-page #chsf-profile .chsf-avatar {
+  transform: scale(1.25) !important;
+  transform-origin: center bottom !important;
+}
