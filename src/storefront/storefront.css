@@ -1358,3 +1358,14 @@ html[data-theme="dark"] .chsf-page #chsf-products .chsf-product-tools {
   transform: scale(1.25) !important;
   transform-origin: center bottom !important;
 }
+
+
+/* Keep the original logo size; increase its bottom gap from 4px to 5px (25%). */
+.chsf-page #chsf-profile .chsf-avatar {
+  transform: none !important;
+  transform-origin: initial !important;
+  margin-bottom: 5px !important;
+}
+.chsf-page #chsf-profile .chsf-cover-badges {
+  margin-bottom: 5px !important;
+}
