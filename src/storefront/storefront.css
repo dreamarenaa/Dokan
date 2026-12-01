@@ -2515,3 +2515,68 @@ html[data-theme="dark"] .chsf-store-view[data-at-bottom="true"]:has(#chsf-profil
   outline: 0 !important;
   box-shadow: none !important;
 }
+
+
+/* Remove the floating menu border from the theme-specific storefront rule. */
+.chsf-page:has(#chsf-profile) .chsf-bottom-nav,
+html[data-theme="dark"] .chsf-page:has(#chsf-profile) .chsf-bottom-nav {
+  box-sizing: border-box !important;
+  border: 0 !important;
+  border-width: 0 !important;
+  border-style: none !important;
+  outline: 0 !important;
+}
+
+/* Lower the centered logo so its bottom edge meets the badge strip's lower edge. */
+.chsf-page #chsf-profile .chsf-avatar {
+  left: 50% !important;
+  right: auto !important;
+  top: auto !important;
+  bottom: -60px !important;
+  transform: translateX(-50%) !important;
+}
+
+/* Ensure each filter option and section divider uses the page's theme border. */
+.chsf-page #chsf-products .chsf-filter-options > button {
+  border-bottom: 1px solid #f1f1f182 !important;
+}
+html[data-theme="dark"] .chsf-page #chsf-products .chsf-filter-options > button {
+  border-bottom-color: #1f1f1fb8 !important;
+}
+
+/* Price label, price area, and both inputs share the requested theme surface. */
+html:not([data-theme="dark"]) .chsf-page #chsf-products .chsf-filter-panel :is(
+  .chsf-price-label,
+  .chsf-price-fields,
+  .chsf-price-fields input
+) {
+  background: #fff !important;
+  background-color: #fff !important;
+  color: #151515 !important;
+}
+html[data-theme="dark"] .chsf-page #chsf-products .chsf-filter-panel :is(
+  .chsf-price-label,
+  .chsf-price-fields,
+  .chsf-price-fields input
+) {
+  background: #151515 !important;
+  background-color: #151515 !important;
+  color: #fff !important;
+}
+.chsf-page #chsf-products .chsf-price-fields input::placeholder {
+  color: #151515 !important;
+  opacity: 1 !important;
+}
+html[data-theme="dark"] .chsf-page #chsf-products .chsf-price-fields input::placeholder {
+  color: #fff !important;
+}
+
+/* Keep clear filters in the requested light and night surfaces. */
+html:not([data-theme="dark"]) .chsf-page #chsf-products .chsf-clear-filters {
+  background: #f1f1f1 !important;
+  background-color: #f1f1f1 !important;
+}
+html[data-theme="dark"] .chsf-page #chsf-products .chsf-clear-filters {
+  background: #1f1f1f !important;
+  background-color: #1f1f1f !important;
+}
