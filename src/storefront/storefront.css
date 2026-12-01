@@ -1380,3 +1380,26 @@ html[data-theme="dark"] .chsf-page #chsf-products .chsf-product-tools {
   align-self: center !important;
   margin: 0 !important;
 }
+
+
+/* Store identity and accordion card finishing. */
+.chsf-page #chsf-profile.chsf-identity {
+  --chsf-logo-size: 72px !important;
+}
+.chsf-page #chsf-profile .chsf-avatar {
+  width: 72px !important;
+  height: 72px !important;
+  border: 0 !important;
+  outline: 0 !important;
+  outline-offset: 0 !important;
+  box-shadow: none !important;
+}
+html:not([data-theme="dark"]) .chsf-page #chsf-profile + .chsf-accordions > .chsf-accordion {
+  background: #fff !important;
+}
+html[data-theme="dark"] .chsf-page #chsf-profile + .chsf-accordions > .chsf-accordion {
+  background: #151515 !important;
+}
+.chsf-page #chsf-products .chsf-section-title.chsf-tab-bar {
+  display: none !important;
+}
