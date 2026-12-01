@@ -2075,3 +2075,106 @@ html[data-theme="dark"] .chsf-page #chsf-products .chsf-filter-panel {
   content: none !important;
   display: none !important;
 }
+
+
+/* Final storefront floating menu and edge-divider cleanup. */
+.chsf-page #chsf-products .chsf-product-tools,
+.chsf-page #chsf-products .chsf-filter-panel {
+  border-bottom: 0 !important;
+  border-bottom-width: 0 !important;
+  border-bottom-style: none !important;
+  border-block-end: 0 !important;
+  border-block-end-width: 0 !important;
+  box-shadow: none !important;
+}
+.chsf-page #chsf-products .chsf-product-tools {
+  border: 0 !important;
+  border-bottom: 0 !important;
+}
+.chsf-page #chsf-top > .chsf-cover {
+  border-bottom: 0 !important;
+  border-bottom-width: 0 !important;
+  border-bottom-style: none !important;
+  border-block-end: 0 !important;
+  box-shadow: none !important;
+}
+.chsf-page #chsf-top > .chsf-identity {
+  border-bottom: 0 !important;
+  border-block-end: 0 !important;
+  box-shadow: none !important;
+}
+.chsf-page #chsf-top > .chsf-store-badges,
+.chsf-page .chsf-store-badges {
+  border-top: 0 !important;
+  border-top-width: 0 !important;
+  border-top-style: none !important;
+  border-block-start: 0 !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+.chsf-page #chsf-top > .chsf-store-badges::before,
+.chsf-page #chsf-top > .chsf-store-badges::after {
+  content: none !important;
+  display: none !important;
+}
+
+/* Match the product page floating purchase menu and isolate appearance on its left. */
+.chsf-page:has(#chsf-profile) {
+  --chsf-navbar-bg: #151515d9;
+  --chsf-navbar-ink: #fff;
+  --chsf-nav-active-bg: #fff;
+  --chsf-nav-active-ink: #151515;
+}
+html[data-theme="dark"] .chsf-page:has(#chsf-profile) {
+  --chsf-navbar-bg: #ffffffed;
+  --chsf-navbar-ink: #151515;
+  --chsf-nav-active-bg: #151515;
+  --chsf-nav-active-ink: #fff;
+}
+.chsf-page .chsf-bottom-nav,
+.chsf-page .chsf-appearance-button {
+  position: fixed !important;
+  z-index: 101 !important;
+  bottom: calc(12px + env(safe-area-inset-bottom, 0px)) !important;
+  box-sizing: border-box !important;
+  height: 48px !important;
+  border: 0 !important;
+  outline: 0 !important;
+  background: var(--chsf-navbar-bg) !important;
+  color: var(--chsf-navbar-ink) !important;
+  box-shadow: 0 5px 22px #0002 !important;
+}
+.chsf-page .chsf-bottom-nav {
+  left: 50% !important;
+  right: auto !important;
+  width: var(--storefront-nav-width, 70%) !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  transform: translateX(-50%) !important;
+  border-radius: 999px !important;
+}
+.chsf-page .chsf-bottom-nav :is(button, a) {
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+}
+.chsf-page .chsf-appearance-button {
+  left: max(8px, calc((100% - var(--storefront-nav-width, 70%)) / 2 - 52px)) !important;
+  right: auto !important;
+  width: 48px !important;
+  min-width: 48px !important;
+  padding: 0 !important;
+  display: grid !important;
+  place-items: center !important;
+  border-radius: 999px !important;
+  cursor: pointer !important;
+}
+.chsf-store-view[data-at-bottom="true"]:has(#chsf-profile) .chsf-bottom-nav {
+  left: 50% !important;
+  right: auto !important;
+  bottom: calc(12px + env(safe-area-inset-bottom, 0px)) !important;
+  width: var(--storefront-nav-width, 70%) !important;
+  height: 48px !important;
+  padding-bottom: 0 !important;
+  border-radius: 999px !important;
+  transform: translateX(-50%) !important;
+}
