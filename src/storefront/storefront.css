@@ -1403,3 +1403,84 @@ html[data-theme="dark"] .chsf-page #chsf-profile + .chsf-accordions > .chsf-acco
 .chsf-page #chsf-products .chsf-section-title.chsf-tab-bar {
   display: none !important;
 }
+
+
+/* Store header: logo at right, store name directly below it, rating opposite. */
+.chsf-page #chsf-top {
+  --chsf-cover-height: 212px;
+}
+.chsf-page #chsf-top > .chsf-cover {
+  height: 212px !important;
+  border-radius: 0 !important;
+}
+.chsf-page #chsf-profile.chsf-identity:not(.chsf-no-cover) {
+  --chsf-logo-size: 72px;
+  display: grid !important;
+  direction: ltr !important;
+  grid-template-columns: minmax(0, 1fr) 72px !important;
+  grid-template-rows: minmax(0, 1fr) 72px 4px auto minmax(0, 1fr) !important;
+  align-items: stretch !important;
+  height: 212px !important;
+  min-height: 0 !important;
+  margin-block: -212px 0 !important;
+  padding: 0 !important;
+}
+.chsf-page #chsf-profile:not(.chsf-no-cover) .chsf-avatar {
+  grid-area: 2 / 2 !important;
+  align-self: center !important;
+  justify-self: center !important;
+  width: 72px !important;
+  height: 72px !important;
+  margin: 0 !important;
+  border: 1px solid var(--chsf-line) !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+}
+.chsf-page #chsf-profile:not(.chsf-no-cover) .chsf-cover-badges {
+  display: contents !important;
+}
+.chsf-page #chsf-profile:not(.chsf-no-cover) .chsf-cover-name {
+  grid-column: 2 !important;
+  grid-row: 4 !important;
+  justify-self: end !important;
+  align-self: start !important;
+  max-width: min(45vw, 240px) !important;
+  white-space: nowrap !important;
+}
+.chsf-page #chsf-profile:not(.chsf-no-cover) .chsf-cover-rating {
+  grid-column: 1 !important;
+  grid-row: 4 !important;
+  justify-self: start !important;
+  align-self: start !important;
+  max-width: min(45vw, 240px) !important;
+  white-space: nowrap !important;
+}
+/* Use the requested theme divider across every border on the storefront page. */
+html:not([data-theme="dark"]) #chsf-top#chsf-top,
+html:not([data-theme="dark"]) #chsf-top#chsf-top :is(*, *::before, *::after) {
+  --chsf-line: #f1f1f182;
+  border-color: #f1f1f182 !important;
+}
+html[data-theme="dark"] #chsf-top#chsf-top,
+html[data-theme="dark"] #chsf-top#chsf-top :is(*, *::before, *::after) {
+  --chsf-line: #1f1f1fb8;
+  border-color: #1f1f1fb8 !important;
+}
+/* Working hours span the full card width; each day row has square corners. */
+.chsf-page:has(#chsf-profile) .chsf-physical .chsf-hours {
+  grid-column: 1 / -1 !important;
+  width: calc(100% + 32px) !important;
+  margin-inline: -16px !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+  gap: 0 !important;
+}
+.chsf-page:has(#chsf-profile) .chsf-physical .chsf-hours-pill {
+  width: 100% !important;
+  border-radius: 0 !important;
+}
+@media (max-width: 370px) {
+  .chsf-page:has(#chsf-profile) .chsf-physical .chsf-hours {
+    width: calc(100% + 20px) !important;
+    margin-inline: -10px !important;
+  }
+}
