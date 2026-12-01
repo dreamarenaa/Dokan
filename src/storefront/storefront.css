@@ -2421,3 +2421,52 @@ html[data-theme="dark"] .chsf-store-view[data-at-bottom="true"]:has(#chsf-profil
 .chsf-page .chsf-bottom-nav .chsf-home-logo {
   background-color: var(--chsf-navbar-ink) !important;
 }
+
+
+/* The support control travels inside the floating shop menu. */
+.chsf-page .chsf-bottom-nav {
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+}
+.chsf-page .chsf-bottom-nav .chsf-support {
+  display: contents !important;
+  position: static !important;
+  right: auto !important;
+  bottom: auto !important;
+}
+.chsf-page .chsf-bottom-nav .chsf-support-button {
+  box-sizing: border-box !important;
+  width: 40px !important;
+  min-width: 40px !important;
+  height: 40px !important;
+  min-height: 40px !important;
+  margin: 0 !important;
+  border: 0 !important;
+  border-radius: 50% !important;
+  background: transparent !important;
+  color: var(--chsf-navbar-ink) !important;
+}
+.chsf-page .chsf-bottom-nav .chsf-support-button svg {
+  color: var(--chsf-navbar-ink) !important;
+  stroke: currentColor !important;
+}
+.chsf-page .chsf-bottom-nav .chsf-support-panel {
+  position: absolute !important;
+  right: 0 !important;
+  bottom: calc(100% + 8px) !important;
+  z-index: 102 !important;
+}
+.chsf-store-view[data-at-bottom="true"]:has(#chsf-profile) .chsf-bottom-nav .chsf-support {
+  display: contents !important;
+  position: static !important;
+  right: auto !important;
+  bottom: auto !important;
+}
+.chsf-store-view[data-at-bottom="true"]:has(#chsf-profile) .chsf-bottom-nav .chsf-support-panel {
+  right: 0 !important;
+  bottom: calc(100% + 8px) !important;
+}
+
+/* Leave exactly 12px of scroll room after the floating menu at the page end. */
+.chsf-page.chsf-store-view > .chsf-layout {
+  padding-bottom: calc(72px + env(safe-area-inset-bottom, 0px)) !important;
+}
