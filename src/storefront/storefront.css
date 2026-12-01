@@ -3216,3 +3216,14 @@ html[data-theme="dark"] .chsf-page #chsf-products .chsf-product-tools.chsf-filte
   border-bottom-color: #1f1f1fb8 !important;
   border-block-end-color: #1f1f1fb8 !important;
 }
+
+
+/* Attach the product grid directly to the clear-filters button when filters are open. */
+.chsf-page #chsf-products .chsf-filter-panel {
+  margin-bottom: 0 !important;
+  margin-block-end: 0 !important;
+}
+.chsf-page #chsf-products .chsf-filter-panel + .chsf-grid {
+  margin-top: 0 !important;
+  margin-block-start: 0 !important;
+}
