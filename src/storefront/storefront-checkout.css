@@ -1149,3 +1149,45 @@
 .chco-address-save-actions{
   grid-template-columns:minmax(0,1fr)!important;
 }
+
+
+/* Keep the address-save footer pinned to the viewport bottom. */
+.chco-address-save-footer{
+  position:sticky!important;
+  bottom:0!important;
+  z-index:8!important;
+  margin-top:auto!important;
+  padding-bottom:env(safe-area-inset-bottom,0px)!important;
+  background:#fff!important;
+}
+.chco-dark .chco-address-save-footer{
+  background:#151515!important;
+}
+.chco-address-save-note .chco-address-skip{
+  text-decoration:none!important;
+  text-underline-offset:0!important;
+  gap:0!important;
+}
+.chco-address-save-note .chco-address-skip svg{
+  display:none!important;
+}
+.chco-address-dialog-save>input{
+  background:#fff!important;
+  color:#151515!important;
+  -webkit-text-fill-color:#151515!important;
+  border:1px solid #f1f1f182!important;
+}
+.chco-dark .chco-address-dialog-save>input{
+  background:#151515!important;
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+  border:1px solid #1f1f1fb8!important;
+}
+.chco-address-dialog-save>input:focus,
+.chco-address-dialog-save>input:focus-visible{
+  border-color:#1f1f1fb8!important;
+}
+.chco-dark .chco-address-dialog-save>input:focus,
+.chco-dark .chco-address-dialog-save>input:focus-visible{
+  border-color:#f1f1f182!important;
+}
