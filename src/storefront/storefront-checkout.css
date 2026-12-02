@@ -1431,3 +1431,53 @@
   width:100%!important;
   border-radius:0!important;
 }
+
+
+/* Shipping title and divider share one row; the shipping section has no card frame. */
+.chco .chco-shipping-section{
+  border:0!important;
+  border-radius:0!important;
+  padding-top:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+.chco .chco-shipping-section::before{display:none!important;content:none!important}
+.chco .chco-shipping-heading{
+  display:flex!important;
+  align-items:center!important;
+  width:100%!important;
+  gap:5px!important;
+}
+.chco .chco-shipping-heading::after{
+  content:"";
+  flex:1 1 auto;
+  min-width:12px;
+  height:1px;
+  background:var(--chco-line);
+}
+
+/* Pin the continue action to the viewport bottom and keep form content clear. */
+.chco .chco-form{
+  padding-bottom:calc(48px + env(safe-area-inset-bottom,0px))!important;
+}
+.chco .chco-form>.chco-footer{
+  position:fixed!important;
+  left:0!important;
+  right:0!important;
+  bottom:0!important;
+  width:100vw!important;
+  max-width:100vw!important;
+  margin:0!important;
+  padding:0 0 env(safe-area-inset-bottom,0px)!important;
+  border:0!important;
+  z-index:9999!important;
+  background:var(--chco-bg)!important;
+}
+.chco .chco-form>.chco-footer button{
+  display:block!important;
+  width:100vw!important;
+  max-width:100vw!important;
+  min-height:48px!important;
+  margin:0!important;
+  border-radius:0!important;
+}
