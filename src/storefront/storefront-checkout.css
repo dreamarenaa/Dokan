@@ -940,3 +940,17 @@
   right:auto!important;
   inset-inline-start:auto!important;
 }
+
+
+/* Final saved-address hint and action colors. */
+.chco-address-dialog-choose .chco-address-bottom .chco-address-heading-hint{
+  background:transparent!important;
+}
+.chco-address-dialog-choose .chco-address-bottom .chco-address-primary{
+  background:#151515!important;
+  color:#fff!important;
+}
+.chco-dark .chco-address-dialog-choose .chco-address-bottom .chco-address-primary{
+  background:#fff!important;
+  color:#151515!important;
+}
