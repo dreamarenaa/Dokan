@@ -1254,3 +1254,23 @@
   border:1px solid #1f1f1fb8!important;
   border-color:#1f1f1fb8!important;
 }
+
+
+/* Final checkout text-field surface and focused border colors. */
+.chco:not(.chco-dark) input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=hidden]),
+.chco:not(.chco-dark) textarea{
+  background:#f1f1f1!important;
+  background-color:#f1f1f1!important;
+}
+.chco:not(.chco-dark) input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=hidden]):focus,
+.chco:not(.chco-dark) input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=hidden]):focus-visible,
+.chco:not(.chco-dark) textarea:focus,
+.chco:not(.chco-dark) textarea:focus-visible{
+  border-color:#151515!important;
+}
+.chco.chco-dark input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=hidden]):focus,
+.chco.chco-dark input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=hidden]):focus-visible,
+.chco.chco-dark textarea:focus,
+.chco.chco-dark textarea:focus-visible{
+  border-color:#fff!important;
+}
