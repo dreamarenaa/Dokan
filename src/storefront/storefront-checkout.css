@@ -1298,3 +1298,41 @@
   background:#f1f1f1!important;
   background-color:#f1f1f1!important;
 }
+
+
+/* Compact, single-line checkout alerts without action icons. */
+.chco .chco-toast{
+  display:block!important;
+  text-align:center!important;
+  white-space:nowrap!important;
+  overflow:hidden!important;
+  text-overflow:ellipsis!important;
+  font-size:12px!important;
+  line-height:1.6!important;
+}
+.chco .chco-toast button{display:none!important}
+
+/* Saved-address deletion confirmation: theme-aware icon, copy and action. */
+.chco .chco-confirm-icon{
+  background:unset!important;
+  color:#fff!important;
+}
+.chco:not(.chco-dark) .chco-confirm-icon{
+  background:unset!important;
+  color:#151515!important;
+}
+.chco .chco-confirm-box h2,
+.chco .chco-confirm-box p,
+.chco .chco-confirm-actions button{
+  font-size:12px!important;
+}
+.chco.chco-dark .chco-confirm-actions .chco-confirm-danger{
+  background:#fff!important;
+  border-color:#fff!important;
+  color:#151515!important;
+}
+.chco:not(.chco-dark) .chco-confirm-actions .chco-confirm-danger{
+  background:#151515!important;
+  border-color:#151515!important;
+  color:#fff!important;
+}
