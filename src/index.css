@@ -2653,7 +2653,7 @@ body{background:#fff!important;color:#111!important;font-family:Tahoma,Arial,san
 .sellerApp .integrationsPage .integrationConnect button{justify-self:start}
 @media(max-width:650px){.sellerApp .integrationsPage .integrationConnect button{width:100%;justify-self:stretch}}
 
-.ch-cart-overlay{position:fixed;inset:0;z-index:10000;overflow-y:auto;background:#fff}.ch-cart-overlay .dokan-cart{min-height:100%}.ch-cart-message{position:fixed;z-index:10001;bottom:18px;left:16px;right:16px;background:#fff;color:#171717;border:1px solid #ddd;border-radius:16px;padding:15px;box-shadow:0 8px 30px #0003}.ch-cart-message button{float:left;border:0;background:transparent;font-size:22px}
+.ch-cart-overlay{position:fixed;inset:0;z-index:10000;overflow-y:auto;background:#fff}.ch-cart-overlay .dokan-cart{min-height:100%}.ch-cart-message{position:fixed;z-index:10001;bottom:18px;left:16px;right:16px;background:#fff;color:#171717;border:1px solid #ddd;border-radius:999px;padding:15px;box-shadow:0 8px 30px #0003}.ch-cart-message button{float:left;border:0;background:transparent;font-size:22px}
 
 /* v59: cart overlay scroll is delegated to the page, not nested cart */
 .ch-cart-overlay{overflow-y:auto;overscroll-behavior:contain}
