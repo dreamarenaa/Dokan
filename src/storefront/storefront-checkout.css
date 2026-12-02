@@ -1229,3 +1229,28 @@
 .chco.chco-dark .chco-address-dialog-save>input:not(:focus):not(:focus-visible){
   background:#1f1f1f!important;
 }
+
+
+/* Shared text-entry field surfaces across all checkout and payment steps. */
+.chco:not(.chco-dark) input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=hidden]),
+.chco:not(.chco-dark) textarea,
+.chco:not(.chco-dark) input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=hidden]):focus,
+.chco:not(.chco-dark) input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=hidden]):focus-visible,
+.chco:not(.chco-dark) textarea:focus,
+.chco:not(.chco-dark) textarea:focus-visible{
+  background:#fff!important;
+  background-color:#fff!important;
+  border:1px solid #f1f1f182!important;
+  border-color:#f1f1f182!important;
+}
+.chco.chco-dark input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=hidden]),
+.chco.chco-dark textarea,
+.chco.chco-dark input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=hidden]):focus,
+.chco.chco-dark input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=hidden]):focus-visible,
+.chco.chco-dark textarea:focus,
+.chco.chco-dark textarea:focus-visible{
+  background:#1f1f1f!important;
+  background-color:#1f1f1f!important;
+  border:1px solid #1f1f1fb8!important;
+  border-color:#1f1f1fb8!important;
+}
