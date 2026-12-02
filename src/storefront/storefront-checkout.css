@@ -1108,3 +1108,44 @@
   max-height:36px!important;
   padding:0!important;
 }
+
+
+/* Save-address page finishing touches. */
+.chco-address-dialog-save{
+  padding-top:unset!important;
+}
+.chco-address-save-note{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  width:100%;
+  direction:rtl;
+}
+.chco-address-save-note .chco-address-heading-hint{
+  flex:1 1 auto;
+  justify-content:flex-start!important;
+  direction:rtl!important;
+  text-align:right!important;
+}
+.chco-address-save-note .chco-address-skip{
+  display:inline-flex!important;
+  align-items:center;
+  justify-content:center;
+  flex:0 0 auto;
+  gap:5px;
+  width:auto!important;
+  min-height:36px;
+  margin:0!important;
+  padding:4px 8px!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:inherit!important;
+  text-decoration:underline!important;
+  text-underline-offset:3px;
+  white-space:nowrap;
+}
+.chco-address-save-actions{
+  grid-template-columns:minmax(0,1fr)!important;
+}
