@@ -915,3 +915,28 @@
   position:relative!important;
   flex:0 0 auto;
 }
+
+
+/* Chooser dividers and physical left-side delete control. */
+.chco-address-dialog-choose{
+  grid-template-rows:auto minmax(0,1fr) auto!important;
+}
+.chco-address-dialog-choose > .chsf-header{
+  border-bottom:1px solid var(--chco-line)!important;
+}
+.chco-address-dialog-choose .chco-address-item{
+  border:0!important;
+  border-bottom:1px solid var(--chco-line)!important;
+}
+.chco-address-dialog-choose .chco-address-item:not(:first-child){
+  border-top:1px solid var(--chco-line)!important;
+}
+.chco-address-dialog-choose .chco-address-list .chco-address-item > button.chco-address-pick{
+  padding-inline-start:12px!important;
+  padding-inline-end:54px!important;
+}
+.chco-address-dialog-choose .chco-address-delete{
+  left:8px!important;
+  right:auto!important;
+  inset-inline-start:auto!important;
+}
