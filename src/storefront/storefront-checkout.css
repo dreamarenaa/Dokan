@@ -1288,3 +1288,13 @@
   margin:0!important;
   border-radius:999px!important;
 }
+
+
+/* Light-mode focused checkout inputs keep the requested gray surface. */
+.chco:not(.chco-dark) input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=hidden]):focus,
+.chco:not(.chco-dark) input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=hidden]):focus-visible,
+.chco:not(.chco-dark) textarea:focus,
+.chco:not(.chco-dark) textarea:focus-visible{
+  background:#f1f1f1!important;
+  background-color:#f1f1f1!important;
+}
