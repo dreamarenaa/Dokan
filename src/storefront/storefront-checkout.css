@@ -304,7 +304,6 @@
 .chco .chco-confirm-actions button{font:inherit;font-size:13px;font-weight:700;min-height:43px;border:1px solid var(--chco-line);border-radius:12px;color:var(--chco-text);background:var(--chco-field);cursor:pointer}
 .chco .chco-confirm-actions .chco-confirm-danger{background:#b73b2f;color:white;border-color:#b73b2f}
 /* Prevent inherited light theme on the shared shop header and birthday inputs after refresh. */
-.chco.chco-dark .chsf-header{--chsf-surface:#151515;--chsf-line:#383838;--chsf-ink:#f5f5f1;background:#151515!important;color:#f5f5f1!important;border-color:#383838!important}
 .chco.chco-dark .chco-club-fields,.chco.chco-dark .chco-club-fields input{color-scheme:dark}
 .chco.chco-dark .chco-club-fields .chco-birth input{background:#272727!important;color:#f5f5f1!important;-webkit-text-fill-color:#f5f5f1!important;border-color:#383838!important}
 .chco:not(.chco-dark) .chco-club-fields .chco-birth input{color-scheme:light}
@@ -787,35 +786,6 @@
 .chco-address-dialog-choose{
   grid-template-rows:auto auto minmax(0,1fr) auto!important;
 }
-.chco-address-dialog-choose > .chsf-header{
-  position:relative!important;
-  inset:auto!important;
-  z-index:3!important;
-  display:grid!important;
-  grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)!important;
-  width:100%!important;
-  min-width:0!important;
-  height:54px!important;
-  min-height:54px!important;
-  margin:0!important;
-  padding:0 12px!important;
-  border:0!important;
-  border-radius:0!important;
-  box-shadow:none!important;
-}
-.chco-address-dialog-choose .chsf-header .chsf-header-side{
-  min-width:0;
-  gap:7px;
-}
-.chco-address-dialog-choose .chsf-header .chsf-icon{
-  width:35px;
-  height:35px;
-  min-width:35px;
-  border:0!important;
-  border-radius:50%!important;
-  background:transparent!important;
-  box-shadow:none!important;
-}
 .chco-address-dialog-choose .chco-address-heading{
   padding:12px 0 14px!important;
   margin:0!important;
@@ -921,9 +891,6 @@
 .chco-address-dialog-choose{
   grid-template-rows:auto minmax(0,1fr) auto!important;
 }
-.chco-address-dialog-choose > .chsf-header{
-  border-bottom:1px solid var(--chco-line)!important;
-}
 .chco-address-dialog-choose .chco-address-item{
   border:0!important;
   border-bottom:1px solid var(--chco-line)!important;
@@ -973,14 +940,6 @@
 }
 
 
-/* Shared checkout header action surfaces across checkout and address screens. */
-.chco .chsf-header .chsf-icon{
-  background:#fff!important;
-}
-.chco-dark .chsf-header .chsf-icon{
-  background:#151515!important;
-}
-
 /* Place the shared cart header flush at the top of the new-address screen. */
 .chco-address-dialog-save{
   --chco-line:#f1f1f182!important;
@@ -994,7 +953,6 @@
   align-self:stretch;
   width:calc(100% + var(--chco-address-dialog-gutter) + var(--chco-address-dialog-gutter));
   margin-inline:calc(0px - var(--chco-address-dialog-gutter));
-  border-bottom:1px solid var(--chco-line)!important;
 }
 .chco-address-dialog-save{
   --chco-address-dialog-gutter:max(20px,calc((100vw - 740px)/2));
@@ -1004,84 +962,27 @@
 }
 
 
-/* One shared checkout header specification for every checkout/address view. */
+
+
+/* Checkout inherits the cart header theme surfaces; keep its cart logo size. */
+.chco.chsf-page{
+  --chsf-bg:#fff;
+  --chsf-surface:#fff;
+  --chsf-line:#f1f1f182;
+  --chsf-ink:#151515;
+}
+.chco.chsf-page.chco-dark{
+  --chsf-bg:#151515;
+  --chsf-surface:#151515;
+  --chsf-line:#1f1f1fb8;
+  --chsf-ink:#fff;
+}
 .chco .chsf-header{
-  box-sizing:border-box!important;
-  display:grid!important;
-  grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)!important;
-  align-items:center!important;
-  width:100%!important;
-  height:54px!important;
-  min-height:54px!important;
-  margin:0!important;
-  padding:0 12px!important;
-  border:0!important;
-  border-bottom:1px solid #f1f1f182!important;
-  border-radius:0!important;
-  box-shadow:none!important;
-  background:#fff!important;
-  color:#151515!important;
-}
-.chco-dark .chsf-header{
-  border-bottom:1px solid #1f1f1fb8!important;
-  background:#151515!important;
-  color:#fff!important;
-}
-.chco .chsf-header .chsf-header-side{
-  display:flex!important;
-  align-items:center!important;
-  min-width:0!important;
-  gap:8px!important;
-}
-.chco .chsf-header .chsf-icon{
-  display:grid!important;
-  place-items:center!important;
-  flex:0 0 36px!important;
-  width:36px!important;
-  min-width:36px!important;
-  max-width:36px!important;
-  height:36px!important;
-  min-height:36px!important;
-  max-height:36px!important;
-  margin:0!important;
-  padding:0!important;
-  border:0!important;
-  border-radius:50%!important;
-  box-shadow:none!important;
-  background:#fff!important;
-  color:#151515!important;
-}
-.chco-dark .chsf-header .chsf-icon{
-  background:#151515!important;
-  color:#fff!important;
-}
-.chco .chsf-header .chsf-icon svg{
-  display:block!important;
-  width:20px!important;
-  height:20px!important;
-  min-width:20px!important;
-  min-height:20px!important;
-  stroke-width:1.9!important;
-}
-.chco .chsf-header .chsf-seller-brand{
-  display:flex!important;
-  align-items:center!important;
-  justify-content:center!important;
-  width:auto!important;
-  height:54px!important;
-  min-height:54px!important;
-  margin:0!important;
-  padding:0!important;
-  line-height:1!important;
+  background:var(--chsf-bg)!important;
+  color:var(--chsf-ink)!important;
 }
 .chco .chsf-header .chsf-platform-logo{
-  display:block!important;
-  width:46px!important;
-  min-width:46px!important;
-  max-width:46px!important;
-  height:46px!important;
-  min-height:46px!important;
-  max-height:46px!important;
-  margin:0!important;
+  width:64px!important;
+  height:64px!important;
   object-fit:contain!important;
 }

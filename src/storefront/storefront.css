@@ -3321,3 +3321,14 @@ html[data-theme="dark"] .chsf-page #chsf-products .chsf-empty {
 html[data-theme="dark"] .chsf-page #chsf-products .chsf-empty :is(svg, span) {
   color: #fff !important;
 }
+
+
+/* Shared cart/checkout header divider palette. */
+.dokan-cart:not(.cart-dark) .chsf-header,
+.chco:not(.chco-dark) .chsf-header{
+  border-bottom:1px solid #f1f1f182!important;
+}
+.dokan-cart.cart-dark .chsf-header,
+.chco.chco-dark .chsf-header{
+  border-bottom:1px solid #1f1f1fb8!important;
+}
