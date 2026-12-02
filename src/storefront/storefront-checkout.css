@@ -1337,3 +1337,23 @@
   color:#fff!important;
 }
 
+
+
+/* Checkout identity fields share one two-column row. */
+.chco .chco-contact-row{
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+  gap:10px!important;
+}
+.chco .chco-contact-row>label{min-width:0!important}
+.chco .chco-contact-row .chco-recipient-title{flex-wrap:wrap;gap:4px!important}
+
+/* Separate the address inputs from delivery choices with the page border. */
+.chco .chco-shipping-section{
+  border-top:1px solid var(--chco-line)!important;
+  padding-top:13px!important;
+}
+
+/* The unfocused full-address field has no border in night mode. */
+.chco.chco-dark .chco-form textarea:not(:focus):not(:focus-visible){
+  border-color:transparent!important;
+}
