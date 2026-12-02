@@ -1274,3 +1274,17 @@
 .chco.chco-dark textarea:focus-visible{
   border-color:#fff!important;
 }
+
+
+/* Center checkout alerts and use the fully rounded toast shape. */
+.chco .chco-toast{
+  top:50%!important;
+  bottom:auto!important;
+  left:50%!important;
+  right:auto!important;
+  transform:translate(-50%,-50%)!important;
+  width:fit-content!important;
+  max-width:calc(100vw - 32px)!important;
+  margin:0!important;
+  border-radius:999px!important;
+}
