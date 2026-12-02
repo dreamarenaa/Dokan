@@ -1191,3 +1191,17 @@
 .chco-dark .chco-address-dialog-save>input:focus-visible{
   border-color:#f1f1f182!important;
 }
+
+
+/* Mobile saved-address screen padding and skip-button typography. */
+@media(max-width:480px){
+  .chco-address-dialog,
+  .chco-address-dialog.chco-address-dialog-save{
+    padding-top:unset!important;
+    padding-bottom:unset!important;
+  }
+  .chco-address-save-note .chco-address-skip,
+  .chco-address-save-note .chco-address-skip span{
+    font-size:12px!important;
+  }
+}
