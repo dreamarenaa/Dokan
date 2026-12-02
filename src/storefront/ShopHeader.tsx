@@ -10,11 +10,10 @@ export default function ShopHeader({theme,onToggleTheme,onAction,onCart,showChec
  const [menuOpen,setMenuOpen]=useState(false);
  return <header className="chsf-header">
   {action==='close'?<>
-   <div className="chsf-header-side chsf-header-right chsf-cart-profile"><ShopIconButton label="پروفایل" onClick={()=>window.location.assign('/my-account')}><UserRound/></ShopIconButton></div>
+   <div className="chsf-header-side chsf-header-right chsf-cart-profile"><ShopIconButton label="پروفایل" onClick={()=>window.location.assign('/my-account')}><UserRound/></ShopIconButton>{showCheckoutCart&&<ShopIconButton label="سبد خرید" onClick={onCart}><ShoppingBag/></ShopIconButton>}</div>
    <a href="#chsf-top" className="chsf-brand chsf-seller-brand" aria-label="دکان؛ ابتدای فروشگاه"><img src={theme==='light'?'/light.svg':'/night.svg'} alt="دکان" className="chsf-platform-logo"/></a>
    <div className="chsf-header-side chsf-header-left chsf-cart-header-left">
     <ShopIconButton label={theme==='light'?'حالت تاریک':'حالت روشن'} onClick={onToggleTheme}>{theme==='light'?<Moon/>:<Sun/>}</ShopIconButton>
-    {showCheckoutCart&&<ShopIconButton label="سبد خرید" onClick={onCart}><ShoppingBag/></ShopIconButton>}
     <ShopIconButton label="بازگشت" onClick={onAction}><ArrowLeft/></ShopIconButton>
    </div>
   </>:<>

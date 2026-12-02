@@ -999,3 +999,10 @@
   opacity:1!important;
   filter:none!important;
 }
+
+
+/* Final override: no address row has a top divider. */
+.chco-address-dialog-choose .chco-address-list .chco-address-item,
+.chco-address-dialog-choose .chco-address-list .chco-address-item:not(:first-child){
+  border-top:0!important;
+}
