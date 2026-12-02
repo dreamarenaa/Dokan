@@ -92,7 +92,7 @@ export default function StorefrontCheckout({storeName='فروشگاه نمونه
  return <main className={'chco chsf-page '+(dark?'chco-dark':'')} dir="rtl">
   {renderCartHeader(backCheckout)}
   {step!==3&&<div className="chco-progress" aria-label="مراحل ثبت سفارش"><span className={"chco-step complete"}><NotebookPen/></span><span className="chco-connector active"/><span className={"chco-step "+(step>=2?"complete":"")}><ReceiptText/></span><span className={"chco-connector "+(step>=2?"active":"")}/><span className={"chco-step "+(step>=3?"complete":"")}><BadgeCheck/></span></div>}
-  {notice&&<div className="chco-toast" role="status" onClick={()=>setNotice('')}>{notice}<button type="button" aria-label="بستن پیام" onClick={()=>setNotice('')}><X size={16}/></button></div>}
+  {notice&&<div className="chco-toast" role="status" onClick={()=>setNotice('')}>{notice}</div>}
   {step===3?<section className="chco-success" aria-label="تأیید سفارش">
    <div className="chco-success-main">
     <div className="chco-success-celebration">
