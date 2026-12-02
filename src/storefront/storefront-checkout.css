@@ -971,3 +971,34 @@
 .chco-dark .chco-address-dialog-choose .chco-address-item-content strong{
   color:#fff!important;
 }
+
+
+/* Shared checkout header action surfaces across checkout and address screens. */
+.chco .chsf-header .chsf-icon{
+  background:#fff!important;
+}
+.chco-dark .chsf-header .chsf-icon{
+  background:#151515!important;
+}
+
+/* Place the shared cart header flush at the top of the new-address screen. */
+.chco-address-dialog-save{
+  --chco-line:#f1f1f182!important;
+  padding-top:0!important;
+}
+.chco-dark .chco-address-dialog-save{
+  --chco-line:#1f1f1fb8!important;
+}
+.chco-address-dialog-save > .chsf-header{
+  flex:0 0 auto;
+  align-self:stretch;
+  width:calc(100% + var(--chco-address-dialog-gutter) + var(--chco-address-dialog-gutter));
+  margin-inline:calc(0px - var(--chco-address-dialog-gutter));
+  border-bottom:1px solid var(--chco-line)!important;
+}
+.chco-address-dialog-save{
+  --chco-address-dialog-gutter:max(20px,calc((100vw - 740px)/2));
+}
+@media(max-width:480px){
+  .chco-address-dialog-save{--chco-address-dialog-gutter:16px}
+}
