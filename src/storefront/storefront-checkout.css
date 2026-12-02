@@ -986,3 +986,16 @@
   height:64px!important;
   object-fit:contain!important;
 }
+
+
+/* Saved address rows use only their bottom divider; keep title and type icon crisp. */
+.chco-address-dialog-choose .chco-address-item{
+  border-top:0!important;
+}
+.chco-address-dialog-choose .chco-address-item-content{
+  opacity:1!important;
+}
+.chco-address-dialog-choose .chco-address-item-icon{
+  opacity:1!important;
+  filter:none!important;
+}

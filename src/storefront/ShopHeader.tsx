@@ -6,7 +6,7 @@ function ShopIconButton({children,label,onClick}:{children:ReactNode;label:strin
  return <button className="chsf-icon" aria-label={label} title={label} type="button" onClick={onClick}>{children}</button>;
 }
 /** One header used by the storefront and the cart; identical DOM and CSS. */
-export default function ShopHeader({theme,onToggleTheme,onAction,action='cart'}:{theme:'light'|'dark';onToggleTheme:()=>void;onAction?:()=>void;action?:'cart'|'close'}){
+export default function ShopHeader({theme,onToggleTheme,onAction,onCart,showCheckoutCart=false,action='cart'}:{theme:'light'|'dark';onToggleTheme:()=>void;onAction?:()=>void;onCart?:()=>void;showCheckoutCart?:boolean;action?:'cart'|'close'}){
  const [menuOpen,setMenuOpen]=useState(false);
  return <header className="chsf-header">
   {action==='close'?<>
@@ -14,6 +14,7 @@ export default function ShopHeader({theme,onToggleTheme,onAction,action='cart'}:
    <a href="#chsf-top" className="chsf-brand chsf-seller-brand" aria-label="دکان؛ ابتدای فروشگاه"><img src={theme==='light'?'/light.svg':'/night.svg'} alt="دکان" className="chsf-platform-logo"/></a>
    <div className="chsf-header-side chsf-header-left chsf-cart-header-left">
     <ShopIconButton label={theme==='light'?'حالت تاریک':'حالت روشن'} onClick={onToggleTheme}>{theme==='light'?<Moon/>:<Sun/>}</ShopIconButton>
+    {showCheckoutCart&&<ShopIconButton label="سبد خرید" onClick={onCart}><ShoppingBag/></ShopIconButton>}
     <ShopIconButton label="بازگشت" onClick={onAction}><ArrowLeft/></ShopIconButton>
    </div>
   </>:<>
