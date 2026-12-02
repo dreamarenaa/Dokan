@@ -1589,10 +1589,10 @@
 
 /* Product page header buttons: fixed light/dark theme colors. */
 .chpd:not(.chpd-dark) > .chpd-product-header button{
-  background:#151515!important;
-  color:#fff!important;
-}
-.chpd.chpd-dark > .chpd-product-header button{
   background:#fff!important;
   color:#151515!important;
+}
+.chpd.chpd-dark > .chpd-product-header button{
+  background:#151515!important;
+  color:#fff!important;
 }
