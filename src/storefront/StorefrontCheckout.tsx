@@ -88,9 +88,8 @@ export default function StorefrontCheckout({storeName='فروشگاه نمونه
   preview.src=url;
  };
  const methodList:CheckoutPaymentMethod[]=['card'];const enabled=methodList.filter(m=>paymentMethods.includes(m));const methodLabel={card:'کارت به کارت',online:'درگاه پرداخت آنلاین',installments:'پرداخت اقساطی'};
- return <main className={'chco chsf-page '+(dark?'chco-dark':'')+(step===1?' chco-step-one':'')} dir="rtl">
+ return <main className={'chco chsf-page '+(dark?'chco-dark':'')} dir="rtl">
   {step!==3&&<ShopHeader theme={dark?'dark':'light'} action="close" onAction={backCheckout} onToggleTheme={()=>{const v=!dark;setDark(v);localStorage.setItem('sc_theme',v?'dark':'light');document.documentElement.dataset.theme=v?'dark':'light';window.dispatchEvent(new Event('dokan-theme-change'))}}/>}
-  {step===1&&<button type="button" className="chco-addresses-pill" onClick={()=>setAddressModal('choose')}><MapPin size={14}/> لیست آدرس‌های ذخیره‌شده</button>}
   {step!==3&&<div className="chco-progress" aria-label="مراحل ثبت سفارش"><span className={"chco-step complete"}><NotebookPen/></span><span className="chco-connector active"/><span className={"chco-step "+(step>=2?"complete":"")}><ReceiptText/></span><span className={"chco-connector "+(step>=2?"active":"")}/><span className={"chco-step "+(step>=3?"complete":"")}><BadgeCheck/></span></div>}
   {notice&&<div className="chco-toast" role="status" onClick={()=>setNotice('')}>{notice}<button type="button" aria-label="بستن پیام" onClick={()=>setNotice('')}><X size={16}/></button></div>}
   {step===3?<section className="chco-success" aria-label="تأیید سفارش">
@@ -104,7 +103,7 @@ export default function StorefrontCheckout({storeName='فروشگاه نمونه
    </div>
    <div className="chco-success-bottom"><div className="chco-success-thanks"><Beer aria-hidden="true"/><span>با تشکر از اعتماد و همراهی شما</span></div><footer className="chco-footer"><button type="button" onClick={()=>setNotice('نمایش و بررسی سفارش بعد از اتصال به سرویس سفارش‌ها فعال می‌شود.')}>مشاهده و بررسی سفارش</button></footer></div>
   </section>:step===1?<form className="chco-form" noValidate onSubmit={submit}>
-   <label><span className="chco-recipient-title">نام و نام خانوادگی</span><input required autoComplete="name" value={form.recipientName} onChange={e=>update('recipientName',e.target.value)}/></label>
+   <label><span className="chco-recipient-title">نام و نام خانوادگی<button type="button" className="chco-addresses-pill" onClick={()=>setAddressModal('choose')}><MapPin size={14}/> لیست آدرس‌ها</button></span><input required autoComplete="name" value={form.recipientName} onChange={e=>update('recipientName',e.target.value)}/></label>
    <label>شماره موبایل<input required inputMode="tel" autoComplete="tel" value={form.mobile} onChange={e=>update('mobile',e.target.value)}/></label>
    <div className="chco-two"><label>استان<input required autoComplete="address-level1" value={form.province} onChange={e=>update('province',e.target.value)}/></label><label>شهر<input required autoComplete="address-level2" value={form.city} onChange={e=>update('city',e.target.value)}/></label></div>
    <label>نشانی کامل پستی<textarea required rows={3} autoComplete="street-address" value={form.address} onChange={e=>update('address',e.target.value)}/></label>
