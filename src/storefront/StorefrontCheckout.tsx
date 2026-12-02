@@ -90,7 +90,7 @@ export default function StorefrontCheckout({storeName='فروشگاه نمونه
  const methodList:CheckoutPaymentMethod[]=['card'];const enabled=methodList.filter(m=>paymentMethods.includes(m));const methodLabel={card:'کارت به کارت',online:'درگاه پرداخت آنلاین',installments:'پرداخت اقساطی'};
  const renderCartHeader=(onAction:()=>void)=><ShopHeader theme={dark?'dark':'light'} action="close" onAction={onAction} onToggleTheme={()=>{const v=!dark;setDark(v);localStorage.setItem('sc_theme',v?'dark':'light');document.documentElement.dataset.theme=v?'dark':'light';window.dispatchEvent(new Event('dokan-theme-change'))}}/>;
  return <main className={'chco chsf-page '+(dark?'chco-dark':'')} dir="rtl">
-  {step!==3&&renderCartHeader(backCheckout)}
+  {renderCartHeader(backCheckout)}
   {step!==3&&<div className="chco-progress" aria-label="مراحل ثبت سفارش"><span className={"chco-step complete"}><NotebookPen/></span><span className="chco-connector active"/><span className={"chco-step "+(step>=2?"complete":"")}><ReceiptText/></span><span className={"chco-connector "+(step>=2?"active":"")}/><span className={"chco-step "+(step>=3?"complete":"")}><BadgeCheck/></span></div>}
   {notice&&<div className="chco-toast" role="status" onClick={()=>setNotice('')}>{notice}<button type="button" aria-label="بستن پیام" onClick={()=>setNotice('')}><X size={16}/></button></div>}
   {step===3?<section className="chco-success" aria-label="تأیید سفارش">
