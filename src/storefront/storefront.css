@@ -3277,3 +3277,28 @@ html[data-theme="dark"] .chsf-page #chsf-products .chsf-product-tools.chsf-filte
   border-block-end: 0 !important;
   box-shadow: none !important;
 }
+
+
+/* Borderless shop filter empty state: search icon above 12px result text. */
+.chsf-page #chsf-products .chsf-empty {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  font-size: 12px !important;
+}
+.chsf-page #chsf-products .chsf-empty > svg {
+  display: block !important;
+  width: 20px !important;
+  height: 20px !important;
+  flex: 0 0 20px !important;
+}
+.chsf-page #chsf-products .chsf-empty > span {
+  font-size: 12px !important;
+  line-height: 1.75 !important;
+}
