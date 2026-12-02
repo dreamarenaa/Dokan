@@ -725,3 +725,59 @@
  height:17.0625px;
  border-radius:2.625px;
 }
+
+
+/* Saved address chooser: full-screen page, compact typography, pinned action. */
+.chco-address-dialog-choose{
+  display:grid!important;
+  grid-template-rows:auto minmax(0,1fr) auto!important;
+  gap:0!important;
+  padding:0!important;
+  overflow:hidden!important;
+  background:#fff!important;
+  color:#151515!important;
+  font-size:12px!important;
+}
+.chco-dark .chco-address-dialog-choose{
+  background:#151515!important;
+  color:#fff!important;
+}
+.chco-address-dialog-choose *{
+  font-size:12px!important;
+}
+.chco-address-dialog-choose .chco-address-heading{
+  position:relative;
+  z-index:1;
+  padding:clamp(20px,4vw,42px) max(20px,calc((100vw - 740px)/2)) 16px;
+  background:inherit;
+}
+.chco-address-dialog-choose .chco-address-heading h2{
+  font-size:12px!important;
+}
+.chco-address-dialog-choose .chco-address-list{
+  min-height:0;
+  padding:0 max(20px,calc((100vw - 740px)/2)) 16px;
+  overflow-x:hidden;
+  overflow-y:auto;
+}
+.chco-address-dialog-choose .chco-address-item{
+  background:#fff!important;
+}
+.chco-dark .chco-address-dialog-choose .chco-address-item{
+  background:#151515!important;
+}
+.chco-address-dialog-choose .chco-address-item-content strong{
+  font-size:12px!important;
+}
+.chco-address-dialog-choose .chco-address-primary{
+  position:sticky;
+  z-index:2;
+  bottom:0;
+  width:100%!important;
+  min-height:48px;
+  margin:0!important;
+  border:0!important;
+  border-radius:0!important;
+  padding:13px 12px max(13px,env(safe-area-inset-bottom,0px))!important;
+  font-size:12px!important;
+}
