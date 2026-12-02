@@ -104,8 +104,10 @@ export default function StorefrontCheckout({storeName='فروشگاه نمونه
    </div>
    <div className="chco-success-bottom"><div className="chco-success-thanks"><Beer aria-hidden="true"/><span>با تشکر از اعتماد و همراهی شما</span></div><footer className="chco-footer"><button type="button" onClick={()=>setNotice('نمایش و بررسی سفارش بعد از اتصال به سرویس سفارش‌ها فعال می‌شود.')}>مشاهده و بررسی سفارش</button></footer></div>
   </section>:step===1?<form className="chco-form" noValidate onSubmit={submit}>
-   <label><span className="chco-recipient-title">نام و نام خانوادگی<button type="button" className="chco-addresses-pill" onClick={()=>setAddressModal('choose')}><MapPin size={14}/> لیست آدرس‌ها</button></span><input required autoComplete="name" value={form.recipientName} onChange={e=>update('recipientName',e.target.value)}/></label>
-   <label>شماره موبایل<input required inputMode="tel" autoComplete="tel" value={form.mobile} onChange={e=>update('mobile',e.target.value)}/></label>
+   <div className="chco-two chco-contact-row">
+    <label><span className="chco-recipient-title">نام و نام خانوادگی<button type="button" className="chco-addresses-pill" onClick={()=>setAddressModal('choose')}><MapPin size={14}/> لیست آدرس‌ها</button></span><input required autoComplete="name" value={form.recipientName} onChange={e=>update('recipientName',e.target.value)}/></label>
+    <label>شماره موبایل<input required inputMode="tel" autoComplete="tel" value={form.mobile} onChange={e=>update('mobile',e.target.value)}/></label>
+   </div>
    <div className="chco-two"><label>استان<input required autoComplete="address-level1" value={form.province} onChange={e=>update('province',e.target.value)}/></label><label>شهر<input required autoComplete="address-level2" value={form.city} onChange={e=>update('city',e.target.value)}/></label></div>
    <label>نشانی کامل پستی<textarea required rows={3} autoComplete="street-address" value={form.address} onChange={e=>update('address',e.target.value)}/></label>
    <div className="chco-two"><label>پلاک<input required inputMode="numeric" value={form.buildingNumber} onChange={e=>update('buildingNumber',e.target.value)}/></label><label>واحد<input required inputMode="numeric" value={form.unit} onChange={e=>update('unit',e.target.value)}/></label></div>
