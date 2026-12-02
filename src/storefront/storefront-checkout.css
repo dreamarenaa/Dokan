@@ -1413,3 +1413,21 @@
   min-height:48px!important;
   border-radius:0!important;
 }
+
+
+/* Force checkout actions to span the viewport, with square corners. */
+.chco .chco-addresses-pill.chco-addresses-full{
+  width:100vw!important;
+  max-width:100vw!important;
+  margin-inline:calc(50% - 50vw)!important;
+  border-radius:0!important;
+}
+.chco .chco-form>.chco-footer{
+  width:100vw!important;
+  max-width:100vw!important;
+  margin-inline:calc(50% - 50vw)!important;
+}
+.chco .chco-form>.chco-footer button{
+  width:100%!important;
+  border-radius:0!important;
+}
