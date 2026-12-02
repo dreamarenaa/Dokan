@@ -91,6 +91,7 @@ export default function StorefrontCheckout({storeName='فروشگاه نمونه
  const renderCartHeader=(onAction:()=>void)=><ShopHeader theme={dark?'dark':'light'} action="close" showCheckoutCart onCart={onBack||(()=>window.history.back())} onAction={onAction} onToggleTheme={()=>{const v=!dark;setDark(v);localStorage.setItem('sc_theme',v?'dark':'light');document.documentElement.dataset.theme=v?'dark':'light';window.dispatchEvent(new Event('dokan-theme-change'))}}/>;
  return <main className={'chco chsf-page '+(dark?'chco-dark':'')} dir="rtl">
   {renderCartHeader(backCheckout)}
+  {step===1&&<button type="button" className="chco-addresses-pill chco-addresses-full" onClick={()=>setAddressModal('choose')}><MapPin size={14}/> لیست آدرس‌های ذخیره‌شده</button>}
   {step!==3&&<div className="chco-progress" aria-label="مراحل ثبت سفارش"><span className={"chco-step complete"}><NotebookPen/></span><span className="chco-connector active"/><span className={"chco-step "+(step>=2?"complete":"")}><ReceiptText/></span><span className={"chco-connector "+(step>=2?"active":"")}/><span className={"chco-step "+(step>=3?"complete":"")}><BadgeCheck/></span></div>}
   {notice&&<div className="chco-toast" role="status" onClick={()=>setNotice('')}>{notice}</div>}
   {step===3?<section className="chco-success" aria-label="تأیید سفارش">
@@ -105,14 +106,14 @@ export default function StorefrontCheckout({storeName='فروشگاه نمونه
    <div className="chco-success-bottom"><div className="chco-success-thanks"><Beer aria-hidden="true"/><span>با تشکر از اعتماد و همراهی شما</span></div><footer className="chco-footer"><button type="button" onClick={()=>setNotice('نمایش و بررسی سفارش بعد از اتصال به سرویس سفارش‌ها فعال می‌شود.')}>مشاهده و بررسی سفارش</button></footer></div>
   </section>:step===1?<form className="chco-form" noValidate onSubmit={submit}>
    <div className="chco-two chco-contact-row">
-    <label><span className="chco-recipient-title">نام و نام خانوادگی<button type="button" className="chco-addresses-pill" onClick={()=>setAddressModal('choose')}><MapPin size={14}/> لیست آدرس‌ها</button></span><input required autoComplete="name" value={form.recipientName} onChange={e=>update('recipientName',e.target.value)}/></label>
+    <label><span className="chco-recipient-title">نام و نام خانوادگی</span><input required autoComplete="name" value={form.recipientName} onChange={e=>update('recipientName',e.target.value)}/></label>
     <label>شماره موبایل<input required inputMode="tel" autoComplete="tel" value={form.mobile} onChange={e=>update('mobile',e.target.value)}/></label>
    </div>
    <div className="chco-two"><label>استان<input required autoComplete="address-level1" value={form.province} onChange={e=>update('province',e.target.value)}/></label><label>شهر<input required autoComplete="address-level2" value={form.city} onChange={e=>update('city',e.target.value)}/></label></div>
    <label>نشانی کامل پستی<textarea required rows={3} autoComplete="street-address" value={form.address} onChange={e=>update('address',e.target.value)}/></label>
    <div className="chco-two"><label>پلاک<input required inputMode="numeric" value={form.buildingNumber} onChange={e=>update('buildingNumber',e.target.value)}/></label><label>واحد<input required inputMode="numeric" value={form.unit} onChange={e=>update('unit',e.target.value)}/></label></div>
    {postalRequired&&<label>کد پستی<input required inputMode="numeric" pattern="[0-9۰-۹٠-٩]{10}" maxLength={10} value={form.postalCode} onChange={e=>update('postalCode',e.target.value)}/></label>}
-   <section className="chco-shipping-section" aria-label="روش‌های ارسال"><div className="chco-shipping-heading"><Truck size={17} aria-hidden="true"/><strong>روش‌های ارسال</strong></div><div className="chco-seller-shipping"><SellerChoiceSelect value={ship===null?'':String(ship)} placeholder="انتخاب روش ارسال" options={shipping.map(s=>({value:String(s.id),label:`${s.name} ● ${money(s.price)}${s.delivery_time?' ● '+s.delivery_time:''}`}))} onChange={value=>setShip(Number(value))}/>{!shipping.length&&<p className="chco-shipping-empty">روش ارسالی برای این فروشگاه دریافت نشده است.</p>}</div></section>
+   <section className="chco-shipping-section" aria-label="روش‌های ارسال"><div className="chco-shipping-heading"><Truck size={17} aria-hidden="true"/><strong>روش‌های ارسال</strong></div><div className="chco-seller-shipping"><SellerChoiceSelect value={ship===null?'':String(ship)} placeholder="انتخاب روش ارسال" options={shipping.map(s=>({value:String(s.id),label:`${s.name} . ${money(s.price)}${s.delivery_time?' . '+s.delivery_time:''}`}))} onChange={value=>setShip(Number(value))}/>{!shipping.length&&<p className="chco-shipping-empty">روش ارسالی برای این فروشگاه دریافت نشده است.</p>}</div></section>
    <footer className="chco-footer"><button type="submit">ادامه و مشاهده پیش‌فاکتور</button></footer>
   </form>:<section className="chco-invoice">
    {!hasBirthday&&<div className="chco-club-group">
