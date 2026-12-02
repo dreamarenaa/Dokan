@@ -3302,3 +3302,22 @@ html[data-theme="dark"] .chsf-page #chsf-products .chsf-product-tools.chsf-filte
   font-size: 12px !important;
   line-height: 1.75 !important;
 }
+
+
+/* Theme surfaces and text for the shop's no-results filter state. */
+html:not([data-theme="dark"]) .chsf-page #chsf-products .chsf-empty {
+  background: #fff !important;
+  background-color: #fff !important;
+  color: #151515 !important;
+}
+html:not([data-theme="dark"]) .chsf-page #chsf-products .chsf-empty :is(svg, span) {
+  color: #151515 !important;
+}
+html[data-theme="dark"] .chsf-page #chsf-products .chsf-empty {
+  background: #151515 !important;
+  background-color: #151515 !important;
+  color: #fff !important;
+}
+html[data-theme="dark"] .chsf-page #chsf-products .chsf-empty :is(svg, span) {
+  color: #fff !important;
+}
