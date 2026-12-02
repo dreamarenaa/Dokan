@@ -1220,3 +1220,12 @@
 .chco:not(.chco-dark) .chco-address-dialog-save>input:focus-visible{
   border-color:#1f1f1fb8!important;
 }
+
+
+/* Unfocused new-address title field surfaces. */
+.chco:not(.chco-dark) .chco-address-dialog-save>input:not(:focus):not(:focus-visible){
+  background:#f1f1f182!important;
+}
+.chco.chco-dark .chco-address-dialog-save>input:not(:focus):not(:focus-visible){
+  background:#1f1f1f!important;
+}
