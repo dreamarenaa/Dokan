@@ -1205,3 +1205,18 @@
     font-size:12px!important;
   }
 }
+
+
+/* Saved-address title field: final light-mode borders and skip-button size. */
+.chco-address-save-note .chco-address-skip,
+.chco-address-save-note .chco-address-skip span{
+  font-size:12px!important;
+}
+.chco:not(.chco-dark) .chco-address-dialog-save>input{
+  background:#fff!important;
+  border:1px solid #1f1f1fb8!important;
+}
+.chco:not(.chco-dark) .chco-address-dialog-save>input:focus,
+.chco:not(.chco-dark) .chco-address-dialog-save>input:focus-visible{
+  border-color:#f1f1f182!important;
+}
