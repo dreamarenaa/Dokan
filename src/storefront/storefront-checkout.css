@@ -1337,19 +1337,3 @@
   color:#fff!important;
 }
 
-
-/* Saved-address list: full width, square corners and a 5px gap below the header. */
-.chco-address-dialog-choose .chco-address-list{
-  display:flex!important;
-  flex-direction:column!important;
-  align-self:stretch!important;
-  width:100%!important;
-  max-width:none!important;
-  margin:5px 0 0!important;
-  border-radius:0!important;
-}
-.chco-address-dialog-choose .chco-address-list .chco-address-item{
-  width:100%!important;
-  max-width:none!important;
-  border-radius:0!important;
-}
