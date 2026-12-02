@@ -1218,5 +1218,5 @@
 }
 .chco:not(.chco-dark) .chco-address-dialog-save>input:focus,
 .chco:not(.chco-dark) .chco-address-dialog-save>input:focus-visible{
-  border-color:#f1f1f182!important;
+  border-color:#1f1f1fb8!important;
 }
