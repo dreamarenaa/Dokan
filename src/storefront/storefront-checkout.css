@@ -1006,3 +1006,74 @@
 .chco-address-dialog-choose .chco-address-list .chco-address-item:not(:first-child){
   border-top:0!important;
 }
+
+
+/* New-address screen: pinned shared header and attached bottom actions. */
+.chco-address-dialog-save{
+  background:#fff!important;
+}
+.chco-dark .chco-address-dialog-save{
+  background:#151515!important;
+}
+.chco-address-dialog-save > .chsf-header{
+  position:sticky!important;
+  top:0!important;
+  z-index:6!important;
+  background:#fff!important;
+}
+.chco-dark .chco-address-dialog-save > .chsf-header{
+  background:#151515!important;
+}
+.chco-address-save-footer{
+  position:sticky;
+  bottom:0;
+  z-index:5;
+  display:grid;
+  grid-template-rows:auto auto;
+  gap:0;
+  flex:0 0 auto;
+  width:calc(100% + var(--chco-address-dialog-gutter) + var(--chco-address-dialog-gutter));
+  margin-inline:calc(0px - var(--chco-address-dialog-gutter));
+  padding:0;
+  background:#fff;
+}
+.chco-dark .chco-address-save-footer{
+  background:#151515;
+}
+.chco-address-save-footer .chco-address-heading-hint{
+  display:flex!important;
+  align-items:center;
+  justify-content:center;
+  width:100%!important;
+  max-width:none!important;
+  margin:0!important;
+  padding:8px 12px!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  text-align:center;
+  font-size:12px!important;
+}
+.chco-address-save-actions{
+  display:grid!important;
+  grid-template-columns:3fr 1fr!important;
+  direction:rtl;
+  width:100%!important;
+  gap:0!important;
+  margin:0!important;
+  padding:0!important;
+}
+.chco-address-save-actions > .chco-address-primary,
+.chco-address-save-actions > .chco-address-skip{
+  display:flex!important;
+  align-items:center;
+  justify-content:center;
+  width:100%!important;
+  min-width:0!important;
+  min-height:48px;
+  margin:0!important;
+  padding:12px 8px!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+}
