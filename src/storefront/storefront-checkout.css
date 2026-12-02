@@ -1357,3 +1357,59 @@
 .chco.chco-dark .chco-form textarea:not(:focus):not(:focus-visible){
   border-color:transparent!important;
 }
+
+
+/* Saved-address chooser action sits flush below the page header. */
+.chco .chco-addresses-pill.chco-addresses-full{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  width:100%!important;
+  min-height:44px!important;
+  margin:0!important;
+  padding:10px 12px!important;
+  border:0!important;
+  border-radius:0!important;
+  flex:none!important;
+}
+
+/* Delivery title and all shipping option text use a consistent 12px size. */
+.chco .chco-shipping-heading strong,
+.chco .chco-seller-shipping,
+.chco .chco-seller-shipping *,
+.chco .chco-shipping-empty{
+  font-size:12px!important;
+}
+
+/* Keep only the divider before shipping; remove the surrounding card border. */
+.chco .chco-shipping-section{
+  position:relative!important;
+  border:0!important;
+  border-radius:0!important;
+  padding-top:13px!important;
+}
+.chco .chco-shipping-section::before{
+  content:"";
+  position:absolute;
+  top:0;
+  inset-inline:0;
+  height:1px;
+  background:var(--chco-line);
+}
+
+/* The first checkout action reaches the viewport edges and bottom. */
+.chco .chco-form>.chco-footer{
+  position:sticky!important;
+  bottom:0!important;
+  z-index:20!important;
+  width:calc(100% + 32px)!important;
+  margin-inline:-16px!important;
+  padding:0 0 env(safe-area-inset-bottom,0px)!important;
+  border-top:0!important;
+  background:var(--chco-bg)!important;
+}
+.chco .chco-form>.chco-footer button{
+  width:100%!important;
+  min-height:48px!important;
+  border-radius:0!important;
+}
