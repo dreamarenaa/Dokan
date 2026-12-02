@@ -954,3 +954,20 @@
   background:#fff!important;
   color:#151515!important;
 }
+
+
+/* Saved-address page border palette and address title/icon contrast. */
+.chco-address-dialog-choose{
+  --chco-line:#f1f1f182!important;
+}
+.chco-dark .chco-address-dialog-choose{
+  --chco-line:#1f1f1fb8!important;
+}
+.chco-address-dialog-choose .chco-address-item-icon,
+.chco-address-dialog-choose .chco-address-item-content strong{
+  color:#151515!important;
+}
+.chco-dark .chco-address-dialog-choose .chco-address-item-icon,
+.chco-dark .chco-address-dialog-choose .chco-address-item-content strong{
+  color:#fff!important;
+}
