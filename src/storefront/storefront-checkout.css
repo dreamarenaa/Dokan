@@ -1481,3 +1481,31 @@
   margin:0!important;
   border-radius:0!important;
 }
+
+
+/* Compact saved-address rows to a 40px card height. */
+.chco-address-dialog-choose .chco-address-list .chco-address-item{
+  height:40px!important;
+  min-height:40px!important;
+  max-height:40px!important;
+}
+.chco-address-dialog-choose .chco-address-list .chco-address-item>button.chco-address-pick{
+  height:40px!important;
+  min-height:40px!important;
+  max-height:40px!important;
+  padding-top:2px!important;
+  padding-bottom:2px!important;
+}
+.chco-address-dialog-choose .chco-address-item-content strong,
+.chco-address-dialog-choose .chco-address-item-content>span{
+  line-height:1.2!important;
+}
+
+/* Shipping selector and its expanded menu have transparent outlines. */
+.chco .chco-seller-shipping .choiceSelect>button,
+.chco .chco-seller-shipping .choiceSelect:focus-within>button,
+.chco .chco-seller-shipping .choiceMenu,
+.chco .chco-seller-shipping .choiceMenu.chco-shipping-inline{
+  border:1px solid transparent!important;
+  outline:0!important;
+}
