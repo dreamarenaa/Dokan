@@ -887,3 +887,31 @@
 .chco-address-dialog-choose .chco-address-item-icon{
   background:transparent!important;
 }
+
+
+/* Keep the chooser hint full-width and directly attached to its bottom action. */
+.chco-address-dialog-choose > .chco-address-bottom{
+  display:flex;
+  flex-direction:column;
+  width:100%;
+  margin:0;
+  padding:0;
+  gap:0;
+  border:0!important;
+}
+.chco-address-dialog-choose .chco-address-bottom .chco-address-heading-hint{
+  display:flex!important;
+  align-items:center;
+  align-self:stretch!important;
+  width:100%!important;
+  max-width:none!important;
+  margin:0!important;
+  padding:8px 12px!important;
+  border:0!important;
+  border-radius:0!important;
+  text-align:center;
+}
+.chco-address-dialog-choose .chco-address-bottom .chco-address-primary{
+  position:relative!important;
+  flex:0 0 auto;
+}
