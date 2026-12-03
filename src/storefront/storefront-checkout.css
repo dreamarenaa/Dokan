@@ -2204,3 +2204,30 @@
 .chco .chco-invoice .chco-club-fields{
   padding:10px 10px 10px!important;
 }
+
+
+/* Use one full-width coupon field background; keep the input transparent. */
+.chco .chco-invoice .chco-coupon-field{
+  width:100%!important;
+  max-width:100%!important;
+  margin:0!important;
+}
+.chco:not(.chco-dark) .chco-invoice .chco-coupon-field{
+  background:#fff!important;
+  background-color:#fff!important;
+}
+.chco.chco-dark .chco-invoice .chco-coupon-field{
+  background:#151515!important;
+  background-color:#151515!important;
+}
+.chco .chco-invoice .chco-coupon-field input,
+.chco .chco-invoice .chco-coupon-field input:focus,
+.chco .chco-invoice .chco-coupon-field input:focus-visible,
+.chco .chco-invoice .chco-coupon-field input:active,
+.chco .chco-invoice .chco-coupon-field input:-webkit-autofill,
+.chco .chco-invoice .chco-coupon-field input:-webkit-autofill:focus{
+  background:transparent!important;
+  background-color:transparent!important;
+  -webkit-box-shadow:0 0 0 1000px transparent inset!important;
+  box-shadow:none!important;
+}
