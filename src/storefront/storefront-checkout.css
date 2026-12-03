@@ -1976,3 +1976,12 @@
 .chco .chco-invoice .chco-club-group:has(.chco-club-toggle input:checked)>.chco-club-fields{
   border:0!important;
 }
+
+
+/* Expand the final payable card by 4% and lift it by 4px. */
+.chco .chco-invoice .chco-invoice-total{
+  width:104%!important;
+  max-width:104%!important;
+  margin:0 -2%!important;
+  margin-top:-4px!important;
+}
