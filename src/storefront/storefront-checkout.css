@@ -2110,3 +2110,70 @@
   max-width:calc(100% - 20px)!important;
   margin:10px!important;
 }
+
+
+/* Keep the club toggle row the same size while its birthday panel expands below it. */
+.chco .chco-invoice .chco-club-group{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:100%!important;
+  box-sizing:border-box!important;
+}
+.chco .chco-invoice .chco-club-toggle,
+.chco .chco-invoice .chco-club-group:has(.chco-club-fields)>.chco-club-toggle{
+  display:flex!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:100%!important;
+  height:48px!important;
+  min-height:48px!important;
+  max-height:48px!important;
+  flex:0 0 48px!important;
+  box-sizing:border-box!important;
+}
+.chco .chco-invoice .chco-club-fields{
+  width:100%!important;
+  min-width:0!important;
+  max-width:100%!important;
+  box-sizing:border-box!important;
+}
+
+/* Coupon input is borderless, theme-filled, and borderless on focus. */
+.chco .chco-invoice .chco-coupon-field,
+.chco .chco-invoice .chco-coupon-field:focus-within,
+.chco .chco-invoice .chco-coupon-field input,
+.chco .chco-invoice .chco-coupon-field input:focus,
+.chco .chco-invoice .chco-coupon-field input:focus-visible,
+.chco .chco-invoice .chco-coupon-field input:active{
+  border:0!important;
+  outline:none!important;
+  box-shadow:none!important;
+}
+.chco:not(.chco-dark) .chco-invoice .chco-coupon-field,
+.chco:not(.chco-dark) .chco-invoice .chco-coupon-field input,
+.chco:not(.chco-dark) .chco-invoice .chco-coupon-field input:focus,
+.chco:not(.chco-dark) .chco-invoice .chco-coupon-field input:focus-visible,
+.chco:not(.chco-dark) .chco-invoice .chco-coupon-field input:active{
+  background:#fff!important;
+  background-color:#fff!important;
+}
+.chco.chco-dark .chco-invoice .chco-coupon-field,
+.chco.chco-dark .chco-invoice .chco-coupon-field input,
+.chco.chco-dark .chco-invoice .chco-coupon-field input:focus,
+.chco.chco-dark .chco-invoice .chco-coupon-field input:focus-visible,
+.chco.chco-dark .chco-invoice .chco-coupon-field input:active{
+  background:#151515!important;
+  background-color:#151515!important;
+}
+
+/* Remove focus borders and outlines from all birthday fields. */
+.chco .chco-invoice .chco-club-fields .chco-birth input:focus,
+.chco .chco-invoice .chco-club-fields .chco-birth input:focus-visible,
+.chco .chco-invoice .chco-club-fields .chco-birth input:active{
+  border:0!important;
+  outline:none!important;
+  box-shadow:none!important;
+}
