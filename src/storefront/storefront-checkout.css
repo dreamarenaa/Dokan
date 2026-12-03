@@ -1510,22 +1510,6 @@
   outline:0!important;
 }
 
-/* Temporary test: full-width square step-one fields with the requested dividers. */
-.chco .chco-form{
-  padding-inline:0!important;
-}
-.chco .chco-form>label:not(.chco-gift),
-.chco .chco-form>.chco-two,
-.chco .chco-form>.chco-shipping-section{
-  width:100%!important;
-}
-.chco .chco-form input:not([type=checkbox]),
-.chco .chco-form textarea,
-.chco .chco-form .choiceSelect>button,
-.chco .chco-form .choiceMenu.chco-shipping-inline,
-.chco .chco-form .choiceMenu.chco-shipping-inline button{
-  border-radius:0!important;
-}
 .chco .chco-form>.chco-contact-row{
   padding-top:16px!important;
 }
