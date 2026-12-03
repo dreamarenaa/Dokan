@@ -2000,3 +2000,38 @@
 .chco .chco-invoice .chco-invoice-total{
   margin-bottom:4px!important;
 }
+
+
+/* Invoice rows use consistent 12px type and 10px vertical padding. */
+.chco .chco-invoice .chco-invoice-line{
+  font-size:12px!important;
+  font-weight:450!important;
+  padding:10px 0!important;
+}
+
+/* Reserve the same border width before and after gift or club selection. */
+.chco .chco-invoice .chco-gift-invoice:not(.chco-club-toggle),
+.chco .chco-invoice .chco-club-group,
+.chco .chco-invoice .chco-club-toggle{
+  box-sizing:border-box!important;
+  border-width:1px!important;
+  border-style:solid!important;
+}
+.chco .chco-invoice .chco-gift-invoice:not(.chco-club-toggle):has(>input[type=checkbox]:checked),
+.chco .chco-invoice .chco-club-group:has(.chco-club-toggle input:checked),
+.chco .chco-invoice .chco-club-group:has(.chco-club-toggle input:checked)>.chco-club-toggle{
+  border-color:transparent!important;
+}
+.chco .chco-invoice .chco-club-group:has(.chco-club-toggle input:checked)>.chco-club-fields{
+  box-sizing:border-box!important;
+  border-width:1px!important;
+  border-style:solid!important;
+  border-color:transparent!important;
+  border-top-width:0!important;
+}
+
+/* Set the total card's top and bottom margins explicitly. */
+.chco .chco-invoice .chco-invoice-total{
+  margin-top:-4px!important;
+  margin-bottom:4px!important;
+}
