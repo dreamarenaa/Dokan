@@ -1513,18 +1513,7 @@
 .chco .chco-form>.chco-contact-row{
   padding-top:16px!important;
 }
-.chco .chco-form>.chco-two{
-  position:relative!important;
-}
-.chco .chco-form>.chco-two::after{
-  content:"";
-  position:absolute;
-  inset-block:0;
-  inset-inline-start:50%;
-  width:1px;
-  background:var(--chco-line);
-  pointer-events:none;
-}
+
 .chco .chco-form>.chco-two:not(.chco-contact-row){
   border-top:0!important;
   padding-top:0!important;
