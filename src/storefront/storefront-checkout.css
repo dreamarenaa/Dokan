@@ -2102,3 +2102,11 @@
 .chco .chco-invoice .chco-select{
   border:0!important;
 }
+
+
+/* Give the coupon input surface 10px of outer spacing without overflowing its card. */
+.chco .chco-invoice .chco-coupon-field{
+  width:calc(100% - 20px)!important;
+  max-width:calc(100% - 20px)!important;
+  margin:10px!important;
+}
