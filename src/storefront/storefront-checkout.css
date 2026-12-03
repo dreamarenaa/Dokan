@@ -1671,3 +1671,74 @@
   flex:1 1 70%!important;
   min-width:0!important;
 }
+
+
+/* Invoice heading and item separators. */
+.chco .chco-invoice .chco-invoice-heading{
+  border-bottom:1px dashed var(--chco-line)!important;
+  padding-bottom:14px!important;
+}
+.chco .chco-invoice .chco-invoice-line+.chco-invoice-line{
+  border-top:1px solid var(--chco-line)!important;
+  padding-top:14px!important;
+}
+
+/* Final amount card uses a strong theme-contrast border. */
+.chco:not(.chco-dark){--chco-invoice-active-border:#151515}
+.chco.chco-dark{--chco-invoice-active-border:#fff}
+.chco .chco-invoice .chco-invoice-total{
+  border:1px solid var(--chco-invoice-active-border)!important;
+}
+.chco:not(.chco-dark) .chco-invoice .chco-invoice-total{
+  background:#fff!important;
+}
+.chco.chco-dark .chco-invoice .chco-invoice-total{
+  background:#151515!important;
+}
+
+/* Birthday fields keep the same solid surface while focused or idle. */
+.chco:not(.chco-dark) .chco-invoice .chco-birth input,
+.chco:not(.chco-dark) .chco-invoice .chco-birth input:focus,
+.chco:not(.chco-dark) .chco-invoice .chco-birth input:focus-visible{
+  background:#fff!important;
+  color:#151515!important;
+  -webkit-text-fill-color:#151515!important;
+}
+.chco.chco-dark .chco-invoice .chco-birth input,
+.chco.chco-dark .chco-invoice .chco-birth input:focus,
+.chco.chco-dark .chco-invoice .chco-birth input:focus-visible{
+  background:#151515!important;
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+}
+.chco .chco-invoice .chco-birth input:-webkit-autofill,
+.chco:not(.chco-dark) .chco-invoice .chco-birth input:-webkit-autofill:focus{
+  -webkit-box-shadow:0 0 0 1000px #fff inset!important;
+  box-shadow:0 0 0 1000px #fff inset!important;
+  -webkit-text-fill-color:#151515!important;
+}
+.chco.chco-dark .chco-invoice .chco-birth input:-webkit-autofill,
+.chco.chco-dark .chco-invoice .chco-birth input:-webkit-autofill:focus{
+  -webkit-box-shadow:0 0 0 1000px #151515 inset!important;
+  box-shadow:0 0 0 1000px #151515 inset!important;
+  -webkit-text-fill-color:#fff!important;
+}
+
+/* Active selectors use the stronger theme border; the club frame stays square. */
+.chco .chco-invoice .chco-club-group{
+  border-radius:0!important;
+}
+.chco:not(.chco-dark) .chco-invoice .chco-club-group:has(.chco-club-toggle input:checked),
+.chco:not(.chco-dark) .chco-invoice .chco-gift-invoice:not(.chco-club-toggle):has(>input[type=checkbox]:checked),
+.chco:not(.chco-dark) .chco-invoice .chco-payment-choice.selected,
+.chco:not(.chco-dark) .chco-invoice .chco-coupon-card:has(.chco-coupon-field),
+.chco:not(.chco-dark) .chco-invoice .chco-coupon-card.chco-coupon-valid{
+  border-color:#151515!important;
+}
+.chco.chco-dark .chco-invoice .chco-club-group:has(.chco-club-toggle input:checked),
+.chco.chco-dark .chco-invoice .chco-gift-invoice:not(.chco-club-toggle):has(>input[type=checkbox]:checked),
+.chco.chco-dark .chco-invoice .chco-payment-choice.selected,
+.chco.chco-dark .chco-invoice .chco-coupon-card:has(.chco-coupon-field),
+.chco.chco-dark .chco-invoice .chco-coupon-card.chco-coupon-valid{
+  border-color:#fff!important;
+}
