@@ -1766,3 +1766,84 @@
   color:#fff!important;
   -webkit-text-fill-color:#fff!important;
 }
+
+
+/* Checkout refinements: theme dividers, inactive selectors, DOB fields, and responsive coupon card. */
+.chco:not(.chco-dark){
+  --chco-checkout-divider:#f1f1f182;
+}
+.chco.chco-dark{
+  --chco-checkout-divider:#1f1f1fb8;
+}
+.chco .chco-shipping-heading::after,
+.chco .chco-invoice .chco-section-title::after{
+  background:var(--chco-checkout-divider)!important;
+}
+.chco:not(.chco-dark) .chco-invoice .chco-gift input[type=checkbox]:not(:checked){
+  background:#dedede!important;
+}
+.chco.chco-dark .chco-invoice .chco-gift input[type=checkbox]:not(:checked){
+  border-color:#121210!important;
+}
+.chco:not(.chco-dark) .chco-invoice .chco-club-fields .chco-birth input,
+.chco:not(.chco-dark) .chco-invoice .chco-club-fields .chco-birth input:focus,
+.chco:not(.chco-dark) .chco-invoice .chco-club-fields .chco-birth input:focus-visible,
+.chco:not(.chco-dark) .chco-invoice .chco-club-fields .chco-birth input:active{
+  background:#fff!important;
+  background-color:#fff!important;
+}
+.chco.chco-dark .chco-invoice .chco-club-fields .chco-birth input,
+.chco.chco-dark .chco-invoice .chco-club-fields .chco-birth input:focus,
+.chco.chco-dark .chco-invoice .chco-club-fields .chco-birth input:focus-visible,
+.chco.chco-dark .chco-invoice .chco-club-fields .chco-birth input:active{
+  background:#151515!important;
+  background-color:#151515!important;
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+}
+.chco .chco-invoice .chco-coupon-card{
+  display:flex!important;
+  flex-direction:column!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:100%!important;
+  box-sizing:border-box!important;
+}
+.chco .chco-invoice .chco-coupon-toggle{
+  display:flex!important;
+  flex:0 1 auto!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:100%!important;
+  box-sizing:border-box!important;
+  white-space:normal!important;
+  overflow-wrap:anywhere;
+}
+.chco .chco-invoice .chco-coupon-field{
+  display:flex!important;
+  flex:0 1 auto!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:100%!important;
+  margin:0!important;
+  padding:0!important;
+  gap:0!important;
+  box-sizing:border-box!important;
+}
+.chco .chco-invoice .chco-coupon-field input{
+  flex:1 1 0!important;
+  width:1%!important;
+  min-width:0!important;
+  max-width:100%!important;
+  box-sizing:border-box!important;
+}
+.chco .chco-invoice .chco-coupon-status{
+  flex:0 0 36px!important;
+  min-width:0!important;
+}
+.chco .chco-invoice .chco-coupon-note{
+  display:block!important;
+  max-width:100%!important;
+  box-sizing:border-box!important;
+  overflow-wrap:anywhere;
+}
