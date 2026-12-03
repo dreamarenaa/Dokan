@@ -1985,3 +1985,18 @@
   margin:0 -2%!important;
   margin-top:-4px!important;
 }
+
+
+/* Keep selected gift and club cards at their original border-box size. */
+.chco .chco-invoice .chco-gift-invoice:not(.chco-club-toggle):has(>input[type=checkbox]:checked),
+.chco .chco-invoice .chco-club-group:has(.chco-club-toggle input:checked),
+.chco .chco-invoice .chco-club-group:has(.chco-club-toggle input:checked)>.chco-club-toggle{
+  border:1px solid transparent!important;
+}
+.chco .chco-invoice .chco-club-group:has(.chco-club-toggle input:checked)>.chco-club-fields{
+  border:1px solid transparent!important;
+  border-top:0!important;
+}
+.chco .chco-invoice .chco-invoice-total{
+  margin-bottom:4px!important;
+}
