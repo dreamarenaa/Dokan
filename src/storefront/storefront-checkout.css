@@ -1953,3 +1953,17 @@
 .chco .chco-invoice .chco-club-group:has(.chco-club-toggle input:checked){
   border-color:transparent!important;
 }
+
+
+/* Requested invoice typography and mobile spacing. */
+.chco .chco-invoice *:not(svg):not(path){
+  font-size:10px!important;
+}
+@media(max-width:390px){
+  .chco .chco-invoice-card{
+    padding:4px 14px!important;
+  }
+}
+.chco .chco-invoice .chco-invoice-total{
+  margin-top:4px!important;
+}
