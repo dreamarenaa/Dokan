@@ -2011,3 +2011,22 @@
   padding-top:4px!important;
   padding-bottom:4px!important;
 }
+
+
+/* Restore invoice row padding and set only the requested 4px edge gaps. */
+.chco .chco-invoice .chco-invoice-card{
+  padding-top:4px!important;
+  padding-bottom:4px!important;
+  gap:14px!important;
+}
+.chco .chco-invoice .chco-invoice-line:has(+.chco-invoice-total){
+  padding-bottom:10px!important;
+  margin-bottom:-10px!important;
+}
+.chco .chco-invoice .chco-invoice-total{
+  width:104%!important;
+  max-width:104%!important;
+  margin:0 -2%!important;
+  padding-top:4px!important;
+  padding-bottom:4px!important;
+}
