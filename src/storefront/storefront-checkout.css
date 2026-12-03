@@ -1598,3 +1598,76 @@
 .chco .chco-invoice .chco-gift input[type=checkbox]:checked::after{
   font-size:12px!important;
 }
+
+
+/* Checkout invoice controls use the requested light and dark border colors. */
+.chco:not(.chco-dark){--chco-selector-border:#f1f1f182}
+.chco.chco-dark{--chco-selector-border:#1f1f1fb8}
+.chco-shipping-portal-light{--chco-selector-border:#f1f1f182}
+.chco-shipping-portal-dark{--chco-selector-border:#1f1f1fb8}
+.chco .chco-invoice .chco-club-icon{color:coral!important}
+.chco .chco-invoice .chco-gift-icon{color:#02A35E!important}
+.chco:not(.chco-dark) .chco-invoice .chco-invoice-total{background:#fff!important}
+.chco.chco-dark .chco-invoice .chco-invoice-total{background:#151515!important}
+
+/* Loyalty date inputs match the first-stage form fields. */
+.chco .chco-invoice .chco-birth input{
+  min-height:43px!important;
+  padding:9px 12px!important;
+  border:1px solid var(--chco-line)!important;
+  border-radius:11px!important;
+  background:var(--chco-entry)!important;
+  color:var(--chco-entry-text)!important;
+  -webkit-text-fill-color:var(--chco-entry-text)!important;
+  font-size:12px!important;
+  font-weight:400!important;
+  text-align:center;
+}
+
+/* Delivery, payment, loyalty, and gift selectors use the theme border. */
+.chco .chco-seller-shipping .choiceSelect>button,
+.chco .chco-seller-shipping .choiceMenu.chco-shipping-inline,
+.chco-shipping-portal{
+  border:1px solid var(--chco-selector-border)!important;
+}
+.chco .chco-invoice .chco-payment-choice,
+.chco .chco-invoice .chco-payment-choice.selected,
+.chco .chco-invoice .chco-club-group,
+.chco .chco-invoice .chco-club-group:has(.chco-club-toggle input:checked),
+.chco .chco-invoice .chco-gift-invoice:not(.chco-club-toggle),
+.chco .chco-invoice .chco-gift-invoice:not(.chco-club-toggle):has(>input[type=checkbox]:checked){
+  border:1px solid var(--chco-selector-border)!important;
+}
+
+/* Keep the invoice actions flush to the viewport bottom. */
+.chco .chco-invoice{
+  padding-bottom:calc(48px + env(safe-area-inset-bottom,0px))!important;
+}
+.chco .chco-invoice>.chco-footer.chco-footer-two{
+  position:fixed!important;
+  left:0!important;
+  right:0!important;
+  bottom:0!important;
+  z-index:9999!important;
+  width:100vw!important;
+  max-width:100vw!important;
+  margin:0!important;
+  padding:0 0 env(safe-area-inset-bottom,0px)!important;
+  display:flex!important;
+  gap:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:var(--chco-bg)!important;
+}
+.chco .chco-invoice>.chco-footer.chco-footer-two button{
+  min-height:48px!important;
+  margin:0!important;
+  border-radius:0!important;
+}
+.chco .chco-invoice>.chco-footer.chco-footer-two .chco-back-button{
+  flex:0 0 30%!important;
+}
+.chco .chco-invoice>.chco-footer.chco-footer-two button:not(.chco-back-button){
+  flex:1 1 70%!important;
+  min-width:0!important;
+}
