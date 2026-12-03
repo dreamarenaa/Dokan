@@ -1742,3 +1742,31 @@
 .chco.chco-dark .chco-invoice .chco-coupon-card.chco-coupon-valid{
   border-color:#fff!important;
 }
+
+
+/* Temporary test: invoice, loyalty, and gift cards form one edge-to-edge stack. */
+.chco .chco-invoice .chco-invoice-card,
+.chco .chco-invoice .chco-club-group,
+.chco .chco-invoice .chco-gift-invoice{
+  width:100vw!important;
+  max-width:100vw!important;
+  margin-inline:calc(50% - 50vw)!important;
+  border-radius:0!important;
+}
+.chco:not(.chco-dark) .chco-invoice .chco-invoice-card,
+.chco:not(.chco-dark) .chco-invoice .chco-club-group,
+.chco:not(.chco-dark) .chco-invoice .chco-club-toggle,
+.chco:not(.chco-dark) .chco-invoice .chco-gift-invoice{
+  background:#fff!important;
+}
+.chco.chco-dark .chco-invoice .chco-invoice-card,
+.chco.chco-dark .chco-invoice .chco-club-group,
+.chco.chco-dark .chco-invoice .chco-club-toggle,
+.chco.chco-dark .chco-invoice .chco-gift-invoice{
+  background:#151515!important;
+}
+.chco .chco-invoice .chco-invoice-card+.chco-club-group,
+.chco .chco-invoice .chco-club-group+.chco-gift-invoice,
+.chco .chco-invoice .chco-invoice-card+.chco-gift-invoice{
+  margin-top:-16px!important;
+}
