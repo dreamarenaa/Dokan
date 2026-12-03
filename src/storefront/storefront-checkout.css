@@ -2177,3 +2177,30 @@
   outline:none!important;
   box-shadow:none!important;
 }
+
+
+/* Compact payment hint row and birthday panel spacing. */
+.chco .chco-payment-footer-meta{
+  gap:6px!important;
+}
+.chco .chco-payment-footer-hint,
+.chco .chco-payment-footer-hint span,
+.chco .chco-payment-footer-meta .chco-payment-back-link{
+  font-size:10px!important;
+}
+.chco .chco-payment-footer-hint{
+  flex-wrap:nowrap!important;
+  white-space:nowrap!important;
+}
+.chco .chco-payment-footer-hint span,
+.chco .chco-payment-footer-meta .chco-payment-back-link{
+  white-space:nowrap!important;
+}
+.chco .chco-payment-footer-hint svg{
+  flex:0 0 13px!important;
+  width:13px!important;
+  height:13px!important;
+}
+.chco .chco-invoice .chco-club-fields{
+  padding:10px 10px 10px!important;
+}
