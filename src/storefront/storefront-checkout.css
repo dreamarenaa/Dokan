@@ -1509,3 +1509,24 @@
   border:1px solid transparent!important;
   outline:0!important;
 }
+
+/* Temporary test: make checkout step-one cards edge-to-edge and square. */
+.chco .chco-form{
+  padding-inline:0!important;
+}
+.chco .chco-form>label:not(.chco-gift),
+.chco .chco-form>.chco-two,
+.chco .chco-form>.chco-shipping-section{
+  width:100%!important;
+}
+.chco .chco-form input:not([type=checkbox]),
+.chco .chco-form textarea,
+.chco .chco-form .choiceSelect>button,
+.chco .chco-form .choiceMenu.chco-shipping-inline,
+.chco .chco-form .choiceMenu.chco-shipping-inline button{
+  border-radius:0!important;
+}
+.chco .chco-form>.chco-two:not(.chco-contact-row){
+  border-top:1px solid var(--chco-line)!important;
+  padding-top:12px!important;
+}
