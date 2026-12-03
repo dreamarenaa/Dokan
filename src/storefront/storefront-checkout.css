@@ -1534,3 +1534,39 @@
     max-height:50px!important;
   }
 }
+
+
+/* Invoice stage layout and borderless test styling. */
+.chco .chco-invoice{
+  padding-top:16px!important;
+}
+.chco .chco-invoice *:not(svg):not(path){
+  font-size:12px!important;
+}
+.chco .chco-invoice,
+.chco .chco-invoice *{
+  border-color:transparent!important;
+}
+.chco .chco-invoice .chco-gift input[type=checkbox],
+.chco .chco-invoice .chco-radio{
+  border:1px solid var(--chco-line)!important;
+}
+.chco .chco-invoice .chco-section-title{
+  display:flex!important;
+  align-items:center!important;
+  gap:6px!important;
+}
+.chco .chco-invoice .chco-section-title::after{
+  content:"";
+  flex:1 1 auto;
+  min-width:12px;
+  height:1px;
+  background:var(--chco-line);
+}
+.chco .chco-invoice .chco-coupon-field{
+  width:100%!important;
+  margin:0!important;
+  border:1px solid var(--chco-line)!important;
+  border-radius:12px!important;
+  background:var(--chco-entry)!important;
+}
