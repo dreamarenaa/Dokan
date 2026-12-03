@@ -1570,3 +1570,15 @@
   border-radius:12px!important;
   background:var(--chco-entry)!important;
 }
+
+
+/* Ensure selected invoice cards stay borderless in both themes. */
+.chco .chco-invoice *:not(.chco-coupon-field):not(.chco-radio):not(input[type=checkbox]){
+  border:0!important;
+}
+.chco .chco-invoice .chco-coupon-card.chco-coupon-valid{
+  border:0!important;
+}
+.chco .chco-invoice .chco-gift input[type=checkbox]:checked::after{
+  font-size:12px!important;
+}
