@@ -1967,3 +1967,12 @@
 .chco .chco-invoice .chco-invoice-total{
   margin-top:4px!important;
 }
+
+
+/* Remove active gift and loyalty card borders themselves, including the expanded club panel. */
+.chco .chco-invoice .chco-gift-invoice:not(.chco-club-toggle):has(>input[type=checkbox]:checked),
+.chco .chco-invoice .chco-club-group:has(.chco-club-toggle input:checked),
+.chco .chco-invoice .chco-club-group:has(.chco-club-toggle input:checked)>.chco-club-toggle,
+.chco .chco-invoice .chco-club-group:has(.chco-club-toggle input:checked)>.chco-club-fields{
+  border:0!important;
+}
