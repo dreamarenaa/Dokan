@@ -1572,12 +1572,28 @@
 }
 
 
-/* Ensure selected invoice cards stay borderless in both themes. */
-.chco .chco-invoice *:not(.chco-coupon-field):not(.chco-radio):not(input[type=checkbox]){
+/* Remove inactive invoice-card borders; show the field-color border for active choices. */
+.chco .chco-invoice .chco-invoice-card,
+.chco .chco-invoice .chco-coupon-card,
+.chco .chco-invoice .chco-coupon-toggle,
+.chco .chco-invoice .chco-bank-accounts,
+.chco .chco-invoice .chco-bank-card,
+.chco .chco-invoice .chco-receipt-group,
+.chco .chco-invoice .chco-receipt,
+.chco .chco-invoice .chco-gift-invoice,
+.chco .chco-invoice .chco-club-group,
+.chco .chco-invoice .chco-club-hint,
+.chco .chco-invoice .chco-birth input,
+.chco .chco-invoice .chco-select{
   border:0!important;
 }
+.chco .chco-invoice .chco-club-group:has(.chco-club-toggle input:checked),
+.chco .chco-invoice .chco-gift-invoice:has(>input[type=checkbox]:checked):not(.chco-club-toggle),
+.chco .chco-invoice .chco-invoice-total,
+.chco .chco-invoice .chco-payment-choice.selected,
+.chco .chco-invoice .chco-coupon-card:has(.chco-coupon-field),
 .chco .chco-invoice .chco-coupon-card.chco-coupon-valid{
-  border:0!important;
+  border:1px solid var(--chco-line)!important;
 }
 .chco .chco-invoice .chco-gift input[type=checkbox]:checked::after{
   font-size:12px!important;
