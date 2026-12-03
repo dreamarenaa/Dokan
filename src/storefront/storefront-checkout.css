@@ -1510,7 +1510,7 @@
   outline:0!important;
 }
 
-/* Temporary test: make checkout step-one cards edge-to-edge and square. */
+/* Temporary test: full-width square step-one fields with the requested dividers. */
 .chco .chco-form{
   padding-inline:0!important;
 }
@@ -1526,7 +1526,38 @@
 .chco .chco-form .choiceMenu.chco-shipping-inline button{
   border-radius:0!important;
 }
+.chco .chco-form>.chco-contact-row{
+  padding-top:16px!important;
+}
+.chco .chco-form>.chco-two{
+  position:relative!important;
+}
+.chco .chco-form>.chco-two::after{
+  content:"";
+  position:absolute;
+  inset-block:0;
+  inset-inline-start:50%;
+  width:1px;
+  background:var(--chco-line);
+  pointer-events:none;
+}
 .chco .chco-form>.chco-two:not(.chco-contact-row){
-  border-top:1px solid var(--chco-line)!important;
-  padding-top:12px!important;
+  border-top:0!important;
+  padding-top:0!important;
+}
+
+/* Saved address rows match the checkout header height: 54px desktop, 50px mobile. */
+.chco-address-dialog-choose .chco-address-list .chco-address-item,
+.chco-address-dialog-choose .chco-address-list .chco-address-item>button.chco-address-pick{
+  height:54px!important;
+  min-height:54px!important;
+  max-height:54px!important;
+}
+@media(max-width:760px){
+  .chco-address-dialog-choose .chco-address-list .chco-address-item,
+  .chco-address-dialog-choose .chco-address-list .chco-address-item>button.chco-address-pick{
+    height:50px!important;
+    min-height:50px!important;
+    max-height:50px!important;
+  }
 }
