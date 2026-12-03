@@ -2035,3 +2035,46 @@
   margin-top:-4px!important;
   margin-bottom:4px!important;
 }
+
+
+/* Birthday panel padding and stable theme surfaces across every input state. */
+.chco .chco-invoice .chco-club-fields{
+  padding:0px 10px 10px 10px!important;
+}
+.chco .chco-invoice .chco-club-fields .chco-birth input{
+  font-size:10px!important;
+}
+.chco:not(.chco-dark) .chco-invoice .chco-club-fields .chco-birth input,
+.chco:not(.chco-dark) .chco-invoice .chco-club-fields .chco-birth input:hover,
+.chco:not(.chco-dark) .chco-invoice .chco-club-fields .chco-birth input:focus,
+.chco:not(.chco-dark) .chco-invoice .chco-club-fields .chco-birth input:focus-visible,
+.chco:not(.chco-dark) .chco-invoice .chco-club-fields .chco-birth input:active,
+.chco:not(.chco-dark) .chco-invoice .chco-club-fields .chco-birth input:disabled,
+.chco:not(.chco-dark) .chco-invoice .chco-club-fields .chco-birth input:autofill,
+.chco:not(.chco-dark) .chco-invoice .chco-club-fields .chco-birth input:-webkit-autofill,
+.chco:not(.chco-dark) .chco-invoice .chco-club-fields .chco-birth input:-webkit-autofill:hover,
+.chco:not(.chco-dark) .chco-invoice .chco-club-fields .chco-birth input:-webkit-autofill:focus{
+  background:#fff!important;
+  background-color:#fff!important;
+  color:#151515!important;
+  -webkit-text-fill-color:#151515!important;
+  -webkit-box-shadow:0 0 0 1000px #fff inset!important;
+  box-shadow:0 0 0 1000px #fff inset!important;
+}
+.chco.chco-dark .chco-invoice .chco-club-fields .chco-birth input,
+.chco.chco-dark .chco-invoice .chco-club-fields .chco-birth input:hover,
+.chco.chco-dark .chco-invoice .chco-club-fields .chco-birth input:focus,
+.chco.chco-dark .chco-invoice .chco-club-fields .chco-birth input:focus-visible,
+.chco.chco-dark .chco-invoice .chco-club-fields .chco-birth input:active,
+.chco.chco-dark .chco-invoice .chco-club-fields .chco-birth input:disabled,
+.chco.chco-dark .chco-invoice .chco-club-fields .chco-birth input:autofill,
+.chco.chco-dark .chco-invoice .chco-club-fields .chco-birth input:-webkit-autofill,
+.chco.chco-dark .chco-invoice .chco-club-fields .chco-birth input:-webkit-autofill:hover,
+.chco.chco-dark .chco-invoice .chco-club-fields .chco-birth input:-webkit-autofill:focus{
+  background:#151515!important;
+  background-color:#151515!important;
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+  -webkit-box-shadow:0 0 0 1000px #151515 inset!important;
+  box-shadow:0 0 0 1000px #151515 inset!important;
+}
