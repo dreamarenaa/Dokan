@@ -2030,3 +2030,26 @@
   padding-top:4px!important;
   padding-bottom:4px!important;
 }
+
+
+/* Remove focus borders from stage one and active-state borders from invoice controls. */
+.chco .chco-form input:not([type=checkbox]):focus,
+.chco .chco-form input:not([type=checkbox]):focus-visible,
+.chco .chco-form textarea:focus,
+.chco .chco-form textarea:focus-visible,
+.chco .chco-form .chco-select:focus,
+.chco .chco-form .chco-select:focus-visible,
+.chco .chco-form .chco-seller-shipping .choiceSelect>button:focus,
+.chco .chco-form .chco-seller-shipping .choiceSelect>button:focus-visible{
+  border-color:transparent!important;
+  outline:none!important;
+  box-shadow:none!important;
+}
+.chco .chco-invoice .chco-club-group:has(.chco-club-toggle input:checked),
+.chco .chco-invoice .chco-gift-invoice:not(.chco-club-toggle):has(>input[type=checkbox]:checked),
+.chco .chco-invoice .chco-payment-choice.selected,
+.chco .chco-invoice .chco-coupon-card:has(.chco-coupon-field),
+.chco .chco-invoice .chco-coupon-card.chco-coupon-valid,
+.chco .chco-invoice .chco-invoice-total{
+  border-color:transparent!important;
+}
