@@ -1,5 +1,5 @@
 import {useState, useEffect, useRef, type CSSProperties, type FormEvent, type ChangeEvent} from 'react';
-import {Copy, NotebookPen, ReceiptText, FileText, BadgeCheck, ChevronDown, Check, Gift, Store, Star, Upload, Trash2, CreditCard, Percent, X, Truck, Wallet, PartyPopper, House, Building2, MapPin, Lightbulb, AlertTriangle, Sparkles, Heart, Smile, Beer} from 'lucide-react';
+import {Copy, NotebookPen, ReceiptText, ShoppingCart, BadgeCheck, ChevronDown, Check, Gift, Store, Star, Upload, Trash2, CreditCard, Percent, X, Truck, Wallet, PartyPopper, House, Building2, MapPin, Lightbulb, AlertTriangle, Sparkles, Heart, Smile, Beer} from 'lucide-react';
 import ShopHeader from './ShopHeader';
 import {SellerChoiceSelect} from '../shared/controls/SellerChoiceSelect';
 import './storefront-checkout.css';
@@ -117,7 +117,7 @@ export default function StorefrontCheckout({storeName='فروشگاه نمونه
    <footer className="chco-footer"><button type="submit">ادامه و مشاهده پیش‌فاکتور</button></footer>
   </form>:<section className="chco-invoice">
    <div className="chco-invoice-card">
-    <div className="chco-invoice-heading"><span className="chco-invoice-heading-icon"><FileText size={20}/></span><div className="chco-invoice-heading-content"><strong>صورت حساب خرید شما</strong></div></div>
+    <div className="chco-invoice-heading"><span className="chco-invoice-heading-icon"><ShoppingCart size={20}/></span><div className="chco-invoice-heading-content"><strong>صورت حساب خرید شما</strong></div></div>
     {items.map(item=><div className="chco-invoice-line" key={item.id}><span>{item.name} × {item.quantity.toLocaleString('fa-IR')}</span><strong>{money(item.price*item.quantity)}</strong></div>)}
     {[
       {key:'shipping',label:'هزینه ارسال',value:shippingPrice},
