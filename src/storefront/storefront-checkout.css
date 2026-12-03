@@ -1993,3 +1993,21 @@
   font-weight:600!important;
   line-height:1.6;
 }
+
+
+/* Compact invoice spacing around the final payable card. */
+.chco .chco-invoice .chco-invoice-card{
+  padding-top:4px!important;
+  padding-bottom:4px!important;
+}
+.chco .chco-invoice .chco-invoice-line:has(+.chco-invoice-total){
+  padding-bottom:0!important;
+  margin-bottom:-10px!important;
+}
+.chco .chco-invoice .chco-invoice-total{
+  width:104%!important;
+  max-width:104%!important;
+  margin:0 -2%!important;
+  padding-top:4px!important;
+  padding-bottom:4px!important;
+}
