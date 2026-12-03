@@ -1945,3 +1945,51 @@
   flex:1 1 70%!important;
   min-width:0!important;
 }
+
+
+/* Final invoice layout: dashed row dividers, balanced amount-card spacing, and 11px stage-two cards. */
+.chco .chco-invoice .chco-invoice-line+.chco-invoice-line{
+  border-top:0!important;
+  padding-top:0!important;
+}
+.chco .chco-invoice .chco-invoice-card{
+  gap:14px!important;
+  padding-bottom:14px!important;
+  border-radius:11px!important;
+}
+.chco .chco-invoice .chco-invoice-total{
+  width:102%!important;
+  max-width:102%!important;
+  margin:0 -1%!important;
+  padding:12px 14px!important;
+  border-radius:11px!important;
+  box-sizing:border-box!important;
+}
+.chco .chco-invoice .chco-invoice-card,
+.chco .chco-invoice .chco-gift-invoice,
+.chco .chco-invoice .chco-club-group,
+.chco .chco-invoice .chco-club-fields,
+.chco .chco-invoice .chco-payment-choice,
+.chco .chco-invoice .chco-coupon-card,
+.chco .chco-invoice .chco-coupon-field,
+.chco .chco-invoice .chco-bank-accounts,
+.chco .chco-invoice .chco-bank-card,
+.chco .chco-invoice .chco-receipt-group,
+.chco .chco-invoice .chco-receipt-upload,
+.chco .chco-invoice .chco-select{
+  border-radius:11px!important;
+}
+.chco .chco-invoice .chco-club-group{
+  overflow:hidden;
+}
+.chco .chco-invoice .chco-club-fields{
+  border-radius:0 0 11px 11px!important;
+}
+.chco .chco-invoice .chco-birth-title{
+  display:block;
+  margin:0 0 10px;
+  color:var(--chco-text);
+  font-size:12px!important;
+  font-weight:600!important;
+  line-height:1.6;
+}
