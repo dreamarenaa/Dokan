@@ -1742,3 +1742,27 @@
 .chco.chco-dark .chco-invoice .chco-coupon-card.chco-coupon-valid{
   border-color:#fff!important;
 }
+
+
+/* Match the loyalty card frame and birthday input fills to their card styles. */
+.chco .chco-invoice .chco-club-group{
+  border-radius:15px!important;
+}
+.chco:not(.chco-dark) .chco-invoice .chco-birth input,
+.chco:not(.chco-dark) .chco-invoice .chco-birth input:focus,
+.chco:not(.chco-dark) .chco-invoice .chco-birth input:focus-visible,
+.chco:not(.chco-dark) .chco-invoice .chco-birth input:active{
+  background:#fff!important;
+  background-color:#fff!important;
+  color:#151515!important;
+  -webkit-text-fill-color:#151515!important;
+}
+.chco.chco-dark .chco-invoice .chco-birth input,
+.chco.chco-dark .chco-invoice .chco-birth input:focus,
+.chco.chco-dark .chco-invoice .chco-birth input:focus-visible,
+.chco.chco-dark .chco-invoice .chco-birth input:active{
+  background:#151515!important;
+  background-color:#151515!important;
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+}
