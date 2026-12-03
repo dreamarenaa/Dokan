@@ -1866,3 +1866,82 @@
   min-width:0;
   overflow-wrap:anywhere;
 }
+
+
+/* Checkout stage fields use a consistent 10px radius. */
+.chco input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=hidden]),
+.chco textarea,
+.chco select,
+.chco .chco-select,
+.chco .chco-seller-shipping .choiceSelect>button,
+.chco .chco-address-dialog-save>input,
+.chco .chco-coupon-field,
+.chco .chco-coupon-field input,
+.chco .chco-club-fields .chco-birth input{
+  border-radius:10px!important;
+}
+
+/* Keep the payment hint and previous-step link visible above the pinned actions. */
+.chco .chco-invoice{
+  padding-bottom:calc(108px + env(safe-area-inset-bottom,0px))!important;
+}
+.chco .chco-invoice>.chco-footer.chco-footer-two{
+  display:flex!important;
+  flex-direction:column!important;
+}
+.chco .chco-payment-footer-meta{
+  display:flex!important;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  width:100%;
+  min-width:0;
+  padding:8px 12px;
+  background:transparent!important;
+}
+.chco .chco-payment-footer-hint{
+  display:flex;
+  align-items:flex-start;
+  gap:7px;
+  flex:1 1 auto;
+  min-width:0;
+  margin:0!important;
+  padding:0!important;
+  background:transparent!important;
+  color:var(--chco-text);
+  font-size:12px!important;
+  font-weight:400!important;
+  line-height:1.6!important;
+}
+.chco .chco-payment-footer-hint svg{
+  flex:0 0 15px;
+  margin-top:2px;
+}
+.chco .chco-payment-footer-hint span{
+  font-size:12px!important;
+}
+.chco .chco-payment-footer-meta .chco-payment-back-link{
+  flex:0 0 auto!important;
+  width:auto!important;
+  min-width:0!important;
+  min-height:0!important;
+  padding:4px 0!important;
+  border:0!important;
+  background:transparent!important;
+  color:var(--chco-text)!important;
+  font-size:12px!important;
+  font-weight:500!important;
+  white-space:nowrap;
+}
+.chco .chco-footer-actions{
+  display:flex!important;
+  width:100%;
+  min-width:0;
+}
+.chco .chco-footer-actions .chco-back-button{
+  flex:0 0 30%!important;
+}
+.chco .chco-footer-actions button:not(.chco-back-button){
+  flex:1 1 70%!important;
+  min-width:0!important;
+}
