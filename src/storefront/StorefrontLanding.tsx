@@ -25,6 +25,7 @@ type StoreInfo = {
   tagline?: string | null;
   has_logo?: boolean;
   has_cover?: boolean;
+  slug?: string | null;
   phone_landline_1?: string | null;
   phone_landline_2?: string | null;
   phone_mobile_2?: string | null;
@@ -146,6 +147,9 @@ export default function StorefrontLanding({data,onProduct,onCart,productOpen}:Pr
   const [section,setSection] = useState<'rules'|'faqs'|null>(null);
   const [coverFailed,setCoverFailed] = useState(false);
   useEffect(()=>{
+    if(store.slug)sessionStorage.setItem('dokan_catalog_origin_store',String(store.slug));
+  },[store.slug]);
+  useEffect(()=>{
     const previous = document.documentElement.dataset.theme;
     document.documentElement.dataset.theme=theme;
     localStorage.setItem('sc_theme',theme);
@@ -229,20 +233,36 @@ export default function StorefrontLanding({data,onProduct,onCart,productOpen}:Pr
   </div>;
 }
 
-export function StorefrontShowcase({products,onProduct,heading='محصولات فروشگاه',showStoreFilter=false,searchAtTop=false}:{
+export function StorefrontShowcase({products,onProduct,heading='محصولات فروشگاه',showStoreFilter=false,searchAtTop=false,onlyAvailableByDefault=false,stateStorageKey}:{
   products:StoreItem[];
   onProduct:Props['onProduct'];
   heading?:string;
   showStoreFilter?:boolean;
   searchAtTop?:boolean;
+  onlyAvailableByDefault?:boolean;
+  stateStorageKey?:string;
 }){
-  const [query,setQuery] = useState('');
-  const [sort,setSort] = useState('default');
-  const [storeFilter,setStoreFilter] = useState('all');
-  const [onlyAvailable,setOnlyAvailable] = useState(true);
-  const [minPrice,setMinPrice] = useState('');
-  const [maxPrice,setMaxPrice] = useState('');
-  const [filterOpen,setFilterOpen] = useState(false);
+  const restoredState=useMemo(()=>{
+    if(!stateStorageKey)return null;
+    try{return JSON.parse(sessionStorage.getItem(stateStorageKey)||'null')}catch{return null}
+  },[stateStorageKey]);
+  const [query,setQuery] = useState(()=>String(restoredState?.query||''));
+  const [sort,setSort] = useState(()=>String(restoredState?.sort||'default'));
+  const [storeFilter,setStoreFilter] = useState(()=>String(restoredState?.storeFilter||'all'));
+  const [onlyAvailable,setOnlyAvailable] = useState(()=>typeof restoredState?.onlyAvailable==='boolean'?restoredState.onlyAvailable:onlyAvailableByDefault);
+  const [minPrice,setMinPrice] = useState(()=>String(restoredState?.minPrice||''));
+  const [maxPrice,setMaxPrice] = useState(()=>String(restoredState?.maxPrice||''));
+  const [filterOpen,setFilterOpen] = useState(()=>Boolean(restoredState?.filterOpen));
+  useEffect(()=>{
+    if(!stateStorageKey||!restoredState||!Number.isFinite(Number(restoredState.scrollY)))return;
+    const frame=requestAnimationFrame(()=>window.scrollTo(0,Number(restoredState.scrollY)));
+    sessionStorage.removeItem(stateStorageKey);
+    return()=>cancelAnimationFrame(frame);
+  },[stateStorageKey,restoredState]);
+  const openShowcaseProduct=(item:StoreItem)=>{
+    if(stateStorageKey)sessionStorage.setItem(stateStorageKey,JSON.stringify({query,sort,storeFilter,onlyAvailable,minPrice,maxPrice,filterOpen,scrollY:window.scrollY}));
+    onProduct(item);
+  };
   const productToolsRef=useRef<HTMLDivElement|null>(null);
   useEffect(()=>{
     const toolbar=productToolsRef.current;
@@ -323,7 +343,7 @@ export function StorefrontShowcase({products,onProduct,heading='محصولات �
           <button type="button" className="chsf-clear-filters" onClick={()=>{setSort('default');setMinPrice('');setMaxPrice('');setStoreFilter('all');setOnlyAvailable(false);setQuery('');setOpenSelect(null)}}>پاکسازی فیلترها</button>
         </div>}
         <div className="chsf-grid chsf-masonry-columns">{[0,1].map(column=><div className="chsf-grid-column" key={column}>{filtered.filter((item,index)=>{const heights=[0,0];for(let i=0;i<=index;i++){const ratio=imageRatios[filtered[i].id]||1;const target=heights[0]<=heights[1]?0:1; if(i===index)return target===column;heights[target]+=1/Math.max(.15,ratio)+.03;}return false;}).map(item=><article className="chsf-product" key={item.id}>
-          <ProductImage item={item} onRatio={ratio=>setImageRatios(old=>old[item.id]===ratio?old:{...old,[item.id]:ratio})} onOpen={()=>onProduct(item)} onShare={()=>void copyOrShare(item)} isFavorite={favorites.includes(item.id)} onFavorite={()=>setFavorites(old=>old.includes(item.id)?old.filter(id=>id!==item.id):[...old,item.id])}/>
+          <ProductImage item={item} onRatio={ratio=>setImageRatios(old=>old[item.id]===ratio?old:{...old,[item.id]:ratio})} onOpen={()=>openShowcaseProduct(item)} onShare={()=>void copyOrShare(item)} isFavorite={favorites.includes(item.id)} onFavorite={()=>setFavorites(old=>old.includes(item.id)?old.filter(id=>id!==item.id):[...old,item.id])}/>
           {showStoreFilter&&item.store_name&&item.store_slug&&<div className="chsf-product-store-footer"><a className="chsf-product-store-label" href={`/store/${encodeURIComponent(item.store_slug)}`} aria-label={`ورود به فروشگاه ${item.store_name}`}><span>{item.store_name}</span><ArrowUpRight size={14}/></a><span className="chsf-product-store-rating" aria-label="امتیاز فروشگاه"><Star size={13}/>{storeRatings.has(String(item.store_slug))?Number(storeRatings.get(String(item.store_slug))).toLocaleString('fa-IR',{maximumFractionDigits:1}):'بدون امتیاز'}</span></div>}
         </article>)}</div>)}</div>
         {!filtered.length&&<div className="chsf-empty"><Search size={20} aria-hidden="true"/><span>نتیجه‌ای پیدا نشد</span></div>}
