@@ -3391,3 +3391,19 @@ html[data-theme="dark"] .chsf-page .chsf-product-store-footer :is(.chsf-product-
   height:24px!important;min-height:24px!important;max-height:24px!important;
   padding:0 4px 2px 4px!important;box-sizing:border-box!important
 }
+
+
+/* Homepage: separators beneath the seller badge and search/filter row. */
+.chsf-page.chsf-catalog-page #chsf-products .chsf-product-store-footer{
+  margin-top:5px!important;padding-bottom:5px!important;
+  border-bottom:1px solid #f1f1f182!important
+}
+.chsf-page.chsf-catalog-page #chsf-products .chsf-product-tools{
+  padding-bottom:8px!important;
+  border-bottom:1px solid #f1f1f182!important;
+  box-shadow:none!important
+}
+html[data-theme="dark"] .chsf-page.chsf-catalog-page #chsf-products .chsf-product-store-footer,
+html[data-theme="dark"] .chsf-page.chsf-catalog-page #chsf-products .chsf-product-tools{
+  border-bottom-color:#1f1f1fb8!important
+}
