@@ -2698,3 +2698,22 @@
 }
 .chco:not(.chco-dark){--chco-soft-separator:#1f1f1f05}
 .chco.chco-dark{--chco-soft-separator:#38383814}
+
+/* Payment hint row spacing and single-line alignment. */
+.chco .chco-invoice>.chco-footer.chco-footer-two{
+  gap:12px!important;
+}
+.chco .chco-invoice>.chco-footer.chco-footer-two>.chco-address-save-note{
+  display:flex!important;align-items:center!important;justify-content:space-between!important;
+  direction:rtl!important;gap:8px!important;width:100%!important;
+  min-height:0!important;height:auto!important;max-height:none!important;
+  box-sizing:border-box!important;padding:0 8px 4px!important;
+}
+.chco .chco-invoice>.chco-footer.chco-footer-two>.chco-address-save-note>.chco-address-heading-hint{
+  flex:1 1 auto!important;min-width:0!important;margin:0!important;
+  white-space:nowrap!important;overflow:hidden!important;text-overflow:clip!important;
+}
+.chco .chco-invoice>.chco-footer.chco-footer-two>.chco-address-save-note>.chco-address-skip,
+.chco .chco-invoice>.chco-footer.chco-footer-two>.chco-address-save-note>.chco-address-skip span{
+  flex:0 0 auto!important;white-space:nowrap!important;
+}
