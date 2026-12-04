@@ -88,7 +88,7 @@ export default function StorefrontCheckout({storeName='فروشگاه نمونه
   preview.src=url;
  };
  const methodList:CheckoutPaymentMethod[]=['card'];const enabled=methodList.filter(m=>paymentMethods.includes(m));const methodLabel={card:'کارت به کارت',online:'درگاه پرداخت آنلاین',installments:'پرداخت اقساطی'};
- const renderCartHeader=(onAction:()=>void)=><ShopHeader theme={dark?'dark':'light'} action="close" showCheckoutCart onCart={onBack||(()=>window.history.back())} onAction={onAction} onToggleTheme={()=>{const v=!dark;setDark(v);localStorage.setItem('sc_theme',v?'dark':'light');document.documentElement.dataset.theme=v?'dark':'light';window.dispatchEvent(new Event('dokan-theme-change'))}}/>;
+ const renderCartHeader=(onAction:()=>void)=><ShopHeader theme={dark?'dark':'light'} action="close" showCheckoutCart onCart={step===2?()=>setCheckoutStep(1):(onBack||(()=>window.history.back()))} onAction={onAction} onToggleTheme={()=>{const v=!dark;setDark(v);localStorage.setItem('sc_theme',v?'dark':'light');document.documentElement.dataset.theme=v?'dark':'light';window.dispatchEvent(new Event('dokan-theme-change'))}}/>;
  return <main className={'chco chsf-page '+(dark?'chco-dark':'')} dir="rtl">
   {renderCartHeader(backCheckout)}
   {step===1&&<button type="button" className="chco-addresses-pill chco-addresses-full" onClick={()=>setAddressModal('choose')}><MapPin size={14}/> لیست آدرس‌های ذخیره‌شده</button>}
