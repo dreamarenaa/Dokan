@@ -2358,3 +2358,42 @@
 .chco .chco-invoice .chco-club-group:has(.chco-club-toggle input:checked)>.chco-club-toggle{
   border-bottom:1px solid var(--chco-soft-separator)!important;
 }
+
+/* Coupon activation card matches the gift and club rows. */
+.chco .chco-invoice .chco-coupon-card{
+  display:flex!important;flex-direction:column!important;width:100%!important;
+  max-width:100%!important;min-width:0!important;overflow:hidden;
+  background:var(--chco-field)!important;border:0!important;
+}
+.chco .chco-invoice .chco-coupon-activate{
+  display:flex!important;align-items:center!important;gap:8px!important;
+  width:100%!important;height:48px!important;min-height:48px!important;
+  max-height:48px!important;flex:0 0 48px!important;box-sizing:border-box!important;
+  margin:0!important;padding:0 12px!important;border:1px solid transparent!important;
+  border-radius:0!important;background:transparent!important;color:var(--chco-text)!important;
+  font:inherit!important;text-align:right!important;cursor:pointer;
+}
+.chco .chco-invoice .chco-coupon-activate>span{flex:1}
+.chco .chco-invoice .chco-coupon-activate input[type=checkbox]{
+  order:5;appearance:none;-webkit-appearance:none;flex:0 0 22px;width:22px;height:22px;
+  margin:0 0 0 2px;border:1px solid var(--chco-line);border-radius:50%;
+  background:transparent;pointer-events:none;
+}
+.chco .chco-invoice .chco-coupon-activate input[type=checkbox]:checked{
+  background:var(--chco-text);border-color:var(--chco-text);
+}
+.chco .chco-invoice .chco-coupon-field{
+  width:100%!important;max-width:100%!important;margin:0!important;padding:6px!important;
+  border:0!important;box-sizing:border-box!important;
+}
+.chco .chco-invoice .chco-footer.chco-footer-two{gap:0!important}
+.chco .chco-invoice .chco-footer-two .chco-receipt-group{
+  order:2!important;width:100vw!important;max-width:100vw!important;
+  margin:0 calc(50% - 50vw)!important;border-radius:0!important;
+}
+.chco .chco-invoice .chco-footer-two .chco-payment-footer-meta{order:1!important}
+.chco .chco-invoice .chco-footer-two .chco-footer-actions{order:3!important}
+.chco .chco-invoice .chco-footer-two .chco-receipt-upload{
+  width:100vw!important;max-width:100vw!important;margin:0!important;border-radius:0!important;
+}
+.chco .chco-invoice .chco-bank-card{padding:14px!important}
