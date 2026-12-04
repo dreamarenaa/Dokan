@@ -2717,3 +2717,21 @@
 .chco .chco-invoice>.chco-footer.chco-footer-two>.chco-address-save-note>.chco-address-skip span{
   flex:0 0 auto!important;white-space:nowrap!important;
 }
+
+/* Remove all padding and align the hint icon and text on a 12px row. */
+.chco .chco-invoice>.chco-footer.chco-footer-two>.chco-address-save-note{
+  padding:0!important;height:12px!important;min-height:12px!important;max-height:12px!important;
+}
+.chco .chco-invoice>.chco-footer.chco-footer-two>.chco-address-save-note>.chco-address-heading-hint{
+  display:flex!important;align-items:center!important;gap:4px!important;
+  height:12px!important;min-height:12px!important;max-height:12px!important;
+  padding:0!important;margin:0!important;line-height:12px!important;
+}
+.chco .chco-invoice>.chco-footer.chco-footer-two>.chco-address-save-note>.chco-address-heading-hint svg{
+  width:12px!important;height:12px!important;flex:0 0 12px!important;margin:0!important;
+}
+.chco .chco-invoice>.chco-footer.chco-footer-two>.chco-address-save-note>.chco-address-skip,
+.chco .chco-invoice>.chco-footer.chco-footer-two>.chco-address-save-note>.chco-address-skip span{
+  height:12px!important;min-height:12px!important;max-height:12px!important;
+  padding:0!important;margin:0!important;line-height:12px!important;
+}
