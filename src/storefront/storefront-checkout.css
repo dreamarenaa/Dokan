@@ -2268,3 +2268,47 @@
   min-height:0!important;
   padding:10px!important;
 }
+
+/* Exact checkout typography, action colors, and edge-to-edge receipt control. */
+.chco .chco-form label:not(.chco-gift),
+.chco .chco-form label:not(.chco-gift) *,
+.chco .chco-form .chco-shipping-label,
+.chco .chco-form .chco-shipping-label *,
+.chco .chco-form .chco-options button,
+.chco .chco-form .chco-options button *,
+.chco .chco-addresses-pill.chco-addresses-full,
+.chco .chco-addresses-pill.chco-addresses-full *{
+  font-size:10px!important;
+}
+.chco .chco-form input:not([type=checkbox]):not([type=radio]):not([type=file]),
+.chco .chco-form input:not([type=checkbox]):not([type=radio]):not([type=file])::placeholder,
+.chco .chco-form textarea,
+.chco .chco-form textarea::placeholder,
+.chco .chco-form .chco-select,
+.chco .chco-form .chco-select *{
+  font-size:10px!important;
+}
+.chco:not(.chco-dark) .chco-form>.chco-footer button,
+.chco:not(.chco-dark) .chco-invoice .chco-footer-actions button{
+  background:#fff!important;
+  color:#151515!important;
+}
+.chco.chco-dark .chco-form>.chco-footer button,
+.chco.chco-dark .chco-invoice .chco-footer-actions button{
+  background:#151515!important;
+  color:#fff!important;
+}
+.chco .chco-invoice .chco-receipt-group{
+  width:100vw!important;
+  max-width:100vw!important;
+  margin-inline:calc(50% - 50vw)!important;
+  margin-bottom:-16px!important;
+  border-radius:0!important;
+}
+.chco .chco-invoice .chco-receipt-upload{
+  width:100vw!important;
+  max-width:100vw!important;
+  min-height:48px!important;
+  margin:0!important;
+  border-radius:0!important;
+}
