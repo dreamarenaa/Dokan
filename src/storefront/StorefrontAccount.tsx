@@ -55,7 +55,11 @@ export default function StorefrontAccount(){
     const pool=images.length?images:products;
     const items=pool.filter((_,index)=>index%3===column);
     const selected=items.length?items:pool.slice(column,column+1);
-    return [...selected,...selected];
+    if(!selected.length)return [];
+    let repetitions=Math.max(4,Math.ceil(8/selected.length));
+    while((selected.length*repetitions)%4!==0)repetitions++;
+    const base=Array.from({length:repetitions},()=>selected).flat();
+    return [...base,...base].map((product,index)=>({product,size:index%4}));
   }),[products]);
 
   const submitPhone=(event:FormEvent<HTMLFormElement>)=>{
@@ -95,9 +99,9 @@ export default function StorefrontAccount(){
 
     <section className="chacc-showcase" aria-label="محصولات فروشگاه‌ها" aria-hidden="true">
       {columns.map((items,column)=><div className={'chacc-column chacc-column-'+column} key={column}>
-        <div className="chacc-track">{items.map((product,index)=>{
+        <div className="chacc-track">{items.map(({product,size},index)=>{
           const low=Number(product.min_sale_price??product.sale_price??0);
-          return <article className="chacc-product" key={String(product.id)+'-'+index}>
+          return <article className={"chacc-product chacc-product-size-"+size} key={String(product.id)+'-'+index}>
             {Number(product.image_count)>0?<img src={'/api/public/products/'+product.id+'/image'} loading="lazy" decoding="async" alt=""/>:<div className="chacc-product-empty"><ShieldCheck size={23}/></div>}
             <div className="chacc-product-info"><span>{product.name}</span><b>{toman(low===high?low:low)}</b></div>
           </article>;
