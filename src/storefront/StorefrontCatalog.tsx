@@ -1,5 +1,5 @@
 import {useEffect,useState} from 'react';
-import {StorefrontShowcase} from './StorefrontLanding';
+import {StorefrontShowcase,StorefrontBottomNav} from './StorefrontLanding';
 import ShopHeader from './ShopHeader';
 
 type CatalogProduct={
@@ -52,14 +52,14 @@ export default function StorefrontCatalog(){
     url.searchParams.set('product',item.public_id);
     window.location.assign(url.pathname+url.search);
   };
-  const goBack=()=>{if(window.history.length>1)window.history.back();else window.location.assign('/')};
 
   return <main className="chsf-page chsf-catalog-page" dir="rtl">
     <div id="chsf-top"/>
-    <ShopHeader theme={theme} action="close" onAction={goBack} onToggleTheme={()=>setTheme(value=>value==='light'?'dark':'light')}/>
+    <ShopHeader theme={theme} action="close" showBack={false} onToggleTheme={()=>setTheme(value=>value==='light'?'dark':'light')}/>
     {loading?<div className="chsf-catalog-state" role="status">در حال بارگذاری ویترین محصولات…</div>
       :error?<div className="chsf-catalog-state" role="alert">{error}</div>
-      :products.length?<StorefrontShowcase products={products} onProduct={openProduct} heading="ویترین همه‌ی محصولات" showStoreFilter showDiscountFilter={false}/>
+      :products.length?<StorefrontShowcase products={products} onProduct={openProduct} heading="ویترین همه‌ی محصولات" showStoreFilter searchAtTop/>
       :<div className="chsf-catalog-state">هنوز محصولی برای نمایش وجود ندارد.</div>}
+    <StorefrontBottomNav theme={theme} onProfile={()=>window.location.assign('/my-account')} onToggleTheme={()=>setTheme(value=>value==='light'?'dark':'light')} homeActive showCart={false}/>
   </main>;
 }
