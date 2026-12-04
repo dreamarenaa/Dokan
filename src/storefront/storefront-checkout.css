@@ -2441,3 +2441,28 @@
 .chco .chco-invoice .chco-coupon-card:has(.chco-coupon-activate input:checked) .chco-coupon-activate{
   border:1px solid transparent!important;
 }
+
+/* Coupon input and its card span the full coupon card width. */
+.chco .chco-invoice .chco-coupon-card,
+.chco .chco-invoice .chco-coupon-field{
+  display:flex!important;width:100%!important;max-width:100%!important;min-width:0!important;
+  box-sizing:border-box!important;
+}
+.chco .chco-invoice .chco-coupon-field{align-items:center!important}
+.chco .chco-invoice .chco-coupon-field input{
+  flex:1 1 0!important;width:0!important;min-width:0!important;max-width:none!important;
+}
+.chco .chco-invoice .chco-coupon-status{
+  flex:0 0 auto!important;width:auto!important;min-width:0!important;
+}
+/* Receipt upload sits under bank cards and uses a pill shape. */
+.chco .chco-invoice .chco-receipt-group{
+  order:initial!important;width:100%!important;max-width:100%!important;
+  margin:0!important;border-radius:16px!important;overflow:hidden!important;
+}
+.chco .chco-invoice .chco-receipt-upload{
+  width:100%!important;max-width:100%!important;min-height:48px!important;
+  margin:0!important;border-radius:999px!important;
+}
+.chco .chco-invoice .chco-bank-card{padding:16px!important}
+.chco .chco-invoice .chco-footer-two .chco-receipt-group{display:none!important}
