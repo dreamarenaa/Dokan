@@ -230,11 +230,12 @@ export default function StorefrontLanding({data,onProduct,onCart,productOpen}:Pr
   </div>;
 }
 
-export function StorefrontShowcase({products,onProduct,heading='محصولات فروشگاه',showStoreFilter=false}:{
+export function StorefrontShowcase({products,onProduct,heading='محصولات فروشگاه',showStoreFilter=false,showDiscountFilter=true}:{
   products:StoreItem[];
   onProduct:Props['onProduct'];
   heading?:string;
   showStoreFilter?:boolean;
+  showDiscountFilter?:boolean;
 }){
   const [query,setQuery] = useState('');
   const [sort,setSort] = useState('default');
@@ -288,7 +289,7 @@ export function StorefrontShowcase({products,onProduct,heading='محصولات �
     return 0;
   }),[products,query,showStoreFilter,storeFilter,onlyAvailable,onlyDiscounted,category,minPrice,maxPrice,sort]);
   const copyOrShare = async(item:StoreItem)=>{
-    const url=new URL(location.href);url.searchParams.set('product',String(item.public_id));
+    const url=showStoreFilter&&item.store_slug?new URL(`/store/${encodeURIComponent(item.store_slug)}`,location.origin):new URL(location.href);url.searchParams.set('product',String(item.public_id));
     try {
       if (navigator.share) await navigator.share({title:item.name,url:url.href});
       else {
@@ -317,7 +318,7 @@ export function StorefrontShowcase({products,onProduct,heading='محصولات �
           {categories.length>0&&<div className="chsf-filter-select-wrap"><button type="button" className="chsf-filter-select" onClick={()=>setOpenSelect(x=>x==='category'?null:'category')} aria-expanded={openSelect==='category'}><span><Tag size={16}/> دسته‌بندی</span><span>{category==='all'?'همه دسته‌ها':category} <ChevronDown size={17}/></span></button>{openSelect==='category'&&<div className="chsf-filter-options">{[['all','همه دسته‌ها'],...categories.map(c=>[c,c])].map(([key,label])=><button type="button" key={key} className={category===key?'selected':''} onClick={()=>{setCategory(key);setOpenSelect(null)}}>{label}{category===key&&<Check size={17}/>}</button>)}</div>}</div>}
           {showStoreFilter&&stores.length>1&&<div className="chsf-filter-select-wrap"><button type="button" className="chsf-filter-select" onClick={()=>setOpenSelect(x=>x==='store'?null:'store')} aria-expanded={openSelect==='store'}><span><Store size={16}/> فروشگاه</span><span>{storeFilter==='all'?'همه فروشگاه‌ها':stores.find(store=>store.slug===storeFilter)?.name||'فروشگاه'} <ChevronDown size={17}/></span></button>{openSelect==='store'&&<div className="chsf-filter-options">{[['all','همه فروشگاه‌ها'],...stores.map(store=>[store.slug,store.name])].map(([key,label])=><button type="button" key={key} className={storeFilter===key?'selected':''} onClick={()=>{setStoreFilter(key);setOpenSelect(null)}}>{label}{storeFilter===key&&<Check size={17}/>}</button>)}</div>}</div>}
           <label className="chsf-toggle-row"><span>فقط موجودها</span><input type="checkbox" checked={onlyAvailable} onChange={e=>setOnlyAvailable(e.target.checked)}/><span className="chsf-toggle-track" aria-hidden="true"/></label>
-          <label className="chsf-toggle-row"><span>فقط تخفیف‌دارها</span><input type="checkbox" checked={onlyDiscounted} onChange={e=>setOnlyDiscounted(e.target.checked)}/><span className="chsf-toggle-track" aria-hidden="true"/></label>
+          {showDiscountFilter&&<label className="chsf-toggle-row"><span>فقط تخفیف‌دارها</span><input type="checkbox" checked={onlyDiscounted} onChange={e=>setOnlyDiscounted(e.target.checked)}/><span className="chsf-toggle-track" aria-hidden="true"/></label>}
           <button type="button" className="chsf-clear-filters" onClick={()=>{setSort('default');setMinPrice('');setMaxPrice('');setCategory('all');setStoreFilter('all');setOnlyAvailable(false);setOnlyDiscounted(false);setQuery('');setOpenSelect(null)}}>پاکسازی فیلترها</button>
         </div>}
         <div className="chsf-grid chsf-masonry-columns">{[0,1].map(column=><div className="chsf-grid-column" key={column}>{filtered.filter((item,index)=>{const heights=[0,0];for(let i=0;i<=index;i++){const ratio=imageRatios[filtered[i].id]||1;const target=heights[0]<=heights[1]?0:1; if(i===index)return target===column;heights[target]+=1/Math.max(.15,ratio)+.03;}return false;}).map(item=><article className="chsf-product" key={item.id}>
