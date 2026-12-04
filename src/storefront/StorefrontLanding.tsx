@@ -281,16 +281,6 @@ export function StorefrontShowcase({products,onProduct,heading='محصولات �
   const [favorites,setFavorites] = useState<number[]>([]);
   const [notice,setNotice] = useState('');
   const stores = useMemo(()=>Array.from(new Map(products.filter(p=>p.store_slug).map(p=>[String(p.store_slug),{slug:String(p.store_slug),name:String(p.store_name||p.store_slug)}] as const)).values()),[products]);
-  const storeRatings = useMemo(()=>{
-    const totals=new Map<string,{total:number;count:number}>();
-    products.forEach(product=>{
-      const count=Number(product.review_count)||0, rating=Number(product.avg_rating)||0;
-      if(!product.store_slug||count<=0||rating<=0)return;
-      const current=totals.get(String(product.store_slug))||{total:0,count:0};
-      current.total+=rating*count;current.count+=count;totals.set(String(product.store_slug),current);
-    });
-    return new Map(Array.from(totals,([slug,value])=>[slug,value.total/value.count] as const));
-  },[products]);
   const normalizedPrice = (value:string)=>Number(value.replace(/[۰-۹٠-٩]/g,ch=>String('۰۱۲۳۴۵۶۷۸۹'.indexOf(ch)>=0?'۰۱۲۳۴۵۶۷۸۹'.indexOf(ch):'٠١٢٣٤٥٦٧٨٩'.indexOf(ch))).replace(/[^0-9]/g,''));
   const filtered = useMemo(()=>products.filter(item=>{
     const rawPrice=item.min_sale_price??item.sale_price;
