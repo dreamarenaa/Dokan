@@ -1,6 +1,25 @@
 import { mediaDirectory } from '../core/media-directory.js';
 import {Router} from 'express';import crypto from 'node:crypto';import path from 'node:path';import {pool} from '../db/db.js';
 export function createStorefrontRouter(){const r=Router();const STORE_MEDIA_DIR=mediaDirectory('store-media');
+r.get('/catalog',async(_req,res,next)=>{try{const q=await pool.query(`
+ SELECT p.id,p.public_id,p.name,p.description,p.tag,p.sale_price,p.created_at,
+        s.name AS store_name,s.slug AS store_slug,
+        (SELECT COUNT(*)::int FROM product_images pi WHERE pi.product_id=p.id AND (pi.storage_path IS NOT NULL OR pi.image_data IS NOT NULL)) AS image_count,
+        (SELECT i.watermark_enabled FROM product_images i WHERE i.product_id=p.id ORDER BY i.sort_order,i.id LIMIT 1) AS main_image_watermark_enabled,
+        CASE WHEN BOOL_OR(COALESCE(pv.unlimited_stock,false)) THEN 1000000000
+             ELSE COALESCE(SUM(CASE WHEN pv.is_active THEN pv.stock ELSE 0 END),p.stock)::int END AS stock,
+        MIN(pv.sale_price) AS min_sale_price,
+        MAX(pv.sale_price) AS max_sale_price,
+        (SELECT ROUND(AVG(pr.rating)::numeric,1)::float FROM product_reviews pr WHERE pr.product_id=p.id AND pr.is_visible=true) AS avg_rating,
+        (SELECT COUNT(*)::int FROM product_reviews pr WHERE pr.product_id=p.id AND pr.is_visible=true) AS review_count,
+        (SELECT COALESCE(SUM(oi.quantity),0)::int FROM order_items oi JOIN orders o ON o.id=oi.order_id WHERE oi.product_id=p.id AND o.status<>'CANCELLED') AS sold_count
+ FROM products p
+ JOIN stores s ON s.id=p.store_id
+ LEFT JOIN product_variants pv ON pv.product_id=p.id
+ WHERE p.status='PUBLISHED' AND p.is_active=true
+ GROUP BY p.id,s.id
+ ORDER BY p.created_at DESC,p.id DESC
+`);res.json({products:q.rows})}catch(e){next(e)}});
 r.get('/stores/:slug',async(req,res,next)=>{try{const s=await pool.query(`SELECT id,name,slug,description,tagline,phone_landline_1,phone_landline_2,phone_mobile_1,phone_mobile_2,physical_address,latitude,longitude,working_hours,social_instagram,social_telegram,social_whatsapp,social_rubika,social_bale,social_eitaa,(logo_path IS NOT NULL) has_logo,(cover_path IS NOT NULL) has_cover,cod_enabled,payment_card_number,payment_card_holder,tax_enabled,tax_percent,service_fee_enabled,service_fee_type,service_fee_value,gift_wrap_enabled,gift_wrap_price,watermark_enabled FROM stores WHERE slug=$1 LIMIT 1`,[String(req.params.slug).toLowerCase()]);if(!s.rowCount)return res.status(404).json({error:'فروشگاه پیدا نشد.'});const store=s.rows[0];const paymentCards=await pool.query(`SELECT id,card_number,card_holder,is_active,sort_order FROM store_payment_cards WHERE store_id=$1 AND is_active=true ORDER BY sort_order,id`,[store.id]);const hasPaymentCards=await pool.query(`SELECT EXISTS(SELECT 1 FROM store_payment_cards WHERE store_id=$1) AS configured`,[store.id]);const p=await pool.query(`SELECT p.id,p.public_id,p.name,p.description,p.sale_price,p.watermark_enabled,(SELECT COUNT(*)::int FROM product_images pi WHERE pi.product_id=p.id AND (pi.storage_path IS NOT NULL OR pi.image_data IS NOT NULL)) image_count,(SELECT i.watermark_enabled FROM product_images i WHERE i.product_id=p.id ORDER BY i.sort_order,i.id LIMIT 1) main_image_watermark_enabled,CASE WHEN BOOL_OR(COALESCE(pv.unlimited_stock,false)) THEN 1000000000 ELSE COALESCE(SUM(CASE WHEN pv.is_active THEN pv.stock ELSE 0 END),p.stock)::int END stock, MIN(pv.sale_price) min_sale_price, MAX(pv.sale_price) max_sale_price FROM products p LEFT JOIN product_variants pv ON pv.product_id=p.id WHERE p.store_id=$1 AND p.status='PUBLISHED' AND p.is_active=true GROUP BY p.id ORDER BY p.created_at DESC`,[store.id]);const [rulesResult,faqsResult,ratingsResult]=await Promise.all([
   pool.query(`SELECT id,title,description FROM store_rules WHERE store_id=$1 AND is_active=true ORDER BY sort_order,id`,[store.id]),
   pool.query(`SELECT id,question,answer FROM store_faqs WHERE store_id=$1 AND is_active=true ORDER BY sort_order,id`,[store.id]),
