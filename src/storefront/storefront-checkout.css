@@ -2407,3 +2407,37 @@
 .chco .chco-address-dialog .chco-address-skip *{
   font-size:10px!important;
 }
+
+/* Invoice item separators use the requested subtle theme colors. */
+.chco .chco-invoice .chco-invoice-line+.chco-invoice-line{
+  border-top:1px solid var(--chco-soft-separator)!important;
+  padding-top:14px!important;
+}
+/* Keep gift card dimensions and typography unchanged when its checkbox toggles. */
+.chco .chco-invoice .chco-gift-invoice:not(.chco-club-toggle){
+  width:100%!important;min-width:0!important;max-width:100%!important;
+  height:48px!important;min-height:48px!important;max-height:48px!important;
+  flex:0 0 48px!important;box-sizing:border-box!important;
+  font-size:10px!important;line-height:1.5!important;
+}
+.chco .chco-invoice .chco-gift-invoice:not(.chco-club-toggle) *,
+.chco .chco-invoice .chco-gift-invoice:not(.chco-club-toggle):has(>input[type=checkbox]:checked) *{
+  font-size:10px!important;line-height:1.5!important;
+}
+.chco .chco-invoice .chco-gift-invoice:not(.chco-club-toggle):has(>input[type=checkbox]:checked){
+  width:100%!important;height:48px!important;min-height:48px!important;max-height:48px!important;
+  flex:0 0 48px!important;border:1px solid transparent!important;
+}
+/* Coupon activation is the same label component as gift and loyalty. */
+.chco .chco-invoice .chco-coupon-activate{
+  display:flex!important;align-items:center!important;gap:8px!important;
+  width:100%!important;height:48px!important;min-height:48px!important;max-height:48px!important;
+  flex:0 0 48px!important;margin:0!important;padding:12px!important;
+  box-sizing:border-box!important;border:1px solid transparent!important;
+  border-radius:0!important;background:transparent!important;color:var(--chco-text)!important;
+  font-size:10px!important;line-height:1.5!important;
+}
+.chco .chco-invoice .chco-coupon-activate>span{flex:1}
+.chco .chco-invoice .chco-coupon-card:has(.chco-coupon-activate input:checked) .chco-coupon-activate{
+  border:1px solid transparent!important;
+}
