@@ -2735,3 +2735,32 @@
   height:12px!important;min-height:12px!important;max-height:12px!important;
   padding:0!important;margin:0!important;line-height:12px!important;
 }
+
+/* Step-two hint: requested 24px area and theme divider. */
+.chco .chco-invoice>.chco-footer.chco-footer-two>.chco-address-save-note{
+  padding:12px 12px 0!important;height:24px!important;
+  min-height:24px!important;max-height:24px!important;box-sizing:border-box!important;
+}
+.chco:not(.chco-dark) .chco-invoice>.chco-footer.chco-footer-two>.chco-address-save-note{
+  border-top:1px solid #f1f1f182!important;
+}
+.chco.chco-dark .chco-invoice>.chco-footer.chco-footer-two>.chco-address-save-note{
+  border-top:1px solid #1f1f1fb8!important;
+}
+/* Payment alerts and confirmation alert copy use 10px typography. */
+.chco .chco-invoice .chco-toast{font-size:10px!important}
+.chco .chco-confirm-box h2,
+.chco .chco-confirm-box p,
+.chco .chco-confirm-actions button{font-size:10px!important}
+/* Coupon card has a transparent frame with its agreed bottom divider. */
+.chco .chco-invoice .chco-coupon-card,
+.chco .chco-invoice .chco-coupon-card:has(.chco-coupon-field),
+.chco .chco-invoice .chco-coupon-card.chco-coupon-valid{
+  border:0!important;border-color:transparent!important;
+  border-bottom:1px solid #38383814!important;
+}
+/* Bank account rows remain borderless, including between adjacent cards. */
+.chco .chco-invoice .chco-bank-accounts .chco-bank-card,
+.chco .chco-invoice .chco-bank-accounts .chco-bank-card+.chco-bank-card{
+  border:0!important;border-top:0!important;border-bottom:0!important;
+}
