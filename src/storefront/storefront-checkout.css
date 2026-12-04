@@ -2798,3 +2798,27 @@
   border:0!important;border-top:0!important;border-right:0!important;
   border-bottom:0!important;border-left:0!important;box-shadow:none!important;
 }
+
+/* Match coupon input fill to its activation card in both themes. */
+.chco:not(.chco-dark) .chco-invoice .chco-coupon-card,
+.chco:not(.chco-dark) .chco-invoice .chco-coupon-activate,
+.chco:not(.chco-dark) .chco-invoice .chco-coupon-field,
+.chco:not(.chco-dark) .chco-invoice .chco-coupon-field input,
+.chco:not(.chco-dark) .chco-invoice .chco-coupon-field input:focus,
+.chco:not(.chco-dark) .chco-invoice .chco-coupon-field input:focus-visible{
+  background:#f1f1f1!important;background-color:#f1f1f1!important;
+}
+.chco.chco-dark .chco-invoice .chco-coupon-card,
+.chco.chco-dark .chco-invoice .chco-coupon-activate,
+.chco.chco-dark .chco-invoice .chco-coupon-field,
+.chco.chco-dark .chco-invoice .chco-coupon-field input,
+.chco.chco-dark .chco-invoice .chco-coupon-field input:focus,
+.chco.chco-dark .chco-invoice .chco-coupon-field input:focus-visible{
+  background:#1f1f1f!important;background-color:#1f1f1f!important;
+}
+/* The visible line came from this pseudo-element; remove it outright. */
+.chco .chco-invoice .chco-bank-accounts .chco-bank-card+.chco-bank-card::before,
+.chco .chco-invoice .chco-bank-accounts .chco-bank-card+.chco-bank-card::after{
+  display:none!important;content:none!important;border:0!important;
+  background:none!important;box-shadow:none!important;
+}
