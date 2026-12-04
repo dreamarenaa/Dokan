@@ -2764,3 +2764,5 @@
 .chco .chco-invoice .chco-bank-accounts .chco-bank-card+.chco-bank-card{
   border:0!important;border-top:0!important;border-bottom:0!important;
 }
+
+.chco .chco-payment-toast{font-size:10px!important}
