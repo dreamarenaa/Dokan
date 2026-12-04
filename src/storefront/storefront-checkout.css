@@ -2564,3 +2564,47 @@
 .chco.chco-dark .chco-address-dialog .chco-address-primary{
   background:#fff!important;color:#151515!important;
 }
+
+/* Step-one form fields use the requested light gray surface. */
+.chco:not(.chco-dark) .chco-form input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=hidden]),
+.chco:not(.chco-dark) .chco-form textarea,
+.chco:not(.chco-dark) .chco-form input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=hidden]):focus,
+.chco:not(.chco-dark) .chco-form input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=hidden]):focus-visible,
+.chco:not(.chco-dark) .chco-form textarea:focus,
+.chco:not(.chco-dark) .chco-form textarea:focus-visible{
+  color:#151715!important;
+  -webkit-text-fill-color:#151715!important;
+  background:#f1f1f1!important;
+  background-color:#f1f1f1!important;
+}
+/* Other light controls stay white; dark controls use #151515 with the specified border. */
+.chco:not(.chco-dark) .chco-seller-shipping .choiceSelect>button,
+.chco:not(.chco-dark) .chco-seller-shipping .choiceSelect>button:focus,
+.chco:not(.chco-dark) .chco-seller-shipping .choiceSelect>button:focus-visible,
+.chco:not(.chco-dark) .chco-seller-shipping .choiceSelect>button[aria-expanded=true]{
+  background:#fff!important;background-color:#fff!important;
+}
+.chco.chco-dark input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=hidden]),
+.chco.chco-dark textarea,
+.chco.chco-dark input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=hidden]):focus,
+.chco.chco-dark input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=hidden]):focus-visible,
+.chco.chco-dark textarea:focus,
+.chco.chco-dark textarea:focus-visible,
+.chco.chco-dark .chco-seller-shipping .choiceSelect>button,
+.chco.chco-dark .chco-seller-shipping .choiceSelect>button:focus,
+.chco.chco-dark .chco-seller-shipping .choiceSelect>button:focus-visible,
+.chco.chco-dark .chco-seller-shipping .choiceSelect>button[aria-expanded=true]{
+  background:#151515!important;background-color:#151515!important;
+  border:1px solid #1f1f1fb8!important;border-color:#1f1f1fb8!important;
+}
+/* Keep the coupon divider on the activation row in both themes. */
+.chco .chco-invoice .chco-coupon-card:has(.chco-coupon-field) .chco-coupon-activate{
+  border-bottom:1px solid var(--chco-soft-separator)!important;
+}
+/* Bank account cards and their number buttons have no borders. */
+.chco .chco-invoice .chco-bank-accounts .chco-bank-card,
+.chco .chco-invoice .chco-bank-accounts .chco-bank-card button,
+.chco .chco-invoice .chco-bank-accounts .chco-bank-card .chco-card-digits,
+.chco .chco-invoice .chco-bank-accounts .chco-bank-card+.chco-bank-card{
+  border:0!important;border-top:0!important;border-bottom:0!important;
+}
