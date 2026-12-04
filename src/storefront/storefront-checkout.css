@@ -2466,3 +2466,9 @@
 }
 .chco .chco-invoice .chco-bank-card{padding:16px!important}
 .chco .chco-invoice .chco-footer-two .chco-receipt-group{display:none!important}
+
+/* Bank account cards use the agreed subtle separator between rows. */
+.chco .chco-bank-accounts .chco-bank-card+.chco-bank-card{
+  border-top:1px solid var(--chco-soft-separator)!important;
+  padding-top:16px!important;
+}
