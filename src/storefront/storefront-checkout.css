@@ -2484,3 +2484,38 @@
 .chco .chco-invoice .chco-footer.chco-footer-two{gap:8px!important}
 .chco .chco-invoice .chco-payment-footer-meta{padding:0 12px 8px!important}
 .chco .chco-invoice .chco-payment-footer-meta .chco-payment-back-link{margin:0!important}
+
+/* Checkout text fields use white in light mode and #151515 in dark mode. */
+.chco:not(.chco-dark) input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=hidden]),
+.chco:not(.chco-dark) textarea{
+  background:#fff!important;background-color:#fff!important;
+}
+.chco.chco-dark input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=hidden]),
+.chco.chco-dark textarea,
+.chco.chco-dark input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=hidden]):focus,
+.chco.chco-dark input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=hidden]):focus-visible,
+.chco.chco-dark textarea:focus,
+.chco.chco-dark textarea:focus-visible{
+  background:#151515!important;background-color:#151515!important;
+  border:1px solid #1f1f1fb8!important;border-color:#1f1f1fb8!important;
+}
+/* Coupon input has its own specified surface colors. */
+.chco:not(.chco-dark) .chco-invoice .chco-coupon-field,
+.chco:not(.chco-dark) .chco-invoice .chco-coupon-field input,
+.chco:not(.chco-dark) .chco-invoice .chco-coupon-field input:focus{
+  background:#f1f1f1!important;background-color:#f1f1f1!important;
+}
+.chco.chco-dark .chco-invoice .chco-coupon-field,
+.chco.chco-dark .chco-invoice .chco-coupon-field input,
+.chco.chco-dark .chco-invoice .chco-coupon-field input:focus{
+  background:#1f1f1f!important;background-color:#1f1f1f!important;
+}
+/* Separate coupon activation from its entry with the agreed subtle divider. */
+.chco .chco-invoice .chco-coupon-card:has(.chco-coupon-field) .chco-coupon-activate{
+  border-bottom:1px solid var(--chco-soft-separator)!important;
+}
+/* Remove the heavier bank-card frames; retain only the subtle separator between rows. */
+.chco .chco-invoice .chco-bank-accounts .chco-bank-card{border:0!important}
+.chco .chco-invoice .chco-bank-accounts .chco-bank-card+.chco-bank-card{
+  border:0!important;border-top:1px solid var(--chco-soft-separator)!important;
+}
