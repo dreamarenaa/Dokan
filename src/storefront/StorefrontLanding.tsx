@@ -3,7 +3,7 @@ import {
   ArrowLeft, ChevronDown, ChevronUp, CircleHelp, Headset, X, Scale,
   Heart, Instagram, Menu, Moon, Search,
   Send, Share2, ShoppingBag, Star, Store, Sun, ArrowUpRight,
-  MessageCircle, Navigation, Image as ImageIcon, Check, SlidersHorizontal, Tag, PackageX, Flame, UserRound,
+  MessageCircle, Navigation, Image as ImageIcon, Check, SlidersHorizontal, PackageX, Flame, UserRound,
 } from 'lucide-react';
 import './storefront.css';
 import AccordItem from './AccordItem';
@@ -230,12 +230,12 @@ export default function StorefrontLanding({data,onProduct,onCart,productOpen}:Pr
   </div>;
 }
 
-export function StorefrontShowcase({products,onProduct,heading='محصولات فروشگاه',showStoreFilter=false,showDiscountFilter=true}:{
+export function StorefrontShowcase({products,onProduct,heading='محصولات فروشگاه',showStoreFilter=false,searchAtTop=false}:{
   products:StoreItem[];
   onProduct:Props['onProduct'];
   heading?:string;
   showStoreFilter?:boolean;
-  showDiscountFilter?:boolean;
+  searchAtTop?:boolean;
 }){
   const [query,setQuery] = useState('');
   const [sort,setSort] = useState('default');
@@ -298,7 +298,7 @@ export function StorefrontShowcase({products,onProduct,heading='محصولات �
     } catch(e:any) {if(e?.name!=='AbortError')setNotice('اشتراک‌گذاری در این مرورگر در دسترس نیست.');}
   };
   return <>
-      <section className="chsf-showcase" id="chsf-products">
+      <section className={'chsf-showcase'+(searchAtTop?' chsf-showcase-search-first':'')} id="chsf-products">
         <div className="chsf-section-title chsf-tab-bar"><h2 className="chsf-showcase-heading">{heading}</h2></div>
         <div ref={productToolsRef} className={'chsf-product-tools'+(filterOpen?' chsf-filters-open':' chsf-filters-closed')}>
           <label className="chsf-search"><Search size={17}/><input aria-label="جست‌وجوی محصولات" placeholder="جست‌وجو در محصولات" type="text" value={query} onChange={(e:ChangeEvent<HTMLInputElement>)=>setQuery(e.target.value)}/></label>
@@ -322,17 +322,18 @@ export function StorefrontShowcase({products,onProduct,heading='محصولات �
   </>;
 }
 
-export function StorefrontBottomNav({theme,onCart,onHome,onProfile,onToggleTheme,homeActive=false}:{
+export function StorefrontBottomNav({theme,onCart,onHome,onProfile,onToggleTheme,homeActive=false,showCart=true} : {
   theme:'light'|'dark';
   onCart?:()=>void;
   onHome?:()=>void;
   onProfile:()=>void;
   onToggleTheme:()=>void;
   homeActive?:boolean;
+  showCart?:boolean;
 }){
   return <>
-    <nav className="chsf-bottom-nav" aria-label="پیمایش فروشگاه">
-      <button type="button" aria-label="سبد خرید" onClick={onCart}><ShoppingBag size={21}/></button>
+    <nav className={'chsf-bottom-nav'+(!showCart?' chsf-bottom-nav-no-cart':'')} aria-label="پیمایش فروشگاه">
+      {showCart&&<button type="button" aria-label="سبد خرید" onClick={onCart}><ShoppingBag size={21}/></button>}
       {onHome?<button type="button" aria-label="خانه" onClick={onHome}><Flame size={22}/></button>:
         <a className={homeActive?'chsf-nav-home':undefined} href={homeActive?'/products':'#chsf-top'} aria-label={homeActive?'ویترین همه فروشگاه‌ها':'خانه'}><Flame size={22}/></a>}
       <button type="button" aria-label="پروفایل فروشگاه" onClick={onProfile}><UserRound size={21}/></button>
