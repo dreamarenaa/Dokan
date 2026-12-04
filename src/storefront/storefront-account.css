@@ -105,3 +105,14 @@ html[data-theme="dark"] .chacc-name-input::placeholder{color:#151515a8}
   .chacc-code-hint{margin-bottom:13px}
 }
 @media(prefers-reduced-motion:reduce){.chacc-track{animation:none}}
+
+.chacc-product-size-0{height:clamp(205px,29vh,315px)}
+.chacc-product-size-1{height:clamp(175px,23vh,255px)}
+.chacc-product-size-2{height:clamp(230px,32vh,340px)}
+.chacc-product-size-3{height:clamp(185px,25vh,275px)}
+@media(max-width:760px){
+  .chacc-product-size-0{height:clamp(150px,25vh,210px)}
+  .chacc-product-size-1{height:clamp(125px,20vh,175px)}
+  .chacc-product-size-2{height:clamp(165px,27vh,225px)}
+  .chacc-product-size-3{height:clamp(135px,22vh,190px)}
+}
