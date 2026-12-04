@@ -2250,3 +2250,21 @@
 .chco .chco-invoice>.chco-footer.chco-footer-two{gap:6px!important}
 .chco .chco-payment-footer-meta{padding:6px 0!important;gap:10px!important}
 .chco .chco-payment-footer-meta .chco-payment-back-link{margin-right:0!important;padding-right:0!important}
+
+/* Subtle checkout separators and compact bank account cards. */
+.chco:not(.chco-dark){--chco-soft-separator:#1f1f1f05}
+.chco.chco-dark{--chco-soft-separator:#38383814}
+.chco .chco-invoice .chco-club-fields{
+  border-bottom:1px solid var(--chco-soft-separator)!important;
+}
+.chco .chco-invoice .chco-invoice-card .chco-invoice-line{
+  border-bottom:1px solid var(--chco-soft-separator)!important;
+}
+.chco .chco-invoice .chco-coupon-card{
+  border-bottom:1px solid var(--chco-soft-separator)!important;
+  padding-bottom:1px!important;
+}
+.chco .chco-invoice .chco-bank-card{
+  min-height:0!important;
+  padding:10px!important;
+}
