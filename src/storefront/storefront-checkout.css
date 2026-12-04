@@ -2698,3 +2698,32 @@
 }
 .chco:not(.chco-dark){--chco-soft-separator:#1f1f1f05}
 .chco.chco-dark{--chco-soft-separator:#38383814}
+
+/* Compact payment hint row: one line, flush to both page edges, above continue. */
+.chco .chco-invoice .chco-footer-two>.chco-address-save-note{
+  display:flex!important;align-items:center!important;justify-content:space-between!important;
+  gap:10px!important;direction:rtl!important;
+  width:100vw!important;max-width:100vw!important;
+  margin-inline:calc(50% - 50vw)!important;
+  padding:0 12px!important;min-height:0!important;height:auto!important;max-height:none!important;
+  box-sizing:border-box!important;background:transparent!important;
+}
+.chco .chco-invoice .chco-footer-two>.chco-address-save-note>.chco-address-heading-hint{
+  flex:1 1 auto!important;min-width:0!important;width:auto!important;max-width:none!important;
+  margin:0!important;padding:0!important;border:0!important;border-radius:0!important;
+  background:transparent!important;box-shadow:none!important;
+  direction:rtl!important;text-align:right!important;white-space:nowrap!important;
+  overflow:hidden!important;text-overflow:clip!important;
+  font-size:10px!important;line-height:14px!important;
+}
+.chco .chco-invoice .chco-footer-two>.chco-address-save-note>.chco-address-skip{
+  flex:0 0 auto!important;width:auto!important;min-width:0!important;
+  min-height:0!important;height:auto!important;max-height:none!important;
+  margin:0!important;padding:0!important;border:0!important;border-radius:0!important;
+  background:transparent!important;box-shadow:none!important;
+  white-space:nowrap!important;font-size:10px!important;line-height:14px!important;
+}
+.chco .chco-invoice .chco-footer-two>.chco-address-save-note>.chco-address-skip span{
+  font-size:10px!important;line-height:14px!important;white-space:nowrap!important;
+}
+.chco .chco-invoice>.chco-footer.chco-footer-two{gap:8px!important}
