@@ -2397,3 +2397,13 @@
   width:100vw!important;max-width:100vw!important;margin:0!important;border-radius:0!important;
 }
 .chco .chco-invoice .chco-bank-card{padding:14px!important}
+
+/* Address dialog hint and actions use compact 10px typography. */
+.chco .chco-address-dialog .chco-address-heading-hint,
+.chco .chco-address-dialog .chco-address-heading-hint *,
+.chco .chco-address-dialog .chco-address-primary,
+.chco .chco-address-dialog .chco-address-primary *,
+.chco .chco-address-dialog .chco-address-skip,
+.chco .chco-address-dialog .chco-address-skip *{
+  font-size:10px!important;
+}
