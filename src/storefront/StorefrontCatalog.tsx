@@ -46,7 +46,7 @@ export default function StorefrontCatalog(){
     return()=>controller.abort();
   },[]);
 
-  const openProduct=(item:CatalogProduct)=>{
+  const openProduct=(item:{public_id:string;store_slug?:string|null})=>{
     if(!item.store_slug||!item.public_id)return;
     const url=new URL(`/store/${encodeURIComponent(item.store_slug)}`,window.location.origin);
     url.searchParams.set('product',item.public_id);
