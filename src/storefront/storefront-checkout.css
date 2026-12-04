@@ -1728,20 +1728,6 @@
 .chco .chco-invoice .chco-club-group{
   border-radius:0!important;
 }
-.chco:not(.chco-dark) .chco-invoice .chco-club-group:has(.chco-club-toggle input:checked),
-.chco:not(.chco-dark) .chco-invoice .chco-gift-invoice:not(.chco-club-toggle):has(>input[type=checkbox]:checked),
-.chco:not(.chco-dark) .chco-invoice .chco-payment-choice.selected,
-.chco:not(.chco-dark) .chco-invoice .chco-coupon-card:has(.chco-coupon-field),
-.chco:not(.chco-dark) .chco-invoice .chco-coupon-card.chco-coupon-valid{
-  border-color:#151515!important;
-}
-.chco.chco-dark .chco-invoice .chco-club-group:has(.chco-club-toggle input:checked),
-.chco.chco-dark .chco-invoice .chco-gift-invoice:not(.chco-club-toggle):has(>input[type=checkbox]:checked),
-.chco.chco-dark .chco-invoice .chco-payment-choice.selected,
-.chco.chco-dark .chco-invoice .chco-coupon-card:has(.chco-coupon-field),
-.chco.chco-dark .chco-invoice .chco-coupon-card.chco-coupon-valid{
-  border-color:#fff!important;
-}
 
 
 /* Match the loyalty card frame and birthday input fills to their card styles. */
@@ -2472,3 +2458,29 @@
   border-top:1px solid var(--chco-soft-separator)!important;
   padding-top:16px!important;
 }
+
+/* Coupon card and entry surfaces use the requested contrast in both states. */
+.chco:not(.chco-dark) .chco-invoice .chco-coupon-card,
+.chco:not(.chco-dark) .chco-invoice .chco-coupon-card:has(.chco-coupon-field),
+.chco:not(.chco-dark) .chco-invoice .chco-coupon-card.chco-coupon-valid{
+  background:#f1f1f1!important;border:0!important;
+}
+.chco.chco-dark .chco-invoice .chco-coupon-card,
+.chco.chco-dark .chco-invoice .chco-coupon-card:has(.chco-coupon-field),
+.chco.chco-dark .chco-invoice .chco-coupon-card.chco-coupon-valid{
+  background:#1f1f1f!important;border:0!important;
+}
+.chco:not(.chco-dark) .chco-invoice .chco-coupon-activate{background:#f1f1f1!important}
+.chco.chco-dark .chco-invoice .chco-coupon-activate{background:#1f1f1f!important}
+.chco:not(.chco-dark) .chco-invoice .chco-coupon-field,
+.chco:not(.chco-dark) .chco-invoice .chco-coupon-field input{background:#fff!important}
+.chco.chco-dark .chco-invoice .chco-coupon-field,
+.chco.chco-dark .chco-invoice .chco-coupon-field input{background:#151515!important}
+.chco .chco-invoice .chco-payment-footer-meta,
+.chco .chco-invoice .chco-payment-footer-hint,
+.chco .chco-invoice .chco-payment-footer-meta .chco-payment-back-link{
+  background:transparent!important;box-shadow:none!important;
+}
+.chco .chco-invoice .chco-footer.chco-footer-two{gap:8px!important}
+.chco .chco-invoice .chco-payment-footer-meta{padding:0 12px 8px!important}
+.chco .chco-invoice .chco-payment-footer-meta .chco-payment-back-link{margin:0!important}
