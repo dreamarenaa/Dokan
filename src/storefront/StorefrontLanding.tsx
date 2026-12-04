@@ -282,7 +282,7 @@ export function StorefrontShowcase({products,onProduct,heading='محصولات �
     const matchesStore=showStoreFilter&&String(item.store_name||'').toLocaleLowerCase('fa').includes(needle);
     return (!needle || matchesName || matchesStore)
       && (!showStoreFilter || storeFilter==='all' || String(item.store_slug||'')===storeFilter)
-      && (!onlyAvailable || item.stock===undefined || Number(item.stock)>0)
+      && (!onlyAvailable || Number(item.stock)>0)
       && ((!minPrice && !maxPrice) || (hasPrice && (!minPrice || price>=minimum) && (!maxPrice || price<=maximum)));
   }).sort((a,b)=>{
     if(sort==='cheap')return Number(a.min_sale_price??a.sale_price??0)-Number(b.min_sale_price??b.sale_price??0);
