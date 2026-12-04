@@ -25,7 +25,6 @@ type StoreInfo = {
   tagline?: string | null;
   has_logo?: boolean;
   has_cover?: boolean;
-  slug?: string | null;
   phone_landline_1?: string | null;
   phone_landline_2?: string | null;
   phone_mobile_2?: string | null;
@@ -147,9 +146,6 @@ export default function StorefrontLanding({data,onProduct,onCart,productOpen}:Pr
   const [section,setSection] = useState<'rules'|'faqs'|null>(null);
   const [coverFailed,setCoverFailed] = useState(false);
   useEffect(()=>{
-    if(store.slug)sessionStorage.setItem('dokan_catalog_origin_store',String(store.slug));
-  },[store.slug]);
-  useEffect(()=>{
     const previous = document.documentElement.dataset.theme;
     document.documentElement.dataset.theme=theme;
     localStorage.setItem('sc_theme',theme);
@@ -263,19 +259,6 @@ export function StorefrontShowcase({products,onProduct,heading='محصولات �
     if(stateStorageKey)sessionStorage.setItem(stateStorageKey,JSON.stringify({query,sort,storeFilter,onlyAvailable,minPrice,maxPrice,filterOpen,scrollY:window.scrollY}));
     onProduct(item);
   };
-  const productToolsRef=useRef<HTMLDivElement|null>(null);
-  useEffect(()=>{
-    const toolbar=productToolsRef.current;
-    if(!toolbar)return;
-    if(filterOpen){
-      toolbar.style.removeProperty('border-bottom');
-      toolbar.style.removeProperty('border-block-end');
-    }else{
-      toolbar.style.setProperty('border-bottom','none','important');
-      toolbar.style.setProperty('border-block-end','none','important');
-      toolbar.style.setProperty('box-shadow','none','important');
-    }
-  },[filterOpen]);
   const [imageRatios,setImageRatios] = useState<Record<number,number>>({});
   const [openSelect,setOpenSelect] = useState<'sort'|'store'|null>(null);
   const [favorites,setFavorites] = useState<number[]>([]);
@@ -319,7 +302,7 @@ export function StorefrontShowcase({products,onProduct,heading='محصولات �
   return <>
       <section className={'chsf-showcase'+(searchAtTop?' chsf-showcase-search-first':'')} id="chsf-products">
         <div className="chsf-section-title chsf-tab-bar"><h2 className="chsf-showcase-heading">{heading}</h2></div>
-        <div ref={productToolsRef} className={'chsf-product-tools'+(filterOpen?' chsf-filters-open':' chsf-filters-closed')}>
+        <div className={'chsf-product-tools'+(filterOpen?' chsf-filters-open':' chsf-filters-closed')}>
           <label className="chsf-search"><Search size={17}/><input aria-label="جست‌وجوی محصولات" placeholder="جست‌وجو در محصولات" type="text" value={query} onChange={(e:ChangeEvent<HTMLInputElement>)=>setQuery(e.target.value)}/></label>
 
           <button type="button" className="chsf-filter-open" aria-expanded={filterOpen} onClick={()=>setFilterOpen(x=>!x)}><SlidersHorizontal size={17}/> فیلترها <ChevronDown size={16}/></button>
