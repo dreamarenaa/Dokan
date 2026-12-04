@@ -344,7 +344,7 @@ export function StorefrontShowcase({products,onProduct,heading='محصولات �
         </div>}
         <div className="chsf-grid chsf-masonry-columns">{[0,1].map(column=><div className="chsf-grid-column" key={column}>{filtered.filter((item,index)=>{const heights=[0,0];for(let i=0;i<=index;i++){const ratio=imageRatios[filtered[i].id]||1;const target=heights[0]<=heights[1]?0:1; if(i===index)return target===column;heights[target]+=1/Math.max(.15,ratio)+.03;}return false;}).map(item=><article className="chsf-product" key={item.id}>
           <ProductImage item={item} onRatio={ratio=>setImageRatios(old=>old[item.id]===ratio?old:{...old,[item.id]:ratio})} onOpen={()=>openShowcaseProduct(item)} onShare={()=>void copyOrShare(item)} isFavorite={favorites.includes(item.id)} onFavorite={()=>setFavorites(old=>old.includes(item.id)?old.filter(id=>id!==item.id):[...old,item.id])}/>
-          {showStoreFilter&&item.store_name&&item.store_slug&&<div className="chsf-product-store-footer"><a className="chsf-product-store-label" href={`/store/${encodeURIComponent(item.store_slug)}`} aria-label={`ورود به فروشگاه ${item.store_name}`}><span>{item.store_name}</span><ArrowUpRight size={14}/></a><span className="chsf-product-store-rating" aria-label="امتیاز فروشگاه"><Star size={13}/>{storeRatings.has(String(item.store_slug))?Number(storeRatings.get(String(item.store_slug))).toLocaleString('fa-IR',{maximumFractionDigits:1}):'بدون امتیاز'}</span></div>}
+          {showStoreFilter&&item.store_name&&item.store_slug&&<div className="chsf-product-store-footer"><a className="chsf-product-store-label" href={`/store/${encodeURIComponent(item.store_slug)}`} aria-label={`ورود به فروشگاه ${item.store_name}`}><span>{item.store_name}</span><ArrowUpRight size={14}/></a></div>}
         </article>)}</div>)}</div>
         {!filtered.length&&<div className="chsf-empty"><Search size={20} aria-hidden="true"/><span>نتیجه‌ای پیدا نشد</span></div>}
       </section>
@@ -365,7 +365,7 @@ export function StorefrontBottomNav({theme,onCart,onHome,onProfile,onToggleTheme
     <nav className={'chsf-bottom-nav'+(!showCart?' chsf-bottom-nav-no-cart':'')} aria-label="پیمایش فروشگاه">
       {showCart&&<button type="button" aria-label="سبد خرید" onClick={onCart}><ShoppingBag size={21}/></button>}
       {onHome?<button type="button" aria-label="خانه" onClick={onHome}><Flame size={22}/></button>:
-        <a className={homeActive?'chsf-nav-home':undefined} href={homeActive?'/products':'#chsf-top'} aria-label={homeActive?'ویترین همه فروشگاه‌ها':'خانه'}><Flame size={22}/></a>}
+        <a className={homeActive?'chsf-nav-home':undefined} href={homeActive?'/':'#chsf-top'} aria-label={homeActive?'ویترین همه فروشگاه‌ها':'خانه'}><Flame size={22}/></a>}
       <button type="button" aria-label="پروفایل فروشگاه" onClick={onProfile}><UserRound size={21}/></button>
     </nav>
     <button className="chsf-appearance-button" type="button" aria-label={theme==='light'?'حالت تاریک':'حالت روشن'} onClick={onToggleTheme}>
