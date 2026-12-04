@@ -2678,3 +2678,23 @@
 .chco.chco-dark .chco-invoice .chco-coupon-field input,
 .chco.chco-dark .chco-invoice .chco-coupon-field input:focus,
 .chco.chco-dark .chco-invoice .chco-coupon-field input:focus-visible{background:#151515!important;background-color:#151515!important}
+
+/* Coupon entry alone: light #f1f1f1, dark #1f1f1f. */
+.chco:not(.chco-dark) .chco-invoice .chco-coupon-field,
+.chco:not(.chco-dark) .chco-invoice .chco-coupon-field input,
+.chco:not(.chco-dark) .chco-invoice .chco-coupon-field input:focus,
+.chco:not(.chco-dark) .chco-invoice .chco-coupon-field input:focus-visible{
+  background:#f1f1f1!important;background-color:#f1f1f1!important;
+}
+.chco.chco-dark .chco-invoice .chco-coupon-field,
+.chco.chco-dark .chco-invoice .chco-coupon-field input,
+.chco.chco-dark .chco-invoice .chco-coupon-field input:focus,
+.chco.chco-dark .chco-invoice .chco-coupon-field input:focus-visible{
+  background:#1f1f1f!important;background-color:#1f1f1f!important;
+}
+/* Show the subtle separator only when coupon entry is activated. */
+.chco .chco-invoice .chco-coupon-card:has(.chco-coupon-field) .chco-coupon-activate{
+  border-bottom:1px solid var(--chco-soft-separator)!important;
+}
+.chco:not(.chco-dark){--chco-soft-separator:#1f1f1f05}
+.chco.chco-dark{--chco-soft-separator:#38383814}
