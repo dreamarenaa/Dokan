@@ -2231,3 +2231,22 @@
   -webkit-box-shadow:0 0 0 1000px transparent inset!important;
   box-shadow:none!important;
 }
+
+/* Checkout polish requested: compact first step, borderless fields, and stable selected cards. */
+.chco .chco-form,.chco .chco-form *:not(svg):not(path){font-size:10px!important}
+.chco .chco-form input:not([type=checkbox]),.chco .chco-form textarea,.chco .chco-form .chco-select,.chco .chco-form .chco-options,.chco .chco-form .chco-address-dialog-save>input{border:0!important;outline:0!important;box-shadow:none!important}
+.chco .chco-invoice .chco-club-group,.chco .chco-invoice .chco-club-toggle,.chco .chco-invoice .chco-club-fields,.chco .chco-invoice .chco-gift-invoice{box-sizing:border-box!important}
+.chco .chco-invoice .chco-club-group:has(.chco-club-toggle input:checked){width:100%!important}
+.chco .chco-invoice .chco-club-toggle{min-height:48px!important;height:48px!important;flex:0 0 48px!important}
+.chco .chco-invoice .chco-club-group:has(.chco-club-toggle input:checked),.chco .chco-invoice .chco-gift-invoice:not(.chco-club-toggle):has(>input[type=checkbox]:checked),.chco .chco-invoice .chco-payment-choice.selected,.chco .chco-invoice .chco-coupon-card:has(.chco-coupon-field),.chco .chco-invoice .chco-coupon-card.chco-coupon-valid,.chco .chco-invoice .chco-invoice-total{border:0!important;border-color:transparent!important}
+.chco .chco-invoice .chco-coupon-toggle{display:none!important}
+.chco .chco-invoice .chco-coupon-card{background:transparent!important;border:0!important}
+.chco .chco-invoice .chco-coupon-field{width:100%!important;max-width:100%!important;margin:0!important;padding:6px!important;gap:0!important;border:0!important;border-radius:10px!important;box-sizing:border-box!important}
+.chco:not(.chco-dark) .chco-invoice .chco-coupon-field{background:#fff!important}
+.chco.chco-dark .chco-invoice .chco-coupon-field{background:#151515!important}
+.chco .chco-invoice .chco-coupon-field input{flex:1 1 0!important;min-width:0!important;width:100%!important;padding:6px!important;border:0!important;background:transparent!important}
+.chco .chco-receipt-group{width:100%!important;border:0!important;border-radius:0!important}
+.chco .chco-receipt-upload{width:100%!important;min-height:48px!important;border-radius:0!important;margin:0!important}
+.chco .chco-invoice>.chco-footer.chco-footer-two{gap:6px!important}
+.chco .chco-payment-footer-meta{padding:6px 0!important;gap:10px!important}
+.chco .chco-payment-footer-meta .chco-payment-back-link{margin-right:0!important;padding-right:0!important}
