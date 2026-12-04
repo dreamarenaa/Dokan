@@ -59,7 +59,7 @@ export default function StorefrontCatalog(){
     <ShopHeader theme={theme} action="close" onAction={goBack} onToggleTheme={()=>setTheme(value=>value==='light'?'dark':'light')}/>
     {loading?<div className="chsf-catalog-state" role="status">در حال بارگذاری ویترین محصولات…</div>
       :error?<div className="chsf-catalog-state" role="alert">{error}</div>
-      :products.length?<StorefrontShowcase products={products} onProduct={openProduct} heading="ویترین همه‌ی محصولات" showStoreFilter/>
+      :products.length?<StorefrontShowcase products={products} onProduct={openProduct} heading="ویترین همه‌ی محصولات" showStoreFilter showDiscountFilter={false}/>
       :<div className="chsf-catalog-state">هنوز محصولی برای نمایش وجود ندارد.</div>}
   </main>;
 }
