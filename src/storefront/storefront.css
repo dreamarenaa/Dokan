@@ -3348,3 +3348,28 @@ html[data-theme="dark"] .chsf-page #chsf-products .chsf-empty :is(svg, span) {
 }
 .chsf-product-store-label span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .chsf-catalog-state{min-height:35vh;display:grid;place-items:center;padding:24px;color:var(--chsf-muted);text-align:center}
+
+
+/* All-storefront catalog navigation and image labels. */
+.chsf-catalog-page .chsf-header{position:sticky!important;top:0!important;z-index:40!important}
+.chsf-catalog-page #chsf-products.chsf-showcase-search-first{display:flex;flex-direction:column;margin-block-start:0!important}
+.chsf-catalog-page .chsf-showcase-search-first>.chsf-product-tools{order:1;position:sticky;top:54px;z-index:30;margin-block-start:0!important}
+.chsf-catalog-page .chsf-showcase-search-first>.chsf-section-title{order:2}
+.chsf-catalog-page .chsf-showcase-search-first>.chsf-filter-panel{order:3}
+.chsf-catalog-page .chsf-showcase-search-first>.chsf-grid{order:4}
+.chsf-catalog-page .chsf-showcase-search-first>.chsf-empty{order:5}
+@media(max-width:760px){.chsf-catalog-page .chsf-showcase-search-first>.chsf-product-tools{top:50px}}
+.chsf-page .chsf-product-store-label{
+  position:absolute;z-index:5;inset:auto 8px 8px auto;display:inline-flex;align-items:center;gap:6px;
+  max-width:calc(100% - 16px);min-height:28px;padding:4px 10px;border:0;border-radius:999px;
+  color:#151515;font-size:11px;font-weight:600;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  text-decoration:none;box-shadow:0 2px 8px #0002
+}
+.chsf-page .chsf-product-store-label span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html:not([data-theme="dark"]) .chsf-page .chsf-product-store-label,
+html:not([data-theme="dark"]) .chsf-page .chsf-product-actions .chsf-icon,
+html:not([data-theme="dark"]) .chsf-page .chsf-stock-badge{background:#fff!important}
+html[data-theme="dark"] .chsf-page .chsf-product-store-label,
+html[data-theme="dark"] .chsf-page .chsf-product-actions .chsf-icon,
+html[data-theme="dark"] .chsf-page .chsf-stock-badge{background:#151515!important;color:#fff!important}
+.chsf-page .chsf-bottom-nav-no-cart{grid-template-columns:repeat(3,minmax(0,1fr))!important}
