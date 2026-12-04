@@ -93,7 +93,7 @@ export default function StorefrontCheckout({storeName='فروشگاه نمونه
   {renderCartHeader(backCheckout)}
   {step===1&&<button type="button" className="chco-addresses-pill chco-addresses-full" onClick={()=>setAddressModal('choose')}><MapPin size={14}/> لیست آدرس‌های ذخیره‌شده</button>}
   
-  {notice&&<div className="chco-toast" role="status" onClick={()=>setNotice('')}>{notice}</div>}
+  {notice&&<div className={"chco-toast "+(step===2?"chco-payment-toast":"")} role="status" onClick={()=>setNotice('')}>{notice}</div>}
   {step===3?<section className="chco-success" aria-label="تأیید سفارش">
    <div className="chco-success-main">
     <div className="chco-success-celebration">
