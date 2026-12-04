@@ -3386,3 +3386,8 @@ html[data-theme="dark"] .chsf-page .chsf-stock-badge{background:#151515!importan
 }
 html:not([data-theme="dark"]) .chsf-page .chsf-product-store-footer :is(.chsf-product-store-label,.chsf-product-store-rating){background:#fff!important}
 html[data-theme="dark"] .chsf-page .chsf-product-store-footer :is(.chsf-product-store-label,.chsf-product-store-rating){background:#151515!important;color:#fff!important}
+
+.chsf-page .chsf-product-store-footer .chsf-product-store-label{
+  height:24px!important;min-height:24px!important;max-height:24px!important;
+  padding:0 4px 2px 4px!important;box-sizing:border-box!important
+}
