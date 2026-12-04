@@ -2312,3 +2312,49 @@
   margin:0!important;
   border-radius:0!important;
 }
+
+/* Exact requested checkout font sizes, button colors, and dividers. */
+.chco .chco-address-dialog-choose .chco-address-item,
+.chco .chco-address-dialog-choose .chco-address-item *,
+.chco .chco-address-dialog-save,
+.chco .chco-address-dialog-save *,
+.chco .chco-addresses-pill.chco-addresses-full,
+.chco .chco-addresses-pill.chco-addresses-full *{
+  font-size:10px!important;
+}
+.chco:not(.chco-dark) .chco-form>.chco-footer button,
+.chco:not(.chco-dark) .chco-invoice .chco-footer-actions button{
+  background:#151515!important;
+  color:#fff!important;
+}
+.chco.chco-dark .chco-form>.chco-footer button,
+.chco.chco-dark .chco-invoice .chco-footer-actions button{
+  background:#fff!important;
+  color:#151515!important;
+}
+.chco:not(.chco-dark){--chco-soft-separator:#1f1f1f05}
+.chco.chco-dark{--chco-soft-separator:#38383814}
+.chco .chco-invoice .chco-invoice-card .chco-invoice-line{
+  border-bottom:1px solid var(--chco-soft-separator)!important;
+}
+.chco .chco-invoice .chco-club-group{
+  width:100%!important;
+  min-width:0!important;
+  max-width:100%!important;
+  box-sizing:border-box!important;
+}
+.chco .chco-invoice .chco-club-toggle,
+.chco .chco-invoice .chco-gift-invoice:not(.chco-club-toggle){
+  width:100%!important;
+  min-width:0!important;
+  max-width:100%!important;
+  height:48px!important;
+  min-height:48px!important;
+  max-height:48px!important;
+  flex:0 0 48px!important;
+  box-sizing:border-box!important;
+  border:1px solid transparent!important;
+}
+.chco .chco-invoice .chco-club-group:has(.chco-club-toggle input:checked)>.chco-club-toggle{
+  border-bottom:1px solid var(--chco-soft-separator)!important;
+}
