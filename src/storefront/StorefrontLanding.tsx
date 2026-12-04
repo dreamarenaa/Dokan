@@ -58,6 +58,8 @@ type StoreItem = {
   original_price?: number | null;
   sold_count?: number | null;
   sales_count?: number | null;
+  store_name?: string | null;
+  store_slug?: string | null;
 };
 type Rule = {id: number;title: string;description: string};
 type Faq = {id: number;question: string;answer: string};
@@ -227,14 +229,16 @@ export default function StorefrontLanding({data,onProduct,onCart,productOpen}:Pr
   </div>;
 }
 
-export function StorefrontShowcase({products,onProduct,heading='محصولات فروشگاه'}:{
+export function StorefrontShowcase({products,onProduct,heading='محصولات فروشگاه',showStoreFilter=false}:{
   products:StoreItem[];
   onProduct:Props['onProduct'];
   heading?:string;
+  showStoreFilter?:boolean;
 }){
   const [query,setQuery] = useState('');
   const [sort,setSort] = useState('default');
   const [category,setCategory] = useState('all');
+  const [storeFilter,setStoreFilter] = useState('all');
   const [onlyAvailable,setOnlyAvailable] = useState(false);
   const [onlyDiscounted,setOnlyDiscounted] = useState(false);
   const [minPrice,setMinPrice] = useState('');
@@ -254,10 +258,11 @@ export function StorefrontShowcase({products,onProduct,heading='محصولات �
     }
   },[filterOpen]);
   const [imageRatios,setImageRatios] = useState<Record<number,number>>({});
-  const [openSelect,setOpenSelect] = useState<'sort'|'category'|null>(null);
+  const [openSelect,setOpenSelect] = useState<'sort'|'category'|'store'|null>(null);
   const [favorites,setFavorites] = useState<number[]>([]);
   const [notice,setNotice] = useState('');
   const categories = useMemo(()=>Array.from(new Set(products.map(p=>String(p.tag || p.category || '').trim()).filter(Boolean))),[products]);
+  const stores = useMemo(()=>Array.from(new Map(products.filter(p=>p.store_slug).map(p=>[String(p.store_slug),{slug:String(p.store_slug),name:String(p.store_name||p.store_slug)}])).values()),[products]);
   const hasDiscount = (p:StoreItem)=>Number(p.discount_percent||0)>0 || (Number(p.original_price||0)>Number(p.min_sale_price??p.sale_price??0));
   const normalizedPrice = (value:string)=>Number(value.replace(/[۰-۹٠-٩]/g,ch=>String('۰۱۲۳۴۵۶۷۸۹'.indexOf(ch)>=0?'۰۱۲۳۴۵۶۷۸۹'.indexOf(ch):'٠١٢٣٤٥٦٧٨٩'.indexOf(ch))).replace(/[^0-9]/g,''));
   const filtered = useMemo(()=>products.filter(item=>{
@@ -265,7 +270,11 @@ export function StorefrontShowcase({products,onProduct,heading='محصولات �
     const price=Number(rawPrice);
     const hasPrice=rawPrice!==null && rawPrice!==undefined && Number.isFinite(price);
     const minimum=normalizedPrice(minPrice), maximum=normalizedPrice(maxPrice);
-    return String(item.name||'').toLocaleLowerCase('fa').includes(query.trim().toLocaleLowerCase('fa'))
+    const needle=query.trim().toLocaleLowerCase('fa');
+    const matchesName=String(item.name||'').toLocaleLowerCase('fa').includes(needle);
+    const matchesStore=showStoreFilter&&String(item.store_name||'').toLocaleLowerCase('fa').includes(needle);
+    return (!needle || matchesName || matchesStore)
+      && (!showStoreFilter || storeFilter==='all' || String(item.store_slug||'')===storeFilter)
       && (!onlyAvailable || item.stock===undefined || Number(item.stock)>0)
       && (!onlyDiscounted || hasDiscount(item))
       && (category==='all' || String(item.tag||item.category||'')===category)
@@ -276,7 +285,7 @@ export function StorefrontShowcase({products,onProduct,heading='محصولات �
     if(sort==='newest')return b.id-a.id;
     if(sort==='bestselling')return Number(b.sold_count??b.sales_count??0)-Number(a.sold_count??a.sales_count??0);
     return 0;
-  }),[products,query,onlyAvailable,onlyDiscounted,category,minPrice,maxPrice,sort]);
+  }),[products,query,showStoreFilter,storeFilter,onlyAvailable,onlyDiscounted,category,minPrice,maxPrice,sort]);
   const copyOrShare = async(item:StoreItem)=>{
     const url=new URL(location.href);url.searchParams.set('product',String(item.public_id));
     try {
@@ -305,9 +314,10 @@ export function StorefrontShowcase({products,onProduct,heading='محصولات �
           {openSelect==='sort'&&<div className="chsf-filter-options">{[['default','پیش‌فرض'],['newest','جدیدترین'],['cheap','ارزان‌ترین'],['expensive','گران‌ترین'],['bestselling','پرفروش‌ترین']].map(([key,label])=><button type="button" key={key} className={sort===key?'selected':''} onClick={()=>{setSort(key);setOpenSelect(null)}}>{label}{sort===key&&<Check size={17}/>}</button>)}</div>}</div>
           <div className="chsf-price-fields"><input type="text" dir="ltr" style={{textAlign:"right",unicodeBidi:"isolate"}} inputMode="numeric" maxLength={12} placeholder="حداقل قیمت" aria-label="حداقل قیمت" value={minPrice} onChange={e=>setMinPrice(e.target.value.replace(/[^0-9۰-۹٠-٩]/g,'').slice(0,12))}/><input type="text" dir="ltr" style={{textAlign:"right",unicodeBidi:"isolate"}} inputMode="numeric" maxLength={12} placeholder="حداکثر قیمت" aria-label="حداکثر قیمت" value={maxPrice} onChange={e=>setMaxPrice(e.target.value.replace(/[^0-9۰-۹٠-٩]/g,'').slice(0,12))}/></div>
           {categories.length>0&&<div className="chsf-filter-select-wrap"><button type="button" className="chsf-filter-select" onClick={()=>setOpenSelect(x=>x==='category'?null:'category')} aria-expanded={openSelect==='category'}><span><Tag size={16}/> دسته‌بندی</span><span>{category==='all'?'همه دسته‌ها':category} <ChevronDown size={17}/></span></button>{openSelect==='category'&&<div className="chsf-filter-options">{[['all','همه دسته‌ها'],...categories.map(c=>[c,c])].map(([key,label])=><button type="button" key={key} className={category===key?'selected':''} onClick={()=>{setCategory(key);setOpenSelect(null)}}>{label}{category===key&&<Check size={17}/>}</button>)}</div>}</div>}
+          {showStoreFilter&&stores.length>1&&<div className="chsf-filter-select-wrap"><button type="button" className="chsf-filter-select" onClick={()=>setOpenSelect(x=>x==='store'?null:'store')} aria-expanded={openSelect==='store'}><span><Store size={16}/> فروشگاه</span><span>{storeFilter==='all'?'همه فروشگاه‌ها':stores.find(store=>store.slug===storeFilter)?.name||'فروشگاه'} <ChevronDown size={17}/></span></button>{openSelect==='store'&&<div className="chsf-filter-options">{[['all','همه فروشگاه‌ها'],...stores.map(store=>[store.slug,store.name])].map(([key,label])=><button type="button" key={key} className={storeFilter===key?'selected':''} onClick={()=>{setStoreFilter(key);setOpenSelect(null)}}>{label}{storeFilter===key&&<Check size={17}/>}</button>)}</div>}</div>}
           <label className="chsf-toggle-row"><span>فقط موجودها</span><input type="checkbox" checked={onlyAvailable} onChange={e=>setOnlyAvailable(e.target.checked)}/><span className="chsf-toggle-track" aria-hidden="true"/></label>
           <label className="chsf-toggle-row"><span>فقط تخفیف‌دارها</span><input type="checkbox" checked={onlyDiscounted} onChange={e=>setOnlyDiscounted(e.target.checked)}/><span className="chsf-toggle-track" aria-hidden="true"/></label>
-          <button type="button" className="chsf-clear-filters" onClick={()=>{setSort('default');setMinPrice('');setMaxPrice('');setCategory('all');setOnlyAvailable(false);setOnlyDiscounted(false);setQuery('');setOpenSelect(null)}}>پاکسازی فیلترها</button>
+          <button type="button" className="chsf-clear-filters" onClick={()=>{setSort('default');setMinPrice('');setMaxPrice('');setCategory('all');setStoreFilter('all');setOnlyAvailable(false);setOnlyDiscounted(false);setQuery('');setOpenSelect(null)}}>پاکسازی فیلترها</button>
         </div>}
         <div className="chsf-grid chsf-masonry-columns">{[0,1].map(column=><div className="chsf-grid-column" key={column}>{filtered.filter((item,index)=>{const heights=[0,0];for(let i=0;i<=index;i++){const ratio=imageRatios[filtered[i].id]||1;const target=heights[0]<=heights[1]?0:1; if(i===index)return target===column;heights[target]+=1/Math.max(.15,ratio)+.03;}return false;}).map(item=><article className="chsf-product" key={item.id}>
           <ProductImage item={item} onRatio={ratio=>setImageRatios(old=>old[item.id]===ratio?old:{...old,[item.id]:ratio})} onOpen={()=>onProduct(item)} onShare={()=>void copyOrShare(item)} isFavorite={favorites.includes(item.id)} onFavorite={()=>setFavorites(old=>old.includes(item.id)?old.filter(id=>id!==item.id):[...old,item.id])}/>
