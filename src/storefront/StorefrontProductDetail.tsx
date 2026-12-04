@@ -113,7 +113,7 @@ export default function StorefrontProductDetail({data,store,storeRules=[],storeF
  const [liked,setLiked]=useState(false);
  const [notice,setNotice]=useState('');
 
- const copyProductLink=async()=>{const url=new URL(window.location.href);url.searchParams.set('product',String(product.public_id));try{if(navigator.clipboard&&window.isSecureContext)await navigator.clipboard.writeText(url.href);else{const el=document.createElement('textarea');el.value=url.href;el.style.position='fixed';el.style.opacity='0';document.body.appendChild(el);el.select();const ok=document.execCommand('copy');el.remove();if(!ok)throw new Error('copy failed')}setNotice('لینک محصول کپی شد.')}catch{setNotice('کپی لینک در این مرورگر امکان‌پذیر نیست.')}};
+ const copyProductLink=async()=>{const url=new URL(window.location.href);url.searchParams.delete('from');url.searchParams.set('product',String(product.public_id));try{if(navigator.clipboard&&window.isSecureContext)await navigator.clipboard.writeText(url.href);else{const el=document.createElement('textarea');el.value=url.href;el.style.position='fixed';el.style.opacity='0';document.body.appendChild(el);el.select();const ok=document.execCommand('copy');el.remove();if(!ok)throw new Error('copy failed')}setNotice('لینک محصول کپی شد.')}catch{setNotice('کپی لینک در این مرورگر امکان‌پذیر نیست.')}};
  const [confirmed,setConfirmed]=useState<Record<string,string>>({});
  const [theme,setTheme]=useState<'light'|'dark'>(()=>(localStorage.getItem('sc_theme')||localStorage.getItem('chsf-theme'))==='dark'?'dark':'light');
  const trayRef=useRef<HTMLDivElement|null>(null);
