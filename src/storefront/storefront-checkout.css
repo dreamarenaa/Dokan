@@ -2641,3 +2641,40 @@
 .chco.chco-dark .chco-invoice .chco-coupon-field input:focus-visible{
   background:#151515!important;background-color:#151515!important;
 }
+
+/* Restore non-coupon checkout controls to their previous theme surfaces. */
+.chco.chco-dark input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=hidden]),
+.chco.chco-dark textarea,
+.chco.chco-dark input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=hidden]):focus,
+.chco.chco-dark input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=hidden]):focus-visible,
+.chco.chco-dark textarea:focus,
+.chco.chco-dark textarea:focus-visible,
+.chco.chco-dark .chco-seller-shipping .choiceSelect>button,
+.chco.chco-dark .chco-seller-shipping .choiceSelect>button:focus,
+.chco.chco-dark .chco-seller-shipping .choiceSelect>button:focus-visible,
+.chco.chco-dark .chco-seller-shipping .choiceSelect>button[aria-expanded=true]{
+  background:#1f1f1f!important;background-color:#1f1f1f!important;
+  border:1px solid #1f1f1fb8!important;border-color:#1f1f1fb8!important;
+}
+.chco:not(.chco-dark) input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=hidden]),
+.chco:not(.chco-dark) textarea,
+.chco:not(.chco-dark) input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=hidden]):focus,
+.chco:not(.chco-dark) input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=hidden]):focus-visible,
+.chco:not(.chco-dark) textarea:focus,
+.chco:not(.chco-dark) textarea:focus-visible,
+.chco:not(.chco-dark) .chco-seller-shipping .choiceSelect>button,
+.chco:not(.chco-dark) .chco-seller-shipping .choiceSelect>button:focus,
+.chco:not(.chco-dark) .chco-seller-shipping .choiceSelect>button:focus-visible,
+.chco:not(.chco-dark) .chco-seller-shipping .choiceSelect>button[aria-expanded=true]{
+  background:#f1f1f1!important;background-color:#f1f1f1!important;
+  border:1px solid #f1f1f182!important;border-color:#f1f1f182!important;
+}
+/* Keep coupon input colors independent from the general field rules. */
+.chco:not(.chco-dark) .chco-invoice .chco-coupon-field,
+.chco:not(.chco-dark) .chco-invoice .chco-coupon-field input,
+.chco:not(.chco-dark) .chco-invoice .chco-coupon-field input:focus,
+.chco:not(.chco-dark) .chco-invoice .chco-coupon-field input:focus-visible{background:#fff!important;background-color:#fff!important}
+.chco.chco-dark .chco-invoice .chco-coupon-field,
+.chco.chco-dark .chco-invoice .chco-coupon-field input,
+.chco.chco-dark .chco-invoice .chco-coupon-field input:focus,
+.chco.chco-dark .chco-invoice .chco-coupon-field input:focus-visible{background:#151515!important;background-color:#151515!important}
