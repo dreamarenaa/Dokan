@@ -96,7 +96,7 @@ export default function StorefrontAccount(){
     <section className="chacc-showcase" aria-label="محصولات فروشگاه‌ها" aria-hidden="true">
       {columns.map((items,column)=><div className={'chacc-column chacc-column-'+column} key={column}>
         <div className="chacc-track">{items.map((product,index)=>{
-          const low=Number(product.min_sale_price??product.sale_price??0),high=Number(product.max_sale_price??product.sale_price??0);
+          const low=Number(product.min_sale_price??product.sale_price??0);
           return <article className="chacc-product" key={String(product.id)+'-'+index}>
             {Number(product.image_count)>0?<img src={'/api/public/products/'+product.id+'/image'} loading="lazy" decoding="async" alt=""/>:<div className="chacc-product-empty"><ShieldCheck size={23}/></div>}
             <div className="chacc-product-info"><span>{product.name}</span><b>{toman(low===high?low:low)}</b></div>
