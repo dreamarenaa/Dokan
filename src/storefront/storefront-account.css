@@ -13,7 +13,7 @@
 .chacc-form-top .chacc-theme{position:static;transform:none;width:36px;height:36px;border:0;background:transparent;box-shadow:none;padding:0}
 .chacc-form-top .chacc-brand{position:static;flex:0 0 auto;width:128px;height:26px;overflow:hidden}
 .chacc-brand{display:grid;place-items:center;width:42px;height:42px}
-.chacc-brand img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+.chacc-brand img{display:block;width:100%;height:100%;object-fit:contain;object-position:center}
 .chacc-theme{justify-self:end;width:38px;height:38px;display:grid;place-items:center;border:1px solid var(--chsf-line);border-radius:50%;background:var(--chsf-surface);color:var(--chsf-ink)}
 .chacc-showcase{
   position:absolute;z-index:0;inset:0;width:100vw;height:100dvh;
