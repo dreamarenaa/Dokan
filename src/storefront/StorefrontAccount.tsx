@@ -12,10 +12,19 @@ const toEnglishDigits=(value:string)=>value.replace(/[۰-۹٠-٩]/g,char=>{
 const readProfiles=():Record<string,Account>=>{
   try{return JSON.parse(localStorage.getItem('dokan_demo_customer_profiles')||'{}')}catch{return {}}
 };
-const showcasePhotos=["https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=85","https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=900&q=85","https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=900&q=85","https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?auto=format&fit=crop&w=900&q=85","https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=900&q=85","https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=85","https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=900&q=85","https://images.unsplash.com/photo-1585386959984-a4155224a1ad?auto=format&fit=crop&w=900&q=85","https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=900&q=85","https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=900&q=85","https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=900&q=85","https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=900&q=85"];
+const showcasePhotoBank=["1542291026-7eec264c27ff","1523275335684-37898b6baf30","1505740420928-5e560c06d30e","1526170375885-4d8ecf77b99f","1511499767150-a48a237f0083","1521572163474-6864f9cf17ab","1548036328-c9fa89d128fa","1585386959984-a4155224a1ad","1543163521-1bf539c55dd2","1591047139829-d91aecb6caea","1553062407-98eeb64c6a62","1529139574466-a303027c1d8b","1523381210434-271e8be1f52b","1503342217505-b0a15ec3261c","1515886657613-9f3515b0c78f","1512436991641-6745cdb1723f","1551232864-3f0890e580d9","1490481651871-ab68de25d43d","1483985988355-763728e1935b","1544441893-675973e31985","1551028719-00167b16eac5","1525507119028-ed4c629a60a3","1551488831-00ddcb6c6bd3","1539109136881-3be0616acf4b","1556905055-8f358a7a47b2","1503602642458-232111445657","1494438639946-1ebd1d20bf85","1522312346375-d1a52e2b99b3","1508685096489-7aacd43bd3b1","1572635196237-14b3f281503f","1546868871-7041f2a55e12","1599643478518-a784e5dc4c8f","1594035910387-fea47794261f","1592945403244-b3fbafd7f539","1583394838336-acd977736f90","1484704849700-f032a568e944","1546435770-a3e426bf472b","1531297484001-80022131f5a1","1517336714731-489689fd1ca8","1496181133206-80ce9b88a853","1511707171634-5f897ff02aa9","1523206489230-c012c64b2b48","1546054454-aa26e2b734c7","1535632066927-ab7c9ab60908","1611652022419-a9419f74343d","1515562141207-7a88fb7ce338","1584917865442-de89df76afd3","1590874103328-eac38a683ce7"].map(id=>`https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=900&h=1200&q=85`);
 
 export default function StorefrontAccount(){
   const [theme,setTheme]=useState<'light'|'dark'>(()=>localStorage.getItem('sc_theme')==='dark'?'dark':'light');
+  const [showcasePhotos]=useState(()=>{
+    let batch=0;
+    try{
+      const saved=Number(localStorage.getItem('dokan_account_photo_batch')||'0');
+      batch=Number.isFinite(saved)?((saved%4)+4)%4:0;
+      localStorage.setItem('dokan_account_photo_batch',String((batch+1)%4));
+    }catch{}
+    return showcasePhotoBank.slice(batch*12,(batch+1)*12);
+  });
   const [showcasePaused,setShowcasePaused]=useState(false);
   const [step,setStep]=useState<'phone'|'code'|'name'>('phone');
   const [phone,setPhone]=useState('');
@@ -35,7 +44,7 @@ export default function StorefrontAccount(){
     const selected=showcasePhotos.filter((_,index)=>index%3===column);
     const base=Array.from({length:4},()=>selected).flat();
     return [...base,...base].map((image,index)=>({image,size:index%6}));
-  }),[]);
+  }),[showcasePhotos]);
 
   const submitPhone=(event:FormEvent<HTMLFormElement>)=>{
     event.preventDefault();
