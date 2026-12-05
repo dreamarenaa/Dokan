@@ -109,3 +109,5 @@ html[data-theme="dark"] .chacc-name-input::placeholder{color:#151515a8}
 .chacc-name-input:focus,.chacc-name-input:focus-visible{border:0!important;outline:0!important;box-shadow:none!important}
 .chacc-page:not(.chacc-dark) .chacc-form-top .chacc-theme{background:#fff!important;color:#151515!important}
 .chacc-page.chacc-dark .chacc-form-top .chacc-theme{background:#151515!important;color:#fff!important}
+
+.chacc-phone-error{margin:0 3px;padding:0 2px;color:#b96b6b;font-size:10px;line-height:1.6}
