@@ -66,12 +66,6 @@ export default function StorefrontAccount(){
   const logout=()=>{localStorage.removeItem('dokan_demo_customer_phone');setAccount(null);setPhone('');setCode('');setName('');setStep('phone')};
 
   return <main onClick={event=>{if((event.target as HTMLElement).closest('button,a,input,textarea,select,label,[role="button"]'))return;setShowcasePaused(value=>!value)}} className={'chsf-page chacc-page'+(theme==='dark'?' chacc-dark':'')+(showcasePaused?' chacc-paused':'')} dir="rtl">
-    <header className="chacc-header">
-      <a className="chacc-home" href="/" aria-label="صفحه اصلی"><ArrowLeft size={18}/><span>صفحه اصلی</span></a>
-      <a className="chacc-brand" href="/" aria-label="دکان، صفحه اصلی"><img src={theme==='dark'?'/night.svg':'/light.svg'} alt="دکان"/></a>
-      <button className="chacc-theme" type="button" aria-label={theme==='dark'?'حالت روشن':'حالت تاریک'} onClick={()=>setTheme(value=>value==='dark'?'light':'dark')}>{theme==='dark'?<Sun size={18}/>:<Moon size={18}/>}</button>
-    </header>
-
     <section className="chacc-showcase" aria-label="محصولات فروشگاه‌ها" aria-hidden="true">
       {columns.map((items,column)=><div className={'chacc-column chacc-column-'+column} key={column}>
         <div className="chacc-track">{items.map(({image,size},index)=>
