@@ -1,5 +1,5 @@
 import {useEffect,useMemo,useState,type FormEvent} from 'react';
-import {ArrowLeft,Check,LockKeyhole,Moon,Phone,ShieldCheck,Sun,UserRound} from 'lucide-react';
+import {ArrowLeft,Check,Moon,Phone,ShieldCheck,Sun,UserRound} from 'lucide-react';
 import './storefront-account.css';
 
 type Account={phone:string;name:string};
@@ -77,6 +77,10 @@ export default function StorefrontAccount(){
     </section>
 
     <section className="chacc-auth-card" aria-labelledby="chacc-title">
+      <div className="chacc-form-top">
+        <button className="chacc-theme" type="button" aria-label={theme==='dark'?'حالت روشن':'حالت تاریک'} onClick={()=>setTheme(value=>value==='dark'?'light':'dark')}>{theme==='dark'?<Sun size={18}/>:<Moon size={18}/>}</button>
+        <a className="chacc-brand" href="/" aria-label="دکان، صفحه اصلی"><img src={theme==='dark'?'/night.svg':'/light.svg'} alt="دکان"/></a>
+      </div>
       {account?<div className="chacc-profile-state">
         <div className="chacc-avatar"><UserRound size={25}/></div>
         <span className="chacc-eyebrow">حساب دکان</span>
@@ -86,15 +90,9 @@ export default function StorefrontAccount(){
         <button className="chacc-secondary" type="button" onClick={logout}>خروج از حساب</button>
       </div>:<>
         <div className="chacc-card-heading">
-          <span className="chacc-eyebrow">خرید از فروشگاه‌های دکان</span>
-          <h1 id="chacc-title">ورود یا ثبت‌نام</h1>
-          <p>با شماره تلفنت وارد شو و خریدت را ادامه بده.</p>
+          <h1 id="chacc-title" className="sr-only">ورود به حساب</h1>
         </div>
 
-        <div className="chacc-code-hint">
-          <span><LockKeyhole size={15}/> کد ورود آزمایشی</span>
-          <b dir="ltr">۱۲۳۴</b>
-        </div>
 
         {step==='phone'&&<form className="chacc-form" onSubmit={submitPhone}>
           <label htmlFor="chacc-phone">شماره تلفن</label>
@@ -117,7 +115,7 @@ export default function StorefrontAccount(){
         </form>}
 
         {error&&<p className="chacc-error" role="alert">{error}</p>}
-        <p className="chacc-terms">با ادامه، شرایط استفاده از دکان را می‌پذیری.</p>
+        <p className="chacc-terms">با ادامه شرایط استفاده از دکان را میپذیرم.</p>
       </>}
     </section>
   </main>;
