@@ -102,7 +102,7 @@ export default function StorefrontAccount(){
 
 
         <div className="chacc-login-copy">
-          <p className="chacc-tagline" dir="ltr">One ecosystem to help your life grow.</p>
+          <h4 className="chacc-tagline" dir="ltr">One ecosystem to help your life grow.</h4>
         </div>
 
         {step==='phone'&&<form className="chacc-form" onSubmit={submitPhone}>
