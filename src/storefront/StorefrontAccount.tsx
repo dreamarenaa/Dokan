@@ -101,8 +101,13 @@ export default function StorefrontAccount(){
       </div>:<>
 
 
+        <div className="chacc-login-copy">
+          <h1>دنیای انتخاب‌های دوست‌داشتنی منتظرته</h1>
+          <p>شماره‌ات رو وارد کن؛ ما راه رو برات باز می‌کنیم.</p>
+        </div>
+
         {step==='phone'&&<form className="chacc-form" onSubmit={submitPhone}>
-          <input className="chacc-phone-input" id="chacc-phone" type="tel" inputMode="tel" autoComplete="tel" dir="ltr" placeholder="09xxxxxxxxx" value={phone} onChange={event=>{
+          <input className="chacc-phone-input" id="chacc-phone" type="tel" inputMode="tel" autoComplete="tel" dir="ltr" value={phone} onChange={event=>{
             const clean=toEnglishDigits(event.target.value).replace(/[^0-9+]/g,'').slice(0,18);
             const numeric=clean.replace(/[^0-9]/g,'');
             setPhone(clean);
