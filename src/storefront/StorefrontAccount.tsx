@@ -1,5 +1,5 @@
 import {useEffect,useMemo,useState,type FormEvent} from 'react';
-import {Check,Moon,Phone,ShieldCheck,Sun,UserRound} from 'lucide-react';
+import {Check,Moon,ShieldCheck,Sun,UserRound} from 'lucide-react';
 import './storefront-account.css';
 
 type Account={phone:string;name:string};
@@ -102,13 +102,12 @@ export default function StorefrontAccount(){
 
 
         {step==='phone'&&<form className="chacc-form" onSubmit={submitPhone}>
-          <label htmlFor="chacc-phone">شماره تلفن</label>
-          <div className="chacc-input-wrap"><Phone size={17}/><input id="chacc-phone" type="tel" inputMode="tel" autoComplete="tel" dir="ltr" placeholder="09xxxxxxxxx" value={phone} onChange={event=>{
+          <input className="chacc-phone-input" id="chacc-phone" type="tel" inputMode="tel" autoComplete="tel" dir="ltr" placeholder="09xxxxxxxxx" value={phone} onChange={event=>{
             const clean=toEnglishDigits(event.target.value).replace(/[^0-9+]/g,'').slice(0,18);
             const numeric=clean.replace(/[^0-9]/g,'');
             setPhone(clean);
             if((numeric.length===11&&numeric.startsWith('09'))||(numeric.length===12&&numeric.startsWith('98'))){setCode('');setError('');setStep('code')}
-          }} maxLength={18}/></div>
+          }} maxLength={18}/>
         </form>}
 
         {step==='code'&&<form className="chacc-form" onSubmit={submitCode}>
