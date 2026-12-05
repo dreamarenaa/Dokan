@@ -7,9 +7,9 @@
 }
 .chacc-home{display:inline-flex;align-items:center;gap:6px;justify-self:start;color:var(--chsf-ink);font-size:12px}
 .chacc-home svg{transform:rotate(180deg)}
-.chacc-login-copy{height:auto;min-height:0;max-height:none;margin:0 0 10%;text-align:left}
+.chacc-login-copy{height:auto;min-height:0;max-height:none;margin:0 0 14px;text-align:left}
 .chacc-tagline{height:auto;min-height:0;max-height:none;margin:0;color:var(--chsf-ink);font-size:14px;font-weight:700;line-height:1.55;text-align:left}
-.chacc-form-top{position:relative;height:auto;min-height:0;display:flex;align-items:center;justify-content:space-between;margin:10% 0}
+.chacc-form-top{position:relative;height:auto;min-height:0;display:flex;align-items:center;justify-content:space-between;margin:0 0 14px}
 .chacc-form-top .chacc-theme{position:static;transform:none;width:36px;height:36px;border:0;background:transparent;box-shadow:none;padding:0}
 .chacc-form-top .chacc-brand{position:static;width:81px;height:81px}
 .chacc-brand{display:grid;place-items:center;width:42px;height:42px}
@@ -111,3 +111,5 @@ html[data-theme="dark"] .chacc-name-input::placeholder{color:#151515a8}
 .chacc-page.chacc-dark .chacc-form-top .chacc-theme{background:#151515!important;color:#fff!important}
 
 .chacc-phone-error{margin:0 3px;padding:0 2px;color:#b96b6b;font-size:10px;line-height:1.6}
+
+.chacc-form:has(.chacc-phone-input){gap:14px}
