@@ -2,15 +2,6 @@ import {useEffect,useMemo,useState,type FormEvent} from 'react';
 import {ArrowLeft,Check,LockKeyhole,Moon,Phone,ShieldCheck,Sun,UserRound} from 'lucide-react';
 import './storefront-account.css';
 
-type CatalogProduct={
-  id:number;
-  public_id:string;
-  name:string;
-  image_count?:number;
-  sale_price?:number;
-  min_sale_price?:number;
-  max_sale_price?:number;
-};
 type Account={phone:string;name:string};
 
 const toEnglishDigits=(value:string)=>value.replace(/[۰-۹٠-٩]/g,char=>{
@@ -21,17 +12,16 @@ const toEnglishDigits=(value:string)=>value.replace(/[۰-۹٠-٩]/g,char=>{
 const readProfiles=():Record<string,Account>=>{
   try{return JSON.parse(localStorage.getItem('dokan_demo_customer_profiles')||'{}')}catch{return {}}
 };
+const showcasePhotos=["https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=85","https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=900&q=85","https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=900&q=85","https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?auto=format&fit=crop&w=900&q=85","https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=900&q=85","https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=85","https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=900&q=85","https://images.unsplash.com/photo-1585386959984-a4155224a1ad?auto=format&fit=crop&w=900&q=85","https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=900&q=85","https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=900&q=85","https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=900&q=85","https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=900&q=85"];
 const toman=(value:number)=>Number(value||0).toLocaleString('fa-IR')+' تومان';
 
 export default function StorefrontAccount(){
   const [theme,setTheme]=useState<'light'|'dark'>(()=>localStorage.getItem('sc_theme')==='dark'?'dark':'light');
-  const [products,setProducts]=useState<CatalogProduct[]>([]);
   const [step,setStep]=useState<'phone'|'code'|'name'>('phone');
   const [phone,setPhone]=useState('');
   const [code,setCode]=useState('');
   const [name,setName]=useState('');
   const [error,setError]=useState('');
-  const [loading,setLoading]=useState(true);
   const [account,setAccount]=useState<Account|null>(()=>{const active=localStorage.getItem('dokan_demo_customer_phone');return active?readProfiles()[active]||null:null});
 
   useEffect(()=>{
@@ -41,26 +31,11 @@ export default function StorefrontAccount(){
     window.dispatchEvent(new CustomEvent('dokan-theme-change',{detail:theme}));
   },[theme]);
 
-  useEffect(()=>{
-    const controller=new AbortController();
-    fetch('/api/storefront/catalog',{signal:controller.signal})
-      .then(async response=>{if(!response.ok)throw new Error('');const body=await response.json();setProducts(Array.isArray(body.products)?body.products:[])})
-      .catch(()=>{})
-      .finally(()=>{if(!controller.signal.aborted)setLoading(false)});
-    return()=>controller.abort();
-  },[]);
-
   const columns=useMemo(()=>[0,1,2].map(column=>{
-    const images=products.filter(product=>Number(product.image_count)>0);
-    const pool=images.length?images:products;
-    const items=pool.filter((_,index)=>index%3===column);
-    const selected=items.length?items:pool.slice(column,column+1);
-    if(!selected.length)return [];
-    let repetitions=Math.max(4,Math.ceil(8/selected.length));
-    while((selected.length*repetitions)%4!==0)repetitions++;
-    const base=Array.from({length:repetitions},()=>selected).flat();
-    return [...base,...base].map((product,index)=>({product,size:index%4}));
-  }),[products]);
+    const selected=showcasePhotos.filter((_,index)=>index%3===column);
+    const base=Array.from({length:4},()=>selected).flat();
+    return [...base,...base].map((image,index)=>({image,size:index%4}));
+  }),[]);
 
   const submitPhone=(event:FormEvent<HTMLFormElement>)=>{
     event.preventDefault();
@@ -99,16 +74,12 @@ export default function StorefrontAccount(){
 
     <section className="chacc-showcase" aria-label="محصولات فروشگاه‌ها" aria-hidden="true">
       {columns.map((items,column)=><div className={'chacc-column chacc-column-'+column} key={column}>
-        <div className="chacc-track">{items.map(({product,size},index)=>{
-          const low=Number(product.min_sale_price??product.sale_price??0);
-          const high=Number(product.max_sale_price??product.sale_price??low);
-          return <article className={"chacc-product chacc-product-size-"+size} key={String(product.id)+'-'+index}>
-            {Number(product.image_count)>0?<img src={'/api/public/products/'+product.id+'/image'} loading="lazy" decoding="async" alt=""/>:<div className="chacc-product-empty"><ShieldCheck size={23}/></div>}
-            <div className="chacc-product-info"><span>{product.name}</span><b>{low===high?toman(low):'از '+toman(low)}</b></div>
-          </article>;
-        })}</div>
+        <div className="chacc-track">{items.map(({image,size},index)=>
+          <article className={"chacc-product chacc-product-size-"+size} key={image+'-'+index}>
+            <img src={image} loading="lazy" decoding="async" alt="محصول منتخب"/>
+          </article>
+        )}</div>
       </div>)}
-      {!products.length&&!loading&&<div className="chacc-showcase-empty">از ویترین دکان انتخاب کن</div>}
     </section>
 
     <section className="chacc-auth-card" aria-labelledby="chacc-title">
