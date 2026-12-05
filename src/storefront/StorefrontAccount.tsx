@@ -76,7 +76,7 @@ export default function StorefrontAccount(){
       </div>)}
     </section>
 
-    <section className="chacc-auth-card" aria-labelledby="chacc-title">
+    <section className="chacc-auth-card" aria-label="حساب کاربری">
       <div className="chacc-form-top">
         <button className="chacc-theme" type="button" aria-label={theme==='dark'?'حالت روشن':'حالت تاریک'} onClick={()=>setTheme(value=>value==='dark'?'light':'dark')}>{theme==='dark'?<Sun size={18}/>:<Moon size={18}/>}</button>
         <a className="chacc-brand" href="/" aria-label="دکان، صفحه اصلی"><img src={theme==='dark'?'/night.svg':'/light.svg'} alt="دکان"/></a>
@@ -89,9 +89,6 @@ export default function StorefrontAccount(){
         <div className="chacc-demo-note"><ShieldCheck size={16}/> ورود آزمایشی روی همین دستگاه ذخیره شده است.</div>
         <button className="chacc-secondary" type="button" onClick={logout}>خروج از حساب</button>
       </div>:<>
-        <div className="chacc-card-heading">
-          <h1 id="chacc-title" className="sr-only">ورود به حساب</h1>
-        </div>
 
 
         {step==='phone'&&<form className="chacc-form" onSubmit={submitPhone}>
