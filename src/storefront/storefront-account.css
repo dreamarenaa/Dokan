@@ -83,7 +83,7 @@ html[data-theme="dark"] .chacc-code-input::placeholder,
 html[data-theme="dark"] .chacc-name-input::placeholder{color:#151515a8}
 @media(max-width:760px){
   .chacc-header{height:54px;padding-inline:13px}
-  .chacc-showcase{top:50%;left:50%;right:auto;width:145vmax;height:145vmax;transform:translate(-50%,-50%) rotate(45deg);gap:7px;}
+  .chacc-showcase{top:50%;left:50%;right:auto;width:145vmax;height:145vmax;transform:translate(-50%,-50%) rotate(45deg);gap:0;}
   .chacc-track{gap:0}
   .chacc-column-1 .chacc-track{animation-duration:150s}
   .chacc-column-0 .chacc-track,.chacc-column-2 .chacc-track{animation-duration:240s}
