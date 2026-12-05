@@ -113,3 +113,6 @@ html[data-theme="dark"] .chacc-name-input::placeholder{color:#151515a8}
 .chacc-phone-error{margin:0 3px;padding:0 2px;color:#b96b6b;font-size:10px;line-height:1.6}
 
 .chacc-form:has(.chacc-phone-input){gap:14px}
+
+.chacc-page:not(.chacc-dark) .chacc-error{color:#151515!important}
+.chacc-page.chacc-dark .chacc-error{color:#fff!important}
