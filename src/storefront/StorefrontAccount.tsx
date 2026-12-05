@@ -88,11 +88,9 @@ export default function StorefrontAccount(){
     <section className="chacc-auth-card" aria-label="حساب کاربری">
       <div className="chacc-form-top">
         <button className="chacc-theme" type="button" aria-label={theme==='dark'?'حالت روشن':'حالت تاریک'} onClick={()=>setTheme(value=>value==='dark'?'light':'dark')}>{theme==='dark'?<Sun size={18}/>:<Moon size={18}/>}</button>
-        <div className="chacc-brand-stack">
-          <a className="chacc-brand" href="/" aria-label="دکان، صفحه اصلی"><img src={theme==='dark'?'/account-night.svg':'/account-light.svg'} alt="دکان"/></a>
-          {!account&&<h4 className="chacc-tagline" dir="ltr">One ecosystem to help your life grow.</h4>}
-        </div>
+        <a className="chacc-brand" href="/" aria-label="دکان، صفحه اصلی"><img src={theme==='dark'?'/account-night.svg':'/account-light.svg'} alt="دکان"/></a>
       </div>
+      {!account&&<div className="chacc-login-copy"><h4 className="chacc-tagline" dir="ltr">One ecosystem to help your life grow.</h4></div>}
       {account?<div className="chacc-profile-state">
         <div className="chacc-avatar"><UserRound size={25}/></div>
         <span className="chacc-eyebrow">حساب دکان</span>
