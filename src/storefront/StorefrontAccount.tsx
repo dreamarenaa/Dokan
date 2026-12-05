@@ -33,7 +33,7 @@ export default function StorefrontAccount(){
   const columns=useMemo(()=>[0,1,2].map(column=>{
     const selected=showcasePhotos.filter((_,index)=>index%3===column);
     const base=Array.from({length:4},()=>selected).flat();
-    return [...base,...base].map((image,index)=>({image,size:index%4}));
+    return [...base,...base].map((image,index)=>({image,size:index%6}));
   }),[]);
 
   const submitPhone=(event:FormEvent<HTMLFormElement>)=>{
