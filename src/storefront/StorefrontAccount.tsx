@@ -12,7 +12,7 @@ const toEnglishDigits=(value:string)=>value.replace(/[۰-۹٠-٩]/g,char=>{
 const readProfiles=():Record<string,Account>=>{
   try{return JSON.parse(localStorage.getItem('dokan_demo_customer_profiles')||'{}')}catch{return {}}
 };
-const showcasePhotoBank=["1542291026-7eec264c27ff","1523275335684-37898b6baf30","1505740420928-5e560c06d30e","1526170375885-4d8ecf77b99f","1511499767150-a48a237f0083","1521572163474-6864f9cf17ab","1548036328-c9fa89d128fa","1585386959984-a4155224a1ad","1543163521-1bf539c55dd2","1591047139829-d91aecb6caea","1553062407-98eeb64c6a62","1700407592504-f4de855d559a","1656944227480-98180d2a5155","1726133731483-d4b8bcabeb43","1621610208303-58825c5fb81f","1732605559386-bc59426d1b16","1713425886143-6ea8c776bf2d","1608256246200-53e635b5b65f","1770217613980-75974d128acc","1491933382434-500287f9b54b","1642005600744-545f6fa6773c","1522312346375-d1a52e2b99b3","1508685096489-7aacd43bd3b1","1572635196237-14b3f281503f","1546868871-7041f2a55e12","1599643478518-a784e5dc4c8f","1594035910387-fea47794261f","1592945403244-b3fbafd7f539","1583394838336-acd977736f90","1484704849700-f032a568e944","1546435770-a3e426bf472b","1531297484001-80022131f5a1","1517336714731-489689fd1ca8","1496181133206-80ce9b88a853","1511707171634-5f897ff02aa9","1523206489230-c012c64b2b48","1546054454-aa26e2b734c7","1498049794561-7780e7231661","1535632066927-ab7c9ab60908","1611652022419-a9419f74343d","1515562141207-7a88fb7ce338","1584917865442-de89df76afd3","1590874103328-eac38a683ce7","1525966222134-fcfa99b8ae77","1495555961986-6d4c1ecb7be3","1539185441755-769473a23570","1552346154-21d32810aba3","1560769629-975ec94e6a6f"].map(id=>`https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=900&h=1600&q=85`);
+const showcasePhotoBank=["1542291026-7eec264c27ff","1523275335684-37898b6baf30","1505740420928-5e560c06d30e","1526170375885-4d8ecf77b99f","1511499767150-a48a237f0083","1521572163474-6864f9cf17ab","1548036328-c9fa89d128fa","1585386959984-a4155224a1ad","1543163521-1bf539c55dd2","1591047139829-d91aecb6caea","1553062407-98eeb64c6a62","1700407592504-f4de855d559a","1656944227480-98180d2a5155","1726133731483-d4b8bcabeb43","1621610208303-58825c5fb81f","1732605559386-bc59426d1b16","1713425886143-6ea8c776bf2d","1608256246200-53e635b5b65f","1770217613980-75974d128acc","1491933382434-500287f9b54b","1642005600744-545f6fa6773c","1522312346375-d1a52e2b99b3","1508685096489-7aacd43bd3b1","1572635196237-14b3f281503f","1546868871-7041f2a55e12","1599643478518-a784e5dc4c8f","1594035910387-fea47794261f","1592945403244-b3fbafd7f539","1583394838336-acd977736f90","1484704849700-f032a568e944","1546435770-a3e426bf472b","1531297484001-80022131f5a1","1517336714731-489689fd1ca8","1496181133206-80ce9b88a853","1511707171634-5f897ff02aa9","1523206489230-c012c64b2b48","1546054454-aa26e2b734c7","1498049794561-7780e7231661","1535632066927-ab7c9ab60908","1611652022419-a9419f74343d","1515562141207-7a88fb7ce338","1584917865442-de89df76afd3","1590874103328-eac38a683ce7","1525966222134-fcfa99b8ae77","1495555961986-6d4c1ecb7be3","1539185441755-769473a23570","1552346154-21d32810aba3","1505740420928-5e560c06d30e"].map(id=>`https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=900&h=1600&q=85`);
 
 export default function StorefrontAccount(){
   const [theme,setTheme]=useState<'light'|'dark'>(()=>localStorage.getItem('sc_theme')==='dark'?'dark':'light');
@@ -48,9 +48,9 @@ export default function StorefrontAccount(){
 
   const submitPhone=(event:FormEvent<HTMLFormElement>)=>{
     event.preventDefault();
-    const clean=toEnglishDigits(phone).replace(/[^0-9]/g,'').slice(0,12);
-    const valid=clean.length===12&&clean.startsWith('989');
-    if(!valid){setError('شماره باید ۱۲ رقم باشد و با ۹۸۹ شروع شود.');return}
+    const clean=toEnglishDigits(phone).replace(/[^0-9]/g,'').slice(0,11);
+    const valid=clean.length===11&&clean.startsWith('09');
+    if(!valid){setError('شماره باید ۱۱ رقم باشد و با ۰۹ شروع شود.');return}
     setPhone(clean);setCode('');setError('');setStep('code');
   };
   const submitCode=(event:FormEvent<HTMLFormElement>)=>{
@@ -79,7 +79,7 @@ export default function StorefrontAccount(){
       {columns.map((items,column)=><div className={'chacc-column chacc-column-'+column} key={column}>
         <div className="chacc-track">{items.map(({image,size},index)=>
           <article className={"chacc-product chacc-product-size-"+size} key={image+'-'+index}>
-            <img src={image} loading="lazy" decoding="async" alt="محصول منتخب"/>
+            <img src={image} loading="lazy" decoding="async" alt="محصول منتخب" onError={event=>{event.currentTarget.onerror=null;event.currentTarget.src='https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=900&h=1600&q=85'}}/>
           </article>
         )}</div>
       </div>)}
@@ -105,13 +105,13 @@ export default function StorefrontAccount(){
 
         {step==='phone'&&<form className="chacc-form" onSubmit={submitPhone}>
           <label htmlFor="chacc-phone">شماره تماس خود را برای دریافت کد ورود وارد نمایید.</label>
-          <input className="chacc-phone-input" id="chacc-phone" type="tel" inputMode="numeric" autoComplete="tel" dir="ltr" placeholder="989123456789" value={phone} onChange={event=>{
-            const clean=toEnglishDigits(event.target.value).replace(/[^0-9]/g,'').slice(0,12);
+          <input className="chacc-phone-input" id="chacc-phone" type="tel" inputMode="numeric" autoComplete="tel" dir="ltr" value={phone} onChange={event=>{
+            const clean=toEnglishDigits(event.target.value).replace(/[^0-9]/g,'').slice(0,11);
             setPhone(clean);
-            if(clean.length===12&&clean.startsWith('989')){setCode('');setError('');setStep('code')}
-            else if(clean.length===12){setError('شماره باید ۱۲ رقم باشد و با ۹۸۹ شروع شود.')}
+            if(clean.length===11&&clean.startsWith('09')){setCode('');setError('');setStep('code')}
+            else if(clean.length===11){setError('شماره باید ۱۱ رقم باشد و با ۰۹ شروع شود.')}
             else setError('');
-          }} maxLength={12}/>
+          }} maxLength={11}/>
           {error&&<p className="chacc-error chacc-phone-error" role="status">{error}</p>}
         </form>}
 
