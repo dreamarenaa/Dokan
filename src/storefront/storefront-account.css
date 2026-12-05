@@ -11,7 +11,7 @@
 .chacc-form-top{position:relative;height:auto;min-height:0;display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:14px;margin:0 0 14px}
 .chacc-brand-stack{display:flex;flex-direction:column;align-items:flex-start;gap:14px;max-width:calc(100% - 52px);direction:ltr}
 .chacc-form-top .chacc-theme{position:static;transform:none;width:36px;height:36px;border:0;background:transparent;box-shadow:none;padding:0}
-.chacc-form-top .chacc-brand{position:static;flex:0 0 auto;width:128px;height:auto;aspect-ratio:256/51;overflow:hidden}
+.chacc-form-top .chacc-brand{position:static;flex:0 0 auto;width:128px;height:26px;overflow:hidden}
 .chacc-brand{display:grid;place-items:center;width:42px;height:42px}
 .chacc-brand img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
 .chacc-theme{justify-self:end;width:38px;height:38px;display:grid;place-items:center;border:1px solid var(--chsf-line);border-radius:50%;background:var(--chsf-surface);color:var(--chsf-ink)}
