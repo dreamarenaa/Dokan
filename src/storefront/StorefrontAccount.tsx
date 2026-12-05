@@ -16,6 +16,7 @@ const showcasePhotos=["https://images.unsplash.com/photo-1542291026-7eec264c27ff
 
 export default function StorefrontAccount(){
   const [theme,setTheme]=useState<'light'|'dark'>(()=>localStorage.getItem('sc_theme')==='dark'?'dark':'light');
+  const [showcasePaused,setShowcasePaused]=useState(false);
   const [step,setStep]=useState<'phone'|'code'|'name'>('phone');
   const [phone,setPhone]=useState('');
   const [code,setCode]=useState('');
@@ -64,7 +65,7 @@ export default function StorefrontAccount(){
   };
   const logout=()=>{localStorage.removeItem('dokan_demo_customer_phone');setAccount(null);setPhone('');setCode('');setName('');setStep('phone')};
 
-  return <main className={'chsf-page chacc-page'+(theme==='dark'?' chacc-dark':'')} dir="rtl">
+  return <main onClick={event=>{if((event.target as HTMLElement).closest('button,a,input,textarea,select,label,[role="button"]'))return;setShowcasePaused(value=>!value)}} className={'chsf-page chacc-page'+(theme==='dark'?' chacc-dark':'')+(showcasePaused?' chacc-paused':'')} dir="rtl">
     <header className="chacc-header">
       <a className="chacc-home" href="/" aria-label="صفحه اصلی"><ArrowLeft size={18}/><span>صفحه اصلی</span></a>
       <a className="chacc-brand" href="/" aria-label="دکان، صفحه اصلی"><img src={theme==='dark'?'/night.svg':'/light.svg'} alt="دکان"/></a>
