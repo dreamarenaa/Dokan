@@ -101,9 +101,10 @@ export default function StorefrontAccount(){
       {columns.map((items,column)=><div className={'chacc-column chacc-column-'+column} key={column}>
         <div className="chacc-track">{items.map(({product,size},index)=>{
           const low=Number(product.min_sale_price??product.sale_price??0);
+          const high=Number(product.max_sale_price??product.sale_price??low);
           return <article className={"chacc-product chacc-product-size-"+size} key={String(product.id)+'-'+index}>
             {Number(product.image_count)>0?<img src={'/api/public/products/'+product.id+'/image'} loading="lazy" decoding="async" alt=""/>:<div className="chacc-product-empty"><ShieldCheck size={23}/></div>}
-            <div className="chacc-product-info"><span>{product.name}</span><b>{toman(low===high?low:low)}</b></div>
+            <div className="chacc-product-info"><span>{product.name}</span><b>{low===high?toman(low):'از '+toman(low)}</b></div>
           </article>;
         })}</div>
       </div>)}
