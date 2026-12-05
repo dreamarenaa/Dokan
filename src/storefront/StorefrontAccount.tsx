@@ -1,5 +1,5 @@
 import {useEffect,useMemo,useState,type FormEvent} from 'react';
-import {ArrowLeft,Check,Moon,Phone,ShieldCheck,Sun,UserRound} from 'lucide-react';
+import {Check,Moon,Phone,ShieldCheck,Sun,UserRound} from 'lucide-react';
 import './storefront-account.css';
 
 type Account={phone:string;name:string};
@@ -50,7 +50,8 @@ export default function StorefrontAccount(){
     event.preventDefault();
     const clean=toEnglishDigits(phone).replace(/[^0-9+]/g,'');
     const numeric=clean.replace(/[^0-9]/g,'');
-    if(numeric.length<5||numeric.length>15){setError('شماره تلفن را بررسی کن و دوباره واردش کن.');return}
+    const valid=(numeric.length===11&&numeric.startsWith('09'))||(numeric.length===12&&numeric.startsWith('98'));
+    if(!valid){setError('شماره تلفن را بررسی کن و دوباره واردش کن.');return}
     setPhone(clean);setCode('');setError('');setStep('code');
   };
   const submitCode=(event:FormEvent<HTMLFormElement>)=>{
@@ -102,13 +103,17 @@ export default function StorefrontAccount(){
 
         {step==='phone'&&<form className="chacc-form" onSubmit={submitPhone}>
           <label htmlFor="chacc-phone">شماره تلفن</label>
-          <div className="chacc-input-wrap"><Phone size={17}/><input id="chacc-phone" type="tel" inputMode="tel" autoComplete="tel" dir="ltr" placeholder="09xxxxxxxxx" value={phone} onChange={event=>setPhone(event.target.value)} maxLength={18}/></div>
-          <button className="chacc-primary" type="submit">دریافت کد ورود <ArrowLeft size={17}/></button>
+          <div className="chacc-input-wrap"><Phone size={17}/><input id="chacc-phone" type="tel" inputMode="tel" autoComplete="tel" dir="ltr" placeholder="09xxxxxxxxx" value={phone} onChange={event=>{
+            const clean=toEnglishDigits(event.target.value).replace(/[^0-9+]/g,'').slice(0,18);
+            const numeric=clean.replace(/[^0-9]/g,'');
+            setPhone(clean);
+            if((numeric.length===11&&numeric.startsWith('09'))||(numeric.length===12&&numeric.startsWith('98'))){setCode('');setError('');setStep('code')}
+          }} maxLength={18}/></div>
         </form>}
 
         {step==='code'&&<form className="chacc-form" onSubmit={submitCode}>
           <label htmlFor="chacc-code">کد ارسال‌شده برای <b dir="ltr">{phone}</b></label>
-          <input className="chacc-code-input" id="chacc-code" type="text" inputMode="numeric" autoComplete="one-time-code" dir="ltr" placeholder="----" value={code} onChange={event=>setCode(toEnglishDigits(event.target.value).replace(/[^0-9]/g,'').slice(0,4))} maxLength={4}/>
+          <input className="chacc-code-input" id="chacc-code" autoFocus type="text" inputMode="numeric" autoComplete="one-time-code" dir="ltr" placeholder="----" value={code} onChange={event=>setCode(toEnglishDigits(event.target.value).replace(/[^0-9]/g,'').slice(0,4))} maxLength={4}/>
           <button className="chacc-primary" type="submit">تأیید کد و ادامه <Check size={17}/></button>
           <button className="chacc-back" type="button" onClick={()=>{setStep('phone');setError('')}}>ویرایش شماره</button>
         </form>}
@@ -121,7 +126,6 @@ export default function StorefrontAccount(){
         </form>}
 
         {error&&<p className="chacc-error" role="alert">{error}</p>}
-        <p className="chacc-terms">با ادامه شرایط استفاده از دکان را میپذیرم.</p>
       </>}
     </section>
   </main>;
