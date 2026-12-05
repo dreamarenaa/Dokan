@@ -48,10 +48,9 @@ export default function StorefrontAccount(){
 
   const submitPhone=(event:FormEvent<HTMLFormElement>)=>{
     event.preventDefault();
-    const clean=toEnglishDigits(phone).replace(/[^0-9+]/g,'');
-    const numeric=clean.replace(/[^0-9]/g,'');
-    const valid=(numeric.length===11&&numeric.startsWith('09'))||(numeric.length===12&&numeric.startsWith('98'));
-    if(!valid){setError('شماره تلفن را بررسی کن و دوباره واردش کن.');return}
+    const clean=toEnglishDigits(phone).replace(/[^0-9]/g,'').slice(0,12);
+    const valid=clean.length===12&&clean.startsWith('989');
+    if(!valid){setError('شماره باید ۱۲ رقم باشد و با ۹۸۹ شروع شود.');return}
     setPhone(clean);setCode('');setError('');setStep('code');
   };
   const submitCode=(event:FormEvent<HTMLFormElement>)=>{
@@ -106,12 +105,15 @@ export default function StorefrontAccount(){
         </div>
 
         {step==='phone'&&<form className="chacc-form" onSubmit={submitPhone}>
-          <input className="chacc-phone-input" id="chacc-phone" type="tel" inputMode="tel" autoComplete="tel" dir="ltr" value={phone} onChange={event=>{
-            const clean=toEnglishDigits(event.target.value).replace(/[^0-9+]/g,'').slice(0,18);
-            const numeric=clean.replace(/[^0-9]/g,'');
+          <label htmlFor="chacc-phone">شماره تماس خود را برای دریافت کد ورود وارد نمایید.</label>
+          <input className="chacc-phone-input" id="chacc-phone" type="tel" inputMode="numeric" autoComplete="tel" dir="ltr" placeholder="989123456789" value={phone} onChange={event=>{
+            const clean=toEnglishDigits(event.target.value).replace(/[^0-9]/g,'').slice(0,12);
             setPhone(clean);
-            if((numeric.length===11&&numeric.startsWith('09'))||(numeric.length===12&&numeric.startsWith('98'))){setCode('');setError('');setStep('code')}
-          }} maxLength={18}/>
+            if(clean.length===12&&clean.startsWith('989')){setCode('');setError('');setStep('code')}
+            else if(clean.length===12){setError('شماره باید ۱۲ رقم باشد و با ۹۸۹ شروع شود.')}
+            else setError('');
+          }} maxLength={12}/>
+          {error&&<p className="chacc-error chacc-phone-error" role="status">{error}</p>}
         </form>}
 
         {step==='code'&&<form className="chacc-form" onSubmit={submitCode}>
@@ -128,7 +130,7 @@ export default function StorefrontAccount(){
           <button className="chacc-back" type="button" onClick={()=>{setStep('code');setError('')}}>بازگشت به تأیید شماره</button>
         </form>}
 
-        {error&&<p className="chacc-error" role="alert">{error}</p>}
+        {error&&step!=='phone'&&<p className="chacc-error" role="alert">{error}</p>}
       </>}
     </section>
   </main>;
