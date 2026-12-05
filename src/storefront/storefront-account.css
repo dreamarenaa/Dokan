@@ -9,7 +9,7 @@
 .chacc-home svg{transform:rotate(180deg)}
 .chacc-tagline{height:auto;min-height:0;max-height:none;margin:0;color:var(--chsf-ink);font-size:14px;font-weight:700;line-height:1.55;text-align:left}
 .chacc-form-top{position:relative;height:auto;min-height:0;display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:14px;margin:0 0 14px}
-.chacc-brand-stack{display:flex;flex-direction:column;align-items:flex-start;gap:14px;max-width:calc(100% - 52px);direction:ltr}
+.chacc-login-copy{height:auto;min-height:0;max-height:none;margin:0 0 14px;text-align:left}
 .chacc-form-top .chacc-theme{position:static;transform:none;width:36px;height:36px;border:0;background:transparent;box-shadow:none;padding:0}
 .chacc-form-top .chacc-brand{position:static;flex:0 0 auto;width:128px;height:26px;overflow:hidden}
 .chacc-brand{display:grid;place-items:center;width:42px;height:42px}
