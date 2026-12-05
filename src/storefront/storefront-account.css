@@ -35,7 +35,7 @@
 .chacc-showcase-empty{position:absolute;inset:30% 10% auto;text-align:center;color:var(--chsf-muted);font-size:13px}
 @keyframes chacc-scroll{to{transform:translateY(calc(-50% - 7px))}}
 .chacc-auth-card{
-  position:absolute;z-index:2;left:clamp(18px,7vw,100px);bottom:4vh;width:min(420px,calc(100vw - 36px));min-height:44vh;
+  position:absolute;z-index:2;left:clamp(18px,7vw,100px);bottom:4vh;width:min(420px,calc(100vw - 36px));
   display:flex;flex-direction:column;justify-content:center;padding:10px clamp(21px,3vw,34px) clamp(21px,3vw,34px);
   border:1px solid var(--chsf-line);border-radius:24px;background:var(--chsf-surface);
   color:var(--chsf-ink);box-shadow:0 18px 55px #0000001a
