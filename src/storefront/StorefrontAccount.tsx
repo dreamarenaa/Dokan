@@ -1,5 +1,5 @@
 import {useEffect,useMemo,useState,type FormEvent} from 'react';
-import {Check,Moon,Sun} from 'lucide-react';
+import {ArrowRight,Check,Moon,Sun} from 'lucide-react';
 import StorefrontCustomerArea from './StorefrontCustomerArea';
 import './storefront-account.css';
 
@@ -54,9 +54,8 @@ export default function StorefrontAccount(){
     if(!valid){setError('شماره باید ۱۱ رقم باشد و با ۰۹ شروع شود.');return}
     setPhone(clean);setCode('');setError('');setStep('code');
   };
-  const submitCode=(event:FormEvent<HTMLFormElement>)=>{
-    event.preventDefault();
-    if(toEnglishDigits(code).trim()!=='1234'){setError('کد ورود آزمایشی ۱۲۳۴ است.');return}
+  const verifyCode=(value:string)=>{
+    if(toEnglishDigits(value).trim()!=='1234'){setError('');return}
     const profiles=readProfiles();
     const existing=profiles[phone];
     if(existing){localStorage.setItem('dokan_demo_customer_phone',phone);setAccount(existing);setError('');return}
@@ -88,7 +87,10 @@ export default function StorefrontAccount(){
 
     <section className="chacc-auth-card" aria-label="حساب کاربری">
       <div className="chacc-form-top">
-        <button className="chacc-theme" type="button" aria-label={theme==='dark'?'حالت روشن':'حالت تاریک'} onClick={()=>setTheme(value=>value==='dark'?'light':'dark')}>{theme==='dark'?<Sun size={18}/>:<Moon size={18}/>}</button>
+        <div className="chacc-appearance-actions">
+          {step==='code'&&<button className="chacc-change-phone" type="button" aria-label="بازگشت و ویرایش شماره" title="ویرایش شماره" onClick={()=>{setStep('phone');setCode('');setError('')}}><ArrowRight size={18}/></button>}
+          <button className="chacc-theme" type="button" aria-label={theme==='dark'?'حالت روشن':'حالت تاریک'} onClick={()=>setTheme(value=>value==='dark'?'light':'dark')}>{theme==='dark'?<Sun size={18}/>:<Moon size={18}/>}</button>
+        </div>
         <a className="chacc-brand" href="/" aria-label="دکان، صفحه اصلی"><img src={theme==='dark'?'/account-night.svg':'/account-light.svg'} alt="دکان"/></a>
       </div>
       {!account&&<div className="chacc-login-copy"><h4 className="chacc-tagline" dir="ltr">One ecosystem to help your life grow.</h4></div>}
@@ -107,11 +109,9 @@ export default function StorefrontAccount(){
           {error&&<p className="chacc-error chacc-phone-error" role="status">{error}</p>}
         </form>}
 
-        {step==='code'&&<form className="chacc-form" onSubmit={submitCode}>
-          <label htmlFor="chacc-code">کد ارسال‌شده برای <b dir="ltr">{phone}</b></label>
-          <input className="chacc-code-input" id="chacc-code" autoFocus type="text" inputMode="numeric" autoComplete="one-time-code" dir="ltr" placeholder="----" value={code} onChange={event=>setCode(toEnglishDigits(event.target.value).replace(/[^0-9]/g,'').slice(0,4))} maxLength={4}/>
-          <button className="chacc-primary" type="submit">تأیید کد و ادامه <Check size={17}/></button>
-          <button className="chacc-back" type="button" onClick={()=>{setStep('phone');setError('')}}>ویرایش شماره</button>
+        {step==='code'&&<form className="chacc-form" onSubmit={event=>{event.preventDefault();if(code.length===4)verifyCode(code)}}>
+          <label htmlFor="chacc-code">کد ارسال شده به شماره <b dir="ltr">{phone}</b></label>
+          <input className="chacc-code-input" id="chacc-code" autoFocus type="text" inputMode="numeric" autoComplete="one-time-code" dir="ltr" value={code} onChange={event=>{const next=toEnglishDigits(event.target.value).replace(/[^0-9]/g,'').slice(0,4);setCode(next);setError('');if(next.length===4)verifyCode(next)}} maxLength={4}/>
         </form>}
 
         {step==='name'&&<form className="chacc-form" onSubmit={submitName}>

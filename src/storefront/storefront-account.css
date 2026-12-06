@@ -116,3 +116,22 @@ html[data-theme="dark"] .chacc-name-input::placeholder{color:#151515a8}
 
 .chacc-page:not(.chacc-dark) .chacc-error{color:#151515!important}
 .chacc-page.chacc-dark .chacc-error{color:#fff!important}
+
+
+/* Compact login header and automatic code entry */
+.chacc-form-top{margin-bottom:0}
+.chacc-form-top .chacc-brand img{height:74%}
+.chacc-login-copy{margin-bottom:4px}
+.chacc-appearance-actions{display:flex;align-items:center;gap:7px}
+.chacc-appearance-actions .chacc-theme{position:static;transform:none;width:36px;height:36px}
+.chacc-change-phone{width:36px;height:36px;display:grid;place-items:center;padding:0;border:0;border-radius:50%;background:transparent;color:var(--chsf-ink)}
+.chacc-change-phone:hover{background:var(--chsf-soft)}
+.chacc-phone-input,.chacc-code-input{font-size:16px!important}
+.chacc-page:not(.chacc-dark) .chacc-phone-input,
+.chacc-page:not(.chacc-dark) .chacc-code-input{background:#1f1f1f!important;color:#151515!important;-webkit-text-fill-color:#151515!important}
+.chacc-page.chacc-dark .chacc-phone-input,
+.chacc-page.chacc-dark .chacc-code-input{background:#fff!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
+.chacc-page:not(.chacc-dark) .chacc-phone-input::placeholder,
+.chacc-page:not(.chacc-dark) .chacc-code-input::placeholder,
+.chacc-page.chacc-dark .chacc-phone-input::placeholder,
+.chacc-page.chacc-dark .chacc-code-input::placeholder{color:transparent!important}
