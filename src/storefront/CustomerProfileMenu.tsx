@@ -21,7 +21,7 @@ export function openCustomerProfileMenu(){
   window.dispatchEvent(new Event('dokan:profile-menu-open'));
 }
 
-export default function CustomerProfileMenuHost(){
+export function CustomerProfileMenuHost(){
   const [open,setOpen]=useState(false);
   useEffect(()=>{
     const show=()=>setOpen(true);
@@ -68,3 +68,5 @@ export default function CustomerProfileMenuHost(){
     </section>
   </div>;
 }
+
+export default CustomerProfileMenuHost;
