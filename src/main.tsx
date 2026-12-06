@@ -38,4 +38,4 @@ function migrateBrowserStorage() {
 }
 migrateBrowserStorage();
 
-createRoot(document.getElementById('root')!).render(<StrictMode><AppErrorBoundary><App/></AppErrorBoundary></StrictMode>);
+if(!document.documentElement.classList.contains('dokan-desktop-viewport'))createRoot(document.getElementById('root')!).render(<StrictMode><AppErrorBoundary><App/></AppErrorBoundary></StrictMode>);

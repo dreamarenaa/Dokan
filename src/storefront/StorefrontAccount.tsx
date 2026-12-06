@@ -61,7 +61,7 @@ export default function StorefrontAccount(){
     const existing=profiles[phone];
     if(existing){
       localStorage.setItem('dokan_demo_customer_phone',phone);
-      if(existing.birthdate){localStorage.setItem('dokan_checkout_birth_demo_v1',existing.birthdate);setAccount(existing);setError('');return}
+      if(existing.birthdate){localStorage.setItem('dokan_checkout_birth_demo_v1',existing.birthdate);setAccount(existing);setError('');returnAfterLogin();return}
       setName(existing.name);setStep('birthdate');setError('');return;
     }
     setError('');setStep('name');
@@ -86,7 +86,7 @@ export default function StorefrontAccount(){
     localStorage.setItem('dokan_demo_customer_profiles',JSON.stringify(profiles));
     localStorage.setItem('dokan_demo_customer_phone',phone);
     localStorage.setItem('dokan_checkout_birth_demo_v1',birthdate);
-    setAccount(profile);setError('');
+    setAccount(profile);setError('');returnAfterLogin();
   };
   const updateBirth=(part:'day'|'month'|'year',raw:string)=>{
     const value=toEnglishDigits(raw).replace(/[^0-9]/g,'').slice(0,part==='year'?4:2);
@@ -98,6 +98,12 @@ export default function StorefrontAccount(){
     if(step==='birthdate')setStep('name');
     else if(step==='name')setStep('code');
     else if(step==='code'){setCode('');setStep('phone')}
+  };
+  const returnAfterLogin=()=>{
+    let target='/';
+    try{target=sessionStorage.getItem('dokan_login_return_to')||'/';sessionStorage.removeItem('dokan_login_return_to')}catch{}
+    if(!target.startsWith('/')||target.startsWith('//'))target='/';
+    window.location.replace(target);
   };
   const logout=()=>{localStorage.removeItem('dokan_demo_customer_phone');localStorage.removeItem('dokan_checkout_birth_demo_v1');setAccount(null);setPhone('');setCode('');setName('');setBirth({day:'',month:'',year:''});setStep('phone')};
 
