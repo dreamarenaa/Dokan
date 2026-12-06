@@ -1,6 +1,7 @@
 import {useEffect,useState} from 'react';
 import {StorefrontShowcase} from './StorefrontLanding';
 import ShopHeader from './ShopHeader';
+import DokanLoader from '../DokanLoader';
 
 type CatalogProduct={
   id:number;
@@ -57,7 +58,7 @@ export default function StorefrontCatalog(){
   return <main className="chsf-page chsf-catalog-page" dir="rtl">
     <div id="chsf-top"/>
     <ShopHeader theme={theme} action="close" showBack={false} onToggleTheme={()=>setTheme(value=>value==='light'?'dark':'light')}/>
-    {loading?<div className="chsf-catalog-state" role="status">در حال بارگذاری ویترین محصولات…</div>
+    {loading?<div className="chsf-catalog-state" role="status"><DokanLoader compact/></div>
       :error?<div className="chsf-catalog-state" role="alert">{error}</div>
       :products.length?<StorefrontShowcase products={products} onProduct={openProduct} heading="ویترین همه‌ی محصولات" showStoreFilter searchAtTop onlyAvailableByDefault stateStorageKey="dokan-home-state"/>
       :<div className="chsf-catalog-state">هنوز محصولی برای نمایش وجود ندارد.</div>}

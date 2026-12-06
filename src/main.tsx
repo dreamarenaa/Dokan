@@ -2,6 +2,7 @@ import React, {StrictMode} from 'react';
 import {createRoot} from 'react-dom/client';
 import App from './App.tsx';
 import './index.css';
+import './dokan-loader.css';
 
 type State = {error: Error | null};
 const copyErrorReport=async(report:string)=>{try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(report);return;}const input=document.createElement('textarea');input.value=report;input.style.position='fixed';input.style.top='0';input.style.opacity='0';document.body.appendChild(input);input.focus();input.select();const copied=document.execCommand('copy');input.remove();if(copied)return;throw new Error('copy failed')}catch{window.prompt('گزارش خطا را انتخاب و کپی کنید:',report)}};
