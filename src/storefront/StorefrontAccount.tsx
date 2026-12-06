@@ -97,6 +97,8 @@ export default function StorefrontAccount(){
   };
   const logout=()=>{localStorage.removeItem('dokan_demo_customer_phone');localStorage.removeItem('dokan_checkout_birth_demo_v1');setAccount(null);setPhone('');setCode('');setBirth({day:'',month:'',year:''});setStep('phone')};
 
+  if(account)return <StorefrontCustomerArea account={account} onAccountChange={next=>{const profiles=readProfiles();profiles[next.phone]=next;localStorage.setItem('dokan_demo_customer_profiles',JSON.stringify(profiles));setAccount(next)}} onLogout={logout} theme={theme} onToggleTheme={()=>setTheme(value=>value==='dark'?'light':'dark')}/>;
+
   return <main onClick={event=>{if((event.target as HTMLElement).closest('button,a,input,textarea,select,label,[role="button"]'))return;setShowcasePaused(value=>!value)}} className={'chsf-page chacc-page'+(theme==='dark'?' chacc-dark':'')+(showcasePaused?' chacc-paused':'')} dir="rtl">
     <section className="chacc-showcase" aria-label="محصولات فروشگاه‌ها" aria-hidden="true">
       {columns.map((items,column)=><div className={'chacc-column chacc-column-'+column} key={column}>

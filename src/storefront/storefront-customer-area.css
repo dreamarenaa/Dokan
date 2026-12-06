@@ -121,3 +121,47 @@
  .chca-store-page{min-height:450px}.chca-store-page>h2{font-size:21px}
 }
 @media(max-width:390px){.chca-user-chip{padding:6px}.chca-user-avatar{display:none}.chca-user-chip b{font-size:9px}.chca-welcome-row{gap:8px}.chca-home-hero{padding-inline:15px}.chca-home-hero h2{font-size:17px}.chca-shortcut{gap:6px}.chca-shortcut>svg{width:13px}.chca-panel-heading p{max-width:155px}.chca-panel-heading .chca-add-button{font-size:8px}}
+
+/* Account pages occupy the complete mobile viewport; navigation floats above content. */
+.chca-page{width:100%;height:100dvh;min-height:100dvh;overflow-y:auto;overscroll-behavior:contain;padding-bottom:24px}
+.chca-order-list{display:grid;gap:11px}
+.chca-order-card{padding:13px;border:1px solid var(--chsf-line);border-radius:15px;background:var(--chsf-surface)}
+.chca-order-heading{display:flex;align-items:center;gap:9px;min-width:0}
+.chca-order-icon{width:34px;height:34px;flex:0 0 34px;display:grid;place-items:center;border-radius:11px;background:var(--chsf-soft)}
+.chca-order-id{flex:1;min-width:0;display:grid;gap:1px}
+.chca-order-id b{font-size:11px}.chca-order-id small{color:var(--chsf-muted);font-size:9px}
+.chca-order-status{display:inline-flex;align-items:center;justify-content:center;max-width:118px;padding:4px 8px;border-radius:999px;background:var(--chsf-soft);font-size:9px;white-space:nowrap}
+.chca-order-status.tone-shipping{background:#e8f2eb;color:#356648}
+.chca-order-status.tone-success{background:#eaf1e6;color:#4f6b3f}
+.chca-order-status.tone-pending{background:#f5eee2;color:#8a6935}
+.chca-order-items{display:grid;gap:6px;margin:11px 0;padding:10px 0;border-block:1px solid var(--chsf-line)}
+.chca-order-items span{display:flex;align-items:center;gap:7px;color:var(--chsf-muted);font-size:10px}
+.chca-order-footer{display:flex;align-items:center;gap:8px;color:var(--chsf-muted);font-size:9px}
+.chca-order-footer strong{margin-inline-start:auto;color:var(--chsf-ink);font-size:10px}
+.chca-order-footer a{width:29px;height:29px;display:grid;place-items:center;border-radius:50%;background:var(--chsf-soft)}
+.chca-favorites-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.chca-favorite-card{min-width:0;overflow:hidden;border:1px solid var(--chsf-line);border-radius:15px;background:var(--chsf-surface)}
+.chca-favorite-art{height:105px;position:relative;display:grid;place-items:center;color:#fff}
+.chca-favorite-art.tone-sand{background:linear-gradient(145deg,#d9c9ae,#9c8462)}
+.chca-favorite-art.tone-blue{background:linear-gradient(145deg,#9fb4c4,#556d80)}
+.chca-favorite-art.tone-rose{background:linear-gradient(145deg,#d8b8b2,#a77971)}
+.chca-favorite-art.tone-sage{background:linear-gradient(145deg,#b8c5a8,#718364)}
+.chca-favorite-art>svg:last-child{position:absolute;top:8px;left:8px;width:28px;height:28px;padding:6px;border-radius:50%;background:#ffffffd9;color:#151515}
+.chca-favorite-info{display:grid;gap:3px;padding:9px}
+.chca-favorite-info>b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:10px}
+.chca-favorite-info>small{color:var(--chsf-muted);font-size:8px}
+.chca-favorite-info>strong{font-size:9px}
+.chca-favorite-info>a{display:flex;align-items:center;justify-content:space-between;margin-top:3px;padding-top:6px;border-top:1px solid var(--chsf-line);font-size:9px}
+@media(max-width:760px){
+ .chca-page{padding-bottom:92px}
+ .chca-shell{width:calc(100% - 24px);max-width:620px}
+ .chca-mobile-nav{position:fixed;z-index:10;right:auto;left:50%;bottom:max(12px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(360px,calc(100% - 24px));height:58px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:center;padding:6px 12px;border:1px solid var(--chsf-line);border-radius:999px;background:var(--chsf-surface);box-shadow:0 10px 32px #00000014}
+ .chca-mobile-nav button{width:44px;height:44px;justify-self:center;display:grid;place-items:center;padding:0;border:0;border-radius:50%;background:transparent;color:var(--chsf-muted);font-size:0}
+ .chca-mobile-nav button span{display:none!important}
+ .chca-mobile-nav button.is-active{background:var(--chsf-soft);color:var(--chsf-ink)}
+ .chca-mobile-nav button svg{width:20px;height:20px}
+ .chca-order-card{padding:10px}
+ .chca-order-status{font-size:8px}
+ .chca-favorite-art{height:92px}
+}
+@media(max-width:360px){.chca-favorites-grid{gap:7px}.chca-favorite-info{padding:7px}.chca-order-heading{gap:6px}.chca-order-status{padding:4px 6px}}
