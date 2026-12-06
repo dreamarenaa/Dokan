@@ -156,3 +156,8 @@ html[data-theme="dark"] .chacc-name-input::placeholder{color:#151515a8}
 .chacc-field-hint{margin-top:-4px;color:var(--chsf-muted);font-size:10px;text-align:right}
 @media(max-width:760px){.chacc-form-top .chacc-brand{margin-left:-20px}}
 @media(max-width:380px){.chacc-form-top .chacc-brand{margin-left:-16px}}
+
+
+.chacc-birth-input:focus,.chacc-birth-input:focus-visible{border:0!important;outline:0!important;box-shadow:none!important;-webkit-appearance:none}
+.chacc-page:not(.chacc-dark) .chacc-birth-input::placeholder{color:#ffffffa8!important}
+.chacc-page.chacc-dark .chacc-birth-input::placeholder{color:#151515a8!important}

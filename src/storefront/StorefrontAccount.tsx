@@ -27,12 +27,10 @@ export default function StorefrontAccount(){
     return showcasePhotoBank.slice(batch*12,(batch+1)*12);
   });
   const [showcasePaused,setShowcasePaused]=useState(false);
-  const [step,setStep]=useState<'phone'|'code'|'name'|'birthdate'>('phone');
+  const [step,setStep]=useState<'phone'|'code'|'birthdate'>('phone');
   const [phone,setPhone]=useState('');
   const [code,setCode]=useState('');
-  const [name,setName]=useState('');
   const [birth,setBirth]=useState({day:'',month:'',year:''});
-  const [error,setError]=useState('');
   const [account,setAccount]=useState<Account|null>(()=>{const active=localStorage.getItem('dokan_demo_customer_phone');return active?readProfiles()[active]||null:null});
 
   useEffect(()=>{
@@ -52,25 +50,17 @@ export default function StorefrontAccount(){
     event.preventDefault();
     const clean=toEnglishDigits(phone).replace(/[^0-9]/g,'').slice(0,11);
     const valid=clean.length===11&&clean.startsWith('09');
-    if(!valid){setError('شماره باید ۱۱ رقم باشد و با ۰۹ شروع شود.');return}
-    setPhone(clean);setCode('');setError('');setStep('code');
+    if(!valid)return
+    setPhone(clean);setCode('');setStep('code');
   };
   const verifyCode=(value:string)=>{
-    if(toEnglishDigits(value).trim()!=='1234'){setError('');return}
-    const profiles=readProfiles();
-    const existing=profiles[phone];
+    if(toEnglishDigits(value).trim()!=='1234')return
+    const existing=readProfiles()[phone];
     if(existing){
       localStorage.setItem('dokan_demo_customer_phone',phone);
-      if(existing.birthdate){localStorage.setItem('dokan_checkout_birth_demo_v1',existing.birthdate);setAccount(existing);setError('');returnAfterLogin();return}
-      setName(existing.name);setStep('birthdate');setError('');return;
+      if(existing.birthdate){localStorage.setItem('dokan_checkout_birth_demo_v1',existing.birthdate);setAccount(existing);returnAfterLogin();return}
     }
-    setError('');setStep('name');
-  };
-  const submitName=(event:FormEvent<HTMLFormElement>)=>{
-    event.preventDefault();
-    const clean=name.trim();
-    if(clean.length<2){setError('نام و نام خانوادگی را وارد کنید.');return}
-    setName(clean);setError('');setStep('birthdate');
+    setBirth({day:'',month:'',year:''});setStep('birthdate');
   };
   const validBirth=(value:{day:string;month:string;year:string})=>{
     const d=Number(value.day),m=Number(value.month),y=Number(value.year);
@@ -79,24 +69,24 @@ export default function StorefrontAccount(){
     return true;
   };
   const finishSignup=(value:{day:string;month:string;year:string})=>{
-    if(!validBirth(value)){setError('تاریخ تولد شمسی را درست وارد کنید.');return}
+    if(!validBirth(value))return
     const birthdate=JSON.stringify(value);
-    const profile={phone,name:name.trim()||readProfiles()[phone]?.name||'',birthdate};
+    const profile={phone,name:readProfiles()[phone]?.name||'کاربر',birthdate};
     const profiles=readProfiles();profiles[phone]=profile;
     localStorage.setItem('dokan_demo_customer_profiles',JSON.stringify(profiles));
     localStorage.setItem('dokan_demo_customer_phone',phone);
     localStorage.setItem('dokan_checkout_birth_demo_v1',birthdate);
-    setAccount(profile);setError('');returnAfterLogin();
+    setAccount(profile);returnAfterLogin();
   };
   const updateBirth=(part:'day'|'month'|'year',raw:string)=>{
     const value=toEnglishDigits(raw).replace(/[^0-9]/g,'').slice(0,part==='year'?4:2);
-    const next={...birth,[part]:value};setBirth(next);setError('');
+    const next={...birth,[part]:value};setBirth(next);
+    if(part==='day'&&value.length===2)document.getElementById('chacc-birth-month')?.focus();
+    if(part==='month'&&value.length===2)document.getElementById('chacc-birth-year')?.focus();
     if(part==='year'&&value.length===4)finishSignup(next);
   };
   const goBack=()=>{
-    setError('');
-    if(step==='birthdate')setStep('name');
-    else if(step==='name')setStep('code');
+    if(step==='birthdate')setStep('code');
     else if(step==='code'){setCode('');setStep('phone')}
   };
   const returnAfterLogin=()=>{
@@ -105,7 +95,7 @@ export default function StorefrontAccount(){
     if(!target.startsWith('/')||target.startsWith('//'))target='/';
     window.location.replace(target);
   };
-  const logout=()=>{localStorage.removeItem('dokan_demo_customer_phone');localStorage.removeItem('dokan_checkout_birth_demo_v1');setAccount(null);setPhone('');setCode('');setName('');setBirth({day:'',month:'',year:''});setStep('phone')};
+  const logout=()=>{localStorage.removeItem('dokan_demo_customer_phone');localStorage.removeItem('dokan_checkout_birth_demo_v1');setAccount(null);setPhone('');setCode('');setBirth({day:'',month:'',year:''});setStep('phone')};
 
   return <main onClick={event=>{if((event.target as HTMLElement).closest('button,a,input,textarea,select,label,[role="button"]'))return;setShowcasePaused(value=>!value)}} className={'chsf-page chacc-page'+(theme==='dark'?' chacc-dark':'')+(showcasePaused?' chacc-paused':'')} dir="rtl">
     <section className="chacc-showcase" aria-label="محصولات فروشگاه‌ها" aria-hidden="true">
@@ -135,34 +125,28 @@ export default function StorefrontAccount(){
           <input className="chacc-phone-input" id="chacc-phone" type="tel" inputMode="numeric" autoComplete="tel" dir="ltr" value={phone} onChange={event=>{
             const clean=toEnglishDigits(event.target.value).replace(/[^0-9]/g,'').slice(0,11);
             setPhone(clean);
-            if(clean.length===11&&clean.startsWith('09')){setCode('');setError('');setStep('code')}
-            else if(clean.length===11){setError('شماره باید ۱۱ رقم باشد و با ۰۹ شروع شود.')}
-            else setError('');
+            if(clean.length===11&&clean.startsWith('09')){setCode('');setStep('code')}
+            
           }} maxLength={11}/>
-          {error&&<p className="chacc-error chacc-phone-error" role="status">{error}</p>}
+          
         </form>}
 
         {step==='code'&&<form className="chacc-form" onSubmit={event=>{event.preventDefault();if(code.length===4)verifyCode(code)}}>
           <label htmlFor="chacc-code">کد ارسال شده به شماره <b dir="ltr">{phone}</b></label>
-          <input className="chacc-code-input" id="chacc-code" autoFocus type="text" inputMode="numeric" autoComplete="one-time-code" dir="ltr" value={code} onChange={event=>{const next=toEnglishDigits(event.target.value).replace(/[^0-9]/g,'').slice(0,4);setCode(next);setError('');if(next.length===4)verifyCode(next)}} maxLength={4}/>
+          <input className="chacc-code-input" id="chacc-code" autoFocus type="text" inputMode="numeric" autoComplete="one-time-code" dir="ltr" value={code} onChange={event=>{const next=toEnglishDigits(event.target.value).replace(/[^0-9]/g,'').slice(0,4);setCode(next);if(next.length===4)verifyCode(next)}} maxLength={4}/>
         </form>}
 
-        {step==='name'&&<form className="chacc-form" onSubmit={submitName}>
-          <label htmlFor="chacc-name">نام و نام خانوادگی</label>
-          <input className="chacc-name-input" id="chacc-name" type="text" autoComplete="name" autoFocus enterKeyHint="next" value={name} onChange={event=>setName(event.target.value)} maxLength={80}/>
-          <small className="chacc-field-hint">برای ادامه، کلید «بعدی» صفحه‌کلید را بزنید.</small>
-        </form>}
         {step==='birthdate'&&<form className="chacc-form chacc-birth-form" onSubmit={event=>{event.preventDefault();finishSignup(birth)}}>
-          <label className="chacc-birth-title">تاریخ تولد شمسی</label>
+          <label className="chacc-birth-title">تاریخ تولد شمسی خود را وارد کنید</label>
           <div className="chacc-birth-fields">
-            <label htmlFor="chacc-birth-day"><span>روز</span><input className="chacc-birth-input" id="chacc-birth-day" type="text" inputMode="numeric" autoFocus autoComplete="bday-day" aria-label="روز تولد" maxLength={2} enterKeyHint="next" value={birth.day} onChange={event=>updateBirth('day',event.target.value)}/></label>
-            <label htmlFor="chacc-birth-month"><span>ماه</span><input className="chacc-birth-input" id="chacc-birth-month" type="text" inputMode="numeric" autoComplete="bday-month" aria-label="ماه تولد" maxLength={2} enterKeyHint="next" value={birth.month} onChange={event=>updateBirth('month',event.target.value)}/></label>
-            <label htmlFor="chacc-birth-year"><span>سال</span><input className="chacc-birth-input" id="chacc-birth-year" type="text" inputMode="numeric" autoComplete="bday-year" aria-label="سال تولد شمسی" maxLength={4} enterKeyHint="done" value={birth.year} onChange={event=>updateBirth('year',event.target.value)}/></label>
+            <label htmlFor="chacc-birth-day"><input placeholder="روز" className="chacc-birth-input" id="chacc-birth-day" type="text" inputMode="numeric" autoFocus autoComplete="bday-day" aria-label="روز تولد" maxLength={2} enterKeyHint="next" value={birth.day} onChange={event=>updateBirth('day',event.target.value)}/></label>
+            <label htmlFor="chacc-birth-month"><input placeholder="ماه" className="chacc-birth-input" id="chacc-birth-month" type="text" inputMode="numeric" autoComplete="bday-month" aria-label="ماه تولد" maxLength={2} enterKeyHint="next" value={birth.month} onChange={event=>updateBirth('month',event.target.value)}/></label>
+            <label htmlFor="chacc-birth-year"><input placeholder="سال" className="chacc-birth-input" id="chacc-birth-year" type="text" inputMode="numeric" autoComplete="bday-year" aria-label="سال تولد شمسی" maxLength={4} enterKeyHint="done" value={birth.year} onChange={event=>updateBirth('year',event.target.value)}/></label>
           </div>
-          {error&&<p className="chacc-error" role="alert">{error}</p>}
+          
         </form>}
 
-        {error&&step!=='phone'&&<p className="chacc-error" role="alert">{error}</p>}
+        
       </>}
     </section>
   </main>;
