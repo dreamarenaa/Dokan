@@ -1,5 +1,6 @@
 import {useEffect,useMemo,useState,type FormEvent} from 'react';
-import {Check,Moon,ShieldCheck,Sun,UserRound} from 'lucide-react';
+import {Check,Moon,Sun} from 'lucide-react';
+import StorefrontCustomerArea from './StorefrontCustomerArea';
 import './storefront-account.css';
 
 type Account={phone:string;name:string};
@@ -91,14 +92,7 @@ export default function StorefrontAccount(){
         <a className="chacc-brand" href="/" aria-label="دکان، صفحه اصلی"><img src={theme==='dark'?'/account-night.svg':'/account-light.svg'} alt="دکان"/></a>
       </div>
       {!account&&<div className="chacc-login-copy"><h4 className="chacc-tagline" dir="ltr">One ecosystem to help your life grow.</h4></div>}
-      {account?<div className="chacc-profile-state">
-        <div className="chacc-avatar"><UserRound size={25}/></div>
-        <span className="chacc-eyebrow">حساب دکان</span>
-        <h1 id="chacc-title">سلام {account.name}</h1>
-        <p className="chacc-phone-line" dir="ltr">{account.phone}</p>
-        <div className="chacc-demo-note"><ShieldCheck size={16}/> ورود آزمایشی روی همین دستگاه ذخیره شده است.</div>
-        <button className="chacc-secondary" type="button" onClick={logout}>خروج از حساب</button>
-      </div>:<>
+      {account?<StorefrontCustomerArea account={account} onAccountChange={next=>{const profiles=readProfiles();profiles[next.phone]=next;localStorage.setItem('dokan_demo_customer_profiles',JSON.stringify(profiles));setAccount(next)}} onLogout={logout} theme={theme} onToggleTheme={()=>setTheme(value=>value==='dark'?'light':'dark')}/>:<>
 
 
         {step==='phone'&&<form className="chacc-form" onSubmit={submitPhone}>
