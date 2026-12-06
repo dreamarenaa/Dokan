@@ -165,3 +165,8 @@ html[data-theme="dark"] .chacc-name-input::placeholder{color:#151515a8}
 
 /* Keep birth date placeholders and entered digits at the requested size. */
 .chacc-birth-input,.chacc-birth-input::placeholder{font-size:16px!important}
+
+
+/* Use one readable text size across every authentication step. */
+.chacc-phone-input,.chacc-code-input,.chacc-name-input,.chacc-birth-input,
+.chacc-phone-input::placeholder,.chacc-code-input::placeholder,.chacc-name-input::placeholder,.chacc-birth-input::placeholder{font-size:14px!important}
