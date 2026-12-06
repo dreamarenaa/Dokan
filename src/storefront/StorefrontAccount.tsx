@@ -139,9 +139,9 @@ export default function StorefrontAccount(){
         {step==='birthdate'&&<form className="chacc-form chacc-birth-form" onSubmit={event=>{event.preventDefault();finishSignup(birth)}}>
           <label className="chacc-birth-title">تاریخ تولد شمسی خود را وارد کنید</label>
           <div className="chacc-birth-fields">
-            <label htmlFor="chacc-birth-day"><input placeholder="روز" className="chacc-birth-input" id="chacc-birth-day" type="text" inputMode="numeric" autoFocus autoComplete="bday-day" aria-label="روز تولد" maxLength={2} enterKeyHint="next" value={birth.day} onChange={event=>updateBirth('day',event.target.value)}/></label>
-            <label htmlFor="chacc-birth-month"><input placeholder="ماه" className="chacc-birth-input" id="chacc-birth-month" type="text" inputMode="numeric" autoComplete="bday-month" aria-label="ماه تولد" maxLength={2} enterKeyHint="next" value={birth.month} onChange={event=>updateBirth('month',event.target.value)}/></label>
-            <label htmlFor="chacc-birth-year"><input placeholder="سال" className="chacc-birth-input" id="chacc-birth-year" type="text" inputMode="numeric" autoComplete="bday-year" aria-label="سال تولد شمسی" maxLength={4} enterKeyHint="done" value={birth.year} onChange={event=>updateBirth('year',event.target.value)}/></label>
+            <label htmlFor="chacc-birth-day"><input placeholder="01" className="chacc-birth-input" id="chacc-birth-day" type="text" inputMode="numeric" autoFocus autoComplete="bday-day" aria-label="روز تولد" maxLength={2} enterKeyHint="next" value={birth.day} onChange={event=>updateBirth('day',event.target.value)}/></label>
+            <label htmlFor="chacc-birth-month"><input placeholder="01" className="chacc-birth-input" id="chacc-birth-month" type="text" inputMode="numeric" autoComplete="bday-month" aria-label="ماه تولد" maxLength={2} enterKeyHint="next" value={birth.month} onChange={event=>updateBirth('month',event.target.value)}/></label>
+            <label htmlFor="chacc-birth-year"><input placeholder="1345" className="chacc-birth-input" id="chacc-birth-year" type="text" inputMode="numeric" autoComplete="bday-year" aria-label="سال تولد شمسی" maxLength={4} enterKeyHint="done" value={birth.year} onChange={event=>updateBirth('year',event.target.value)}/></label>
           </div>
           
         </form>}
