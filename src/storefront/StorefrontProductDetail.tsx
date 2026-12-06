@@ -1,6 +1,7 @@
 import {useEffect,useMemo,useRef,useState,type ReactNode} from 'react';
 import {ShoppingBag,UserRound,Store,Moon,Sun,Share2,Heart,ArrowRight,ArrowLeft,Check,X,Plus,Minus,ChevronDown,Star,Image as ImageIcon,MessageCircle,Package,MessageSquare,HelpCircle,ArrowUpRight,FileText,ListChecks,SlidersHorizontal,Scale,Truck,Clock3,Boxes,CircleHelp,Infinity as InfinityIcon} from 'lucide-react';
 import './product-detail.css';
+import {openCustomerProfileMenu} from './CustomerProfileMenu';
 import StoreNameBadge from './StoreNameBadge';
 import HorizontalPinterestGallery from './HorizontalPinterestGallery';
 import AccordItem from './AccordItem';
@@ -129,10 +130,7 @@ export default function StorefrontProductDetail({data,store,storeRules=[],storeF
   const target=container?.querySelector<HTMLElement>(`[data-photo-index="${photo}"]`);
   if(container&&target){const left=target.offsetLeft-(container.clientWidth-target.offsetWidth)/2;container.scrollTo({left,behavior:'instant'});}
  },[spotlight,trayVisible,photo]);
- const openStoreProfile=()=>{
-  onStoreClick();
-  requestAnimationFrame(()=>document.getElementById('chsf-profile')?.scrollIntoView({block:'center'}));
- };
+ const openStoreProfile=()=>openCustomerProfileMenu();
  const toggleTheme=()=>{const next=theme==='dark'?'light':'dark';setTheme(next);localStorage.setItem('sc_theme',next);localStorage.setItem('chsf-theme',next);document.documentElement.dataset.theme=next;window.dispatchEvent(new CustomEvent('dokan-theme-change',{detail:next}))};
  const groups=useMemo(()=>{const result=new Map<string,string[]>();for(const v of data.variants||[])for(const x of v.vals||[]){if(!result.has(x.option))result.set(x.option,[]);const vals=result.get(x.option)!;if(!vals.includes(x.value))vals.push(x.value)}return [...result.entries()].map(([name,values])=>({name,values}));},[data.variants]);
  const matching=(next:Record<string,string>)=>(data.variants||[]).filter((v:any)=>Object.entries(next).every(([name,value])=>(v.vals||[]).some((x:any)=>x.option===name&&x.value===value)));
@@ -164,7 +162,7 @@ export default function StorefrontProductDetail({data,store,storeRules=[],storeF
  const header=<div className={'chpd-overlay-controls chpd-product-header'+(pastGallery?' chpd-floating-header':'')}>
      <div className="chpd-overlay-right">
 
-      <button type="button" aria-label="پروفایل فروشگاه" onClick={openStoreProfile}><UserRound/></button>
+      <button type="button" aria-label="پروفایل دکان" onClick={openStoreProfile}><UserRound/></button>
       <button aria-label="علاقه‌مندی" aria-pressed={liked} onClick={()=>setLiked(x=>!x)}><Heart fill={liked?'#e23b56':'none'} color={liked?'#e23b56':'currentColor'}/></button>
       <button aria-label="اشتراک‌گذاری" onClick={copyProductLink}><Share2/></button>
      </div>

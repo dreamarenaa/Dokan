@@ -6,6 +6,7 @@ import {
   MessageCircle, Navigation, Image as ImageIcon, Check, SlidersHorizontal, PackageX, Flame, UserRound,
 } from 'lucide-react';
 import './storefront.css';
+import {openCustomerProfileMenu} from './CustomerProfileMenu';
 import AccordItem from './AccordItem';
 import TextEntries from './TextEntries';
 
@@ -207,7 +208,7 @@ export default function StorefrontLanding({data,onProduct,onCart,productOpen}:Pr
       </div>
       <StorefrontShowcase products={products} onProduct={onProduct}/>
       <StorefrontBottomNav theme={theme} onCart={onCart} homeActive
-        onProfile={()=>document.getElementById('chsf-profile')?.scrollIntoView({behavior:'smooth',block:'center'})}
+        onProfile={openCustomerProfileMenu}
         onToggleTheme={()=>setTheme(value=>value==='light'?'dark':'light')}/>
 
     </main>
@@ -339,7 +340,7 @@ export function StorefrontBottomNav({theme,onCart,onHome,onProfile,onToggleTheme
       {showCart&&<button type="button" aria-label="سبد خرید" onClick={onCart}><ShoppingBag size={21}/></button>}
       {onHome?<button type="button" aria-label="خانه" onClick={onHome}><Flame size={22}/></button>:
         <a className={homeActive?'chsf-nav-home':undefined} href={homeActive?'/':'#chsf-top'} aria-label={homeActive?'ویترین همه فروشگاه‌ها':'خانه'}><Flame size={22}/></a>}
-      <button type="button" aria-label="پروفایل فروشگاه" onClick={onProfile}><UserRound size={21}/></button>
+      <button type="button" aria-label="پروفایل دکان" onClick={onProfile}><UserRound size={21}/></button>
     </nav>
     <button className="chsf-appearance-button" type="button" aria-label={theme==='light'?'حالت تاریک':'حالت روشن'} onClick={onToggleTheme}>
       {theme==='light'?<Moon size={18}/>:<Sun size={18}/>}

@@ -1,6 +1,7 @@
 import {useEffect,useMemo,useState,type FormEvent} from 'react';
 import {ArrowLeft,ArrowUpLeft,BookOpen,Check,ChevronLeft,Heart,MapPin,Package,Plus,ShieldCheck,ShoppingBag,Store,Trash2,UserRound,Wallet} from 'lucide-react';
 import ShopHeader from './ShopHeader';
+import './storefront-customer-area.css';
 
 type Account={phone:string;name:string};
 type View='home'|'orders'|'addresses'|'favorites'|'profile'|'create-store';
