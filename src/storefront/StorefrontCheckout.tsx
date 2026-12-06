@@ -6,6 +6,9 @@ import './storefront-checkout.css';
 export type CheckoutShipping={id:number;name:string;price:number;delivery_time?:string;requires_postal_code?:boolean};
 export type CheckoutLine={id:string;name:string;quantity:number;price:number};
 export type CheckoutPaymentMethod='card'|'online'|'installments';
+const readCheckoutBirthday=():{day:string;month:string;year:string}|null=>{
+ try{const value=JSON.parse(localStorage.getItem('dokan_checkout_birth_demo_v1')||'null');return value&&typeof value.day==='string'&&typeof value.month==='string'&&typeof value.year==='string'?value:null}catch{return null}
+};
 export default function StorefrontCheckout({storeName='فروشگاه نمونه دکان',rating=4.8,shipping=[],giftWrapEnabled=false,giftWrapPrice=0,onBack,onOpenCart,onContinue,items=[{id:'demo1',name:'پیراهن طرح خرس',quantity:1,price:250000}],paymentMethods=['card'],paymentCards=[],cardHolder='نام دارنده حساب',cardNumber='',serviceFee=0,tax=0,discount=0,validateCoupon}:{storeName?:string;rating?:number;shipping?:CheckoutShipping[];giftWrapEnabled?:boolean;giftWrapPrice?:number;onBack?:()=>void;onContinue?:(data:{recipientName:string;mobile:string;province:string;city:string;address:string;postalCode:string;shippingMethodId:number;giftWrap:boolean})=>void;items?:CheckoutLine[];paymentMethods?:CheckoutPaymentMethod[];paymentCards?:{id?:number;card_number:string;card_holder:string;is_active?:boolean}[];cardHolder?:string;cardNumber?:string;serviceFee?:number;tax?:number;discount?:number;validateCoupon?:(code:string)=>Promise<{valid:boolean;discount:number}>}){
  const [step,setStep]=useState(new URLSearchParams(window.location.search).get('step')==='3'?3:new URLSearchParams(window.location.search).get('step')==='2'?2:1);
  const [celebrationKey,setCelebrationKey]=useState(0);
@@ -27,12 +30,12 @@ export default function StorefrontCheckout({storeName='فروشگاه نمونه
  useEffect(()=>{document.documentElement.dataset.theme=dark?'dark':'light'},[dark]);
  useEffect(()=>{const sync=()=>setDark(readTheme());window.addEventListener('pageshow',sync);window.addEventListener('storage',sync);window.addEventListener('popstate',sync);window.addEventListener('dokan-theme-change',sync);return()=>{window.removeEventListener('pageshow',sync);window.removeEventListener('storage',sync);window.removeEventListener('popstate',sync);window.removeEventListener('dokan-theme-change',sync)}},[]);
  const [couponApplied,setCouponApplied]=useState(false);const [couponChecking,setCouponChecking]=useState(false);const [validatedDiscount,setValidatedDiscount]=useState(0);const [form,setForm]=useState({recipientName:'',mobile:'',province:'',city:'',address:'',buildingNumber:'',unit:'',postalCode:''});
- const [birth,setBirth]=useState({day:'',month:'',year:''});const [ship,setShip]=useState<number|null>(null);const [gift,setGift]=useState(false);const [club,setClub]=useState(false);
+ const [birth,setBirth]=useState(()=>readCheckoutBirthday()||({day:'',month:'',year:''}));const [ship,setShip]=useState<number|null>(null);const [gift,setGift]=useState(false);const [club,setClub]=useState(()=>Boolean(readCheckoutBirthday()));
  const ADDRESS_KEY='dokan_checkout_addresses_demo_v1';
  const BIRTH_KEY='dokan_checkout_birth_demo_v1';
  type SavedAddress={id:string;title:string;recipientName:string;mobile:string;province:string;city:string;address:string;buildingNumber:string;unit:string;postalCode:string};
  const [savedAddresses,setSavedAddresses]=useState<SavedAddress[]>([]);
- const [hasBirthday,setHasBirthday]=useState(false);
+ const [hasBirthday,setHasBirthday]=useState(()=>Boolean(readCheckoutBirthday()));
  const [addressModal,setAddressModal]=useState<'choose'|'save'|null>(null);
  const [addressTitle,setAddressTitle]=useState('خانه');
  const [pendingDelete,setPendingDelete]=useState<SavedAddress|null>(null);
@@ -47,7 +50,7 @@ export default function StorefrontCheckout({storeName='فروشگاه نمونه
   body.style.overflow='hidden';
   return()=>{html.style.overflow=previousHtmlOverflow;body.style.overflow=previousBodyOverflow};
  },[addressModal,pendingDelete,step]);
- useEffect(()=>{try{const a=JSON.parse(localStorage.getItem(ADDRESS_KEY)||'[]');if(Array.isArray(a)){setSavedAddresses(a);if(a.length)setAddressModal('choose')}setHasBirthday(Boolean(localStorage.getItem(BIRTH_KEY)))}catch{/* Ignore invalid demo storage */}},[]);
+ useEffect(()=>{try{const a=JSON.parse(localStorage.getItem(ADDRESS_KEY)||'[]');if(Array.isArray(a)){setSavedAddresses(a);if(a.length)setAddressModal('choose')};(()=>{const stored=readCheckoutBirthday();setHasBirthday(Boolean(stored));if(stored){setBirth(stored);setClub(true)}})()}catch{/* Ignore invalid demo storage */}},[]);
  const advance=()=>setCheckoutStep(2);
  const saveAddress=()=>{const title=addressTitle.trim();if(!title){setNotice('لطفاً عنوان نشانی را وارد کنید.');return}const entry:SavedAddress={...form,id:String(Date.now()),title};const next=[...savedAddresses,entry];try{localStorage.setItem(ADDRESS_KEY,JSON.stringify(next));setSavedAddresses(next)}catch{setNotice('ذخیره نشانی در این مرورگر ممکن نشد.')}setAddressModal(null);advance()};
  const deleteAddress=(id:string)=>{const next=savedAddresses.filter(a=>a.id!==id);try{localStorage.setItem(ADDRESS_KEY,JSON.stringify(next));setSavedAddresses(next);setPendingDelete(null)}catch{setNotice('حذف نشانی انجام نشد؛ دوباره تلاش کنید.')}};
@@ -131,11 +134,10 @@ export default function StorefrontCheckout({storeName='فروشگاه نمونه
 
 
    {giftWrapEnabled&&<label className="chco-gift chco-gift-invoice"><Gift className="chco-gift-icon" size={20}/><span>بسته‌بندی هدیه</span><strong>{giftWrapPrice?money(giftWrapPrice):'رایگان'}</strong><input type="checkbox" checked={gift} onChange={e=>setGift(e.target.checked)}/></label>}
-   {!hasBirthday&&<div className="chco-club-group">
-    <label className="chco-gift chco-gift-invoice chco-club-toggle"><PartyPopper className="chco-club-icon" size={20}/><span>عضویت در باشگاه مشتریان</span><input type="checkbox" role="switch" aria-label="عضویت در باشگاه مشتریان" aria-expanded={club} aria-controls="chco-club-fields" checked={club} onChange={e=>setClub(e.target.checked)}/></label>
-    {club&&<div id="chco-club-fields" className="chco-club-fields"><div className="chco-birth"><label><span className="chco-sr-only">روز تولد</span><input aria-label="روز تولد" inputMode="numeric" placeholder="روز تولد" maxLength={2} value={birth.day} onChange={e=>setBirth(v=>({...v,day:e.target.value.replace(/\D/g,'')}))}/></label><label><span className="chco-sr-only">ماه تولد</span><input aria-label="ماه تولد" inputMode="numeric" placeholder="ماه تولد" maxLength={2} value={birth.month} onChange={e=>setBirth(v=>({...v,month:e.target.value.replace(/\D/g,'')}))}/></label><label><span className="chco-sr-only">سال تولد شمسی</span><input aria-label="سال تولد شمسی" inputMode="numeric" placeholder="سال تولد" maxLength={4} value={birth.year} onChange={e=>setBirth(v=>({...v,year:e.target.value.replace(/\D/g,'')}))}/></label></div></div>}
-   </div>}
-
+   <div className="chco-club-group">
+    <label className="chco-gift chco-gift-invoice chco-club-toggle"><PartyPopper className="chco-club-icon" size={20}/><span>عضویت در باشگاه مشتریان</span><input type="checkbox" role="switch" aria-label="عضویت در باشگاه مشتریان" aria-expanded={club&&!hasBirthday} aria-controls="chco-club-fields" checked={club} onChange={e=>setClub(e.target.checked)}/></label>
+    {club&&!hasBirthday&&<div id="chco-club-fields" className="chco-club-fields"><div className="chco-birth"><label><span className="chco-sr-only">روز تولد</span><input aria-label="روز تولد" inputMode="numeric" placeholder="روز تولد" maxLength={2} value={birth.day} onChange={e=>setBirth(v=>({...v,day:e.target.value.replace(/\D/g,'')}))}/></label><label><span className="chco-sr-only">ماه تولد</span><input aria-label="ماه تولد" inputMode="numeric" placeholder="ماه تولد" maxLength={2} value={birth.month} onChange={e=>setBirth(v=>({...v,month:e.target.value.replace(/\D/g,'')}))}/></label><label><span className="chco-sr-only">سال تولد شمسی</span><input aria-label="سال تولد شمسی" inputMode="numeric" placeholder="سال تولد" maxLength={4} value={birth.year} onChange={e=>setBirth(v=>({...v,year:e.target.value.replace(/\D/g,'')}))}/></label></div></div>}
+   </div>
    <h3 className="chco-section-title"><Wallet size={17}/>روش پرداخت</h3>
    {enabled.length?<div className="chco-payment-grid">{enabled.map(method=><button type="button" key={method} className={'chco-payment-choice '+(payment===method?'selected':'')} onClick={()=>setPayment(method)}><span className="chco-radio">{payment===method&&<Check size={14}/>}</span><span>{methodLabel[method]}</span><CreditCard size={18}/></button>)}</div>:<p className="chco-note">روش پرداخت فعالی برای این فروشگاه وجود ندارد.</p>}
    {payment==='online'&&enabled.includes('online')&&<><button className="chco-select" onClick={()=>setGatewayOpen(v=>!v)} type="button">انتخاب درگاه پرداخت <ChevronDown size={18}/></button>{gatewayOpen&&<p className="chco-note">درگاه‌های فعال فروشگاه پس از اتصال به تنظیمات فروشنده نمایش داده می‌شوند.</p>}</>}

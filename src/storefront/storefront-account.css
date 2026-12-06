@@ -135,3 +135,24 @@ html[data-theme="dark"] .chacc-name-input::placeholder{color:#151515a8}
 .chacc-page:not(.chacc-dark) .chacc-code-input::placeholder,
 .chacc-page.chacc-dark .chacc-phone-input::placeholder,
 .chacc-page.chacc-dark .chacc-code-input::placeholder{color:transparent!important}
+
+
+/* Login and signup fields: centered digits with consistent theme contrast. */
+.chacc-phone-input{font-size:16px!important;text-align:center;letter-spacing:.13em}
+.chacc-code-input{font-size:16px!important;text-align:center;letter-spacing:.36em}
+.chacc-name-input,.chacc-birth-input{font-size:16px!important;text-align:center;letter-spacing:.04em}
+.chacc-page:not(.chacc-dark) :is(.chacc-phone-input,.chacc-code-input,.chacc-name-input,.chacc-birth-input){background:#1f1f1f!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
+.chacc-page.chacc-dark :is(.chacc-phone-input,.chacc-code-input,.chacc-name-input,.chacc-birth-input){background:#fff!important;color:#151515!important;-webkit-text-fill-color:#151515!important}
+.chacc-page:not(.chacc-dark) :is(.chacc-phone-input,.chacc-code-input,.chacc-name-input,.chacc-birth-input)::placeholder,
+.chacc-page.chacc-dark :is(.chacc-phone-input,.chacc-code-input,.chacc-name-input,.chacc-birth-input)::placeholder{color:transparent!important}
+.chacc-form-top .chacc-brand{margin-left:calc(-1 * clamp(21px,3vw,34px))}
+.chacc-change-phone{background:#fff!important;color:#151515!important}
+.chacc-page.chacc-dark .chacc-change-phone{background:#151515!important;color:#fff!important}
+.chacc-birth-form{gap:10px}
+.chacc-birth-title{display:block!important;justify-content:flex-start!important}
+.chacc-birth-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;direction:rtl}
+.chacc-birth-fields label{display:grid;gap:5px;text-align:center;color:var(--chsf-muted);font-size:10px}
+.chacc-birth-input{width:100%;min-width:0;height:48px;padding:0 6px;border:0!important;border-radius:13px;outline:none}
+.chacc-field-hint{margin-top:-4px;color:var(--chsf-muted);font-size:10px;text-align:right}
+@media(max-width:760px){.chacc-form-top .chacc-brand{margin-left:-20px}}
+@media(max-width:380px){.chacc-form-top .chacc-brand{margin-left:-16px}}
