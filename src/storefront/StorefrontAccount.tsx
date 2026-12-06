@@ -71,7 +71,7 @@ export default function StorefrontAccount(){
   const finishSignup=(value:{day:string;month:string;year:string})=>{
     if(!validBirth(value))return
     const birthdate=JSON.stringify(value);
-    const profile={phone,name:readProfiles()[phone]?.name||'کاربر',birthdate};
+    const savedName=readProfiles()[phone]?.name;const profile={phone,name:savedName&&savedName!=='کاربر'?savedName:'کاربر جدید',birthdate};
     const profiles=readProfiles();profiles[phone]=profile;
     localStorage.setItem('dokan_demo_customer_profiles',JSON.stringify(profiles));
     localStorage.setItem('dokan_demo_customer_phone',phone);

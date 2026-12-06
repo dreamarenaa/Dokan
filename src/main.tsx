@@ -1,5 +1,7 @@
 import React, {StrictMode} from 'react';
 import {createRoot} from 'react-dom/client';
+import {useEffect,useRef,useState} from 'react';
+import DokanLoader from './DokanLoader';
 import App from './App.tsx';
 import './index.css';
 import './dokan-loader.css';
@@ -38,4 +40,29 @@ function migrateBrowserStorage() {
 }
 migrateBrowserStorage();
 
-if(!document.documentElement.classList.contains('dokan-desktop-viewport'))createRoot(document.getElementById('root')!).render(<StrictMode><AppErrorBoundary><App/></AppErrorBoundary></StrictMode>);
+function PageLoaderRoot({children}:React.PropsWithChildren){
+  const [visible,setVisible]=useState(true);
+  const timer=useRef<number|null>(null);
+  useEffect(()=>{
+    const show=()=>{setVisible(true);if(timer.current!==null)window.clearTimeout(timer.current);timer.current=window.setTimeout(()=>setVisible(false),4000)};
+    const originalPush=window.history.pushState;
+    const originalReplace=window.history.replaceState;
+    window.history.pushState=((...args:any[])=>{const result=originalPush.apply(window.history,args);show();return result}) as History['pushState'];
+    window.history.replaceState=((...args:any[])=>{const result=originalReplace.apply(window.history,args);show();return result}) as History['replaceState'];
+    window.addEventListener('dokan:page-loading',show);
+    window.addEventListener('popstate',show);
+    window.addEventListener('hashchange',show);
+    timer.current=window.setTimeout(()=>setVisible(false),4000);
+    return()=>{
+      if(timer.current!==null)window.clearTimeout(timer.current);
+      window.history.pushState=originalPush;
+      window.history.replaceState=originalReplace;
+      window.removeEventListener('dokan:page-loading',show);
+      window.removeEventListener('popstate',show);
+      window.removeEventListener('hashchange',show);
+    };
+  },[]);
+  return <>{children}{visible&&<DokanLoader label="در حال بارگذاری صفحه"/>}</>;
+}
+
+if(!document.documentElement.classList.contains('dokan-desktop-viewport'))createRoot(document.getElementById('root')!).render(<StrictMode><AppErrorBoundary><PageLoaderRoot><App/></PageLoaderRoot></AppErrorBoundary></StrictMode>);
