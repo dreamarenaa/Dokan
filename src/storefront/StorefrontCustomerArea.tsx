@@ -1,5 +1,5 @@
 import {useEffect,useMemo,useState,type FormEvent} from 'react';
-import {ArrowLeft,ArrowUpLeft,BookOpen,Check,ChevronLeft,Heart,Leaf,LogOut,MapPin,Package,Plus,ShieldCheck,ShoppingBag,Store,Trash2,UserRound,Wallet} from 'lucide-react';
+import {ArrowLeft,ArrowUpLeft,BookOpen,Check,ChevronDown,ChevronLeft,Heart,Leaf,LogOut,MapPin,Package,Plus,ShieldCheck,ShoppingBag,Store,Trash2,UserRound,Wallet} from 'lucide-react';
 import ShopHeader from './ShopHeader';
 import {StorefrontShowcase} from './StorefrontLanding';
 import {readFavoriteProductIds,subscribeToFavoriteProducts} from './favorite-products';
@@ -17,9 +17,9 @@ const demoAddresses:Address[]=[
   {id:'sample-work',title:'محل کار',recipient:'کاربر جدید',phone:'09120000000',address:'تهران، خیابان مطهری، خیابان میرعماد، پلاک ۲۴، طبقه ۲',postal:'1587654321'}
  ];
  const demoOrders=[
-  {id:'DKN-10482',date:'۱۴۰۵/۰۹/۰۴',status:'در حال ارسال',tone:'shipping',items:['مانتو لینن بهاره','کیف دوشی روزمره'],total:'۳٬۴۸۰٬۰۰۰ تومان'},
-  {id:'DKN-10451',date:'۱۴۰۵/۰۸/۲۸',status:'تحویل‌شده',tone:'success',items:['کفش کتانی کلاسیک'],total:'۲٬۱۹۰٬۰۰۰ تومان'},
-  {id:'DKN-10398',date:'۱۴۰۵/۰۸/۲۱',status:'در حال آماده‌سازی',tone:'pending',items:['ست ماگ سرامیکی','دفتر جلد پارچه‌ای'],total:'۱٬۲۶۰٬۰۰۰ تومان'}
+  {id:'DKN-10482',date:'۱۴۰۵/۰۹/۱۳',orderedAt:'2026-12-04T10:00:00+03:30',status:'در حال ارسال',tone:'shipping',store:'مهتاب گالری',items:[{name:'مانتو لینن بهاره',href:'/store/mahtabgallerya'},{name:'کیف دوشی روزمره',href:'/store/mahtabgallerya'}],productTotal:'۳٬۲۹۰٬۰۰۰ تومان',shipping:'۱۹۰٬۰۰۰ تومان',discount:'۰ تومان',total:'۳٬۴۸۰٬۰۰۰ تومان',paymentMethod:'کارت به کارت',paymentStatus:'پرداخت‌شده',address:'تهران، خیابان ولیعصر، خیابان توانیر، پلاک ۸، واحد ۳'},
+  {id:'DKN-10451',date:'۱۴۰۵/۰۹/۱۵',orderedAt:'2026-12-06T08:00:00+03:30',status:'در حال آماده‌سازی',tone:'pending',store:'مهتاب گالری',items:[{name:'کفش کتانی کلاسیک',href:'/store/mahtabgallerya'}],productTotal:'۲٬۱۹۰٬۰۰۰ تومان',shipping:'۰ تومان',discount:'۰ تومان',total:'۲٬۱۹۰٬۰۰۰ تومان',paymentMethod:'پرداخت آنلاین',paymentStatus:'پرداخت‌شده',address:'تهران، خیابان مطهری، خیابان میرعماد، پلاک ۲۴، طبقه ۲'},
+  {id:'DKN-10398',date:'۱۴۰۵/۰۹/۰۹',orderedAt:'2026-11-30T12:00:00+03:30',status:'تحویل‌شده',tone:'success',store:'مهتاب گالری',items:[{name:'ست ماگ سرامیکی',href:'/store/mahtabgallerya'},{name:'دفتر جلد پارچه‌ای',href:'/store/mahtabgallerya'}],productTotal:'۱٬۱۵۰٬۰۰۰ تومان',shipping:'۱۱۰٬۰۰۰ تومان',discount:'۰ تومان',total:'۱٬۲۶۰٬۰۰۰ تومان',paymentMethod:'اقساطی',paymentStatus:'پرداخت‌شده',address:'تهران، میدان ولیعصر، خیابان کریم‌خان، پلاک ۱۶'}
  ];
  const readAddresses=():Address[]=>{try{const raw=localStorage.getItem('dokan_customer_addresses');if(!raw)return demoAddresses;const value=JSON.parse(raw);return Array.isArray(value)&&value.length?value:demoAddresses}catch{return demoAddresses}};
 const digits=(value:string)=>value.replace(/[۰-۹]/g,c=>String('۰۱۲۳۴۵۶۷۸۹'.indexOf(c))).replace(/[٠-٩]/g,c=>String('٠١٢٣٤٥٦٧٨٩'.indexOf(c)));
@@ -33,6 +33,13 @@ export default function StorefrontCustomerArea({account,onAccountChange,onLogout
  const [profileDraft,setProfileDraft]=useState(account);
  const [profileSaved,setProfileSaved]=useState(false);
  const [profileError,setProfileError]=useState('');
+ const [orderFilter,setOrderFilter]=useState<'all'|'active'|'delivered'>('all');
+ const [expandedOrderId,setExpandedOrderId]=useState<string|null>(null);
+ const [confirmedOrderIds,setConfirmedOrderIds]=useState<string[]>(()=>{try{const value=JSON.parse(localStorage.getItem('dokan_delivery_confirmations')||'[]');return Array.isArray(value)?value:[]}catch{return[]}});
+ const [orderClock,setOrderClock]=useState(Date.now());
+ useEffect(()=>{const timer=window.setInterval(()=>setOrderClock(Date.now()),60_000);return()=>window.clearInterval(timer)},[]);
+ const orderMatchesFilter=(order:typeof demoOrders[number])=>orderFilter==='all'||(orderFilter==='active'&&order.tone!=='success')||(orderFilter==='delivered'&&order.tone==='success');
+ const confirmOrderReceived=(orderId:string)=>{const next=Array.from(new Set([...confirmedOrderIds,orderId]));setConfirmedOrderIds(next);localStorage.setItem('dokan_delivery_confirmations',JSON.stringify(next))};
  const [favoriteIds,setFavoriteIds]=useState<number[]>(readFavoriteProductIds);
  const [catalogProducts,setCatalogProducts]=useState<FavoriteCatalogProduct[]>([]);
  const [favoritesLoading,setFavoritesLoading]=useState(false);
@@ -69,7 +76,26 @@ export default function StorefrontCustomerArea({account,onAccountChange,onLogout
       <div className="chca-section-heading"><div><span className="chca-eyebrow">دسترسی سریع</span><h2>حساب دکانت</h2></div></div><div className="chca-shortcuts">{quickLinks.map((item,index)=><button type="button" key={item} className="chca-shortcut" onClick={()=>go(item)}><span className={'chca-shortcut-icon tone-'+index}><IconFor view={item} size={20}/></span><span><b>{labels[item]}</b><small>{item==='orders'?'پیگیری خریدها':item==='addresses'?'مدیریت نشانی‌ها':item==='favorites'?'محصولات نشان‌شده':'ویرایش مشخصات'}</small></span><ArrowLeft size={16}/></button>)}</div>
       <div className="chca-bottom-banner"><span className="chca-banner-icon"><Store size={22}/></span><div><b>فروشگاه خودت را راه بینداز</b><p>محصولاتت را به جمع فروشگاه‌های دکان اضافه کن.</p></div><button type="button" onClick={()=>go('create-store')}>شروع کن<ArrowLeft size={15}/></button></div>
      </>}
-     {view==='orders'&&<div className="chca-panel"><div className="chca-panel-heading"><span className="chca-panel-icon"><Package size={20}/></span><div><h2>سفارش‌های من</h2><p>وضعیت خریدهایت را از اینجا پیگیری کن.</p></div></div><div className="chca-order-list">{demoOrders.map(order=><article className="chca-order-card" key={order.id}><div className="chca-order-heading"><span className="chca-order-icon"><Package size={18}/></span><div className="chca-order-id"><b>سفارش {order.id}</b><small>{order.date}</small></div><span className={'chca-order-status tone-'+order.tone}>{order.status}</span></div><div className="chca-order-items">{order.items.map(item=><span key={item}><ShoppingBag size={14}/>{item}</span>)}</div><div className="chca-order-footer"><span>مجموع پرداخت</span><strong>{order.total}</strong><a href="/products" aria-label="دیدن محصولات"><ArrowLeft size={16}/></a></div></article>)}</div></div>}
+     {view==='orders'&&<div className="chca-panel chca-orders-panel"><div className="chca-panel-heading"><span className="chca-panel-icon"><Package size={20}/></span><div><h2>سفارش‌های من</h2><p>وضعیت و جزئیات سفارش‌هایت را همین‌جا ببین.</p></div></div>
+      <div className="chca-order-filters" role="group" aria-label="فیلتر سفارش‌ها">{[['all','همه'],['active','در حال انجام'],['delivered','تحویل‌شده']].map(([key,label])=><button type="button" key={key} className={orderFilter===key?'is-active':''} onClick={()=>setOrderFilter(key as 'all'|'active'|'delivered')}>{label}</button>)}</div>
+      <div className="chca-order-list">{demoOrders.filter(orderMatchesFilter).map(order=>{const deliveryReady=orderClock-new Date(order.orderedAt).getTime()>=48*60*60*1000;const received=confirmedOrderIds.includes(order.id);const expanded=expandedOrderId===order.id;return <article className="chca-order-card" key={order.id}>
+       <div className="chca-order-heading"><span className="chca-order-icon"><Package size={18}/></span><div className="chca-order-id"><b>سفارش {order.id}</b><small>{order.date}</small></div><span className={'chca-order-status tone-'+order.tone}>{order.status}</span></div>
+       <div className="chca-order-store"><Store size={14}/><span>{order.store}</span></div>
+       <div className="chca-order-items">{order.items.map(item=><a className="chca-order-item-link" href={item.href} key={item.name}>{item.name}</a>)}</div>
+       <div className="chca-order-summary"><span>مبلغ نهایی</span><strong>{order.total}</strong><span>وضعیت پرداخت</span><b>{order.paymentStatus}</b></div>
+       <button className="chca-order-details-toggle" type="button" aria-expanded={expanded} onClick={()=>setExpandedOrderId(expanded?null:order.id)}>{expanded?'بستن جزئیات':'جزئیات سفارش'}<ChevronDown size={16}/></button>
+       {expanded&&<div className="chca-order-details">
+        <section className="chca-order-address"><b>نشانی تحویل</b><p>{order.address}</p></section>
+        <section className="chca-order-invoice"><div className="chca-order-invoice-title"><b>صورت‌حساب</b><span>{order.paymentMethod}</span></div>
+         <div className="chca-order-invoice-line"><span>مبلغ محصولات</span><span>{order.productTotal}</span></div>
+         <div className="chca-order-invoice-line"><span>هزینهٔ ارسال</span><span>{order.shipping}</span></div>
+         <div className="chca-order-invoice-line"><span>تخفیف</span><span>{order.discount}</span></div>
+         <div className="chca-order-invoice-total"><strong>مبلغ نهایی</strong><strong>{order.total}</strong></div>
+        </section>
+       </div>}
+       <div className="chca-order-received">{received?<><span className="chca-order-received-note">تحویل سفارش را تأیید کردی.</span><div className="chca-order-post-actions"><button type="button">ثبت نظر</button><button type="button">خرید دوباره</button></div></>:<><button className="chca-order-received-button" type="button" disabled={!deliveryReady} onClick={()=>confirmOrderReceived(order.id)}>آیا این سفارش به دستتان رسید؟</button>{!deliveryReady&&<small>این گزینه پس از گذشت ۴۸ ساعت از ثبت سفارش فعال می‌شود.</small>}</>}</div>
+      </article>})}</div>
+     </div>}
      {view==='addresses'&&<div className="chca-panel"><div className="chca-panel-heading"><span className="chca-panel-icon"><MapPin size={20}/></span><div><h2>نشانی‌های من</h2><p>برای پرداخت سریع‌تر، نشانی‌های تحویل را مدیریت کن.</p></div><button className="chca-add-button" type="button" onClick={()=>setDraft({id:'',title:'',recipient:account.name,phone:account.phone,address:'',postal:''})}><Plus size={17}/> افزودن نشانی</button></div>
        {saved&&<div className="chca-success"><Check size={16}/> نشانی با موفقیت ذخیره شد.</div>}
        {draft&&<form className="chca-address-form" onSubmit={submitAddress}><div className="chca-form-title"><b>{draft.id?'ویرایش نشانی':'نشانی تازه'}</b><button type="button" onClick={()=>setDraft(null)}>انصراف</button></div><div className="chca-fields"><label>عنوان نشانی<input required value={draft.title} placeholder="مثلاً خانه" onChange={e=>setDraft({...draft,title:e.target.value})}/></label><label>نام تحویل‌گیرنده<input required value={draft.recipient} onChange={e=>setDraft({...draft,recipient:e.target.value})}/></label><label>شماره تماس<input required inputMode="tel" dir="ltr" value={draft.phone} onChange={e=>setDraft({...draft,phone:digits(e.target.value).replace(/[^0-9]/g,'').slice(0,11)})}/></label><label>کد پستی<input required inputMode="numeric" dir="ltr" value={draft.postal} onChange={e=>setDraft({...draft,postal:digits(e.target.value).replace(/[^0-9]/g,'').slice(0,10)})}/></label><label className="chca-full-field">نشانی کامل<textarea required rows={3} value={draft.address} onChange={e=>setDraft({...draft,address:e.target.value})}/></label></div><button className="chca-dark-button" type="submit"><Check size={16}/> ذخیره نشانی</button></form>}
