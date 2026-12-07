@@ -340,3 +340,11 @@ html[data-theme='dark'] .chca-favorites-empty .chca-dark-button{background:#ffff
 @media(max-width:760px){
  .chca-favorites-screen{padding-bottom:calc(82px + env(safe-area-inset-bottom, 0px))!important}
 }
+
+
+/* Match the sign-out hover surface to the active tint used by the floating menu. */
+@media(max-width:760px){
+ .chca-mobile-logout{transition:background-color .18s ease,color .18s ease}
+ .chca-mobile-logout:hover{background:#ffffff2b!important;color:#fff!important}
+ html[data-theme='dark'] .chca-mobile-logout:hover{background:#15151520!important;color:#151515!important}
+}
