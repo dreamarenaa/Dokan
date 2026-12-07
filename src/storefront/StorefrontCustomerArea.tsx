@@ -45,7 +45,7 @@ export default function StorefrontCustomerArea({account,onAccountChange,onLogout
  const formatOrderMoney=(amount:number)=>Number(amount||0).toLocaleString('fa-IR');
  const orderProductHref=(order:typeof demoOrders[number],publicId:string)=>`/store/${encodeURIComponent(order.storeSlug)}?product=${encodeURIComponent(publicId)}&from=orders`;
  const orderReviewHref=(order:typeof demoOrders[number])=>{const first=order.items[0];const url=new URL(orderProductHref(order,first.publicId),window.location.origin);url.searchParams.set('review','1');return url.pathname+url.search};
- const TomanIcon=()=> <span className="chca-toman-icon" role="img" aria-label="تومان"/>
+ const TomanIcon=()=> <span className="chca-toman-icon" role="img" aria-label="تومان"/>;
  const confirmOrderReceived=(orderId:string)=>{const next=Array.from(new Set([...confirmedOrderIds,orderId]));setConfirmedOrderIds(next);localStorage.setItem('dokan_delivery_confirmations',JSON.stringify(next))};
  const [favoriteIds,setFavoriteIds]=useState<number[]>(readFavoriteProductIds);
  const [catalogProducts,setCatalogProducts]=useState<FavoriteCatalogProduct[]>([]);
