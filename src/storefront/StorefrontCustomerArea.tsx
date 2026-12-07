@@ -88,7 +88,7 @@ export default function StorefrontCustomerArea({account,onAccountChange,onLogout
         <button className="chca-order-heading" type="button" aria-expanded={expanded} aria-controls={'chca-order-details-'+order.id} onClick={()=>toggleOrder(order.id)}><span className="chca-order-id"><b>سفارش {order.id}</b><small>{order.date}</small></span><span className={'chca-order-status tone-'+order.tone}>{order.status}</span>{expanded?<ChevronUp size={18}/>:<ChevronDown size={18}/>}</button>
         {expanded&&<div className="chca-order-expanded" id={'chca-order-details-'+order.id}>
          <section className="chca-order-invoice" aria-label="صورت‌حساب">
-          <div className="chca-order-invoice-title"><b>صورت‌حساب</b><a href={'/store/'+encodeURIComponent(order.storeSlug)}><Store size={14}/><span>{order.store}</span></a></div>
+          <div className="chca-order-invoice-title"><a href={'/store/'+encodeURIComponent(order.storeSlug)}><Store size={14}/><span>{order.store}</span></a><b>صورت‌حساب</b></div>
           <div className="chca-order-items-card" aria-label="محصولات و هزینه‌ها">
            {order.items.map(item=><div className="chca-invoice-product" key={item.publicId}><a href={orderProductHref(order,item.publicId)}>{item.name}<small>× {item.quantity}</small></a><strong><span>{formatOrderMoney(item.unitPrice*item.quantity)}</span><TomanIcon/></strong></div>)}
            {feeRows.map(fee=><div className="chca-order-invoice-line" key={fee.label}><span>{fee.label}</span><strong><span>{formatOrderMoney(fee.amount)}</span><TomanIcon/></strong></div>)}
