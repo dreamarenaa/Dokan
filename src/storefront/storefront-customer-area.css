@@ -139,19 +139,19 @@
 .chca-order-footer{display:flex;align-items:center;gap:8px;color:var(--chsf-muted);font-size:9px}
 .chca-order-footer strong{margin-inline-start:auto;color:var(--chsf-ink);font-size:10px}
 .chca-order-footer a{width:29px;height:29px;display:grid;place-items:center;border-radius:50%;background:var(--chsf-soft)}
-.chca-favorites-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.chca-favorite-card{min-width:0;overflow:hidden;border:1px solid var(--chsf-line);border-radius:15px;background:var(--chsf-surface)}
-.chca-favorite-art{height:105px;position:relative;display:grid;place-items:center;color:#fff}
-.chca-favorite-art.tone-sand{background:linear-gradient(145deg,#d9c9ae,#9c8462)}
-.chca-favorite-art.tone-blue{background:linear-gradient(145deg,#9fb4c4,#556d80)}
-.chca-favorite-art.tone-rose{background:linear-gradient(145deg,#d8b8b2,#a77971)}
-.chca-favorite-art.tone-sage{background:linear-gradient(145deg,#b8c5a8,#718364)}
+
+
+
+
+
+
+
 .chca-favorite-art>svg:last-child{position:absolute;top:8px;left:8px;width:28px;height:28px;padding:6px;border-radius:50%;background:#ffffffd9;color:#151515}
-.chca-favorite-info{display:grid;gap:3px;padding:9px}
-.chca-favorite-info>b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:10px}
-.chca-favorite-info>small{color:var(--chsf-muted);font-size:8px}
-.chca-favorite-info>strong{font-size:9px}
-.chca-favorite-info>a{display:flex;align-items:center;justify-content:space-between;margin-top:3px;padding-top:6px;border-top:1px solid var(--chsf-line);font-size:9px}
+
+
+
+
+
 @media(max-width:760px){
  .chca-page{padding-bottom:92px}
  .chca-shell{width:calc(100% - 24px);max-width:620px}
@@ -162,9 +162,9 @@
  .chca-mobile-nav button svg{width:20px;height:20px}
  .chca-order-card{padding:10px}
  .chca-order-status{font-size:8px}
- .chca-favorite-art{height:92px}
+ 
 }
-@media(max-width:360px){.chca-favorites-grid{gap:7px}.chca-favorite-info{padding:7px}.chca-order-heading{gap:6px}.chca-order-status{padding:4px 6px}}
+@media(max-width:360px){.chca-order-heading{gap:6px}.chca-order-status{padding:4px 6px}}
 
 
 /* Customer profile refinements */
@@ -273,3 +273,10 @@ html[data-theme='dark'] .chca-profile-form .chca-dark-button{background:#ffffffb
  .chca-mobile-nav{width:65vw!important;left:calc(50% - min(32.5vw, 190px) + 31px)!important}
  .chca-mobile-logout{left:calc(50% - min(32.5vw, 190px) - 62px)!important}
 }
+
+.chca-favorites-state{padding:24px;text-align:center;font-size:12px}
+.chca-favorites-empty{display:flex;flex-direction:column;align-items:center;gap:8px;padding:38px 20px;text-align:center}
+.chca-favorites-empty>svg{color:#e23b56}
+.chca-favorites-empty h2{margin:0;font-size:13px}
+.chca-favorites-empty p{margin:0;color:var(--chsf-muted);font-size:10px}
+.chca-favorites-empty .chca-dark-button{margin-top:8px}

@@ -7,6 +7,7 @@ import HorizontalPinterestGallery from './HorizontalPinterestGallery';
 import AccordItem from './AccordItem';
 import TextEntries from './TextEntries';
 import StorefrontCommunity from './StorefrontCommunity';
+import {readFavoriteProductIds,subscribeToFavoriteProducts,toggleFavoriteProductId} from './favorite-products';
 
 type Props={data:any;store:any;storeRules?:any[];storeFaqs?:any[];imageCount?:number;variant:any;onVariant:(v:any)=>void;qty:number;onQty:(n:number)=>void;onBuy:()=>void;onClose:()=>void;onStoreClick:()=>void;onCart?:()=>void;reviews:ReactNode;questions:ReactNode};
 const money=(n:any)=>`${Number(n||0).toLocaleString('fa-IR')} تومان`;
@@ -111,7 +112,9 @@ export default function StorefrontProductDetail({data,store,storeRules=[],storeF
  const choosePhoto=(i:number)=>{setPhoto(i);updateZoom(1);updatePan({x:0,y:0})};
  const touchDistance=(touches:TouchList)=>Math.hypot(touches[0].clientX-touches[1].clientX,touches[0].clientY-touches[1].clientY);
 
- const [liked,setLiked]=useState(false);
+ const [liked,setLiked]=useState(()=>readFavoriteProductIds().includes(Number(product.id)));
+ useEffect(()=>subscribeToFavoriteProducts(()=>setLiked(readFavoriteProductIds().includes(Number(product.id)))),[product.id]);
+ const toggleLiked=()=>{const id=Number(product.id);const ids=toggleFavoriteProductId(id);setLiked(ids.includes(id))};
  const [notice,setNotice]=useState('');
 
  const copyProductLink=async()=>{const url=new URL(window.location.href);url.searchParams.delete('from');url.searchParams.set('product',String(product.public_id));try{if(navigator.clipboard&&window.isSecureContext)await navigator.clipboard.writeText(url.href);else{const el=document.createElement('textarea');el.value=url.href;el.style.position='fixed';el.style.opacity='0';document.body.appendChild(el);el.select();const ok=document.execCommand('copy');el.remove();if(!ok)throw new Error('copy failed')}setNotice('لینک محصول کپی شد.')}catch{setNotice('کپی لینک در این مرورگر امکان‌پذیر نیست.')}};
@@ -163,7 +166,7 @@ export default function StorefrontProductDetail({data,store,storeRules=[],storeF
      <div className="chpd-overlay-right">
 
       <button type="button" aria-label="پروفایل دکان" onClick={openStoreProfile}><UserRound/></button>
-      <button aria-label="علاقه‌مندی" aria-pressed={liked} onClick={()=>setLiked(x=>!x)}><Heart fill={liked?'#e23b56':'none'} color={liked?'#e23b56':'currentColor'}/></button>
+      <button aria-label="علاقه‌مندی" aria-pressed={liked} onClick={toggleLiked}><Heart fill={liked?'#e23b56':'none'} color={liked?'#e23b56':'currentColor'}/></button>
       <button aria-label="اشتراک‌گذاری" onClick={copyProductLink}><Share2/></button>
      </div>
      <div className="chpd-overlay-left"><button aria-label="سبد خرید" onClick={()=>onCart?.()}><ShoppingBag/></button><button type="button" aria-label={theme==='dark'?'حالت روشن':'حالت تاریک'} onClick={toggleTheme}>{theme==='dark'?<Sun/>:<Moon/>}</button><button aria-label="بازگشت" onClick={onClose}><ArrowLeft/></button></div>
@@ -245,7 +248,7 @@ export default function StorefrontProductDetail({data,store,storeRules=[],storeF
      <div className="chpd-overlay-right">
 
       <button type="button" aria-label="پروفایل فروشگاه" onClick={openStoreProfile}><UserRound/></button>
-      <button aria-label="علاقه‌مندی" aria-pressed={liked} onClick={()=>setLiked(x=>!x)}><Heart fill={liked?'#e23b56':'none'} color={liked?'#e23b56':'currentColor'}/></button>
+      <button aria-label="علاقه‌مندی" aria-pressed={liked} onClick={toggleLiked}><Heart fill={liked?'#e23b56':'none'} color={liked?'#e23b56':'currentColor'}/></button>
       <button aria-label="اشتراک‌گذاری" onClick={copyProductLink}><Share2/></button>
      </div>
      <div className="chpd-overlay-left"><button aria-label="سبد خرید" onClick={()=>onCart?.()}><ShoppingBag/></button><button type="button" aria-label={theme==='dark'?'حالت روشن':'حالت تاریک'} onClick={toggleTheme}>{theme==='dark'?<Sun/>:<Moon/>}</button><button aria-label="بازگشت" onClick={closeSpotlight}><ArrowLeft/></button></div>

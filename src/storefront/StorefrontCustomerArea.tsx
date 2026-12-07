@@ -1,11 +1,14 @@
 import {useEffect,useMemo,useState,type FormEvent} from 'react';
 import {ArrowLeft,ArrowUpLeft,BookOpen,Check,ChevronLeft,Heart,Leaf,LogOut,MapPin,Package,Plus,ShieldCheck,ShoppingBag,Store,Trash2,UserRound,Wallet} from 'lucide-react';
 import ShopHeader from './ShopHeader';
+import {StorefrontShowcase} from './StorefrontLanding';
+import {readFavoriteProductIds,subscribeToFavoriteProducts} from './favorite-products';
 import './storefront-customer-area.css';
 
 type Account={phone:string;name:string};
 type View='home'|'orders'|'addresses'|'favorites'|'profile'|'create-store';
 type Address={id:string;title:string;recipient:string;phone:string;address:string;postal:string};
+type FavoriteCatalogProduct={id:number;public_id:string;name:string;description?:string|null;tag?:string|null;stock?:number;sale_price?:number;min_sale_price?:number;max_sale_price?:number;avg_rating?:number|null;review_count?:number;image_count?:number;sold_count?:number;store_name?:string|null;store_slug?:string|null};
 const views:View[]=['home','orders','addresses','favorites','profile'];
 const labels:Record<View,string>={home:'نمای کلی',orders:'سفارش‌ها',addresses:'نشانی‌ها',favorites:'علاقه‌مندی‌ها',profile:'اطلاعات حساب', 'create-store':'ساخت فروشگاه'};
 const viewFromUrl=():View=>{const value=new URLSearchParams(location.search).get('view');return (['home','orders','addresses','favorites','profile','create-store'] as string[]).includes(value||'')?value as View:'home'};
@@ -17,12 +20,6 @@ const demoAddresses:Address[]=[
   {id:'DKN-10482',date:'۱۴۰۵/۰۹/۰۴',status:'در حال ارسال',tone:'shipping',items:['مانتو لینن بهاره','کیف دوشی روزمره'],total:'۳٬۴۸۰٬۰۰۰ تومان'},
   {id:'DKN-10451',date:'۱۴۰۵/۰۸/۲۸',status:'تحویل‌شده',tone:'success',items:['کفش کتانی کلاسیک'],total:'۲٬۱۹۰٬۰۰۰ تومان'},
   {id:'DKN-10398',date:'۱۴۰۵/۰۸/۲۱',status:'در حال آماده‌سازی',tone:'pending',items:['ست ماگ سرامیکی','دفتر جلد پارچه‌ای'],total:'۱٬۲۶۰٬۰۰۰ تومان'}
- ];
- const demoFavorites=[
-  {name:'کیف دوشی مینیمال',store:'استودیو چرم',price:'۱٬۸۹۰٬۰۰۰ تومان',tone:'sand'},
-  {name:'کتانی روزمره',store:'فروشگاه قدم',price:'۲٬۴۵۰٬۰۰۰ تومان',tone:'blue'},
-  {name:'گلدان سرامیکی دست‌ساز',store:'خانه‌ی آرام',price:'۸۹۰٬۰۰۰ تومان',tone:'rose'},
-  {name:'عینک آفتابی فریم‌دار',store:'آرت‌ویژن',price:'۱٬۲۴۰٬۰۰۰ تومان',tone:'sage'}
  ];
  const readAddresses=():Address[]=>{try{const raw=localStorage.getItem('dokan_customer_addresses');if(!raw)return demoAddresses;const value=JSON.parse(raw);return Array.isArray(value)&&value.length?value:demoAddresses}catch{return demoAddresses}};
 const digits=(value:string)=>value.replace(/[۰-۹]/g,c=>String('۰۱۲۳۴۵۶۷۸۹'.indexOf(c))).replace(/[٠-٩]/g,c=>String('٠١٢٣٤٥٦٧٨٩'.indexOf(c)));
@@ -36,13 +33,30 @@ export default function StorefrontCustomerArea({account,onAccountChange,onLogout
  const [profileDraft,setProfileDraft]=useState(account);
  const [profileSaved,setProfileSaved]=useState(false);
  const [profileError,setProfileError]=useState('');
+ const [favoriteIds,setFavoriteIds]=useState<number[]>(readFavoriteProductIds);
+ const [catalogProducts,setCatalogProducts]=useState<FavoriteCatalogProduct[]>([]);
+ const [favoritesLoading,setFavoritesLoading]=useState(false);
+ const [favoritesError,setFavoritesError]=useState('');
  useEffect(()=>{const onPop=()=>setView(viewFromUrl());window.addEventListener('popstate',onPop);return()=>window.removeEventListener('popstate',onPop)},[]);
  useEffect(()=>{setProfileDraft(account)},[account]);
+ useEffect(()=>subscribeToFavoriteProducts(()=>setFavoriteIds(readFavoriteProductIds())),[]);
+ useEffect(()=>{
+  if(view!=='favorites')return;
+  const controller=new AbortController();
+  setFavoritesLoading(true);setFavoritesError('');
+  fetch('/api/storefront/catalog',{signal:controller.signal})
+   .then(async response=>{const body=await response.json();if(!response.ok)throw new Error(body.error||'محصولات علاقه‌مندی دریافت نشدند.');setCatalogProducts(Array.isArray(body.products)?body.products:[])})
+   .catch(reason=>{if(reason?.name!=='AbortError')setFavoritesError(reason?.message||'بارگذاری علاقه‌مندی‌ها ناموفق بود.')})
+   .finally(()=>{if(!controller.signal.aborted)setFavoritesLoading(false)});
+  return()=>controller.abort();
+ },[view]);
  const go=(next:View)=>{const url=new URL(location.href);if(next==='home')url.searchParams.delete('view');else url.searchParams.set('view',next);history.pushState({},'',url.pathname+url.search+url.hash);setView(next);setDraft(null);window.scrollTo({top:0,behavior:'smooth'})};
  const persistAddresses=(next:Address[])=>{setAddresses(next);localStorage.setItem('dokan_customer_addresses',JSON.stringify(next));setSaved(true);window.setTimeout(()=>setSaved(false),2200)};
  const submitAddress=(event:FormEvent<HTMLFormElement>)=>{event.preventDefault();if(!draft)return;persistAddresses(draft.id?addresses.map(item=>item.id===draft.id?draft:item):[{...draft,id:crypto.randomUUID()},...addresses]);setDraft(null)};
  const saveProfile=(event:FormEvent<HTMLFormElement>)=>{event.preventDefault();const phone=digits(profileDraft.phone).replace(/[^0-9]/g,'');if(!/^09[0-9]{9}$/.test(phone)){setProfileError('شماره تماس باید ۱۱ رقم و با ۰۹ شروع شود.');return}const next={...profileDraft,phone,name:profileDraft.name.trim()||account.name};setProfileError('');onAccountChange(next);setProfileDraft(next);setProfileSaved(true);window.setTimeout(()=>setProfileSaved(false),2200)};
  const title=labels[view];
+ const favoriteProducts=useMemo(()=>catalogProducts.filter(item=>favoriteIds.includes(Number(item.id))),[catalogProducts,favoriteIds]);
+ const openFavoriteProduct=(item:FavoriteCatalogProduct)=>{if(!item.store_slug||!item.public_id)return;const url=new URL(`/store/${encodeURIComponent(item.store_slug)}`,window.location.origin);url.searchParams.set('product',item.public_id);url.searchParams.set('from','home');window.location.assign(url.pathname+url.search)};
  const nav=<nav className="chca-nav" aria-label="بخش‌های حساب">{views.map(item=><button type="button" className={view===item?'is-active':''} key={item} onClick={()=>go(item)}><IconFor view={item}/><span>{labels[item]}</span>{item==='orders'&&<ChevronLeft className="chca-nav-arrow" size={15}/>}</button>)}<button type="button" className="chca-nav-logout" onClick={onLogout} aria-label="خروج از حساب"><LogOut size={18}/><span>خروج از حساب</span></button></nav>;
  const quickLinks=useMemo(()=>views.slice(1,5),[]);
  return <main className="chsf-page chca-page" dir="rtl">
@@ -62,7 +76,7 @@ export default function StorefrontCustomerArea({account,onAccountChange,onLogout
        {!draft&&!addresses.length&&<div className="chca-empty chca-empty-compact"><span className="chca-empty-icon"><MapPin size={26}/></span><h3>نشانی‌ای ذخیره نشده</h3><p>یک نشانی اضافه کن تا موقع خرید سریع‌تر انتخابش کنی.</p><button className="chca-dark-button" type="button" onClick={()=>setDraft({id:'',title:'',recipient:account.name,phone:account.phone,address:'',postal:''})}><Plus size={16}/> افزودن اولین نشانی</button></div>}
        {addresses.map(address=><article className="chca-address-card" key={address.id}><span className="chca-address-icon"><MapPin size={19}/></span><div><div className="chca-address-title"><b>{address.title}</b><small>{address.recipient}</small></div><p>{address.address}</p><small dir="ltr">{address.phone} <span>•</span> {address.postal}</small></div><div className="chca-address-actions"><button type="button" aria-label="ویرایش نشانی" onClick={()=>setDraft(address)}><UserRound size={16}/></button><button type="button" aria-label="حذف نشانی" onClick={()=>persistAddresses(addresses.filter(item=>item.id!==address.id))}><Trash2 size={16}/></button></div></article>)}
       </div>}
-     {view==='favorites'&&<div className="chca-panel"><div className="chca-panel-heading"><span className="chca-panel-icon"><Heart size={20}/></span><div><h2>علاقه‌مندی‌های من</h2><p>محصول‌هایی که برای بعد نگه داشته‌ای.</p></div></div><div className="chca-favorites-grid">{demoFavorites.map(item=><article className="chca-favorite-card" key={item.name}><div className={'chca-favorite-art tone-'+item.tone}><ShoppingBag size={28}/><Heart size={16} fill="currentColor"/></div><div className="chca-favorite-info"><b>{item.name}</b><small>{item.store}</small><strong>{item.price}</strong><a href="/products">دیدن محصول<ArrowLeft size={14}/></a></div></article>)}</div></div>}
+     {view==='favorites'&&<div className="chca-favorites-page">{favoritesLoading?<div className="chca-panel chca-favorites-state" role="status">در حال بارگذاری علاقه‌مندی‌ها…</div>:favoritesError?<div className="chca-panel chca-favorites-state" role="alert">{favoritesError}</div>:favoriteProducts.length?<StorefrontShowcase products={favoriteProducts} onProduct={openFavoriteProduct} heading="علاقه‌مندی‌های من" showStoreFilter stateStorageKey="dokan-favorites-state"/>:<div className="chca-panel chca-favorites-empty"><Heart size={22}/><h2>هنوز محصولی نشان نکرده‌ای</h2><p>هر محصولی را که لایک کنی، اینجا می‌بینی.</p><a className="chca-dark-button" href="/">رفتن به ویترین محصولات<ArrowLeft size={15}/></a></div>}</div>}
      {view==='profile'&&<div className="chca-panel"><div className="chca-panel-heading chca-profile-heading"><div><h2>اطلاعات حساب</h2></div><span className="chca-new-user-badge"><Leaf size={15} aria-hidden="true"/>{account.name}</span></div>{profileSaved&&<div className="chca-success"><Check size={16}/> اطلاعات حساب ذخیره شد.</div>}{profileError&&<div className="chca-profile-error" role="alert">{profileError}</div>}<form className="chca-profile-form" onSubmit={saveProfile}><label>نام و نام خانوادگی<input value={profileDraft.name} maxLength={80} onChange={e=>setProfileDraft({...profileDraft,name:e.target.value})}/></label><label>شماره تماس<input type="tel" inputMode="tel" autoComplete="tel" maxLength={11} value={profileDraft.phone} dir="ltr" onChange={e=>{setProfileDraft({...profileDraft,phone:digits(e.target.value).replace(/[^0-9]/g,'').slice(0,11)});setProfileError('')}}/></label><button className="chca-dark-button" type="submit"><Check size={16}/> ذخیره تغییرات</button></form></div>}
      {view==='create-store'&&<div className="chca-store-page"><div className="chca-store-illustration"><div className="chca-store-circle"><Store size={38}/></div><span className="chca-store-star star-one">✦</span><span className="chca-store-star star-two">✧</span><span className="chca-store-leaf">✳</span></div><span className="chca-eyebrow">یک قدم تا شروع فروش</span><h2>اینجا می‌تونی فروشگاه خودت رو بسازی.</h2><p>از پنل فروشندگان دکان وارد شو و راه‌اندازی فروشگاهت را ادامه بده. مدیریت محصولات، سفارش‌ها و مشتری‌ها همه در همان پنل انجام می‌شود.</p><a className="chca-dark-button chca-seller-cta" href="/seller">رفتن به پنل فروشگاه‌ها<ArrowLeft size={17}/></a><button type="button" className="chca-text-button" onClick={()=>go('home')}>فعلاً برگرد به حساب کاربری</button><div className="chca-store-perks"><span><Check size={15}/> راه‌اندازی مرحله‌به‌مرحله</span><span><Check size={15}/> مدیریت یک‌جا در پنل فروشندگان</span></div></div>}
     </section>

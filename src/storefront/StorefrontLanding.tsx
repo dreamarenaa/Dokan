@@ -9,6 +9,7 @@ import './storefront.css';
 import {openCustomerProfileMenu} from './CustomerProfileMenu';
 import AccordItem from './AccordItem';
 import TextEntries from './TextEntries';
+import {readFavoriteProductIds,subscribeToFavoriteProducts,toggleFavoriteProductId} from './favorite-products';
 
 function DeskTelephoneIcon({size=21}:{size?:number}) {
   return <svg width={size} height={size} viewBox="0 0 800 800" fill="none" stroke="currentColor" strokeWidth="58" strokeMiterlimit="10" aria-hidden="true" focusable="false">
@@ -262,7 +263,8 @@ export function StorefrontShowcase({products,onProduct,heading='محصولات �
   };
   const [imageRatios,setImageRatios] = useState<Record<number,number>>({});
   const [openSelect,setOpenSelect] = useState<'sort'|'store'|null>(null);
-  const [favorites,setFavorites] = useState<number[]>([]);
+  const [favorites,setFavorites] = useState<number[]>(readFavoriteProductIds);
+  useEffect(()=>subscribeToFavoriteProducts(()=>setFavorites(readFavoriteProductIds())),[]);
   const [notice,setNotice] = useState('');
   const stores = useMemo(()=>Array.from(new Map(products.filter(p=>p.store_slug).map(p=>[String(p.store_slug),{slug:String(p.store_slug),name:String(p.store_name||p.store_slug)}] as const)).values()),[products]);
   const normalizedPrice = (value:string)=>Number(value.replace(/[۰-۹٠-٩]/g,ch=>String('۰۱۲۳۴۵۶۷۸۹'.indexOf(ch)>=0?'۰۱۲۳۴۵۶۷۸۹'.indexOf(ch):'٠١٢٣٤٥٦٧٨٩'.indexOf(ch))).replace(/[^0-9]/g,''));
@@ -317,7 +319,7 @@ export function StorefrontShowcase({products,onProduct,heading='محصولات �
           <button type="button" className="chsf-clear-filters" onClick={()=>{setSort('default');setMinPrice('');setMaxPrice('');setStoreFilter('all');setOnlyAvailable(false);setQuery('');setOpenSelect(null)}}>پاکسازی فیلترها</button>
         </div>}
         <div className="chsf-grid chsf-masonry-columns">{[0,1].map(column=><div className="chsf-grid-column" key={column}>{filtered.filter((item,index)=>{const heights=[0,0];for(let i=0;i<=index;i++){const ratio=imageRatios[filtered[i].id]||1;const target=heights[0]<=heights[1]?0:1; if(i===index)return target===column;heights[target]+=1/Math.max(.15,ratio)+.03;}return false;}).map(item=><article className="chsf-product" key={item.id}>
-          <ProductImage item={item} onRatio={ratio=>setImageRatios(old=>old[item.id]===ratio?old:{...old,[item.id]:ratio})} onOpen={()=>openShowcaseProduct(item)} onShare={()=>void copyOrShare(item)} isFavorite={favorites.includes(item.id)} onFavorite={()=>setFavorites(old=>old.includes(item.id)?old.filter(id=>id!==item.id):[...old,item.id])}/>
+          <ProductImage item={item} onRatio={ratio=>setImageRatios(old=>old[item.id]===ratio?old:{...old,[item.id]:ratio})} onOpen={()=>openShowcaseProduct(item)} onShare={()=>void copyOrShare(item)} isFavorite={favorites.includes(item.id)} onFavorite={()=>setFavorites(toggleFavoriteProductId(item.id))}/>
           {showStoreFilter&&item.store_name&&item.store_slug&&<div className="chsf-product-store-footer"><a className="chsf-product-store-label" href={`/store/${encodeURIComponent(item.store_slug)}`} aria-label={`ورود به فروشگاه ${item.store_name}`}><span>{item.store_name}</span><ArrowUpRight size={14}/></a></div>}
         </article>)}</div>)}</div>
         {!filtered.length&&<div className="chsf-empty"><Search size={20} aria-hidden="true"/><span>نتیجه‌ای پیدا نشد</span></div>}
