@@ -290,3 +290,6 @@ html[data-theme='dark'] .chca-success{color:#fff!important}
 }
 .chca-favorites-page .chsf-section-title{display:none!important}
 .chca-welcome-favorites{display:none!important}
+
+.chca-favorites-empty .chca-dark-button{background:#151515d9!important;color:#fff!important}
+html[data-theme='dark'] .chca-favorites-empty .chca-dark-button{background:#ffffffbd!important;color:#151515!important}
