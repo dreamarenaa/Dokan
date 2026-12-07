@@ -604,3 +604,16 @@ html[data-theme='dark'] .chca-orders-screen .chca-order-address{border-top-color
  .chca-floating-account-controls .chca-mobile-logout:hover,.chca-floating-account-controls .chca-mobile-seller:hover{background:#151515d9!important;color:#151515!important}
  html[data-theme='dark'] .chca-floating-account-controls .chca-mobile-logout:hover,html[data-theme='dark'] .chca-floating-account-controls .chca-mobile-seller:hover{background:#ffffffbd!important;color:#fff!important}
 }
+
+
+/* Customer profile finish and order status colors. */
+.chca-profile-content .chca-panel{box-sizing:border-box;width:110%;margin-inline:-5%}
+.chca-profile-content .chca-profile-heading,.chca-profile-content .chca-success,.chca-profile-content .chca-profile-error,.chca-profile-content .chca-profile-form{width:100%}
+.chca-new-user-badge{font-size:9px!important}
+.chca-birthdate-fields{direction:rtl!important}
+.chca-success{background:#f1f1f1!important;border-radius:999px!important;color:#151515!important}
+html[data-theme='dark'] .chca-success{background:#1f1f1f!important;color:#fff!important}
+.chca-order-status.tone-success{color:#2e8b57!important}
+html[data-theme='dark'] .chca-order-status.tone-success{color:#49c978!important}
+.chca-order-status.tone-pending{color:#a46b00!important}
+html[data-theme='dark'] .chca-order-status.tone-pending{color:#ffd54a!important}
