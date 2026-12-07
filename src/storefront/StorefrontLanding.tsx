@@ -231,10 +231,11 @@ export default function StorefrontLanding({data,onProduct,onCart,productOpen}:Pr
   </div>;
 }
 
-export function StorefrontShowcase({products,onProduct,heading='محصولات فروشگاه',showStoreFilter=false,searchAtTop=false,onlyAvailableByDefault=false,stateStorageKey}:{
+export function StorefrontShowcase({products,onProduct,heading='محصولات فروشگاه',searchPlaceholder='جست‌وجو در محصولات',showStoreFilter=false,searchAtTop=false,onlyAvailableByDefault=false,stateStorageKey}:{
   products:StoreItem[];
   onProduct:Props['onProduct'];
   heading?:string;
+  searchPlaceholder?:string;
   showStoreFilter?:boolean;
   searchAtTop?:boolean;
   onlyAvailableByDefault?:boolean;
@@ -306,7 +307,7 @@ export function StorefrontShowcase({products,onProduct,heading='محصولات �
       <section className={'chsf-showcase'+(searchAtTop?' chsf-showcase-search-first':'')} id="chsf-products">
         <div className="chsf-section-title chsf-tab-bar"><h2 className="chsf-showcase-heading">{heading}</h2></div>
         <div className={'chsf-product-tools'+(filterOpen?' chsf-filters-open':' chsf-filters-closed')}>
-          <label className="chsf-search"><Search size={17}/><input aria-label="جست‌وجوی محصولات" placeholder="جست‌وجو در محصولات" type="text" value={query} onChange={(e:ChangeEvent<HTMLInputElement>)=>setQuery(e.target.value)}/></label>
+          <label className="chsf-search"><Search size={17}/><input aria-label="جست‌وجوی محصولات" placeholder={searchPlaceholder} type="text" value={query} onChange={(e:ChangeEvent<HTMLInputElement>)=>setQuery(e.target.value)}/></label>
 
           <button type="button" className="chsf-filter-open" aria-expanded={filterOpen} onClick={()=>setFilterOpen(x=>!x)}><SlidersHorizontal size={17}/> فیلترها <ChevronDown size={16}/></button>
         </div>

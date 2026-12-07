@@ -280,3 +280,13 @@ html[data-theme='dark'] .chca-profile-form .chca-dark-button{background:#ffffffb
 .chca-favorites-empty h2{margin:0;font-size:13px}
 .chca-favorites-empty p{margin:0;color:var(--chsf-muted);font-size:10px}
 .chca-favorites-empty .chca-dark-button{margin-top:8px}
+
+.chca-success{color:#151515!important}
+.chca-success svg{color:inherit!important}
+html[data-theme='dark'] .chca-success{color:#fff!important}
+@media(max-width:760px){
+ .chca-mobile-nav{width:65vw!important;left:50%!important}
+ .chca-mobile-logout{left:max(2px,calc(50% - min(32.5vw, 190px) - 62px))!important}
+}
+.chca-favorites-page .chsf-section-title{display:none!important}
+.chca-welcome-favorites{display:none!important}
