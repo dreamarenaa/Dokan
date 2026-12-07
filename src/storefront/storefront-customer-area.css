@@ -229,7 +229,7 @@ html[data-theme='dark'] .chca-profile-form .chca-dark-button{background:#ffffffb
  .chca-phone-badge,.chca-new-user-badge{min-height:32px;padding:0 10px;font-size:14px!important}
  .chca-profile-content{min-height:540px;padding:24px!important}
  .chca-mobile-nav{width:75vw;grid-template-columns:repeat(5,minmax(0,1fr))}
- .chca-mobile-logout{position:fixed;z-index:11;left:8px;bottom:max(20px,calc(env(safe-area-inset-bottom) + 20px));width:36px;height:36px;display:grid;place-items:center;padding:0;border:1px solid #15151526;border-radius:50%;background:#151515d9;color:#fff;box-shadow:0 8px 24px #00000020;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+ .chca-mobile-logout{position:fixed;z-index:11;left:4px;bottom:max(21px,calc(env(safe-area-inset-bottom) + 21px));width:34px;height:34px;display:grid;place-items:center;padding:0;border:1px solid #15151526;border-radius:50%;background:#151515d9;color:#fff;box-shadow:0 8px 24px #00000020;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
  html[data-theme='dark'] .chca-mobile-logout{border-color:#ffffff30;background:#ffffffbd;color:#151515}
  .chca-mobile-logout:focus-visible{outline:2px solid currentColor!important;outline-offset:1px}
 }
