@@ -1,5 +1,6 @@
 import {useEffect,useState} from 'react';
-import {StorefrontShowcase} from './StorefrontLanding';
+import {StorefrontShowcase,StorefrontBottomNav} from './StorefrontLanding';
+import {openCustomerProfileMenu} from './CustomerProfileMenu';
 import ShopHeader from './ShopHeader';
 import DokanLoader from '../DokanLoader';
 
@@ -47,6 +48,12 @@ export default function StorefrontCatalog(){
     return()=>controller.abort();
   },[]);
 
+  const openStoreCart=()=>{
+    const slugs=Array.from(new Set(products.map(product=>product.store_slug).filter(Boolean)));
+    const slug=slugs.find(candidate=>{try{return JSON.parse(localStorage.getItem('dokan_cart_'+candidate!)||'[]').length>0}catch{return false}})||slugs[0];
+    if(slug)window.location.assign(`/store/${encodeURIComponent(slug)}?cart=1`);
+  };
+
   const openProduct=(item:{public_id:string;store_slug?:string|null})=>{
     if(!item.store_slug||!item.public_id)return;
     const url=new URL(`/store/${encodeURIComponent(item.store_slug)}`,window.location.origin);
@@ -62,5 +69,6 @@ export default function StorefrontCatalog(){
       :error?<div className="chsf-catalog-state" role="alert">{error}</div>
       :products.length?<StorefrontShowcase products={products} onProduct={openProduct} heading="ویترین همه‌ی محصولات" showStoreFilter searchAtTop onlyAvailableByDefault stateStorageKey="dokan-home-state"/>
       :<div className="chsf-catalog-state">هنوز محصولی برای نمایش وجود ندارد.</div>}
+    <StorefrontBottomNav theme={theme} onCart={openStoreCart} onProfile={openCustomerProfileMenu} onToggleTheme={()=>setTheme(value=>value==='light'?'dark':'light')} homeActive/>
   </main>;
 }

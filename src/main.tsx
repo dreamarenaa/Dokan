@@ -4,6 +4,7 @@ import {useEffect,useRef,useState} from 'react';
 import DokanLoader from './DokanLoader';
 import App from './App.tsx';
 import './index.css';
+import './site-typography.css';
 import './dokan-loader.css';
 
 type State = {error: Error | null};

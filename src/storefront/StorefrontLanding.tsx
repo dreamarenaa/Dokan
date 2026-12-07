@@ -282,6 +282,9 @@ export function StorefrontShowcase({products,onProduct,heading='محصولات �
       && (!onlyAvailable || Number(item.stock)>0)
       && ((!minPrice && !maxPrice) || (hasPrice && (!minPrice || price>=minimum) && (!maxPrice || price<=maximum)));
   }).sort((a,b)=>{
+    const aOutOfStock=a.stock!==undefined&&Number(a.stock)<=0;
+    const bOutOfStock=b.stock!==undefined&&Number(b.stock)<=0;
+    if(aOutOfStock!==bOutOfStock)return aOutOfStock?1:-1;
     if(sort==='cheap')return Number(a.min_sale_price??a.sale_price??0)-Number(b.min_sale_price??b.sale_price??0);
     if(sort==='expensive')return Number(b.min_sale_price??b.sale_price??0)-Number(a.min_sale_price??a.sale_price??0);
     if(sort==='newest')return b.id-a.id;
@@ -321,7 +324,7 @@ export function StorefrontShowcase({products,onProduct,heading='محصولات �
         </div>}
         <div className="chsf-grid chsf-masonry-columns">{[0,1].map(column=><div className="chsf-grid-column" key={column}>{filtered.filter((item,index)=>{const heights=[0,0];for(let i=0;i<=index;i++){const ratio=imageRatios[filtered[i].id]||1;const target=heights[0]<=heights[1]?0:1; if(i===index)return target===column;heights[target]+=1/Math.max(.15,ratio)+.03;}return false;}).map(item=><article className="chsf-product" key={item.id}>
           <ProductImage item={item} onRatio={ratio=>setImageRatios(old=>old[item.id]===ratio?old:{...old,[item.id]:ratio})} onOpen={()=>openShowcaseProduct(item)} onShare={()=>void copyOrShare(item)} isFavorite={favorites.includes(item.id)} onFavorite={()=>{const next=toggleFavoriteProductId(item.id);setFavorites(next);setNotice(next.includes(item.id)?'با موفقیت ذخیره شد.':'با موفقیت حذف شد.')}}/>
-          {showStoreFilter&&item.store_name&&item.store_slug&&<div className="chsf-product-store-footer"><a className="chsf-product-store-label" href={`/store/${encodeURIComponent(item.store_slug)}`} aria-label={`ورود به فروشگاه ${item.store_name}`}><span>{item.store_name}</span><ArrowUpRight size={14}/></a></div>}
+          
         </article>)}</div>)}</div>
         {!filtered.length&&<div className="chsf-empty"><Search size={20} aria-hidden="true"/><span>نتیجه‌ای پیدا نشد</span></div>}
       </section>
