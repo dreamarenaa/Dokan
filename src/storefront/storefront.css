@@ -3407,3 +3407,6 @@ html[data-theme="dark"] .chsf-page.chsf-catalog-page #chsf-products .chsf-produc
 html[data-theme="dark"] .chsf-page.chsf-catalog-page #chsf-products .chsf-product-tools{
   border-bottom-color:#1f1f1fb8!important
 }
+
+/* Rounded success message used for saved favorites. */
+.chsf-page .chsf-toast{border-radius:999px!important}
