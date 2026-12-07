@@ -15,7 +15,7 @@ const pages:{id:CustomerPage;label:string;Icon:typeof Package}[]=[
 export function openCustomerProfileMenu(){
   if(!localStorage.getItem('dokan_demo_customer_phone')){
     try{sessionStorage.setItem('dokan_login_return_to',location.pathname+location.search+location.hash||'/')}catch{}
-    if(location.pathname!=='/my-account')location.assign('/my-account');
+    if(location.pathname!=='/account')location.assign('/account');
     return;
   }
   window.dispatchEvent(new Event('dokan:profile-menu-open'));
@@ -48,7 +48,7 @@ export function CustomerProfileMenuHost(){
     localStorage.removeItem('dokan_demo_customer_phone');
     localStorage.removeItem('dokan_checkout_birth_demo_v1');
     close();
-    location.assign('/my-account');
+    location.assign('/account');
   };
   return <div className="chpm-backdrop" onMouseDown={event=>{if(event.target===event.currentTarget)close()}}>
     <section className="chpm-panel" role="dialog" aria-modal="true" aria-labelledby="chpm-title" dir="rtl">
@@ -57,9 +57,9 @@ export function CustomerProfileMenuHost(){
         <div className="chpm-heading"><span>حساب کاربری دکان</span><h2 id="chpm-title">{profile.name||'کاربر جدید'}</h2><small dir="ltr">{profile.phone||''}</small></div>
         <button className="chpm-close" type="button" onClick={close} aria-label="بستن منوی پروفایل"><X size={19}/></button>
       </header>
-      <a className="chpm-overview" href="/my-account"><span><UserRound size={17}/></span><b>نمای کلی حساب</b><ArrowLeft size={16}/></a>
+      <a className="chpm-overview" href="/account"><span><UserRound size={17}/></span><b>نمای کلی حساب</b><ArrowLeft size={16}/></a>
       <nav className="chpm-grid" aria-label="صفحه‌های حساب کاربری">
-        {pages.map(({id,label,Icon})=><a href={'/my-account?view='+id} key={id} className="chpm-link">
+        {pages.map(({id,label,Icon})=><a href={'/account?view='+id} key={id} className="chpm-link">
           <span className="chpm-link-icon"><Icon size={20} strokeWidth={1.8}/></span><b>{label}</b><ArrowLeft className="chpm-link-arrow" size={15}/>
         </a>)}
       </nav>
