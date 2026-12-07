@@ -502,3 +502,46 @@ html[data-theme='dark'] .chca-orders-screen .chca-order-address{background:#1515
  .chca-orders-screen .chca-order-meta-card,.chca-orders-screen .chca-order-items-card{padding-inline:10px}
  .chca-orders-screen .chca-order-address{padding-inline:10px}
 }
+
+/* Expandable order cards and unified invoice typography. */
+.chca-orders-screen .chca-order-card{border-color:#f1f1f1!important;background:#fff!important}
+html[data-theme='dark'] .chca-orders-screen .chca-order-card{border-color:#1f1f1f!important;background:#151515!important}
+.chca-orders-screen .chca-order-list *{border-color:#f1f1f1!important}
+html[data-theme='dark'] .chca-orders-screen .chca-order-list *{border-color:#1f1f1f!important}
+.chca-orders-screen .chca-order-heading{width:100%;min-height:54px;display:flex;align-items:center;gap:10px;padding:12px;border:0;border-bottom:1px solid #f1f1f1!important;border-radius:0;background:#fff;color:#151515;text-align:right;cursor:pointer}
+html[data-theme='dark'] .chca-orders-screen .chca-order-heading{border-bottom-color:#1f1f1f!important;background:#151515;color:#fff}
+.chca-orders-screen .chca-order-heading>svg{flex:0 0 auto;margin-inline-start:4px}
+.chca-orders-screen .chca-order-id{flex:1;min-width:0}
+.chca-orders-screen .chca-order-status{border:1px solid #f1f1f1!important;background:transparent!important;color:#151515!important}
+html[data-theme='dark'] .chca-orders-screen .chca-order-status{border-color:#1f1f1f!important;color:#fff!important}
+.chca-orders-screen .chca-order-expanded{display:grid;gap:4px}
+.chca-orders-screen .chca-order-invoice,.chca-orders-screen .chca-order-address,.chca-orders-screen .chca-order-items-card{width:100%;margin:0;border:0;border-radius:0;background:#fff!important;color:#151515!important}
+html[data-theme='dark'] .chca-orders-screen .chca-order-invoice,html[data-theme='dark'] .chca-orders-screen .chca-order-address,html[data-theme='dark'] .chca-orders-screen .chca-order-items-card{background:#151515!important;color:#fff!important}
+.chca-orders-screen .chca-order-invoice,.chca-orders-screen .chca-order-address{border-bottom:1px solid #f1f1f1!important}
+html[data-theme='dark'] .chca-orders-screen .chca-order-invoice,html[data-theme='dark'] .chca-orders-screen .chca-order-address{border-bottom-color:#1f1f1f!important}
+.chca-orders-screen .chca-order-invoice-title{min-height:42px;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:8px;margin:0;padding:8px 12px;border-bottom:1px solid #f1f1f1!important;color:#151515}
+html[data-theme='dark'] .chca-orders-screen .chca-order-invoice-title{border-bottom-color:#1f1f1f!important;color:#fff}
+.chca-orders-screen .chca-order-invoice-title>b{font-weight:700!important}
+.chca-orders-screen .chca-order-invoice-title>a{display:inline-flex;align-items:center;justify-self:end;gap:5px;color:#151515!important;font-weight:700!important;text-decoration:none}
+html[data-theme='dark'] .chca-orders-screen .chca-order-invoice-title>a{color:#fff!important}
+.chca-orders-screen .chca-order-meta-card{margin:4px 0 0;padding:0 12px 4px;border:0;border-bottom:1px solid #f1f1f1!important;border-radius:0;background:#fff!important}
+html[data-theme='dark'] .chca-orders-screen .chca-order-meta-card{border-bottom-color:#1f1f1f!important;background:#151515!important}
+.chca-orders-screen .chca-order-meta-card .chca-order-invoice-line,.chca-orders-screen .chca-order-meta-card .chca-order-invoice-line>strong{font-weight:700!important}
+.chca-orders-screen .chca-order-items-card .chca-order-invoice-line,.chca-orders-screen .chca-order-items-card .chca-invoice-product{border-bottom:1px solid #f1f1f1!important}
+html[data-theme='dark'] .chca-orders-screen .chca-order-items-card .chca-order-invoice-line,html[data-theme='dark'] .chca-orders-screen .chca-order-items-card .chca-invoice-product{border-color:#1f1f1f!important}
+.chca-orders-screen .chca-order-items-card .chca-order-invoice-total{border-top:1px solid #f1f1f1!important;border-bottom:0}
+html[data-theme='dark'] .chca-orders-screen .chca-order-items-card .chca-order-invoice-total{border-color:#1f1f1f!important}
+.chca-orders-screen .chca-order-invoice *,.chca-orders-screen .chca-order-address *,.chca-orders-screen .chca-order-items-card *{color:#151515!important;font-weight:700!important}
+html[data-theme='dark'] .chca-orders-screen .chca-order-invoice *,html[data-theme='dark'] .chca-orders-screen .chca-order-address *,html[data-theme='dark'] .chca-orders-screen .chca-order-items-card *{color:#fff!important}
+.chca-orders-screen .chca-order-address{margin-top:4px;padding:10px 12px;border-top:1px solid #f1f1f1!important;border-bottom:1px solid #f1f1f1!important}
+html[data-theme='dark'] .chca-orders-screen .chca-order-address{border-color:#1f1f1f!important}
+.chca-orders-screen .chca-order-address>b{display:block}
+.chca-orders-screen .chca-order-address p{margin:5px 0 0;line-height:1.8}
+.chca-orders-screen .chca-order-items-card{margin-top:4px;padding:0 12px 4px;border-bottom:1px solid #f1f1f1!important}
+html[data-theme='dark'] .chca-orders-screen .chca-order-items-card{border-bottom-color:#1f1f1f!important}
+.chca-orders-screen .chca-order-received-button,.chca-orders-screen .chca-order-review-button{width:100%;min-height:40px;margin:0;border:0;border-radius:0}
+@media(max-width:760px){
+ .chca-orders-screen .chca-order-heading{padding:12px 10px}
+ .chca-orders-screen .chca-order-invoice-title{padding-inline:10px}
+ .chca-orders-screen .chca-order-meta-card,.chca-orders-screen .chca-order-items-card,.chca-orders-screen .chca-order-address{padding-inline:10px}
+}
