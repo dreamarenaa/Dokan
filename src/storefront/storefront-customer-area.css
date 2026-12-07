@@ -233,3 +233,15 @@ html[data-theme='dark'] .chca-profile-form .chca-dark-button{background:#ffffffb
  html[data-theme='dark'] .chca-mobile-logout{border-color:#ffffff30;background:#ffffffbd;color:#151515}
  .chca-mobile-logout:focus-visible{outline:2px solid currentColor!important;outline-offset:1px}
 }
+
+/* Latest profile refinements */
+.chca-phone-badge,.chca-new-user-badge{background:unset!important;font-size:10px!important}
+.chca-phone-badge{gap:5px}
+.chca-phone-badge svg{flex:0 0 auto;color:#ff7f50}
+.chca-new-user-badge{font-size:10px!important}
+.chca-profile-form{flex:0 0 auto!important}
+.chca-profile-form .chca-dark-button{align-self:flex-start;margin-top:0!important}
+@media(max-width:760px){
+ .chca-phone-badge,.chca-new-user-badge{font-size:10px!important;background:unset!important}
+ .chca-mobile-logout{width:38px;height:38px}
+}

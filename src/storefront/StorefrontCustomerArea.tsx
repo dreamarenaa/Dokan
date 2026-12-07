@@ -1,5 +1,5 @@
 import {useEffect,useMemo,useState,type FormEvent} from 'react';
-import {ArrowLeft,ArrowUpLeft,BookOpen,Check,ChevronLeft,Heart,Leaf,LogOut,MapPin,Package,Plus,ShieldCheck,ShoppingBag,Store,Trash2,UserRound,Wallet} from 'lucide-react';
+import {ArrowLeft,ArrowUpLeft,BookOpen,Check,ChevronLeft,Flame,Heart,Leaf,LogOut,MapPin,Package,Plus,ShieldCheck,ShoppingBag,Store,Trash2,UserRound,Wallet} from 'lucide-react';
 import ShopHeader from './ShopHeader';
 import './storefront-customer-area.css';
 
@@ -48,7 +48,7 @@ export default function StorefrontCustomerArea({account,onAccountChange,onLogout
  return <main className="chsf-page chca-page" dir="rtl">
   <ShopHeader theme={theme} action="close" showBack={false} profileAsHome onToggleTheme={onToggleTheme}/>
   <div className="chca-shell">
-   <div className={'chca-welcome-row'+(view==='profile'?' chca-welcome-profile':'')}><div className="chca-welcome-title">{view!=='profile'&&<h1>{view==='home'?<>خوش اومدی، {account.name}</>:title}</h1>}</div><div className="chca-user-chip"><span className="chca-phone-badge" dir="ltr">{account.phone}</span><span className="chca-new-user-badge"><Leaf size={15} aria-hidden="true"/>{account.name}</span></div></div>
+   <div className={'chca-welcome-row'+(view==='profile'?' chca-welcome-profile':'')}><div className="chca-welcome-title">{view!=='profile'&&<h1>{view==='home'?<>خوش اومدی، {account.name}</>:title}</h1>}</div><div className="chca-user-chip"><span className="chca-phone-badge" dir="ltr"><Flame size={13} color="#ff7f50" aria-hidden="true"/>{account.phone}</span><span className="chca-new-user-badge"><Leaf size={15} aria-hidden="true"/>{account.name}</span></div></div>
    <div className="chca-layout"><aside className="chca-sidebar"><div className="chca-side-title">حساب من</div>{nav}<div className="chca-sidebar-divider"/><button className="chca-store-link" type="button" onClick={()=>go('create-store')}><span className="chca-side-icon"><Store size={18}/></span><span><b>ساخت فروشگاه</b><small>شروع فروش در دکان</small></span><ArrowUpLeft size={16}/></button></aside>
     <section className={'chca-content'+(view==='profile'?' chca-profile-content':'')} aria-label={title}>
      {view==='home'&&<><div className="chca-home-hero"><div className="chca-hero-copy"><span className="chca-hero-kicker"><ShieldCheck size={15}/> همراه تو در دکان</span><h2>خریدها و انتخاب‌هایت<br/>همیشه مرتب و آماده‌اند.</h2><p>سفارش‌ها، نشانی‌ها و علاقه‌مندی‌ها را از یک جای امن دنبال کن.</p><button type="button" className="chca-dark-button" onClick={()=>go('orders')}>دیدن سفارش‌ها<ArrowLeft size={16}/></button></div><div className="chca-hero-art" aria-hidden="true"><div className="chca-orbit chca-orbit-one"/><div className="chca-orbit chca-orbit-two"/><div className="chca-bag-art"><ShoppingBag size={49} strokeWidth={1.35}/><span><Check size={15}/></span></div><i className="chca-spark chca-spark-a"/><i className="chca-spark chca-spark-b"/></div></div>
