@@ -249,3 +249,8 @@ html[data-theme='dark'] .chca-profile-form .chca-dark-button{background:#ffffffb
 /* Align the phone badge content and stretch the profile save action */
 .chca-phone-badge{direction:rtl;justify-content:center;align-items:center;text-align:center}
 .chca-profile-form .chca-dark-button{align-self:stretch!important;width:100%;margin-top:0!important}
+
+/* Keep the phone badge on the visual left, opposite the user name badge */
+.chca-user-chip{direction:ltr!important;flex-direction:row!important}
+.chca-phone-badge{order:0}
+.chca-new-user-badge{order:1}
