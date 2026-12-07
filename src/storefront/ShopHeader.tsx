@@ -1,5 +1,5 @@
 import {useState, type ReactNode} from 'react';
-import {Moon,Sun,ShoppingBag,X,UserRound,ArrowLeft,House} from 'lucide-react';
+import {Moon,Sun,ShoppingBag,X,UserRound,ArrowLeft,Flame} from 'lucide-react';
 import './storefront.css';
 import {openCustomerProfileMenu,CustomerProfileMenuHost} from './CustomerProfileMenu';
 
@@ -11,7 +11,7 @@ export default function ShopHeader({theme,onToggleTheme,onAction,onCart,showChec
  const [menuOpen,setMenuOpen]=useState(false);
  return <header className="chsf-header">
   {action==='close'?<>
-   <div className="chsf-header-side chsf-header-right chsf-cart-profile">{profileAsHome?<ShopIconButton label="صفحه اصلی" onClick={()=>window.location.assign('/')}><House/></ShopIconButton>:<ShopIconButton label="پروفایل" onClick={openCustomerProfileMenu}><UserRound/></ShopIconButton>}{showCheckoutCart&&<ShopIconButton label="سبد خرید" onClick={onCart}><ShoppingBag/></ShopIconButton>}</div>
+   <div className="chsf-header-side chsf-header-right chsf-cart-profile">{profileAsHome?<ShopIconButton label="صفحه اصلی" onClick={()=>window.location.assign('/')}><Flame color="#ff7f50"/></ShopIconButton>:<ShopIconButton label="پروفایل" onClick={openCustomerProfileMenu}><UserRound/></ShopIconButton>}{showCheckoutCart&&<ShopIconButton label="سبد خرید" onClick={onCart}><ShoppingBag/></ShopIconButton>}</div>
    <div className="chsf-brand chsf-seller-brand"><img src={theme==='light'?'/light.svg':'/night.svg'} alt="دکان" className="chsf-platform-logo"/></div>
    <div className="chsf-header-side chsf-header-left chsf-cart-header-left">
     <ShopIconButton label={theme==='light'?'حالت تاریک':'حالت روشن'} onClick={onToggleTheme}>{theme==='light'?<Moon/>:<Sun/>}</ShopIconButton>
