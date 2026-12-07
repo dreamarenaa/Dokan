@@ -387,3 +387,20 @@ html[data-theme='dark'] .chca-favorites-empty .chca-dark-button{background:#ffff
 @media(max-width:760px){
  .chca-orders-panel{padding-bottom:calc(82px + env(safe-area-inset-bottom, 0px))}
 }
+
+
+/* Logout hover: a centered 38px disk with a readable contrasting icon. */
+@media(max-width:760px){
+ .chca-mobile-logout{position:fixed}
+ .chca-mobile-logout::before{content:"";position:absolute;top:50%;left:50%;width:38px;height:38px;transform:translate(-50%,-50%);border-radius:50%;background:#fff;opacity:0;pointer-events:none;transition:opacity .16s ease}
+ .chca-mobile-logout:hover,.chca-mobile-logout:focus-visible{background:#151515d9!important;color:#151515!important}
+ .chca-mobile-logout:hover::before,.chca-mobile-logout:focus-visible::before{opacity:1}
+ .chca-mobile-logout svg{position:relative;z-index:1}
+ html[data-theme='dark'] .chca-mobile-logout::before{background:#151515}
+ html[data-theme='dark'] .chca-mobile-logout:hover,html[data-theme='dark'] .chca-mobile-logout:focus-visible{background:#ffffffbd!important;color:#fff!important}
+}
+.chca-birthdate-edit{display:grid;gap:6px;color:var(--chsf-muted);font-size:10px}
+.chca-birthdate-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;direction:ltr}
+.chca-birthdate-fields input{width:100%;min-width:0;min-height:42px;padding:8px 10px;border:0!important;border-radius:10px;background:#f1f1f1;color:#151515;font:inherit;font-size:10px;text-align:center;outline:none}
+.chca-birthdate-fields input:focus,.chca-birthdate-fields input:focus-visible{border:0!important;outline:none!important;box-shadow:none!important}
+html[data-theme='dark'] .chca-birthdate-fields input{background:#1f1f1f;color:#fff}
