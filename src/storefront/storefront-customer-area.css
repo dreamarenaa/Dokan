@@ -306,3 +306,32 @@ html[data-theme='dark'] .chca-favorites-empty .chca-dark-button{background:#ffff
  .chca-favorites-state,.chca-favorites-empty{min-height:calc(100dvh - 120px);margin:0!important;padding:24px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
  .chca-favorites-empty{justify-content:center;padding-bottom:80px!important}
 }
+
+
+/* Center the floating account menu and sign-out control as one group. */
+@media(max-width:760px){
+ .chca-mobile-nav{left:calc(50% + 31px)!important}
+ .chca-mobile-logout{left:calc(50% - min(32.5vw, 190px) - 31px)!important}
+}
+
+/* Favorites: hide seller labels and let the product photos touch edge to edge. */
+.chca-favorites-page .chsf-product-store-footer{display:none!important}
+.chca-favorites-page #chsf-products .chsf-grid.chsf-masonry-columns{
+ width:100vw!important;max-width:100vw!important;
+ margin-inline:calc(50% - 50vw)!important;
+ display:flex!important;columns:unset!important;column-gap:0!important;gap:0!important;
+}
+.chca-favorites-page #chsf-products .chsf-grid-column{
+ display:flex!important;flex:1 1 50%!important;flex-direction:column!important;
+ width:50%!important;min-width:0!important;gap:0!important;row-gap:0!important;
+}
+.chca-favorites-page #chsf-products .chsf-product{
+ display:block!important;width:100%!important;margin:0!important;padding:0!important;
+ border:0!important;border-radius:0!important;overflow:hidden!important;background:transparent!important;
+}
+.chca-favorites-page #chsf-products .chsf-product-image,
+.chca-favorites-page #chsf-products .chsf-product-image-link,
+.chca-favorites-page #chsf-products .chsf-product-image-link img{
+ display:block!important;width:100%!important;margin:0!important;padding:0!important;
+ border:0!important;border-radius:0!important;
+}
