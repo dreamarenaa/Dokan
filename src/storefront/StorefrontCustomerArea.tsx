@@ -103,7 +103,7 @@ export default function StorefrontCustomerArea({account,onAccountChange,onLogout
           <div className="chca-order-invoice-line"><span>روش ارسال</span><strong>{order.shippingMethod}</strong></div>
          </section>
          <section className="chca-order-address"><b>نشانی تحویل</b><p>{order.address}</p></section>
-         {received?<button className="chca-order-review-button" type="button" onClick={()=>window.location.assign(orderReviewHref(order))}>ثبت نظر</button>:deliveryReady?<button className="chca-order-received-button" type="button" onClick={()=>confirmOrderReceived(order.id)}>سفارش خود را تحویل گرفته‌اید؟</button>:null}
+         {received?<button className="chca-order-review-button" type="button" onClick={()=>window.location.assign(orderReviewHref(order))}>ثبت نظر</button>:deliveryReady?<button className="chca-order-received-button" type="button" onClick={()=>confirmOrderReceived(order.id)}>رفیقم، سفارش خود را تحویل گرفته‌ام!</button>:null}
         </div>}
        </article>})}</div>
       </div>}
