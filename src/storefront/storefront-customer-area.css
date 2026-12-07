@@ -545,3 +545,39 @@ html[data-theme='dark'] .chca-orders-screen .chca-order-items-card{border-bottom
  .chca-orders-screen .chca-order-invoice-title{padding-inline:10px}
  .chca-orders-screen .chca-order-meta-card,.chca-orders-screen .chca-order-items-card,.chca-orders-screen .chca-order-address{padding-inline:10px}
 }
+
+/* Final invoice order and separators: only the grand total is outlined. */
+.chca-orders-screen .chca-order-status{font-size:8px!important}
+.chca-orders-screen .chca-order-expanded{gap:4px}
+.chca-orders-screen .chca-order-invoice,.chca-orders-screen .chca-order-items-card{margin:0;border:0!important;background:#fff!important}
+html[data-theme='dark'] .chca-orders-screen .chca-order-invoice,html[data-theme='dark'] .chca-orders-screen .chca-order-items-card{background:#151515!important}
+.chca-orders-screen .chca-order-invoice-title{border:0!important}
+.chca-orders-screen .chca-order-items-card{margin-top:0;padding:0 12px 4px;border:0!important}
+.chca-orders-screen .chca-order-items-card .chca-order-invoice-line,.chca-orders-screen .chca-order-items-card .chca-invoice-product{border:0!important}
+.chca-orders-screen .chca-order-items-card .chca-order-invoice-total{min-height:40px;margin-top:4px;padding:7px 8px;border:1px solid #f1f1f1!important}
+html[data-theme='dark'] .chca-orders-screen .chca-order-items-card .chca-order-invoice-total{border-color:#1f1f1f!important}
+.chca-orders-screen .chca-order-meta-card{margin:4px 0 0;padding:0 12px;border:0!important;border-radius:0;background:#fff!important}
+html[data-theme='dark'] .chca-orders-screen .chca-order-meta-card{border:0!important;background:#151515!important}
+.chca-orders-screen .chca-order-meta-card .chca-order-invoice-line{min-height:32px;padding:4px 0;border:0!important}
+.chca-orders-screen .chca-order-address{margin:4px 0 0;padding:12px 12px!important;border:0!important;border-radius:0;background:#fff!important}
+html[data-theme='dark'] .chca-orders-screen .chca-order-address{border:0!important;background:#151515!important}
+.chca-orders-screen .chca-order-address p{margin:5px 0 0}
+.chca-orders-screen .chca-order-items-card,.chca-orders-screen .chca-order-meta-card,.chca-orders-screen .chca-order-address,.chca-orders-screen .chca-order-invoice{border-color:transparent!important}
+.chca-orders-screen .chca-order-items-card .chca-order-invoice-total{border-color:#f1f1f1!important}
+html[data-theme='dark'] .chca-orders-screen .chca-order-items-card .chca-order-invoice-total{border-color:#1f1f1f!important}
+
+/* Floating account controls: clear active tint; use the same centered 38px hover disc. */
+@media(max-width:760px){
+ .chca-floating-account-controls .chca-mobile-logout,.chca-floating-account-controls .chca-mobile-seller{width:54px!important;height:54px!important;flex:0 0 54px}
+ .chca-floating-account-controls .chca-mobile-logout::before,.chca-floating-account-controls .chca-mobile-seller::before{inset:50% auto auto 50%;width:38px;height:38px;transform:translate(-50%,-50%)}
+ .chca-floating-account-controls .chca-mobile-nav button{position:relative;background:transparent!important;color:inherit!important}
+ .chca-floating-account-controls .chca-mobile-nav button::before{content:"";position:absolute;top:50%;left:50%;width:38px;height:38px;transform:translate(-50%,-50%);border-radius:50%;background:#fff;opacity:0;pointer-events:none;transition:opacity .16s ease}
+ .chca-floating-account-controls .chca-mobile-nav button.is-active{background:transparent!important;color:inherit!important}
+ .chca-floating-account-controls .chca-mobile-nav button:hover,.chca-floating-account-controls .chca-mobile-nav button:focus-visible{background:transparent!important;color:#151515!important}
+ .chca-floating-account-controls .chca-mobile-nav button:hover::before,.chca-floating-account-controls .chca-mobile-nav button:focus-visible::before{opacity:1}
+ .chca-floating-account-controls .chca-mobile-nav button svg{position:relative;z-index:1}
+ html[data-theme='dark'] .chca-floating-account-controls .chca-mobile-nav button::before{background:#151515}
+ html[data-theme='dark'] .chca-floating-account-controls .chca-mobile-nav button:hover,html[data-theme='dark'] .chca-floating-account-controls .chca-mobile-nav button:focus-visible{color:#fff!important}
+ .chca-floating-account-controls .chca-mobile-logout:hover,.chca-floating-account-controls .chca-mobile-seller:hover{background:transparent!important;color:#151515!important}
+ html[data-theme='dark'] .chca-floating-account-controls .chca-mobile-logout:hover,html[data-theme='dark'] .chca-floating-account-controls .chca-mobile-seller:hover{background:transparent!important;color:#fff!important}
+}
