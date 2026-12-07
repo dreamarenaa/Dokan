@@ -1,5 +1,5 @@
 import {useEffect,useMemo,useState,type FormEvent} from 'react';
-import {ArrowLeft,ArrowUpLeft,BookOpen,Check,ChevronLeft,Heart,Leaf,LogOut,MapPin,Package,Plus,ShieldCheck,ShoppingBag,Store,Trash2,UserRound,Wallet} from 'lucide-react';
+import {ArrowLeft,ArrowUpLeft,BookOpen,Check,ChevronDown,ChevronLeft,ChevronUp,Heart,Leaf,LogOut,MapPin,Package,Plus,ShieldCheck,ShoppingBag,Store,Trash2,UserRound,Wallet} from 'lucide-react';
 import ShopHeader from './ShopHeader';
 import {StorefrontShowcase} from './StorefrontLanding';
 import {readFavoriteProductIds,subscribeToFavoriteProducts} from './favorite-products';
@@ -40,6 +40,7 @@ export default function StorefrontCustomerArea({account,onAccountChange,onLogout
 
  const [confirmedOrderIds,setConfirmedOrderIds]=useState<string[]>(()=>{try{const value=JSON.parse(localStorage.getItem('dokan_delivery_confirmations')||'[]');return Array.isArray(value)?value:[]}catch{return[]}});
  const [orderClock,setOrderClock]=useState(Date.now());
+ const [expandedOrderIds,setExpandedOrderIds]=useState<string[]>([]);
  useEffect(()=>{const timer=window.setInterval(()=>setOrderClock(Date.now()),60_000);return()=>window.clearInterval(timer)},[]);
  const formatOrderMoney=(amount:number)=>Number(amount||0).toLocaleString('fa-IR');
  const orderProductHref=(order:typeof demoOrders[number],publicId:string)=>`/store/${encodeURIComponent(order.storeSlug)}?product=${encodeURIComponent(publicId)}&from=orders`;
@@ -66,6 +67,7 @@ export default function StorefrontCustomerArea({account,onAccountChange,onLogout
  const persistAddresses=(next:Address[])=>{setAddresses(next);localStorage.setItem('dokan_customer_addresses',JSON.stringify(next));setSaved(true);window.setTimeout(()=>setSaved(false),2200)};
  const submitAddress=(event:FormEvent<HTMLFormElement>)=>{event.preventDefault();if(!draft)return;persistAddresses(draft.id?addresses.map(item=>item.id===draft.id?draft:item):[{...draft,id:crypto.randomUUID()},...addresses]);setDraft(null)};
  const saveProfile=(event:FormEvent<HTMLFormElement>)=>{event.preventDefault();const phone=digits(profileDraft.phone).replace(/[^0-9]/g,'');if(!/^09[0-9]{9}$/.test(phone)){setProfileError('شماره تماس باید ۱۱ رقم و با ۰۹ شروع شود.');return}if(!validBirthdate(profileBirthDraft)){setProfileError('تاریخ تولد شمسی را کامل و درست وارد کنید.');return}const next={...profileDraft,phone,name:profileDraft.name.trim()||account.name,birthdate:JSON.stringify(profileBirthDraft)};setProfileError('');onAccountChange(next);setProfileDraft(next);setProfileBirthDraft(readBirthdate(next.birthdate));setProfileSaved(true);window.setTimeout(()=>setProfileSaved(false),2200)};
+ const toggleOrder=(orderId:string)=>setExpandedOrderIds(current=>current.includes(orderId)?current.filter(id=>id!==orderId):[...current,orderId]);
  const title=labels[view];
  const favoriteProducts=useMemo(()=>catalogProducts.filter(item=>favoriteIds.includes(Number(item.id))),[catalogProducts,favoriteIds]);
  const openFavoriteProduct=(item:FavoriteCatalogProduct)=>{if(!item.store_slug||!item.public_id)return;const url=new URL(`/store/${encodeURIComponent(item.store_slug)}`,window.location.origin);url.searchParams.set('product',item.public_id);url.searchParams.set('from','home');window.location.assign(url.pathname+url.search)};
@@ -82,24 +84,26 @@ export default function StorefrontCustomerArea({account,onAccountChange,onLogout
       <div className="chca-bottom-banner"><span className="chca-banner-icon"><Store size={22}/></span><div><b>فروشگاه خودت را راه بینداز</b><p>محصولاتت را به جمع فروشگاه‌های دکان اضافه کن.</p></div><button type="button" onClick={()=>go('create-store')}>شروع کن<ArrowLeft size={15}/></button></div>
      </>}
      {view==='orders'&&<div className="chca-orders-panel">
-       <div className="chca-order-list">{demoOrders.map(order=>{const deliveryReady=orderClock-new Date(order.orderedAt).getTime()>=48*60*60*1000;const received=confirmedOrderIds.includes(order.id);const feeRows=[{label:'هزینهٔ ارسال',amount:order.shipping},{label:'بسته‌بندی هدیه',amount:order.giftWrap},{label:'مالیات',amount:order.tax},{label:'هزینهٔ خدمات',amount:order.other}].filter(fee=>fee.amount>0);return <article className="chca-order-card" key={order.id}>
-        <div className="chca-order-heading"><div className="chca-order-id"><b>سفارش {order.id}</b><small>{order.date}</small></div><span className={'chca-order-status tone-'+order.tone}>{order.status}</span></div>
-        <section className="chca-order-invoice" aria-label="صورت‌حساب">
-         <div className="chca-order-invoice-title"><b>صورت‌حساب</b><a href={'/store/'+encodeURIComponent(order.storeSlug)}>{order.store}</a></div>
-         <div className="chca-order-meta-card">
-          <div className="chca-order-invoice-line"><span>روش پرداخت</span><strong>{order.paymentMethod}</strong></div>
-          <div className="chca-order-invoice-line"><span>وضعیت پرداخت</span><strong className="chca-payment-status">{order.paymentStatus}</strong></div>
-          <div className="chca-order-invoice-line"><span>روش ارسال</span><strong>{order.shippingMethod}</strong></div>
-         </div>
-         <div className="chca-order-items-card">
+       <div className="chca-order-list">{demoOrders.map(order=>{const deliveryReady=orderClock-new Date(order.orderedAt).getTime()>=48*60*60*1000;const received=confirmedOrderIds.includes(order.id);const expanded=expandedOrderIds.includes(order.id);const feeRows=[{label:'هزینهٔ ارسال',amount:order.shipping},{label:'بسته‌بندی هدیه',amount:order.giftWrap},{label:'مالیات',amount:order.tax},{label:'هزینهٔ خدمات',amount:order.other}].filter(fee=>fee.amount>0);return <article className="chca-order-card" key={order.id}>
+        <button className="chca-order-heading" type="button" aria-expanded={expanded} aria-controls={'chca-order-details-'+order.id} onClick={()=>toggleOrder(order.id)}><span className="chca-order-id"><b>سفارش {order.id}</b><small>{order.date}</small></span><span className={'chca-order-status tone-'+order.tone}>{order.status}</span>{expanded?<ChevronUp size={18}/>:<ChevronDown size={18}/>}</button>
+        {expanded&&<div className="chca-order-expanded" id={'chca-order-details-'+order.id}>
+         <section className="chca-order-invoice" aria-label="صورت‌حساب">
+          <div className="chca-order-invoice-title"><b>صورت‌حساب</b><a href={'/store/'+encodeURIComponent(order.storeSlug)}><Store size={14}/><span>{order.store}</span></a></div>
+          <div className="chca-order-meta-card">
+           <div className="chca-order-invoice-line"><span>روش پرداخت</span><strong>{order.paymentMethod}</strong></div>
+           <div className="chca-order-invoice-line"><span>وضعیت پرداخت</span><strong className="chca-payment-status">{order.paymentStatus}</strong></div>
+           <div className="chca-order-invoice-line"><span>روش ارسال</span><strong>{order.shippingMethod}</strong></div>
+          </div>
+         </section>
+         <section className="chca-order-address"><b>نشانی تحویل</b><p>{order.address}</p></section>
+         <section className="chca-order-items-card" aria-label="محصولات و هزینه‌ها">
           {order.items.map(item=><div className="chca-invoice-product" key={item.publicId}><a href={orderProductHref(order,item.publicId)}>{item.name}<small>× {item.quantity}</small></a><strong><span>{formatOrderMoney(item.unitPrice*item.quantity)}</span><TomanIcon/></strong></div>)}
           {feeRows.map(fee=><div className="chca-order-invoice-line" key={fee.label}><span>{fee.label}</span><strong><span>{formatOrderMoney(fee.amount)}</span><TomanIcon/></strong></div>)}
           {order.discount>0&&<div className="chca-order-invoice-line"><span>تخفیف</span><strong><span>{formatOrderMoney(order.discount)}</span><TomanIcon/></strong></div>}
           <div className="chca-order-invoice-total"><strong>مبلغ نهایی</strong><strong><span>{formatOrderMoney(order.total)}</span><TomanIcon/></strong></div>
-         </div>
-        </section>
-        <section className="chca-order-address"><b>نشانی تحویل</b><p>{order.address}</p></section>
-        {received?<button className="chca-order-review-button" type="button">ثبت نظر</button>:deliveryReady?<button className="chca-order-received-button" type="button" onClick={()=>confirmOrderReceived(order.id)}>سفارش خود را تحویل گرفته‌اید؟</button>:null}
+         </section>
+         {received?<button className="chca-order-review-button" type="button">ثبت نظر</button>:deliveryReady?<button className="chca-order-received-button" type="button" onClick={()=>confirmOrderReceived(order.id)}>سفارش خود را تحویل گرفته‌اید؟</button>:null}
+        </div>}
        </article>})}</div>
       </div>}
      {view==='addresses'&&<div className="chca-panel"><div className="chca-panel-heading"><span className="chca-panel-icon"><MapPin size={20}/></span><div><h2>نشانی‌های من</h2><p>برای پرداخت سریع‌تر، نشانی‌های تحویل را مدیریت کن.</p></div><button className="chca-add-button" type="button" onClick={()=>setDraft({id:'',title:'',recipient:account.name,phone:account.phone,address:'',postal:''})}><Plus size={17}/> افزودن نشانی</button></div>
