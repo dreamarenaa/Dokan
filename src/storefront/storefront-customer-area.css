@@ -361,8 +361,6 @@ html[data-theme='dark'] .chca-favorites-empty .chca-dark-button{background:#ffff
 .chca-order-item-link{width:max-content;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--chsf-ink)!important;font-size:11px;text-decoration:underline!important;text-decoration-color:var(--chsf-line)!important;text-underline-offset:3px}
 .chca-order-summary{display:grid;grid-template-columns:1fr auto;align-items:center;gap:5px 10px;color:var(--chsf-muted);font-size:10px}
 .chca-order-summary strong,.chca-order-summary b{color:var(--chsf-ink);font-size:10px}
-.chca-order-details-toggle{width:100%;display:flex;align-items:center;justify-content:space-between;margin-top:10px;padding:9px 0;border:0;border-top:1px solid var(--chsf-line);background:transparent;color:var(--chsf-ink);font-size:10px;text-align:right}
-.chca-order-details-toggle[aria-expanded=true] svg{transform:rotate(180deg)}
 .chca-order-details{display:grid;gap:10px;padding-top:10px}
 .chca-order-address,.chca-order-invoice{padding:10px;border-radius:10px;background:var(--chsf-soft)}
 .chca-order-address>b,.chca-order-invoice-title>b{font-size:10px}
@@ -383,4 +381,9 @@ html[data-theme='dark'] .chca-favorites-empty .chca-dark-button{background:#ffff
  .chca-order-card{padding:10px}
  .chca-order-filters{padding-top:12px}
  .chca-order-details{gap:8px}
+}
+
+
+@media(max-width:760px){
+ .chca-orders-panel{padding-bottom:calc(82px + env(safe-area-inset-bottom, 0px))}
 }
