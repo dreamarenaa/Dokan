@@ -1,5 +1,5 @@
 import {useEffect,useMemo,useState,type FormEvent} from 'react';
-import {ArrowLeft,ArrowUpLeft,BookOpen,Check,ChevronDown,ChevronLeft,Heart,Leaf,LogOut,MapPin,Package,Plus,ShieldCheck,ShoppingBag,Store,Trash2,UserRound,Wallet} from 'lucide-react';
+import {ArrowLeft,ArrowUpLeft,BookOpen,Check,ChevronLeft,Heart,Leaf,LogOut,MapPin,Package,Plus,ShieldCheck,ShoppingBag,Store,Trash2,UserRound,Wallet} from 'lucide-react';
 import ShopHeader from './ShopHeader';
 import {StorefrontShowcase} from './StorefrontLanding';
 import {readFavoriteProductIds,subscribeToFavoriteProducts} from './favorite-products';
@@ -34,7 +34,6 @@ export default function StorefrontCustomerArea({account,onAccountChange,onLogout
  const [profileSaved,setProfileSaved]=useState(false);
  const [profileError,setProfileError]=useState('');
  const [orderFilter,setOrderFilter]=useState<'all'|'active'|'delivered'>('all');
- const [expandedOrderId,setExpandedOrderId]=useState<string|null>(null);
  const [confirmedOrderIds,setConfirmedOrderIds]=useState<string[]>(()=>{try{const value=JSON.parse(localStorage.getItem('dokan_delivery_confirmations')||'[]');return Array.isArray(value)?value:[]}catch{return[]}});
  const [orderClock,setOrderClock]=useState(Date.now());
  useEffect(()=>{const timer=window.setInterval(()=>setOrderClock(Date.now()),60_000);return()=>window.clearInterval(timer)},[]);
@@ -78,13 +77,12 @@ export default function StorefrontCustomerArea({account,onAccountChange,onLogout
      </>}
      {view==='orders'&&<div className="chca-panel chca-orders-panel"><div className="chca-panel-heading"><span className="chca-panel-icon"><Package size={20}/></span><div><h2>سفارش‌های من</h2><p>وضعیت و جزئیات سفارش‌هایت را همین‌جا ببین.</p></div></div>
       <div className="chca-order-filters" role="group" aria-label="فیلتر سفارش‌ها">{[['all','همه'],['active','در حال انجام'],['delivered','تحویل‌شده']].map(([key,label])=><button type="button" key={key} className={orderFilter===key?'is-active':''} onClick={()=>setOrderFilter(key as 'all'|'active'|'delivered')}>{label}</button>)}</div>
-      <div className="chca-order-list">{demoOrders.filter(orderMatchesFilter).map(order=>{const deliveryReady=orderClock-new Date(order.orderedAt).getTime()>=48*60*60*1000;const received=confirmedOrderIds.includes(order.id);const expanded=expandedOrderId===order.id;return <article className="chca-order-card" key={order.id}>
+      <div className="chca-order-list">{demoOrders.filter(orderMatchesFilter).map(order=>{const deliveryReady=orderClock-new Date(order.orderedAt).getTime()>=48*60*60*1000;const received=confirmedOrderIds.includes(order.id);return <article className="chca-order-card" key={order.id}>
        <div className="chca-order-heading"><span className="chca-order-icon"><Package size={18}/></span><div className="chca-order-id"><b>سفارش {order.id}</b><small>{order.date}</small></div><span className={'chca-order-status tone-'+order.tone}>{order.status}</span></div>
        <div className="chca-order-store"><Store size={14}/><span>{order.store}</span></div>
        <div className="chca-order-items">{order.items.map(item=><a className="chca-order-item-link" href={item.href} key={item.name}>{item.name}</a>)}</div>
        <div className="chca-order-summary"><span>مبلغ نهایی</span><strong>{order.total}</strong><span>وضعیت پرداخت</span><b>{order.paymentStatus}</b></div>
-       <button className="chca-order-details-toggle" type="button" aria-expanded={expanded} onClick={()=>setExpandedOrderId(expanded?null:order.id)}>{expanded?'بستن جزئیات':'جزئیات سفارش'}<ChevronDown size={16}/></button>
-       {expanded&&<div className="chca-order-details">
+       <div className="chca-order-details">
         <section className="chca-order-address"><b>نشانی تحویل</b><p>{order.address}</p></section>
         <section className="chca-order-invoice"><div className="chca-order-invoice-title"><b>صورت‌حساب</b><span>{order.paymentMethod}</span></div>
          <div className="chca-order-invoice-line"><span>مبلغ محصولات</span><span>{order.productTotal}</span></div>
@@ -92,7 +90,7 @@ export default function StorefrontCustomerArea({account,onAccountChange,onLogout
          <div className="chca-order-invoice-line"><span>تخفیف</span><span>{order.discount}</span></div>
          <div className="chca-order-invoice-total"><strong>مبلغ نهایی</strong><strong>{order.total}</strong></div>
         </section>
-       </div>}
+       </div>
        <div className="chca-order-received">{received?<><span className="chca-order-received-note">تحویل سفارش را تأیید کردی.</span><div className="chca-order-post-actions"><button type="button">ثبت نظر</button><button type="button">خرید دوباره</button></div></>:<><button className="chca-order-received-button" type="button" disabled={!deliveryReady} onClick={()=>confirmOrderReceived(order.id)}>آیا این سفارش به دستتان رسید؟</button>{!deliveryReady&&<small>این گزینه پس از گذشت ۴۸ ساعت از ثبت سفارش فعال می‌شود.</small>}</>}</div>
       </article>})}</div>
      </div>}
