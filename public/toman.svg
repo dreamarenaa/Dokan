@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Layer_1" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 67.66 125.53">
+  <rect x="48.16" y="115.86" width="9.67" height="9.67"/>
+  <rect x="28.83" y="115.86" width="9.67" height="9.67"/>
+  <rect x="28.83" y="86.99" width="9.67" height="9.67"/>
+  <rect x="38.49" y="115.86" width="9.67" height="9.67"/>
+  <rect x="19.5" y="115.86" width="9.67" height="9.67"/>
+  <rect x="9.84" y="115.86" width="9.67" height="9.67"/>
+  <path d="M.17,115.86h9.67v9.67h0c-5.33,0-9.67-4.33-9.67-9.67H.17Z"/>
+  <path d="M57.82,115.86h9.67c0,5.33-4.33,9.67-9.67,9.67h0v-9.67h0Z"/>
+  <rect x="57.82" y="96.66" width="9.67" height="9.67"/>
+  <rect x="57.82" y="106.2" width="9.67" height="9.67"/>
+  <rect x=".17" y="106.2" width="9.67" height="9.67"/>
+  <path d="M67.49,86.99h0v9.67h-9.67c0-5.33,4.33-9.67,9.67-9.67Z"/>
+  <rect x=".17" y="96.66" width="9.67" height="9.67"/>
+  <path d="M.17,86.99h0c5.33,0,9.67,4.33,9.67,9.67H.17v-9.67H.17Z"/>
+  <rect x="0" y="9.66" width="9.67" height="9.67"/>
+  <path d="M9.67,0h0v9.67H0C0,4.33,4.33,0,9.67,0Z"/>
+  <rect x="19.33" y="19.33" width="9.67" height="9.67"/>
+  <rect x="19.33" width="9.67" height="9.67"/>
+  <rect x="9.67" width="9.67" height="9.67"/>
+  <rect x="19.33" y="9.66" width="9.67" height="9.67"/>
+  <rect x="19.33" y="29" width="9.67" height="9.67"/>
+  <path d="M19.33,38.66h9.67v9.67h0c-5.33,0-9.67-4.33-9.67-9.67h0Z"/>
+  <rect x="9.67" y="19.33" width="9.67" height="9.67"/>
+  <rect x="0" y="19.33" width="9.67" height="9.67"/>
+  <rect x="19.33" y="72.49" width="9.67" height="9.67"/>
+  <rect x="29" y="72.49" width="9.67" height="9.67"/>
+  <rect x="9.67" y="72.49" width="9.67" height="9.67"/>
+  <rect x="0" y="72.49" width="9.67" height="9.67"/>
+  <rect x="0" y="43.49" width="9.67" height="9.67" transform="translate(-43.49 53.16) rotate(-90)"/>
+  <path d="M0,33.83h9.67C9.67,39.16,5.33,43.49,0,43.49H0v-9.67H0Z" transform="translate(-33.83 43.49) rotate(-90)"/>
+  <rect x="0" y="53.16" width="9.67" height="9.67" transform="translate(-53.16 62.83) rotate(-90)"/>
+  <rect x="0" y="62.83" width="9.67" height="9.67" transform="translate(-62.83 72.49) rotate(-90)"/>
+  <rect x="38.49" y="62.83" width="9.67" height="9.67"/>
+  <rect x="38.49" y="53.16" width="9.67" height="9.67"/>
+  <rect x="48.16" y="53.16" width="9.67" height="9.67"/>
+  <path d="M57.82,53.16h0c5.33,0,9.67,4.33,9.67,9.67h-9.67v-9.67h0Z"/>
+  <rect x="57.82" y="72.49" width="9.67" height="9.67"/>
+  <rect x="57.82" y="62.83" width="9.67" height="9.67"/>
+  <rect x="48.16" y="72.49" width="9.67" height="9.67"/>
+  <rect x="38.49" y="72.49" width="9.67" height="9.67"/>
+  <rect x="48.33" y="19.33" width="9.67" height="9.67"/>
+  <path d="M57.99,19.33h9.67c0,5.33-4.33,9.67-9.67,9.67h0v-9.67h0Z"/>
+  <rect x="38.66" y="19.33" width="9.67" height="9.67"/>
+  <rect x="29" y="19.33" width="9.67" height="9.67"/>
+  <rect x="38.66" y="19.33" width="9.67" height="9.67"/>
+  <path d="M57.82,0h0C63.16,0,67.49,4.33,67.49,9.67h-9.67V0h0Z"/>
+  <rect x="29" y="19.33" width="9.67" height="9.67"/>
+  <rect x="48.16" width="9.67" height="9.67"/>
+</svg>
