@@ -351,10 +351,6 @@ html[data-theme='dark'] .chca-favorites-empty .chca-dark-button{background:#ffff
 
 
 /* Orders: compact status filters and inline delivery, address, and invoice details. */
-.chca-order-filters{display:flex;gap:7px;overflow-x:auto;padding:14px 0 12px;scrollbar-width:none}
-.chca-order-filters::-webkit-scrollbar{display:none}
-.chca-order-filters button{flex:0 0 auto;min-height:32px;padding:0 12px;border:1px solid var(--chsf-line);border-radius:999px;background:var(--chsf-surface);color:var(--chsf-muted);font-size:10px}
-.chca-order-filters button.is-active{background:var(--chsf-ink);color:var(--chsf-bg);border-color:var(--chsf-ink)}
 .chca-order-card{display:grid;gap:0}
 .chca-order-store{display:flex;align-items:center;gap:6px;margin-top:10px;color:var(--chsf-muted);font-size:10px}
 .chca-order-items{display:grid;gap:5px;margin:9px 0;padding:9px 0;border-block:1px solid var(--chsf-line)}
@@ -379,7 +375,6 @@ html[data-theme='dark'] .chca-favorites-empty .chca-dark-button{background:#ffff
 .chca-order-post-actions button:first-child{background:var(--chsf-ink);border-color:var(--chsf-ink);color:var(--chsf-bg)}
 @media(max-width:760px){
  .chca-order-card{padding:10px}
- .chca-order-filters{padding-top:12px}
  .chca-order-details{gap:8px}
 }
 
@@ -412,10 +407,6 @@ html[data-theme='dark'] .chca-birthdate-fields input{background:#1f1f1f;color:#f
 .chca-orders-screen .chca-content.chca-orders-content{width:100%;max-width:none;min-height:0;margin:0;padding:0;border:0;border-radius:0;background:transparent}
 .chca-orders-screen .chca-orders-panel{width:100%;padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))}
 .chca-orders-screen .chca-orders-content,.chca-orders-screen .chca-orders-content *{font-size:11px!important}
-.chca-orders-screen .chca-order-filters{display:flex;flex-wrap:nowrap;gap:7px;overflow-x:auto;overflow-y:hidden;padding:10px 12px;scrollbar-width:none;-ms-overflow-style:none}
-.chca-orders-screen .chca-order-filters::-webkit-scrollbar{display:none}
-.chca-orders-screen .chca-order-filters button{flex:0 0 auto;min-height:34px;padding:0 12px;border:1px solid var(--chsf-line);border-radius:999px;background:var(--chsf-surface);color:var(--chsf-ink);white-space:nowrap}
-.chca-orders-screen .chca-order-filters button.is-active{background:var(--chsf-ink);border-color:var(--chsf-ink);color:var(--chsf-bg)}
 .chca-orders-screen .chca-order-list{display:grid;gap:0}
 .chca-orders-screen .chca-order-card{width:100%;display:grid;gap:0;margin:0;padding:14px 12px 16px;border:0;border-bottom:1px solid var(--chsf-line);border-radius:0;background:var(--chsf-surface)}
 .chca-orders-screen .chca-order-heading{display:flex;align-items:center;gap:10px;min-width:0}
@@ -455,5 +446,59 @@ html[data-theme='dark'] .chca-orders-screen .chca-order-address,html.chco-dark .
  .chca-orders-screen .chca-layout.chca-orders-layout{gap:0}
  .chca-orders-screen .chca-content.chca-orders-content{padding:0}
  .chca-orders-screen .chca-order-card{padding:12px 10px 14px}
- .chca-orders-screen .chca-order-filters{padding-inline:10px}
+}
+
+/* Latest account navigation: center the menu between sign-out and seller shortcuts. */
+.chca-floating-account-controls{display:none}
+@media(max-width:760px){
+ .chca-page{padding-bottom:96px}
+ .chca-floating-account-controls{position:fixed;z-index:12;left:50%;bottom:max(12px,env(safe-area-inset-bottom));transform:translateX(-50%);width:max-content;max-width:calc(100vw - 12px);display:flex;flex-direction:row;align-items:center;justify-content:center;gap:8px;direction:ltr;pointer-events:none}
+ .chca-floating-account-controls .chca-mobile-nav{position:relative!important;left:auto!important;right:auto!important;bottom:auto!important;transform:none!important;width:min(65vw,380px)!important;max-width:380px;height:54px;flex:0 1 auto;grid-template-columns:repeat(3,minmax(0,1fr))!important;align-items:center;padding:5px 7px;border:1px solid #15151526;border-radius:999px;background:#151515d9;color:#fff;box-shadow:0 10px 32px #00000022;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);pointer-events:auto}
+ html[data-theme='dark'] .chca-floating-account-controls .chca-mobile-nav{border-color:#ffffff30;background:#ffffffbd;color:#151515}
+ .chca-floating-account-controls .chca-mobile-nav button{width:38px;height:38px;justify-self:center;display:grid;place-items:center;padding:0;border:0;border-radius:50%;background:transparent;color:inherit;font-size:0}
+ .chca-floating-account-controls .chca-mobile-nav button.is-active{background:#ffffff2b;color:#fff}
+ html[data-theme='dark'] .chca-floating-account-controls .chca-mobile-nav button.is-active{background:#15151520;color:#151515}
+ .chca-floating-account-controls .chca-mobile-logout,.chca-floating-account-controls .chca-mobile-seller{position:relative!important;left:auto!important;right:auto!important;bottom:auto!important;width:38px!important;height:38px!important;flex:0 0 38px;display:grid;place-items:center;margin:0;padding:0;border:1px solid #15151526;border-radius:50%;background:#151515d9;color:#fff;box-shadow:0 8px 24px #00000020;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);pointer-events:auto}
+ html[data-theme='dark'] .chca-floating-account-controls .chca-mobile-logout,html[data-theme='dark'] .chca-floating-account-controls .chca-mobile-seller{border-color:#ffffff30;background:#ffffffbd;color:#151515}
+ .chca-floating-account-controls .chca-mobile-logout::before,.chca-floating-account-controls .chca-mobile-seller::before{content:"";position:absolute;inset:0;border-radius:50%;background:#fff;opacity:0;pointer-events:none;transition:opacity .16s ease}
+ .chca-floating-account-controls .chca-mobile-logout:hover,.chca-floating-account-controls .chca-mobile-seller:hover{background:transparent!important;color:#151515!important}
+ .chca-floating-account-controls .chca-mobile-logout:hover::before,.chca-floating-account-controls .chca-mobile-seller:hover::before,.chca-floating-account-controls .chca-mobile-logout:focus-visible::before,.chca-floating-account-controls .chca-mobile-seller:focus-visible::before{opacity:1}
+ .chca-floating-account-controls .chca-mobile-logout svg,.chca-floating-account-controls .chca-mobile-seller svg{position:relative;z-index:1}
+ html[data-theme='dark'] .chca-floating-account-controls .chca-mobile-logout::before,html[data-theme='dark'] .chca-floating-account-controls .chca-mobile-seller::before{background:#151515}
+ html[data-theme='dark'] .chca-floating-account-controls .chca-mobile-logout:hover,html[data-theme='dark'] .chca-floating-account-controls .chca-mobile-seller:hover{background:transparent!important;color:#fff!important}
+ .chca-floating-account-controls .chca-mobile-logout:focus-visible,.chca-floating-account-controls .chca-mobile-seller:focus-visible{outline:2px solid currentColor!important;outline-offset:2px}
+}
+
+/* Orders: separate invoice groups and make every card flush with the viewport. */
+.chca-orders-screen .chca-footer{display:none}
+.chca-orders-screen .chca-order-card{padding:0!important;background:#fff!important}
+html[data-theme='dark'] .chca-orders-screen .chca-order-card{background:#151515!important}
+.chca-orders-screen .chca-order-heading{padding:12px}
+.chca-orders-screen .chca-order-status{border:1px solid #151515!important;border-radius:999px;background:transparent!important;color:#151515!important}
+html[data-theme='dark'] .chca-orders-screen .chca-order-status{border-color:#fff!important;color:#fff!important}
+.chca-orders-screen .chca-order-invoice{width:100%;margin:0;padding:0;border-radius:0;background:#fff!important}
+html[data-theme='dark'] .chca-orders-screen .chca-order-invoice{background:#151515!important}
+.chca-orders-screen .chca-order-invoice-title{width:100%;min-height:42px;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:8px;margin:0;padding:8px 12px;border:0;border-bottom:1px solid #f1f1f1}
+.chca-orders-screen .chca-order-invoice-title>b{font-weight:700}
+.chca-orders-screen .chca-order-invoice-title>a{justify-self:end;color:var(--chsf-ink);font-weight:700;text-decoration:none}
+.chca-orders-screen .chca-order-meta-card,.chca-orders-screen .chca-order-items-card{width:100%;margin:0;padding:0 12px;border-radius:0;background:#fff}
+html[data-theme='dark'] .chca-orders-screen .chca-order-meta-card,html[data-theme='dark'] .chca-orders-screen .chca-order-items-card{background:#151515}
+.chca-orders-screen .chca-order-meta-card{border-bottom:1px solid #f1f1f1}
+html[data-theme='dark'] .chca-orders-screen .chca-order-meta-card{border-color:#1f1f1f!important}
+.chca-orders-screen .chca-order-meta-card .chca-order-invoice-line,.chca-orders-screen .chca-order-meta-card .chca-order-invoice-line>strong{font-weight:700}
+.chca-orders-screen .chca-order-items-card .chca-order-invoice-line,.chca-orders-screen .chca-order-items-card .chca-invoice-product{border-bottom:1px solid #f1f1f1}
+html[data-theme='dark'] .chca-orders-screen .chca-order-items-card .chca-order-invoice-line,html[data-theme='dark'] .chca-orders-screen .chca-order-items-card .chca-invoice-product{border-color:#1f1f1f!important}
+.chca-orders-screen .chca-order-items-card .chca-order-invoice-total{border-top:1px solid #f1f1f1;border-bottom:0}
+html[data-theme='dark'] .chca-orders-screen .chca-order-items-card .chca-order-invoice-total{border-color:#1f1f1f!important}
+.chca-orders-screen .chca-order-address{width:100%;margin:0;padding:10px 12px;border-radius:0;background:#fff!important}
+html[data-theme='dark'] .chca-orders-screen .chca-order-address{background:#151515!important}
+.chca-orders-screen .chca-order-received-button,.chca-orders-screen .chca-order-review-button{width:100%;margin:0;padding:0 12px;border-radius:0}
+.chca-orders-screen .chca-order-review-button{margin:0}
+.chca-orders-screen .chca-toman-icon{width:15px;height:15px;flex:0 0 15px}
+.chca-orders-screen .chca-order-invoice-line:has(strong),.chca-orders-screen .chca-order-invoice-total{color:var(--chsf-ink)}
+@media(max-width:760px){
+ .chca-orders-screen .chca-orders-panel{padding-bottom:calc(100px + env(safe-area-inset-bottom,0px))}
+ .chca-orders-screen .chca-order-heading{padding:12px 10px}
+ .chca-orders-screen .chca-order-meta-card,.chca-orders-screen .chca-order-items-card{padding-inline:10px}
+ .chca-orders-screen .chca-order-address{padding-inline:10px}
 }
