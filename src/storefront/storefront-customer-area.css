@@ -270,8 +270,8 @@ html[data-theme='dark'] .chca-profile-form .chca-dark-button{background:#ffffffb
 .chca-profile-heading{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .chca-profile-heading .chca-new-user-badge{flex:0 0 auto}
 @media(max-width:760px){
- .chca-mobile-nav{width:65vw!important;left:calc(50% - min(32.5vw, 190px) + 31px)!important}
- .chca-mobile-logout{left:calc(50% - min(32.5vw, 190px) - 62px)!important}
+ .chca-mobile-nav{width:65vw!important;left:calc(50% + 31px)!important}
+ .chca-mobile-logout{left:calc(50% - min(32.5vw, 190px) - 31px)!important}
 }
 
 .chca-favorites-state{padding:24px;text-align:center;font-size:12px}
