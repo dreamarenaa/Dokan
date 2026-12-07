@@ -165,3 +165,45 @@
  .chca-favorite-art{height:92px}
 }
 @media(max-width:360px){.chca-favorites-grid{gap:7px}.chca-favorite-info{padding:7px}.chca-order-heading{gap:6px}.chca-order-status{padding:4px 6px}}
+
+
+/* Customer profile refinements */
+.chca-welcome-title{flex:1;min-width:0}
+.chca-welcome-title h1{margin:0}
+.chca-welcome-profile{justify-content:flex-start;padding-top:16px;padding-bottom:12px}
+.chca-welcome-profile .chca-welcome-title{display:none}
+.chca-user-chip{display:flex;align-items:center;gap:7px;padding:0;border:0;border-radius:0;background:transparent}
+.chca-phone-badge,.chca-new-user-badge{min-height:29px;display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:0 10px;border:1px solid var(--chsf-line);border-radius:999px;background:var(--chsf-surface);color:var(--chsf-ink);font-size:10px;font-weight:650;white-space:nowrap}
+.chca-new-user-badge svg{color:#d39a47}
+.chca-nav-logout{min-height:43px;display:flex;align-items:center;gap:11px;padding:0 11px;border:0;border-radius:11px;background:transparent;color:var(--chsf-muted);text-align:right;font-size:12px}
+.chca-nav-logout:hover{background:var(--chsf-soft);color:var(--chsf-ink)}
+.chca-profile-content{padding:24px!important;background:#f1f1f1!important}
+html[data-theme='dark'] .chca-page{background:#151515}
+html[data-theme='light'] .chca-page{background:#fff}
+html[data-theme='dark'] .chca-profile-content{background:#1f1f1f!important}
+.chca-profile-heading{align-items:center;padding-bottom:0;border:0}
+.chca-profile-heading>div{flex:initial}
+.chca-profile-heading h2{margin:0;font-size:14px!important;font-weight:700}
+.chca-profile-form{margin:18px 0 0;gap:14px}
+.chca-profile-form input{min-height:42px;padding:9px 12px;border:0!important;border-radius:10px;background:#fff;color:#151515}
+.chca-profile-form input:focus,.chca-profile-form input:focus-visible{border:0!important;outline:none!important;box-shadow:none!important}
+html[data-theme='dark'] .chca-profile-form input{background:#1f1f1f;color:#fff}
+.chca-profile-form .chca-dark-button{min-height:42px;margin-top:3px;background:#fff;color:#151515}
+html[data-theme='dark'] .chca-profile-form .chca-dark-button{background:#151515;color:#fff}
+.chca-profile-error{margin-top:14px;color:#a93e47;font-size:10px}
+.chca-mobile-nav button[aria-label='خروج از حساب']{color:inherit}
+@media(max-width:760px){
+ .chca-user-chip{gap:6px;padding:0}
+ .chca-phone-badge,.chca-new-user-badge{min-height:27px;padding:0 8px;font-size:9px}
+ .chca-welcome-profile{padding:15px 0 10px}
+ .chca-profile-content{padding:24px!important}
+ .chca-profile-heading h2{font-size:14px!important}
+ .chca-profile-form{margin-top:18px}
+ .chca-mobile-nav{right:auto;left:50%;bottom:max(12px,env(safe-area-inset-bottom));transform:translateX(-50%);width:75vw;max-width:380px;height:54px;grid-template-columns:repeat(6,minmax(0,1fr));align-items:center;padding:5px 7px;border:1px solid #15151526;border-radius:999px;background:#151515d9;color:#fff;box-shadow:0 10px 32px #00000022;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+ .chca-mobile-nav button{width:38px;height:38px;justify-self:center;display:grid;place-items:center;padding:0;border:0;border-radius:50%;background:transparent;color:inherit;font-size:0}
+ .chca-mobile-nav button.is-active{background:#ffffff2b;color:#fff}
+ .chca-mobile-nav button svg{width:19px;height:19px}
+ html[data-theme='dark'] .chca-mobile-nav{border-color:#ffffff30;background:#ffffffbd;color:#151515}
+ html[data-theme='dark'] .chca-mobile-nav button.is-active{background:#15151520;color:#151515}
+ .chca-mobile-nav button:focus-visible{outline:2px solid currentColor!important;outline-offset:1px}
+}
