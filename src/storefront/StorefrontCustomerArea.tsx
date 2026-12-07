@@ -89,19 +89,19 @@ export default function StorefrontCustomerArea({account,onAccountChange,onLogout
         {expanded&&<div className="chca-order-expanded" id={'chca-order-details-'+order.id}>
          <section className="chca-order-invoice" aria-label="صورت‌حساب">
           <div className="chca-order-invoice-title"><b>صورت‌حساب</b><a href={'/store/'+encodeURIComponent(order.storeSlug)}><Store size={14}/><span>{order.store}</span></a></div>
-          <div className="chca-order-meta-card">
-           <div className="chca-order-invoice-line"><span>روش پرداخت</span><strong>{order.paymentMethod}</strong></div>
-           <div className="chca-order-invoice-line"><span>وضعیت پرداخت</span><strong className="chca-payment-status">{order.paymentStatus}</strong></div>
-           <div className="chca-order-invoice-line"><span>روش ارسال</span><strong>{order.shippingMethod}</strong></div>
+          <div className="chca-order-items-card" aria-label="محصولات و هزینه‌ها">
+           {order.items.map(item=><div className="chca-invoice-product" key={item.publicId}><a href={orderProductHref(order,item.publicId)}>{item.name}<small>× {item.quantity}</small></a><strong><span>{formatOrderMoney(item.unitPrice*item.quantity)}</span><TomanIcon/></strong></div>)}
+           {feeRows.map(fee=><div className="chca-order-invoice-line" key={fee.label}><span>{fee.label}</span><strong><span>{formatOrderMoney(fee.amount)}</span><TomanIcon/></strong></div>)}
+           {order.discount>0&&<div className="chca-order-invoice-line"><span>تخفیف</span><strong><span>{formatOrderMoney(order.discount)}</span><TomanIcon/></strong></div>}
+           <div className="chca-order-invoice-total"><strong>مبلغ نهایی</strong><strong><span>{formatOrderMoney(order.total)}</span><TomanIcon/></strong></div>
           </div>
          </section>
-         <section className="chca-order-address"><b>نشانی تحویل</b><p>{order.address}</p></section>
-         <section className="chca-order-items-card" aria-label="محصولات و هزینه‌ها">
-          {order.items.map(item=><div className="chca-invoice-product" key={item.publicId}><a href={orderProductHref(order,item.publicId)}>{item.name}<small>× {item.quantity}</small></a><strong><span>{formatOrderMoney(item.unitPrice*item.quantity)}</span><TomanIcon/></strong></div>)}
-          {feeRows.map(fee=><div className="chca-order-invoice-line" key={fee.label}><span>{fee.label}</span><strong><span>{formatOrderMoney(fee.amount)}</span><TomanIcon/></strong></div>)}
-          {order.discount>0&&<div className="chca-order-invoice-line"><span>تخفیف</span><strong><span>{formatOrderMoney(order.discount)}</span><TomanIcon/></strong></div>}
-          <div className="chca-order-invoice-total"><strong>مبلغ نهایی</strong><strong><span>{formatOrderMoney(order.total)}</span><TomanIcon/></strong></div>
+         <section className="chca-order-meta-card" aria-label="روش پرداخت و ارسال">
+          <div className="chca-order-invoice-line"><span>روش پرداخت</span><strong>{order.paymentMethod}</strong></div>
+          <div className="chca-order-invoice-line"><span>وضعیت پرداخت</span><strong className="chca-payment-status">{order.paymentStatus}</strong></div>
+          <div className="chca-order-invoice-line"><span>روش ارسال</span><strong>{order.shippingMethod}</strong></div>
          </section>
+         <section className="chca-order-address"><b>نشانی تحویل</b><p>{order.address}</p></section>
          {received?<button className="chca-order-review-button" type="button">ثبت نظر</button>:deliveryReady?<button className="chca-order-received-button" type="button" onClick={()=>confirmOrderReceived(order.id)}>سفارش خود را تحویل گرفته‌اید؟</button>:null}
         </div>}
        </article>})}</div>
