@@ -258,3 +258,10 @@ html[data-theme='dark'] .chca-profile-form .chca-dark-button{background:#ffffffb
 @media(max-width:760px){
  .chca-mobile-logout{width:54px!important;height:54px!important;bottom:max(12px,env(safe-area-inset-bottom))!important}
 }
+
+/* Profile card spacing and compact field typography */
+.chca-profile-content{margin-top:-7%!important}
+.chca-profile-form input{font-size:10px!important}
+.chca-user-chip{direction:ltr!important;flex-direction:row!important;justify-content:flex-start!important}
+.chca-phone-badge{order:0!important}
+.chca-new-user-badge{order:1!important}
