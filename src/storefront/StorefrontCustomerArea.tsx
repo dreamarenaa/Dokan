@@ -25,7 +25,7 @@ const demoAddresses:Address[]=[
 const digits=(value:string)=>value.replace(/[۰-۹]/g,c=>String('۰۱۲۳۴۵۶۷۸۹'.indexOf(c))).replace(/[٠-٩]/g,c=>String('٠١٢٣٤٥٦٧٨٩'.indexOf(c)));
 type Birthdate={day:string;month:string;year:string};
 const readBirthdate=(raw?:string):Birthdate=>{try{const value=JSON.parse(raw||'{}');return {day:digits(String(value.day||'')),month:digits(String(value.month||'')),year:digits(String(value.year||''))}}catch{return {day:'',month:'',year:''}}};
-const validBirthdate=(value:Birthdate)=>{const d=Number(value.day),m=Number(value.month),y=Number(value.year);if(!/^\\d{4}$/.test(value.year)||y<1200||y>1600||m<1||m>12||d<1||d>(m<=6?31:m<=11?30:30))return false;if(m===12&&d===30){const a=y-474,b=474+(a%2820+2820)%2820;return ((b+38)*682)%2816<682}return true};
+const validBirthdate=(value:Birthdate)=>{const d=Number(value.day),m=Number(value.month),y=Number(value.year);if(!/^[0-9]{4}$/.test(value.year)||y<1200||y>1600||m<1||m>12||d<1||d>(m<=6?31:m<=11?30:30))return false;if(m===12&&d===30){const a=y-474,b=474+(a%2820+2820)%2820;return ((b+38)*682)%2816<682}return true};
 const IconFor=({view,size=19}:{view:View;size?:number})=>{const props={size,strokeWidth:1.8};switch(view){case'home':return <BookOpen {...props}/>;case'orders':return <Package {...props}/>;case'addresses':return <MapPin {...props}/>;case'favorites':return <Heart {...props}/>;case'profile':return <UserRound {...props}/>;default:return <Store {...props}/>}}
 
 export default function StorefrontCustomerArea({account,onAccountChange,onLogout,theme,onToggleTheme}:{account:Account;onAccountChange:(next:Account)=>void;onLogout:()=>void;theme:'light'|'dark';onToggleTheme:()=>void}){
@@ -33,7 +33,8 @@ export default function StorefrontCustomerArea({account,onAccountChange,onLogout
  const [addresses,setAddresses]=useState<Address[]>(readAddresses);
  const [draft,setDraft]=useState<Address|null>(null);
  const [saved,setSaved]=useState(false);
- const [profileDraft,setProfileDraft]=useState(account);\n const [profileBirthDraft,setProfileBirthDraft]=useState<Birthdate>(()=>readBirthdate(account.birthdate));
+ const [profileDraft,setProfileDraft]=useState(account);
+ const [profileBirthDraft,setProfileBirthDraft]=useState<Birthdate>(()=>readBirthdate(account.birthdate));
  const [profileSaved,setProfileSaved]=useState(false);
  const [profileError,setProfileError]=useState('');
  const [orderFilter,setOrderFilter]=useState<'all'|'active'|'delivered'>('all');
