@@ -55,6 +55,7 @@ export default function StorefrontProductDetail({data,store,storeRules=[],storeF
   return ()=>{root.removeEventListener('scroll',syncHeader);resize.disconnect()};
  },[]);
  const feedbackRef=useRef<HTMLElement>(null);
+ useEffect(()=>{if(new URLSearchParams(location.search).get('review')==='1')requestAnimationFrame(()=>feedbackRef.current?.scrollIntoView({behavior:'smooth',block:'start'}))},[product?.public_id]);
  const openCommunity=(kind:'reviews'|'questions')=>{
   setFeedbackKind(kind);
   feedbackRef.current?.scrollIntoView({behavior:'smooth',block:'start'});
