@@ -245,3 +245,7 @@ html[data-theme='dark'] .chca-profile-form .chca-dark-button{background:#ffffffb
  .chca-phone-badge,.chca-new-user-badge{font-size:10px!important;background:unset!important}
  .chca-mobile-logout{width:38px;height:38px}
 }
+
+/* Align the phone badge content and stretch the profile save action */
+.chca-phone-badge{direction:rtl;justify-content:center;align-items:center;text-align:center}
+.chca-profile-form .chca-dark-button{align-self:stretch!important;width:100%;margin-top:0!important}
