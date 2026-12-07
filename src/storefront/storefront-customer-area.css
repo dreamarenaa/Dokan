@@ -617,3 +617,12 @@ html[data-theme='dark'] .chca-success{background:#1f1f1f!important;color:#fff!im
 html[data-theme='dark'] .chca-order-status.tone-success{color:#49c978!important}
 .chca-order-status.tone-pending{color:#a46b00!important}
 html[data-theme='dark'] .chca-order-status.tone-pending{color:#ffd54a!important}
+
+
+/* Use the supplied Toman glyph and keep order states semantic across themes. */
+.chca-orders-screen .chca-toman-icon{display:inline-block;width:9px;height:16px;flex:0 0 9px;vertical-align:middle;background-color:currentColor;mask:url('/toman.svg') center/contain no-repeat;-webkit-mask:url('/toman.svg') center/contain no-repeat}
+.chca-orders-screen .chca-order-status.tone-pending,.chca-orders-screen .chca-order-status.tone-awaiting,.chca-orders-screen .chca-order-status.tone-review{color:#ff7f50!important}
+.chca-orders-screen .chca-order-status:not(.tone-success):not(.tone-pending):not(.tone-awaiting):not(.tone-review){color:#151515!important}
+html[data-theme='dark'] .chca-orders-screen .chca-order-status:not(.tone-success):not(.tone-pending):not(.tone-awaiting):not(.tone-review){color:#fff!important}
+.chca-orders-screen .chca-order-status.tone-success{color:#2e8b57!important}
+html[data-theme='dark'] .chca-orders-screen .chca-order-status.tone-success{color:#49c978!important}
