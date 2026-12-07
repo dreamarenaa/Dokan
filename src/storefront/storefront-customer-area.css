@@ -335,3 +335,8 @@ html[data-theme='dark'] .chca-favorites-empty .chca-dark-button{background:#ffff
  display:block!important;width:100%!important;margin:0!important;padding:0!important;
  border:0!important;border-radius:0!important;
 }
+
+/* Reserve scroll space below the last favorite so the floating menu never covers it. */
+@media(max-width:760px){
+ .chca-favorites-screen{padding-bottom:calc(82px + env(safe-area-inset-bottom, 0px))!important}
+}
