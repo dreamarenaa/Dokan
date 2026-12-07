@@ -265,3 +265,11 @@ html[data-theme='dark'] .chca-profile-form .chca-dark-button{background:#ffffffb
 .chca-user-chip{direction:ltr!important;flex-direction:row!important;justify-content:flex-start!important}
 .chca-phone-badge{order:0!important}
 .chca-new-user-badge{order:1!important}
+
+/* Place the account badge inside its card and group the nav with sign out */
+.chca-profile-heading{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.chca-profile-heading .chca-new-user-badge{flex:0 0 auto}
+@media(max-width:760px){
+ .chca-mobile-nav{width:65vw!important;left:calc(50% - min(32.5vw, 190px) + 31px)!important}
+ .chca-mobile-logout{left:calc(50% - min(32.5vw, 190px) - 62px)!important}
+}
