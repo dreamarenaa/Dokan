@@ -9,3 +9,10 @@ export function decryptSecret(value:string){const [i,t,e]=value.split('.');const
 
 export function hashPassword(value:string){const salt=crypto.randomBytes(16).toString('hex');const hash=crypto.scryptSync(value,salt,64).toString('hex');return `${salt}:${hash}`;}
 export function verifyPassword(value:string,stored:string){try{const [salt,expected]=stored.split(':');if(!salt||!expected)return false;const actual=crypto.scryptSync(value,salt,64);const exp=Buffer.from(expected,'hex');return exp.length===actual.length&&crypto.timingSafeEqual(exp,actual);}catch{return false;}}
+
+export function verifyAdminKey(value:unknown){
+  const key=process.env.ADMIN_API_KEY;
+  if(!key||typeof value!=='string')return false;
+  const fingerprint=(input:string)=>crypto.createHash('sha256').update(input).digest();
+  return crypto.timingSafeEqual(fingerprint(value),fingerprint(key));
+}

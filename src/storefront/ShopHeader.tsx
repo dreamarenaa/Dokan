@@ -1,7 +1,7 @@
 import {useState, type ReactNode} from 'react';
 import {Moon,Sun,ShoppingBag,X,UserRound,ArrowLeft,House} from 'lucide-react';
 import './storefront.css';
-import {openCustomerProfileMenu,CustomerProfileMenuHost} from './CustomerProfileMenu';
+import {openCustomerProfileMenu} from './CustomerProfileMenu';
 
 function ShopIconButton({children,label,onClick}:{children:ReactNode;label:string;onClick?:()=>void}){
  return <button className="chsf-icon" aria-label={label} title={label} type="button" onClick={onClick}>{children}</button>;
@@ -24,6 +24,5 @@ export default function ShopHeader({theme,onToggleTheme,onAction,onCart,showChec
    <div className="chsf-brand chsf-seller-brand"><img src="/dokan.svg" alt="دکان" className="chsf-platform-logo"/></div>
    <div className="chsf-header-side chsf-header-left"><ShopIconButton label={action==='cart'?'سبد خرید':'بستن سبد خرید'} onClick={onAction}>{action==='cart'?<ShoppingBag/>:<X/>}</ShopIconButton></div>
   </>}
-  <CustomerProfileMenuHost/>
  </header>;
 }

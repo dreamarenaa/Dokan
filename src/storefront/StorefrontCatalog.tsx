@@ -1,6 +1,6 @@
+import StorefrontCart,{type CartGroup,type CartLine} from './StorefrontCart';
 import {useEffect,useState} from 'react';
 import {StorefrontShowcase,StorefrontBottomNav} from './StorefrontLanding';
-import {openCustomerProfileMenu} from './CustomerProfileMenu';
 import ShopHeader from './ShopHeader';
 import DokanLoader from '../DokanLoader';
 
@@ -23,6 +23,7 @@ type CatalogProduct={
 };
 
 export default function StorefrontCatalog(){
+  const [cart,setCart]=useState<CartGroup[]|null>(null);
   const [products,setProducts]=useState<CatalogProduct[]>([]);
   const [loading,setLoading]=useState(true);
   const [error,setError]=useState('');
@@ -49,9 +50,29 @@ export default function StorefrontCatalog(){
   },[]);
 
   const openStoreCart=()=>{
-    const slugs=Array.from(new Set(products.map(product=>product.store_slug).filter(Boolean)));
-    const slug=slugs.find(candidate=>{try{return JSON.parse(localStorage.getItem('dokan_cart_'+candidate!)||'[]').length>0}catch{return false}})||slugs[0];
-    if(slug)window.location.assign(`/store/${encodeURIComponent(slug)}?cart=1`);
+    const names=new Map(products.map(product=>[product.store_slug,product.store_name]));
+    const groups:CartGroup[]=[];
+    for(const key of Object.keys(localStorage)){
+      if(!key.startsWith('dokan_cart_'))continue;
+      const slug=key.slice('dokan_cart_'.length);
+      try{
+        const items=JSON.parse(localStorage.getItem(key)||'[]');
+        if(Array.isArray(items)&&items.length)groups.push({id:slug,slug,name:names.get(slug)||slug,items});
+      }catch{}
+    }
+    history.pushState({dokanHomeCart:true},'',location.href);
+    setCart(groups);
+  };
+  useEffect(()=>{
+    const close=()=>setCart(null);
+    window.addEventListener('popstate',close);
+    return()=>window.removeEventListener('popstate',close);
+  },[]);
+  const saveGroups=(groups:CartGroup[])=>{
+    for(const group of cart||[]){
+      const items=groups.find(row=>row.slug===group.slug)?.items||[];
+      localStorage.setItem('dokan_cart_'+group.slug,JSON.stringify(items));
+    }
   };
 
   const openProduct=(item:{public_id:string;store_slug?:string|null})=>{
@@ -62,13 +83,16 @@ export default function StorefrontCatalog(){
     window.location.assign(url.pathname+url.search);
   };
 
+  if(cart)return <StorefrontCart initialGroups={cart} darkMode={theme==='dark'} onClose={()=>history.back()}
+    onChange={saveGroups} onCheckout={group=>{if(group.slug)location.assign('/store/'+encodeURIComponent(group.slug)+'?cart=1&checkout=1')}}
+    onProduct={(item:CartLine,group)=>{if(group.slug&&item.publicId)openProduct({store_slug:group.slug,public_id:item.publicId})}}/>;
   return <main className="chsf-page chsf-catalog-page" dir="rtl">
     <div id="chsf-top"/>
-    <ShopHeader theme={theme} action="close" showBack={false} onToggleTheme={()=>setTheme(value=>value==='light'?'dark':'light')}/>
+    <ShopHeader theme={theme} action="close" showBack={false} showCheckoutCart onCart={openStoreCart} onToggleTheme={()=>setTheme(value=>value==='light'?'dark':'light')}/>
     {loading?<div className="chsf-catalog-state" role="status"><DokanLoader compact/></div>
       :error?<div className="chsf-catalog-state" role="alert">{error}</div>
       :products.length?<StorefrontShowcase products={products} onProduct={openProduct} heading="ویترین همه‌ی محصولات" showStoreFilter searchAtTop onlyAvailableByDefault stateStorageKey="dokan-home-state"/>
       :<div className="chsf-catalog-state">هنوز محصولی برای نمایش وجود ندارد.</div>}
-    <StorefrontBottomNav theme={theme} onCart={openStoreCart} onProfile={openCustomerProfileMenu} onToggleTheme={()=>setTheme(value=>value==='light'?'dark':'light')} homeActive/>
+    <StorefrontBottomNav onCart={openStoreCart} homeActive/>
   </main>;
 }

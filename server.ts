@@ -1,3 +1,4 @@
+import { verifyAdminKey } from './src/core/security.js';
 import { mediaDirectory } from './src/core/media-directory.js';
 import http from "node:http";
 import { assertOrderSubmissionAllowed } from './src/core/order-spam-guard.js';
@@ -16,6 +17,20 @@ import { pool, runMigrations } from "./src/db/db.js";
 import { syncCustomBotRuntimes, stopCustomBotRuntimes } from './src/channels-runtime.js';
 
 const app = express();
+app.disable('x-powered-by');
+app.use((_req,res,next)=>{
+  res.set({
+    'X-Content-Type-Options':'nosniff',
+    'Referrer-Policy':'strict-origin-when-cross-origin',
+    'X-Frame-Options':'SAMEORIGIN',
+    'Content-Security-Policy':"frame-ancestors 'self'; object-src 'none'; base-uri 'self'",
+    'Permissions-Policy':'camera=(), microphone=()',
+  });
+  next();
+});
+if(process.env.NODE_ENV==='production'){
+  app.use(/^\/(?:demo(?:\/|$)|(?:reviews|questions|checkout|cart)-preview(?:\/|$))/,(_req,res)=>res.sendStatus(404));
+}
 app.get("/chooneh.svg", (_req, res) => res.redirect(301, "/dokan.svg"));
 const PORT = Number(process.env.PORT || 3000);
 const PRODUCT_IMAGE_DIR=mediaDirectory('product-images');
@@ -26,6 +41,7 @@ app.use('/media/products',express.static(PRODUCT_IMAGE_DIR,{
   immutable:true
 }));
 
+app.use('/api/storefront/orders',express.json({limit:'8mb'}));
 app.use(express.json({ limit: '25mb' }));
 
 // Database migrations and bot runtimes are bootstrapped after routes are registered.
@@ -7242,6 +7258,7 @@ const growthDemoCatalog = Object.freeze([
   {id:8,name:'کوله شهری',sale_price:1120000,stock:22}
 ]);
 app.use('/api/demo', (req, res, next) => {
+  if(process.env.NODE_ENV==='production')return res.sendStatus(404);
   res.setHeader('Cache-Control', 'no-store');
   if (req.method !== 'GET' && req.method !== 'HEAD') return res.status(405).json({error:'حساب دمو فقط‌خواندنی است.'});
   next();
@@ -7310,16 +7327,23 @@ app.get("/api/health", (req, res) => {
   res.json({ status: "ok" });
 });
 
+app.use('/api/bot',(req,res,next)=>{
+  res.set('Cache-Control','no-store');
+  if(process.env.NODE_ENV==='production' && req.path==='/simulate')return res.sendStatus(404);
+  if(!verifyAdminKey(req.get('X-Admin-Key')))return res.status(401).json({error:'UNAUTHORIZED'});
+  next();
+});
+
 app.get("/api/bot/status", (req, res) => {
   res.json({
     sellerBot: {
       username: SELLER_BOT_USERNAME,
-      token: SELLER_TOKEN ? `${SELLER_TOKEN.substring(0, 10)}...` : 'Not set',
+      configured: Boolean(SELLER_TOKEN),
       isPolling: isSellerPolling
     },
     orderBot: {
       username: ORDER_BOT_USERNAME,
-      token: ORDER_TOKEN ? `${ORDER_TOKEN.substring(0, 10)}...` : 'Not set',
+      configured: Boolean(ORDER_TOKEN),
       isPolling: isOrderPolling
     },
     uptime: process.uptime(),
@@ -7332,7 +7356,8 @@ app.get("/api/bot/logs", (req, res) => {
 });
 
 app.post("/api/bot/send", async (req, res) => {
-  const { chatId = '123456789', text = 'سلام' } = req.body;
+  const {chatId,text}=req.body ?? {};
+  if(!/^-?\d{1,20}$/.test(String(chatId)) || typeof text!=='string' || !text.trim() || text.length>4096)return res.status(400).json({error:'INVALID_MESSAGE'});
   try {
     const activeBot = sellerBot || orderBot;
     if (activeBot) {
@@ -7344,7 +7369,7 @@ app.post("/api/bot/send", async (req, res) => {
       res.json({ success: true, message: 'Bot not active, simulated success' });
     }
   } catch (err: any) {
-    res.status(500).json({ success: false, error: err.message });
+    res.status(502).json({ success: false, error: 'BOT_SEND_FAILED' });
   }
 });
 

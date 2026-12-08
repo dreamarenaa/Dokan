@@ -53,6 +53,7 @@ jobs:
           test -f "$release/dist/server.js"
           printf 'Release ready at %s\n' "$release"
       - name: Activate release
+        id: activate
         shell: bash
         run: |
           if [[ ! -f /etc/systemd/system/dokan.service.d/20-release.conf ]]; then
@@ -99,6 +100,7 @@ jobs:
             curl -fsS --max-time 5 --retry 10 --retry-connrefused --retry-delay 2 \
               http://127.0.0.1:3000/api/health; then
             echo 'Dokan release is serving requests.'
+            echo 'activated=true' >> "$GITHUB_OUTPUT"
           else
             echo 'Activation failed. Restoring the previous release.'
             switch_release "$previous"
@@ -106,6 +108,7 @@ jobs:
             exit 1
           fi
       - name: Keep only the active release and one previous release
+        if: steps.activate.outputs.activated == 'true'
         shell: bash
         run: |
           releases="$HOME/dokan/releases"

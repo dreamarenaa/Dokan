@@ -170,3 +170,9 @@ html[data-theme="dark"] .chacc-name-input::placeholder{color:#151515a8}
 /* Use one readable text size across every authentication step. */
 .chacc-phone-input,.chacc-code-input,.chacc-name-input,.chacc-birth-input,
 .chacc-phone-input::placeholder,.chacc-code-input::placeholder,.chacc-name-input::placeholder,.chacc-birth-input::placeholder{font-size:14px!important}
+
+.chacc-column .chacc-track{animation:none}
+.chacc-page .chacc-birth-input,.chacc-page .chacc-birth-input::placeholder{font-size:11px!important}
+.chacc-action{margin-top:8px;padding:8px 14px;border:0;border-radius:999px;background:var(--chsf-soft);color:var(--chsf-ink);font:inherit;cursor:pointer}
+.chacc-action:disabled{opacity:.55;cursor:wait}
+.chacc-notice{margin:0 0 8px;padding:8px 12px;border-radius:999px;background:var(--chsf-soft);color:var(--chsf-ink);font-size:11px}

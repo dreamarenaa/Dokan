@@ -111,7 +111,7 @@ export default function StorefrontProductDetail({data,store,storeRules=[],storeF
  const updatePan=(value:{x:number;y:number})=>{panLive.current=value;setPan(value)};
  const suppressClick=useRef(false);
  const choosePhoto=(i:number)=>{setPhoto(i);updateZoom(1);updatePan({x:0,y:0})};
- const touchDistance=(touches:TouchList)=>Math.hypot(touches[0].clientX-touches[1].clientX,touches[0].clientY-touches[1].clientY);
+ const touchDistance=(touches:ArrayLike<{clientX:number;clientY:number}>)=>Math.hypot(touches[0].clientX-touches[1].clientX,touches[0].clientY-touches[1].clientY);
 
  const [liked,setLiked]=useState(()=>readFavoriteProductIds().includes(Number(product.id)));
  useEffect(()=>subscribeToFavoriteProducts(()=>setLiked(readFavoriteProductIds().includes(Number(product.id)))),[product.id]);
@@ -178,7 +178,7 @@ export default function StorefrontProductDetail({data,store,storeRules=[],storeF
    <section ref={galleryRef} className="chpd-gallery chpd-masonry-gallery" aria-label="گالری تصاویر محصول">
     <HorizontalPinterestGallery key={product.id} count={imageCount} url={photoUrl} name={product.name} onOpen={i=>{choosePhoto(i);setTrayVisible(true);openSpotlight()}}/>
     <div className="chpd-cover-badges">
-     <StoreNameBadge name={store?.name||product.store_name||'فروشگاه'} href={storeHref} onClick={onStoreClick}/><span className="chsf-cover-rating"><Star size={16}/>{Number(data.social?.avg_rating||data.social?.rating||0)>0?Number(data.social?.avg_rating||data.social?.rating).toLocaleString('fa-IR',{maximumFractionDigits:1}):'بدون امتیاز'}</span>
+     <StoreNameBadge name={store?.name||product.store_name||'فروشگاه'} href={storeHref} onClick={onStoreClick}/><span className="chsf-cover-rating"><Star size={16}/>{Number(data.social?.avg_rating||data.social?.rating||0)>0?Number(data.social?.avg_rating||data.social?.rating).toLocaleString('fa-IR',{maximumFractionDigits:1}):'هنوز امتیازی ثبت نشده'}</span>
     </div>
    </section>
     <div className="chpd-product-summary">
