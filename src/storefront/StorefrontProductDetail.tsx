@@ -178,7 +178,7 @@ export default function StorefrontProductDetail({data,store,storeRules=[],storeF
    <section ref={galleryRef} className="chpd-gallery chpd-masonry-gallery" aria-label="گالری تصاویر محصول">
     <HorizontalPinterestGallery key={product.id} count={imageCount} url={photoUrl} name={product.name} onOpen={i=>{choosePhoto(i);setTrayVisible(true);openSpotlight()}}/>
     <div className="chpd-cover-badges">
-     <StoreNameBadge name={store?.name||product.store_name||'فروشگاه'} href={storeHref} onClick={onStoreClick}/><span className="chsf-cover-rating"><Star size={16}/>{Number(data.social?.avg_rating||data.social?.rating||0)>0?Number(data.social?.avg_rating||data.social?.rating).toLocaleString('fa-IR',{maximumFractionDigits:1}):'بدون امتیاز'}</span>
+     <StoreNameBadge name={store?.name||product.store_name||'فروشگاه'} href={storeHref} onClick={onStoreClick}/><span className="chsf-cover-rating"><Star size={16}/>{Number(data.social?.avg_rating||data.social?.rating||0)>0?Number(data.social?.avg_rating||data.social?.rating).toLocaleString('fa-IR',{maximumFractionDigits:1}):'هنوز امتیازی ثبت نشده'}</span>
     </div>
    </section>
     <div className="chpd-product-summary">

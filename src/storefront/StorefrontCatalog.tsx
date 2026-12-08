@@ -1,6 +1,5 @@
 import {useEffect,useState} from 'react';
 import {StorefrontShowcase,StorefrontBottomNav} from './StorefrontLanding';
-import {openCustomerProfileMenu} from './CustomerProfileMenu';
 import ShopHeader from './ShopHeader';
 import DokanLoader from '../DokanLoader';
 
@@ -64,11 +63,11 @@ export default function StorefrontCatalog(){
 
   return <main className="chsf-page chsf-catalog-page" dir="rtl">
     <div id="chsf-top"/>
-    <ShopHeader theme={theme} action="close" showBack={false} onToggleTheme={()=>setTheme(value=>value==='light'?'dark':'light')}/>
+    <ShopHeader theme={theme} action="close" showBack={false} showCheckoutCart onCart={openStoreCart} onToggleTheme={()=>setTheme(value=>value==='light'?'dark':'light')}/>
     {loading?<div className="chsf-catalog-state" role="status"><DokanLoader compact/></div>
       :error?<div className="chsf-catalog-state" role="alert">{error}</div>
       :products.length?<StorefrontShowcase products={products} onProduct={openProduct} heading="ویترین همه‌ی محصولات" showStoreFilter searchAtTop onlyAvailableByDefault stateStorageKey="dokan-home-state"/>
       :<div className="chsf-catalog-state">هنوز محصولی برای نمایش وجود ندارد.</div>}
-    <StorefrontBottomNav theme={theme} onCart={openStoreCart} onProfile={openCustomerProfileMenu} onToggleTheme={()=>setTheme(value=>value==='light'?'dark':'light')} homeActive/>
+    <StorefrontBottomNav onCart={openStoreCart} homeActive/>
   </main>;
 }

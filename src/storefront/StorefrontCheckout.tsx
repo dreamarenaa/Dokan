@@ -4,13 +4,14 @@ import ShopHeader from './ShopHeader';
 import {SellerChoiceSelect} from '../shared/controls/SellerChoiceSelect';
 import './storefront-checkout.css';
 export type CheckoutShipping={id:number;name:string;price:number;delivery_time?:string;requires_postal_code?:boolean};
+export type CheckoutSubmission={requestKey:string;expectedTotal:number;recipientName:string;mobile:string;province:string;city:string;address:string;postalCode:string;shippingMethodId:number;giftWrap:boolean;paymentMethod:CheckoutPaymentMethod;receipt?:string;discountCode?:string};
 export type CheckoutLine={id:string;name:string;quantity:number;price:number};
 export type CheckoutPaymentMethod='card'|'online'|'installments';
 const readCheckoutBirthday=():{day:string;month:string;year:string}|null=>{
  try{const value=JSON.parse(localStorage.getItem('dokan_checkout_birth_demo_v1')||'null');return value&&typeof value.day==='string'&&typeof value.month==='string'&&typeof value.year==='string'?value:null}catch{return null}
 };
-export default function StorefrontCheckout({storeName='فروشگاه نمونه دکان',rating=4.8,shipping=[],giftWrapEnabled=false,giftWrapPrice=0,onBack,onOpenCart,onContinue,items=[{id:'demo1',name:'پیراهن طرح خرس',quantity:1,price:250000}],paymentMethods=['card'],paymentCards=[],cardHolder='نام دارنده حساب',cardNumber='',serviceFee=0,tax=0,discount=0,validateCoupon}:{storeName?:string;rating?:number;shipping?:CheckoutShipping[];giftWrapEnabled?:boolean;giftWrapPrice?:number;onBack?:()=>void;onOpenCart?:()=>void;onContinue?:(data:{recipientName:string;mobile:string;province:string;city:string;address:string;postalCode:string;shippingMethodId:number;giftWrap:boolean})=>void;items?:CheckoutLine[];paymentMethods?:CheckoutPaymentMethod[];paymentCards?:{id?:number;card_number:string;card_holder:string;is_active?:boolean}[];cardHolder?:string;cardNumber?:string;serviceFee?:number;tax?:number;discount?:number;validateCoupon?:(code:string)=>Promise<{valid:boolean;discount:number}>}){
- const [step,setStep]=useState(new URLSearchParams(window.location.search).get('step')==='3'?3:new URLSearchParams(window.location.search).get('step')==='2'?2:1);
+export default function StorefrontCheckout({storeName='فروشگاه نمونه دکان',rating=4.8,shipping=[],giftWrapEnabled=false,giftWrapPrice=0,onBack,onOpenCart,onContinue,items=[{id:'demo1',name:'پیراهن طرح خرس',quantity:1,price:250000}],paymentMethods=['card'],paymentCards=[],cardHolder='نام دارنده حساب',cardNumber='',serviceFee=0,tax=0,discount=0,validateCoupon}:{storeName?:string;rating?:number;shipping?:CheckoutShipping[];giftWrapEnabled?:boolean;giftWrapPrice?:number;onBack?:()=>void;onOpenCart?:()=>void;onContinue?:(data:CheckoutSubmission)=>Promise<{id:string}>;items?:CheckoutLine[];paymentMethods?:CheckoutPaymentMethod[];paymentCards?:{id?:number;card_number:string;card_holder:string;is_active?:boolean}[];cardHolder?:string;cardNumber?:string;serviceFee?:number;tax?:number;discount?:number;validateCoupon?:(code:string)=>Promise<{valid:boolean;discount:number}>}){
+ const [step,setStep]=useState(window.location.pathname==='/checkout-preview'&&new URLSearchParams(window.location.search).get('step')==='2'?2:1);
  const [celebrationKey,setCelebrationKey]=useState(0);
  const [exitConfirm,setExitConfirm]=useState(false);
  const stepRef=useRef(step);stepRef.current=step;
@@ -69,13 +70,18 @@ export default function StorefrontCheckout({storeName='فروشگاه نمونه
  useEffect(()=>{const code=coupon.trim();setCouponApplied(false);setValidatedDiscount(0);setCouponChecking(false);if(!code||!validateCoupon)return;let cancelled=false;const timer=window.setTimeout(()=>{setCouponChecking(true);void validateCoupon(code).then(result=>{if(cancelled)return;if(result.valid&&Number.isFinite(result.discount)&&result.discount>=0){setValidatedDiscount(result.discount);setCouponApplied(true)}else{setCouponApplied(false)}}).catch(()=>{if(!cancelled)setCouponApplied(false)}).finally(()=>{if(!cancelled)setCouponChecking(false)})},650);return()=>{cancelled=true;window.clearTimeout(timer)}},[coupon,validateCoupon]);
  // Keep receipt previews as object URLs: reading multi-megabyte images as base64
  // caused avoidable memory pressure and intermittent FileReader failures on mobile.
+ const submitting=useRef(false);
+ const requestKey=useRef<string|null>(null);
+ const [orderId,setOrderId]=useState<string|null>(null);
+ const [savingOrder,setSavingOrder]=useState(false);
+ const selectedReceipt=useRef<File|null>(null);
  const receiptObjectUrl=useRef<string|null>(null);
  const receiptSelection=useRef(0);
  useEffect(()=>()=>{receiptSelection.current++;if(receiptObjectUrl.current)URL.revokeObjectURL(receiptObjectUrl.current)},[]);
- const clearReceipt=()=>{receiptSelection.current++;if(receiptObjectUrl.current){URL.revokeObjectURL(receiptObjectUrl.current);receiptObjectUrl.current=null}setReceipt(null);setReceiptName('');setReceiptZoom(false)};
+ const clearReceipt=()=>{selectedReceipt.current=null;receiptSelection.current++;if(receiptObjectUrl.current){URL.revokeObjectURL(receiptObjectUrl.current);receiptObjectUrl.current=null}setReceipt(null);setReceiptName('');setReceiptZoom(false)};
  const uploadReceipt=(e:ChangeEvent<HTMLInputElement>)=>{
   const file=e.target.files?.[0];e.target.value='';if(!file)return;
-  if(!file.type.startsWith('image/')){setNotice('لطفاً یک فایل تصویری معتبر انتخاب کنید.');return}
+  if(!['image/jpeg','image/png','image/webp'].includes(file.type)){setNotice('لطفاً یک فایل تصویری معتبر انتخاب کنید.');return}
   if(file.size>5*1024*1024){setNotice('حجم تصویر رسید باید کمتر از ۵ مگابایت باشد.');return}
   if(file.size===0){setNotice('فایل انتخاب‌شده خالی است.');return}
   const selection=++receiptSelection.current;
@@ -85,10 +91,31 @@ export default function StorefrontCheckout({storeName='فروشگاه نمونه
   preview.onload=()=>{
    if(selection!==receiptSelection.current){URL.revokeObjectURL(url);return}
    if(receiptObjectUrl.current)URL.revokeObjectURL(receiptObjectUrl.current);
-   receiptObjectUrl.current=url;setReceipt(url);setReceiptName(file.name);setNotice('');
+   receiptObjectUrl.current=url;selectedReceipt.current=file;setReceipt(url);setReceiptName(file.name);setNotice('');
   };
   preview.onerror=()=>{URL.revokeObjectURL(url);if(selection===receiptSelection.current)setNotice('تصویر بارگذاری نشد، دوباره سعی کنید.')};
   preview.src=url;
+ };
+ const submitOrder=async()=>{
+  if(submitting.current)return;
+  if(!onContinue){setNotice('این صفحه پیش‌نمایش است.');return}
+  if(!selectedShipping){setNotice('روش ارسال را انتخاب کنید.');return}
+  if(!selectedReceipt.current){setNotice('لطفاً تصویر رسید پرداخت را بارگذاری کنید.');return}
+  submitting.current=true;setSavingOrder(true);setNotice('');
+  try{
+   const file=selectedReceipt.current;
+   const receipt=await new Promise<string>((resolve,reject)=>{
+    const reader=new FileReader();
+    reader.onload=()=>resolve(String(reader.result));
+    reader.onerror=()=>reject(new Error('خواندن تصویر رسید انجام نشد.'));
+    reader.readAsDataURL(file);
+   });
+   const normalize=(text:string)=>text.replace(/[۰-۹٠-٩]/g,d=>String(d.charCodeAt(0)-(d>='۰'?1776:1632)));
+   requestKey.current??=crypto.randomUUID();
+   const result=await onContinue({...form,requestKey:requestKey.current,expectedTotal:total,mobile:normalize(form.mobile).replace(/\D/g,''),postalCode:normalize(form.postalCode).replace(/\D/g,''),address:[form.address,form.buildingNumber&&'پلاک '+form.buildingNumber,form.unit&&'واحد '+form.unit].filter(Boolean).join('، '),shippingMethodId:selectedShipping.id,giftWrap:gift,paymentMethod:payment,receipt,discountCode:couponApplied?coupon.trim():undefined});
+   setOrderId(result.id);setCelebrationKey(v=>v+1);setCheckoutStep(3);
+  }catch(error){setNotice(error instanceof Error?error.message:'ثبت سفارش انجام نشد.')}
+  finally{submitting.current=false;setSavingOrder(false)}
  };
  const methodList:CheckoutPaymentMethod[]=['card'];const enabled=methodList.filter(m=>paymentMethods.includes(m));const methodLabel={card:'کارت به کارت',online:'درگاه پرداخت آنلاین',installments:'پرداخت اقساطی'};
  const renderCartHeader=(onAction:()=>void)=><ShopHeader theme={dark?'dark':'light'} action="close" showCheckoutCart onCart={onOpenCart||onBack||(()=>window.history.back())} onAction={onAction} onToggleTheme={()=>{const v=!dark;setDark(v);localStorage.setItem('sc_theme',v?'dark':'light');document.documentElement.dataset.theme=v?'dark':'light';window.dispatchEvent(new Event('dokan-theme-change'))}}/>;
@@ -106,7 +133,7 @@ export default function StorefrontCheckout({storeName='فروشگاه نمونه
     <h4 className="chco-success-title">سفارش شما با موفقیت ثبت شد!</h4>
     <p className="chco-success-description">سفارش شما در انتظار بررسی و پردازش است.</p>
    </div>
-   <div className="chco-success-bottom"><div className="chco-success-thanks"><Beer aria-hidden="true"/><span>با تشکر از اعتماد و همراهی شما</span></div><footer className="chco-footer"><button type="button" onClick={()=>setNotice('نمایش و بررسی سفارش بعد از اتصال به سرویس سفارش‌ها فعال می‌شود.')}>مشاهده و بررسی سفارش</button></footer></div>
+   <div className="chco-success-bottom"><div className="chco-success-thanks"><Beer aria-hidden="true"/><span>با تشکر از اعتماد و همراهی شما</span></div><footer className="chco-footer"><button type="button" onClick={()=>window.location.assign('/account?view=orders')}>مشاهده سفارش {orderId}</button></footer></div>
   </section>:step===1?<form className="chco-form" noValidate onSubmit={submit}>
    <div className="chco-two chco-contact-row">
     <label><span className="chco-recipient-title">نام و نام خانوادگی</span><input required autoComplete="name" value={form.recipientName} onChange={e=>update('recipientName',e.target.value)}/></label>
@@ -148,9 +175,9 @@ export default function StorefrontCheckout({storeName='فروشگاه نمونه
        <button type="button" className="chco-bank-holder" title="کپی نام دارنده حساب" onClick={()=>copyText(account.card_holder)}>{account.card_holder}</button>
        <button type="button" className="chco-bank-number" title="کپی شماره کارت" onClick={()=>copyText(account.card_number)}><span className="chco-card-digits" dir="ltr">{account.card_number.replace(/\s/g,'').replace(/(.{4})/g,'$1 ').trim()}</span></button>
      </div>)}</div>
-    {payment==='card'&&enabled.includes('card')&&<div className="chco-receipt-group"><label className="chco-receipt-upload"><Upload size={18}/> {receipt?'تغییر تصویر رسید':'بارگذاری تصویر رسید'}<input type="file" accept="image/*" onChange={uploadReceipt}/></label>{receipt&&<div className="chco-receipt"><button type="button" className="chco-receipt-thumb" onClick={()=>setReceiptZoom(true)}><img src={receipt} alt="تصویر رسید بارگذاری‌شده"/><span>{receiptName}</span></button><button type="button" className="chco-receipt-delete" aria-label="حذف رسید" onClick={clearReceipt}><Trash2 size={16}/></button></div>}</div>}
+    {payment==='card'&&enabled.includes('card')&&<div className="chco-receipt-group"><label className="chco-receipt-upload"><Upload size={18}/> {receipt?'تغییر تصویر رسید':'بارگذاری تصویر رسید'}<input type="file" accept="image/jpeg,image/png,image/webp" onChange={uploadReceipt}/></label>{receipt&&<div className="chco-receipt"><button type="button" className="chco-receipt-thumb" onClick={()=>setReceiptZoom(true)}><img src={receipt} alt="تصویر رسید بارگذاری‌شده"/><span>{receiptName}</span></button><button type="button" className="chco-receipt-delete" aria-label="حذف رسید" onClick={clearReceipt}><Trash2 size={16}/></button></div>}</div>}
    </>}
-   <footer className="chco-footer chco-footer-two"><div className="chco-address-save-note"><p className="chco-address-heading-hint"><Lightbulb size={17} aria-hidden="true"/>پس از تایید رسید پرداخت، سفارش شما نهایی میشود.</p><button type="button" className="chco-address-skip" onClick={()=>setCheckoutStep(1)}><span>بازگشت به مرحله قبل</span></button></div><div className="chco-footer-actions"><button type="button" disabled={!enabled.length} onClick={()=>{if(payment==='card'&&!receipt){setNotice('لطفاً تصویر رسید پرداخت را بارگذاری کنید.');return}if(club&&!hasBirthday&&!validBirth()){setNotice('تاریخ تولد شمسی معتبر وارد کنید.');return}if(club&&!hasBirthday){try{localStorage.setItem(BIRTH_KEY,JSON.stringify(birth));setHasBirthday(true)}catch{setNotice('ذخیره تاریخ تولد در این مرورگر ممکن نشد.');return}}setCelebrationKey(v=>v+1);setCheckoutStep(3)}}>ادامه و ثبت نهایی سفارش</button></div></footer>
+   <footer className="chco-footer chco-footer-two"><div className="chco-address-save-note"><p className="chco-address-heading-hint"><Lightbulb size={17} aria-hidden="true"/>پس از تایید رسید پرداخت، سفارش شما نهایی میشود.</p><button type="button" className="chco-address-skip" onClick={()=>setCheckoutStep(1)}><span>بازگشت به مرحله قبل</span></button></div><div className="chco-footer-actions"><button type="button" disabled={!enabled.length||savingOrder} onClick={()=>void submitOrder()}>ادامه و ثبت نهایی سفارش</button></div></footer>
    {receiptZoom&&receipt&&<div className="chco-lightbox" role="dialog" aria-modal="true" aria-label="نمایش رسید"><button type="button" onClick={()=>setReceiptZoom(false)} aria-label="بستن"><X size={25}/></button><img src={receipt} alt="رسید پرداخت"/></div>}
   </section>}
   {addressModal&&step===1&&<div className="chco-address-overlay" role="presentation"><section className={`chco-address-dialog ${addressModal==='choose'?'chco-address-dialog-choose':'chco-address-dialog-save'}`} role="dialog" aria-modal="true" aria-label={addressModal==='choose'?'انتخاب نشانی':'ذخیره نشانی'}>

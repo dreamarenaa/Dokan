@@ -1330,3 +1330,7 @@
 .chcm-page .chcm-empty strong {
   font-size: 12px !important;
 }
+
+.chpd .chpd-inline-feedback .chcm-tabs>[role=tab],
+.chpd .chpd-inline-feedback .chcm-entry p,
+.chpd .chpd-inline-feedback .chcm-embedded .chcm-filters.chcm-showcase-panel .chcm-filter-clear{font-size:11px!important}

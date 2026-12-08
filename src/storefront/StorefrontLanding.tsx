@@ -1,3 +1,4 @@
+import type {ButtonHTMLAttributes} from 'react';
 import {useEffect, useMemo, useRef, useState, type ReactNode, type ChangeEvent} from 'react';
 import {
   ArrowLeft, ChevronDown, ChevronUp, CircleHelp, Headset, X, Scale,
@@ -6,7 +7,6 @@ import {
   MessageCircle, Navigation, Image as ImageIcon, Check, SlidersHorizontal, PackageX, Flame, UserRound,
 } from 'lucide-react';
 import './storefront.css';
-import {openCustomerProfileMenu} from './CustomerProfileMenu';
 import AccordItem from './AccordItem';
 import TextEntries from './TextEntries';
 import {readFavoriteProductIds,subscribeToFavoriteProducts,toggleFavoriteProductId} from './favorite-products';
@@ -209,7 +209,6 @@ export default function StorefrontLanding({data,onProduct,onCart,productOpen}:Pr
       </div>
       <StorefrontShowcase products={products} onProduct={onProduct}/>
       <StorefrontBottomNav theme={theme} onCart={onCart} homeActive
-        onProfile={openCustomerProfileMenu}
         onToggleTheme={()=>setTheme(value=>value==='light'?'dark':'light')}/>
 
     </main>
@@ -223,9 +222,9 @@ export default function StorefrontLanding({data,onProduct,onCart,productOpen}:Pr
           })}
           {!phones.length && !socials.some(({value,key})=>safeExternalUrl(value,key)) && <p>راه ارتباطی ثبت نشده است.</p>}
         </section>}
-        <button id="chsf-support-button" type="button" className="chsf-support-button chsf-appearance-button" title="ارتباط با پشتیبانی فروشگاه" aria-label={supportOpen?'بستن راه‌های ارتباط با پشتیبانی فروشگاه':'ارتباط با پشتیبانی فروشگاه'} aria-expanded={supportOpen} aria-controls={supportOpen?'chsf-support-panel':undefined} onClick={()=>setSupportOpen(open=>!open)}>
-          {supportOpen?<X size={22}/>:<Headset size={22}/>}
-        </button>
+        <FloatingAction id="chsf-support-button" className="chsf-support-button" title="ارتباط با پشتیبانی فروشگاه" aria-label={supportOpen?'بستن راه‌های ارتباط با پشتیبانی فروشگاه':'ارتباط با پشتیبانی فروشگاه'} aria-expanded={supportOpen} aria-controls={supportOpen?'chsf-support-panel':undefined} onClick={()=>setSupportOpen(open=>!open)}>
+          {supportOpen?<X size={18}/>:<Headset size={18}/>}
+        </FloatingAction>
       </div>
     <span ref={endMarker} className="chsf-store-end" aria-hidden="true"/>
   </div>;
@@ -332,12 +331,15 @@ export function StorefrontShowcase({products,onProduct,heading='محصولات �
   </>;
 }
 
-export function StorefrontBottomNav({theme,onCart,onHome,onProfile,onToggleTheme,homeActive=false,showCart=true} : {
-  theme:'light'|'dark';
+function FloatingAction({className='',...props}:ButtonHTMLAttributes<HTMLButtonElement>){
+  return <button {...props} type="button" className={('chsf-appearance-button '+className).trim()}/>;
+}
+
+export function StorefrontBottomNav({theme='light',onCart,onHome,onToggleTheme,homeActive=false,showCart=true} : {
+  theme?:'light'|'dark';
   onCart?:()=>void;
   onHome?:()=>void;
-  onProfile:()=>void;
-  onToggleTheme:()=>void;
+  onToggleTheme?:()=>void;
   homeActive?:boolean;
   showCart?:boolean;
 }){
@@ -346,10 +348,10 @@ export function StorefrontBottomNav({theme,onCart,onHome,onProfile,onToggleTheme
       {showCart&&<button type="button" aria-label="سبد خرید" onClick={onCart}><ShoppingBag size={21}/></button>}
       {onHome?<button type="button" aria-label="خانه" onClick={onHome}><Flame size={22}/></button>:
         <a className={homeActive?'chsf-nav-home':undefined} href={homeActive?'/':'#chsf-top'} aria-label={homeActive?'ویترین همه فروشگاه‌ها':'خانه'}><Flame size={22}/></a>}
-      <button type="button" aria-label="پروفایل دکان" onClick={onProfile}><UserRound size={21}/></button>
+      <a href="/account" aria-label="پروفایل دکان"><UserRound size={21}/></a>
     </nav>
-    <button className="chsf-appearance-button" type="button" aria-label={theme==='light'?'حالت تاریک':'حالت روشن'} onClick={onToggleTheme}>
+    {onToggleTheme&&<FloatingAction aria-label={theme==='light'?'حالت تاریک':'حالت روشن'} onClick={onToggleTheme}>
       {theme==='light'?<Moon size={18}/>:<Sun size={18}/>}
-    </button>
+    </FloatingAction>}
   </>;
 }

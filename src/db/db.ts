@@ -1423,6 +1423,14 @@ export async function runMigrations() {
         )`);
         await client.query('INSERT INTO schema_migrations(version) VALUES(46)');
       }
+      if (!(await client.query('SELECT 1 FROM schema_migrations WHERE version=47')).rowCount) {
+        await client.query(`CREATE TABLE web_checkout_requests (
+          request_hash TEXT PRIMARY KEY,
+          order_id BIGINT NOT NULL REFERENCES orders(id) ON DELETE CASCADE,
+          guest_session BOOLEAN NOT NULL DEFAULT FALSE
+        )`);
+        await client.query('INSERT INTO schema_migrations(version) VALUES(47)');
+      }
       await client.query('COMMIT');
     } catch (err: any) {
       await client.query('ROLLBACK');

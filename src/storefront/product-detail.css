@@ -1596,3 +1596,7 @@
   background:#151515!important;
   color:#fff!important;
 }
+
+.chpd :is(.chpd-cover-badges,.chpd-cover-badges *,[class*="-badge"],[class*="-badge"] *, .chsf-cover-rating,.chsf-cover-name){font-size:9px!important}
+.chpd .chpd-buy-card.chpd-buy-floating .chpd-cart-actions .chpd-quantity-strip,.chpd .chpd-buy-card .chpd-cart-actions .chpd-quantity-strip{background:#fff!important}
+.chpd.chpd-dark .chpd-buy-card.chpd-buy-floating .chpd-cart-actions .chpd-quantity-strip,.chpd.chpd-dark .chpd-buy-card .chpd-cart-actions .chpd-quantity-strip{background:#151515!important}

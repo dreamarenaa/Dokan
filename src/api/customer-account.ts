@@ -31,7 +31,8 @@ export function createCustomerAccountRouter() {
   router.post('/start', async (req,res,next) => {
     const phone = digits(req.body?.phone);
     if (!/^09\d{9}$/.test(phone)) return res.status(400).json({error:'شماره تماس معتبر وارد کنید.'});
-    const key = process.env.MELIPAYAMAK_API_KEY;
+    // Live SMS stays off until the production connector is configured.
+    const key = process.env.MELIPAYAMAK_ENABLED==='true' ? process.env.MELIPAYAMAK_API_KEY : undefined;
     const template = Number(process.env.MELIPAYAMAK_OTP_BODY_ID);
     const testing = testMode(phone);
     if (!secret() || (!testing && (!key || !Number.isSafeInteger(template) || template < 1))) {
