@@ -626,3 +626,13 @@ html[data-theme='dark'] .chca-order-status.tone-pending{color:#ffd54a!important}
 html[data-theme='dark'] .chca-orders-screen .chca-order-status:not(.tone-success):not(.tone-pending):not(.tone-awaiting):not(.tone-review){color:#fff!important}
 .chca-orders-screen .chca-order-status.tone-success{color:#2e8b57!important}
 html[data-theme='dark'] .chca-orders-screen .chca-order-status.tone-success{color:#49c978!important}
+
+.chca-orders-screen .chca-order-status:is(.tone-pending,.tone-awaiting,.tone-review){color:#ff50ec!important}
+html[data-theme='dark'] .chca-orders-screen .chca-order-status:is(.tone-pending,.tone-awaiting,.tone-review){color:#ff50ec!important}
+.chca-orders-screen .chca-order-address>b,
+html[data-theme='dark'] .chca-orders-screen .chca-order-address>b{color:#77776f!important}
+.chca-order-store{overflow-wrap:anywhere}
+.chca-page.chca-favorites-screen #chsf-products :is(.chsf-search input,.chsf-filter-open),
+.chca-page.chca-favorites-screen #chsf-products .chsf-filter-panel :is(.chsf-filter-select,.chsf-filter-options>button,.chsf-toggle-row,.chsf-price-fields input,.chsf-clear-filters),
+.chca-favorites-screen #chsf-products .chsf-filter-panel :is(button,label) span,
+.chca-favorites-screen #chsf-products :is(.chsf-search input,.chsf-price-fields input)::placeholder{font-size:11px!important}
