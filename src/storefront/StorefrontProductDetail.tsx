@@ -111,7 +111,7 @@ export default function StorefrontProductDetail({data,store,storeRules=[],storeF
  const updatePan=(value:{x:number;y:number})=>{panLive.current=value;setPan(value)};
  const suppressClick=useRef(false);
  const choosePhoto=(i:number)=>{setPhoto(i);updateZoom(1);updatePan({x:0,y:0})};
- const touchDistance=(touches:TouchList)=>Math.hypot(touches[0].clientX-touches[1].clientX,touches[0].clientY-touches[1].clientY);
+ const touchDistance=(touches:ArrayLike<{clientX:number;clientY:number}>)=>Math.hypot(touches[0].clientX-touches[1].clientX,touches[0].clientY-touches[1].clientY);
 
  const [liked,setLiked]=useState(()=>readFavoriteProductIds().includes(Number(product.id)));
  useEffect(()=>subscribeToFavoriteProducts(()=>setLiked(readFavoriteProductIds().includes(Number(product.id)))),[product.id]);
