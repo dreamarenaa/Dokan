@@ -747,3 +747,6 @@
 }
 
 .dokan-cart .cart-empty p{font-size:12px!important;}
+
+.dokan-cart .cart-store .cart-store-shared-badge,.dokan-cart .cart-store .cart-store-shared-badge *{font-size:9px!important}
+.dokan-cart .cart-store .cart-total-row,.dokan-cart .cart-store .cart-total-row :is(span,strong),.dokan-cart .cart-store .cart-checkout-button{font-size:11px!important}

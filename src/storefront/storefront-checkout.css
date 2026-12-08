@@ -379,7 +379,7 @@
 .chco .chco-invoice-heading-content{flex:1;min-width:0;display:flex;flex-direction:column;gap:10px}
 .chco .chco-invoice-heading-content>strong{font-size:clamp(16px,4.5vw,20px);line-height:1.5}
 .chco .chco-invoice-heading-content .chco-invoice-storebar{display:flex!important;justify-content:flex-start!important;align-items:center!important;gap:7px!important;border:0!important;padding:0!important;margin:0!important;min-width:0}
-.chco .chco-invoice-heading-content .chco-storebadge{display:inline-flex;align-items:center;gap:4px;max-width:65%;min-width:0;border:1px solid var(--chco-line)!important;border-radius:999px;padding:4px 8px!important;background:transparent!important;color:var(--chco-text)!important;font-size:10px!important;font-weight:500!important;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chco .chco-invoice-heading-content .chco-storebadge{display:inline-flex;align-items:center;gap:4px;max-width:65%;min-width:0;border:1px solid var(--chco-line)!important;border-radius:999px;padding:4px 8px!important;background:transparent!important;color:var(--chco-text)!important;font-size:11px!important;font-weight:500!important;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .chco .chco-invoice-heading-content .chco-storebadge:last-child{max-width:35%}
 .chco .chco-invoice-heading-content .chco-storebadge svg{width:12px;height:12px;flex-shrink:0}
 .chco .chco-shipping-section{padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;gap:13px!important}
@@ -520,7 +520,7 @@
 
 /* v162: compact address hints; allow the seller dropdown to scroll independently. */
 .chco-address-dialog .chco-address-heading-compact .chco-address-heading-hint{
-  font-size:10px!important;padding:5px 9px!important;gap:5px!important;line-height:1.65!important;
+  font-size:11px!important;padding:5px 9px!important;gap:5px!important;line-height:1.65!important;
   border-radius:999px!important;
 }
 .chco-address-dialog .chco-address-heading-compact .chco-address-heading-hint svg{width:14px;height:14px;flex-basis:14px}
@@ -1931,7 +1931,7 @@
 
 /* Requested invoice typography and mobile spacing. */
 .chco .chco-invoice *:not(svg):not(path){
-  font-size:10px!important;
+  font-size:11px!important;
 }
 @media(max-width:390px){
   .chco .chco-invoice-card{
@@ -2016,7 +2016,7 @@
   padding:0px 10px 10px 10px!important;
 }
 .chco .chco-invoice .chco-club-fields .chco-birth input{
-  font-size:10px!important;
+  font-size:11px!important;
 }
 .chco:not(.chco-dark) .chco-invoice .chco-club-fields .chco-birth input,
 .chco:not(.chco-dark) .chco-invoice .chco-club-fields .chco-birth input:hover,
@@ -2207,7 +2207,7 @@
 }
 
 /* Checkout polish requested: compact first step, borderless fields, and stable selected cards. */
-.chco .chco-form,.chco .chco-form *:not(svg):not(path){font-size:10px!important}
+.chco .chco-form,.chco .chco-form *:not(svg):not(path){font-size:11px!important}
 .chco .chco-form input:not([type=checkbox]),.chco .chco-form textarea,.chco .chco-form .chco-select,.chco .chco-form .chco-options,.chco .chco-form .chco-address-dialog-save>input{border:0!important;outline:0!important;box-shadow:none!important}
 .chco .chco-invoice .chco-club-group,.chco .chco-invoice .chco-club-toggle,.chco .chco-invoice .chco-club-fields,.chco .chco-invoice .chco-gift-invoice{box-sizing:border-box!important}
 .chco .chco-invoice .chco-club-group:has(.chco-club-toggle input:checked){width:100%!important}
@@ -2252,7 +2252,7 @@
 .chco .chco-form .chco-options button *,
 .chco .chco-addresses-pill.chco-addresses-full,
 .chco .chco-addresses-pill.chco-addresses-full *{
-  font-size:10px!important;
+  font-size:11px!important;
 }
 .chco .chco-form input:not([type=checkbox]):not([type=radio]):not([type=file]),
 .chco .chco-form input:not([type=checkbox]):not([type=radio]):not([type=file])::placeholder,
@@ -2260,7 +2260,7 @@
 .chco .chco-form textarea::placeholder,
 .chco .chco-form .chco-select,
 .chco .chco-form .chco-select *{
-  font-size:10px!important;
+  font-size:11px!important;
 }
 .chco:not(.chco-dark) .chco-form>.chco-footer button,
 .chco:not(.chco-dark) .chco-invoice .chco-footer-actions button{
@@ -2294,7 +2294,7 @@
 .chco .chco-address-dialog-save *,
 .chco .chco-addresses-pill.chco-addresses-full,
 .chco .chco-addresses-pill.chco-addresses-full *{
-  font-size:10px!important;
+  font-size:11px!important;
 }
 .chco:not(.chco-dark) .chco-form>.chco-footer button,
 .chco:not(.chco-dark) .chco-invoice .chco-footer-actions button{
@@ -2379,7 +2379,7 @@
 .chco .chco-address-dialog .chco-address-primary *,
 .chco .chco-address-dialog .chco-address-skip,
 .chco .chco-address-dialog .chco-address-skip *{
-  font-size:10px!important;
+  font-size:11px!important;
 }
 
 /* Invoice item separators use the requested subtle theme colors. */
@@ -2392,11 +2392,11 @@
   width:100%!important;min-width:0!important;max-width:100%!important;
   height:48px!important;min-height:48px!important;max-height:48px!important;
   flex:0 0 48px!important;box-sizing:border-box!important;
-  font-size:10px!important;line-height:1.5!important;
+  font-size:11px!important;line-height:1.5!important;
 }
 .chco .chco-invoice .chco-gift-invoice:not(.chco-club-toggle) *,
 .chco .chco-invoice .chco-gift-invoice:not(.chco-club-toggle):has(>input[type=checkbox]:checked) *{
-  font-size:10px!important;line-height:1.5!important;
+  font-size:11px!important;line-height:1.5!important;
 }
 .chco .chco-invoice .chco-gift-invoice:not(.chco-club-toggle):has(>input[type=checkbox]:checked){
   width:100%!important;height:48px!important;min-height:48px!important;max-height:48px!important;
@@ -2409,7 +2409,7 @@
   flex:0 0 48px!important;margin:0!important;padding:12px!important;
   box-sizing:border-box!important;border:1px solid transparent!important;
   border-radius:0!important;background:transparent!important;color:var(--chco-text)!important;
-  font-size:10px!important;line-height:1.5!important;
+  font-size:11px!important;line-height:1.5!important;
 }
 .chco .chco-invoice .chco-coupon-activate>span{flex:1}
 .chco .chco-invoice .chco-coupon-card:has(.chco-coupon-activate input:checked) .chco-coupon-activate{
@@ -2748,7 +2748,7 @@
   border-top:1px solid #1f1f1fb8!important;
 }
 /* Payment alerts and confirmation alert copy use 10px typography. */
-.chco .chco-invoice .chco-toast{font-size:10px!important}
+.chco .chco-invoice .chco-toast{font-size:11px!important}
 .chco .chco-confirm-box h2,
 .chco .chco-confirm-box p,
 .chco .chco-confirm-actions button{font-size:10px!important}
@@ -2851,3 +2851,9 @@
   border:0!important;background:var(--chco-bank-divider)!important;
   box-shadow:none!important;
 }
+
+.chco .chco-invoice .chco-footer-two .chco-address-heading-hint,.chco .chco-invoice .chco-footer-two .chco-address-heading-hint *{font-size:10px!important}
+.chco .chco-success-bottom{width:100%;margin-top:auto;padding:0!important}
+.chco .chco-success-bottom .chco-success-thanks{align-self:stretch;width:100%;margin:0!important;border-radius:0!important;border-top:1px solid var(--chco-line);justify-content:center}
+.chco .chco-success-bottom .chco-footer,.chco .chco-success-bottom .chco-footer button{width:100%;margin:0!important;border-radius:0!important}
+.chco .chco-success-bottom .chco-footer{padding:0!important}

@@ -41,7 +41,7 @@ export default function StorefrontCustomerArea({account,onAccountChange,onLogout
  const [pageLoading,setPageLoading]=useState(true);
  const [dataLoading,setDataLoading]=useState(false);
  const [mutationPending,setMutationPending]=useState(false);
- const [expandedOrderIds,setExpandedOrderIds]=useState<string[]>([]);
+ const [expandedOrderIds,setExpandedOrderIds]=useState<string[]>(()=>{const id=new URLSearchParams(location.search).get('order');return id&&/^\d+$/.test(id)?[id]:[]});
  const formatOrderMoney=(amount:number)=>Number(amount||0).toLocaleString('fa-IR');
  const orderProductHref=(order:CustomerOrder,publicId:string)=>`/store/${encodeURIComponent(order.storeSlug)}?product=${encodeURIComponent(publicId)}&from=orders`;
  const orderReviewHref=(order:CustomerOrder,publicId:string)=>orderProductHref(order,publicId)+'&review=1';
@@ -138,7 +138,7 @@ export default function StorefrontCustomerArea({account,onAccountChange,onLogout
         const paid=['APPROVED','PAID'].includes(order.payment_status);
         const [status,tone]=statusLabels[order.status]||(paid?['در انتظار آماده‌سازی','awaiting']:order.payment_status==='RECEIPT_SUBMITTED'?['در انتظار بررسی رسید','review']:order.payment_method==='COD'?['در انتظار آماده‌سازی','awaiting']:['در انتظار پرداخت','pending']);
         const reviewItem=order.items.find(item=>item.publicId);
-        const feeRows=[{label:'هزینهٔ ارسال',amount:order.shipping_total},{label:'بسته‌بندی هدیه',amount:order.gift_wrap_total},{label:'مالیات',amount:order.tax_total},{label:'هزینهٔ خدمات',amount:order.service_fee_total}].filter(fee=>Number(fee.amount)>0);return <article className="chca-order-card" key={order.id}>
+        const feeRows=[{label:'هزینهٔ ارسال',amount:order.shipping_total},{label:'بسته‌بندی هدیه',amount:order.gift_wrap_total},{label:'مالیات',amount:order.tax_total},{label:'هزینهٔ خدمات',amount:order.service_fee_total}].filter(fee=>Number(fee.amount)>0);return <article className="chca-order-card" key={order.id} data-order-id={order.id}>
         <button className="chca-order-heading" type="button" aria-expanded={expanded} aria-controls={'chca-order-details-'+order.id} onClick={()=>toggleOrder(order.id)}><span className="chca-order-id"><b>سفارش {order.id}</b><small>{orderDate.format(new Date(order.created_at))}</small>{!expanded&&<small className="chca-order-store">{order.store}</small>}</span><span className={'chca-order-status tone-'+tone}>{status}</span>{expanded?<ChevronUp size={18}/>:<ChevronDown size={18}/>}</button>
         {expanded&&<div className="chca-order-expanded" id={'chca-order-details-'+order.id}>
          <section className="chca-order-invoice" aria-label="صورت‌حساب">

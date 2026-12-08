@@ -1431,6 +1431,10 @@ export async function runMigrations() {
         )`);
         await client.query('INSERT INTO schema_migrations(version) VALUES(47)');
       }
+      if (!(await client.query('SELECT 1 FROM schema_migrations WHERE version=48')).rowCount) {
+        await client.query('CREATE INDEX IF NOT EXISTS idx_orders_store_recipient_mobile ON orders(store_id,recipient_mobile)');
+        await client.query('INSERT INTO schema_migrations(version) VALUES(48)');
+      }
       await client.query('COMMIT');
     } catch (err: any) {
       await client.query('ROLLBACK');
