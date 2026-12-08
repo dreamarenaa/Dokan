@@ -47,7 +47,7 @@ function PageLoaderRoot({children}:React.PropsWithChildren){
   const [visible,setVisible]=useState(()=>!profileLoaderOwnsPage());
   const timer=useRef<number|null>(null);
   useEffect(()=>{
-    const show=()=>{if(timer.current!==null)window.clearTimeout(timer.current);if(profileLoaderOwnsPage()){setVisible(false);return}setVisible(true);timer.current=window.setTimeout(()=>setVisible(false),2000)};
+    const show=()=>{if(timer.current!==null)window.clearTimeout(timer.current);if(profileLoaderOwnsPage()){setVisible(false);return}setVisible(true);timer.current=window.setTimeout(()=>setVisible(false),2340)};
     const originalPush=window.history.pushState;
     const originalReplace=window.history.replaceState;
     window.history.pushState=((...args:any[])=>{const result=originalPush.apply(window.history,args);show();return result}) as History['pushState'];
@@ -55,7 +55,7 @@ function PageLoaderRoot({children}:React.PropsWithChildren){
     window.addEventListener('dokan:page-loading',show);
     window.addEventListener('popstate',show);
     window.addEventListener('hashchange',show);
-    if(!profileLoaderOwnsPage())timer.current=window.setTimeout(()=>setVisible(false),2000);
+    if(!profileLoaderOwnsPage())timer.current=window.setTimeout(()=>setVisible(false),2340);
     return()=>{
       if(timer.current!==null)window.clearTimeout(timer.current);
       window.history.pushState=originalPush;
