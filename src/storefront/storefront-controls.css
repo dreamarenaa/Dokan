@@ -1,7 +1,7 @@
-.chco:not(.chco-dark) .chco-invoice .chco-coupon-field input:is(:focus,:focus-visible,:not(:focus)){
+.chco:not(.chco-dark) .chco-invoice .chco-coupon-card .chco-coupon-field input[aria-label="کد تخفیف"]:not([type=checkbox]):not([type=radio]):not([type=file]){
   background:#fff!important;
 }
-.chco.chco-dark .chco-invoice .chco-coupon-field input:is(:focus,:focus-visible,:not(:focus)){
+.chco.chco-dark .chco-invoice .chco-coupon-card .chco-coupon-field input[aria-label="کد تخفیف"]:not([type=checkbox]):not([type=radio]):not([type=file]){
   background:#151515!important;
 }
 
