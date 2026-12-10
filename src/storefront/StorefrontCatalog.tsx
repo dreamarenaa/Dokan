@@ -1,6 +1,6 @@
 import StorefrontCart,{type CartGroup,type CartLine} from './StorefrontCart';
 import {useEffect,useState} from 'react';
-import {StorefrontShowcase,StorefrontBottomNav} from './StorefrontLanding';
+import {StorefrontShowcase} from './StorefrontLanding';
 import ShopHeader from './ShopHeader';
 import DokanLoader from '../DokanLoader';
 
@@ -93,6 +93,5 @@ export default function StorefrontCatalog(){
       :error?<div className="chsf-catalog-state" role="alert">{error}</div>
       :products.length?<StorefrontShowcase products={products} onProduct={openProduct} heading="ویترین همه‌ی محصولات" showStoreFilter searchAtTop onlyAvailableByDefault stateStorageKey="dokan-home-state"/>
       :<div className="chsf-catalog-state">هنوز محصولی برای نمایش وجود ندارد.</div>}
-    <StorefrontBottomNav onCart={openStoreCart} homeActive/>
   </main>;
 }
