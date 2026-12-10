@@ -67,7 +67,7 @@ export default function StorefrontCheckout({storeName='فروشگاه نمونه
  const validBirth=()=>{const d=Number(birth.day),m=Number(birth.month),y=Number(birth.year);if(!/^\d{4}$/.test(birth.year)||y<1200||y>1600||m<1||m>12||d<1||d>(m<=6?31:m<=11?30:30))return false;if(m===12&&d===30){const a=y-474,b=474+(a%2820+2820)%2820;return ((b+38)*682)%2816<682}return true};
  const copyText=async(value:string)=>{const text=String(value||'').trim();if(!text){setNotice('اطلاعاتی برای کپی وجود ندارد.');return}try{if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(text)}else{throw new Error('clipboard unavailable')}setNotice('با موفقیت ذخیره شد.')}catch{try{const area=document.createElement('textarea');area.value=text;area.setAttribute('readonly','');area.style.position='fixed';area.style.opacity='0';document.body.appendChild(area);area.select();const copied=document.execCommand('copy');area.remove();setNotice(copied?'با موفقیت ذخیره شد.':'کپی انجام نشد.')}catch{setNotice('کپی انجام نشد.')}}};
  const money=(n:number)=>n.toLocaleString('fa-IR')+' تومان';
- const subtotal=items.reduce((sum,item)=>sum+item.price*item.quantity,0);const shippingPrice=shipping.find(s=>s.id===ship)?.price||0;const giftPrice=gift?giftWrapPrice:0;const appliedDiscount=couponApplied?validatedDiscount:0;const total=Math.max(0,subtotal+shippingPrice+giftPrice+serviceFee+tax-appliedDiscount);
+ const subtotal=items.reduce((sum,item)=>sum+item.price*item.quantity,0);const shippingPrice=shipping.find(s=>s.id===ship)?.price||0;const giftPrice=giftWrapEnabled&&gift?giftWrapPrice:0;const appliedDiscount=couponApplied?validatedDiscount:0;const total=Math.max(0,subtotal+shippingPrice+giftPrice+serviceFee+tax-appliedDiscount);
  useEffect(()=>{const code=coupon.trim();setCouponApplied(false);setValidatedDiscount(0);setCouponChecking(false);if(!code||!validateCoupon)return;let cancelled=false;const timer=window.setTimeout(()=>{setCouponChecking(true);void validateCoupon(code).then(result=>{if(cancelled)return;if(result.valid&&Number.isFinite(result.discount)&&result.discount>=0){setValidatedDiscount(result.discount);setCouponApplied(true)}else{setCouponApplied(false)}}).catch(()=>{if(!cancelled)setCouponApplied(false)}).finally(()=>{if(!cancelled)setCouponChecking(false)})},650);return()=>{cancelled=true;window.clearTimeout(timer)}},[coupon,validateCoupon]);
  // Keep receipt previews as object URLs: reading multi-megabyte images as base64
  // caused avoidable memory pressure and intermittent FileReader failures on mobile.
@@ -119,7 +119,7 @@ export default function StorefrontCheckout({storeName='فروشگاه نمونه
     const hex=Array.from(bytes,byte=>byte.toString(16).padStart(2,'0')).join('');
     requestKey.current=hex.replace(/^(........)(....)(....)(....)(............)$/,'$1-$2-$3-$4-$5');
    }
-   const result=await onContinue({...form,requestKey:requestKey.current,expectedTotal:total,mobile:normalize(form.mobile).replace(/\D/g,''),postalCode:normalize(form.postalCode).replace(/\D/g,''),address:[form.address,form.buildingNumber&&'پلاک '+form.buildingNumber,form.unit&&'واحد '+form.unit].filter(Boolean).join('، '),shippingMethodId:selectedShipping.id,giftWrap:gift,paymentMethod:payment,receipt,discountCode:couponApplied?coupon.trim():undefined});
+   const result=await onContinue({...form,requestKey:requestKey.current,expectedTotal:total,mobile:normalize(form.mobile).replace(/\D/g,''),postalCode:normalize(form.postalCode).replace(/\D/g,''),address:[form.address,form.buildingNumber&&'پلاک '+form.buildingNumber,form.unit&&'واحد '+form.unit].filter(Boolean).join('، '),shippingMethodId:selectedShipping.id,giftWrap:giftWrapEnabled&&gift,paymentMethod:payment,receipt,discountCode:couponApplied?coupon.trim():undefined});
    setOrderId(result.id);setCelebrationKey(v=>v+1);setCheckoutStep(3);
   }catch(error){setNotice(error instanceof Error?error.message:'ثبت سفارش انجام نشد.')}
   finally{submitting.current=false;setSavingOrder(false)}
@@ -159,7 +159,7 @@ export default function StorefrontCheckout({storeName='فروشگاه نمونه
     {[
       {key:'shipping',label:'هزینه ارسال',value:shippingPrice},
       {key:'service',label:'هزینه خدمات و بسته‌بندی',value:serviceFee},
-      {key:'gift',label:'بسته‌بندی هدیه',value:giftPrice},
+      ...(giftWrapEnabled?[{key:'gift',label:'بسته‌بندی هدیه',value:giftPrice}]:[]),
       {key:'tax',label:'مالیات و ارزش افزوده',value:tax},
       ...(couponApplied?[{key:'discount',label:'کد تخفیف',value:-appliedDiscount}]:[])
     ].sort((a,b)=>Number(a.value===0)-Number(b.value===0)).map(row=><div className="chco-invoice-line" key={row.key}><span>{row.label}</span><strong>{money(row.value)}</strong></div>)}

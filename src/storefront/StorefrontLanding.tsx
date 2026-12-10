@@ -1,5 +1,4 @@
 import './storefront-controls.css';
-import {House} from 'lucide-react';
 import type {ButtonHTMLAttributes} from 'react';
 import {useEffect, useMemo, useRef, useState, type ReactNode, type ChangeEvent} from 'react';
 import {
@@ -189,12 +188,6 @@ export default function StorefrontLanding({data,onProduct,onCart,productOpen}:Pr
   ];
   if(productOpen)return null;
   return <div className="chsf-page chsf-store-view" data-at-bottom={atBottom} dir="rtl">
-    <header className="chsf-shop-toolbar" aria-label="پیمایش فروشگاه">
-      <div className="chsf-shop-toolbar-group">
-        <button type="button" className="chsf-shop-appearance" aria-label={theme==='light'?'حالت تاریک':'حالت روشن'} onClick={()=>setTheme(value=>value==='light'?'dark':'light')}>{theme==='light'?<Moon size={18}/>:<Sun size={18}/>}</button>
-        <a href="/" aria-label="صفحهٔ اصلی"><House size={20}/></a>
-      </div>
-    </header>
     <main id="chsf-top" className="chsf-layout">
       <div className={hasCover ? "chsf-cover" : "chsf-cover chsf-cover-blank"} aria-hidden={hasCover ? undefined : true}>
         {hasCover
@@ -220,7 +213,7 @@ export default function StorefrontLanding({data,onProduct,onCart,productOpen}:Pr
         {!!faqs.length && <AccordItem title="سؤالات متداول" expanded={section==='faqs'} toggle={()=>setSection(x=>x==='faqs'?null:'faqs')} disabled={!faqs.length} content={<TextEntries entries={faqs.map(f=>({id:f.id,title:f.question,body:f.answer}))}/>}/>}
       </div>
       <StorefrontShowcase products={products} onProduct={onProduct}/>
-      <StorefrontBottomNav onCart={onCart} homeActive/>
+      <StorefrontBottomNav theme={theme} onCart={onCart} homeActive onToggleTheme={()=>setTheme(value=>value==='light'?'dark':'light')}/>
     </main>
     <div className="chsf-support" onKeyDown={event=>{if(event.key==='Escape'&&supportOpen){setSupportOpen(false);document.getElementById('chsf-support-button')?.focus();}}}>
         {supportOpen && <section className="chsf-support-panel" id="chsf-support-panel" aria-label="راه‌های ارتباط با پشتیبانی فروشگاه">

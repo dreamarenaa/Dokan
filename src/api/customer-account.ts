@@ -5,10 +5,10 @@ import { persianBirthday } from '../core/persian-birthday.js';
 
 const hash = (value:string) => createHash('sha256').update(value).digest('hex');
 const token = (req:Request) => req.get('Authorization')?.match(/^Bearer ([a-f0-9]{64})$/)?.[1];
-export async function customerUser(req:Request) {
+export async function customerUser(req:Request, database:Pick<typeof pool,'query'>=pool) {
   const value = token(req);
   if (!value) return null;
-  const result = await pool.query(
+  const result = await database.query(
     'SELECT user_id FROM customer_web_sessions WHERE token_hash=$1 AND revoked_at IS NULL AND expires_at>NOW()',
     [hash(value)]
   );

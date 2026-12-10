@@ -5,30 +5,10 @@
   background:#151515!important;
 }
 
-.chsf-store-view .chsf-shop-toolbar{
-  display:flex;
-  align-items:center;
-  justify-content:flex-end;
-  padding:8px 12px;
-  background:var(--chsf-surface);
-  border-bottom:1px solid var(--chsf-line);
-}
-.chsf-shop-toolbar-group{display:flex;align-items:center;gap:6px}
-.chsf-shop-toolbar-group :is(button,a){
-  display:grid;
-  place-items:center;
-  width:40px;
-  height:40px;
-  border:0;
-  border-radius:50%;
-  color:var(--chsf-ink);
-  background:var(--chsf-soft);
-}
-.chsf-shop-toolbar-group :is(button,a):is(:hover,:focus-visible){outline:1px solid currentColor}
-.chsf-page.chsf-store-view .chsf-shop-appearance,
-.chsf-page.chsf-store-view #chsf-support-button{background:#151515!important;color:#fff!important}
-html[data-theme="dark"] .chsf-page.chsf-store-view .chsf-shop-appearance,
-html[data-theme="dark"] .chsf-page.chsf-store-view #chsf-support-button{background:#fff!important;color:#151515!important}
+.chsf-page.chsf-store-view .chsf-appearance-button{background:#151515!important;color:#fff!important}
+html[data-theme="dark"] .chsf-page.chsf-store-view .chsf-appearance-button{background:#fff!important;color:#151515!important}
+.chsf-page.chsf-store-view .chsf-appearance-button:is(:hover,:focus,:focus-visible){background:#fff!important;color:#151515!important}
+html[data-theme="dark"] .chsf-page.chsf-store-view .chsf-appearance-button:is(:hover,:focus,:focus-visible){background:#151515!important;color:#fff!important}
 
 .chsf-page.chsf-store-view .chsf-support-panel{
   width:min(340px,calc(100vw - 32px));
