@@ -87,7 +87,7 @@ export function createCustomerAccountRouter() {
           return res.status(502).json({error:'ارسال پیامک انجام نشد. کمی بعد دوباره تلاش کنید.'});
         }
       }
-      res.json({ok:true});
+      res.json({ok:true,codeLength:code.length});
     } catch (error) { next(error); }
   });
 

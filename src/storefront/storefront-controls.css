@@ -1,0 +1,56 @@
+.chco:not(.chco-dark) .chco-invoice .chco-coupon-field input:is(:focus,:focus-visible,:not(:focus)){
+  background:#fff!important;
+}
+.chco.chco-dark .chco-invoice .chco-coupon-field input:is(:focus,:focus-visible,:not(:focus)){
+  background:#151515!important;
+}
+
+.chsf-store-view .chsf-shop-toolbar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:8px 12px;
+  background:var(--chsf-surface);
+  border-bottom:1px solid var(--chsf-line);
+}
+.chsf-shop-toolbar-group{display:flex;align-items:center;gap:6px}
+.chsf-shop-toolbar-group :is(button,a){
+  display:grid;
+  place-items:center;
+  width:40px;
+  height:40px;
+  border:0;
+  border-radius:50%;
+  color:var(--chsf-ink);
+  background:var(--chsf-soft);
+}
+.chsf-shop-toolbar-group :is(button,a):is(:hover,:focus-visible){outline:1px solid currentColor}
+.chsf-page.chsf-store-view .chsf-shop-appearance,
+.chsf-page.chsf-store-view #chsf-support-button{background:#151515!important;color:#fff!important}
+html[data-theme="dark"] .chsf-page.chsf-store-view .chsf-shop-appearance,
+html[data-theme="dark"] .chsf-page.chsf-store-view #chsf-support-button{background:#fff!important;color:#151515!important}
+
+.chsf-page.chsf-store-view .chsf-support-panel{
+  width:min(340px,calc(100vw - 32px));
+  padding:14px;
+  border:1px solid var(--chsf-line);
+  border-radius:18px;
+  background:var(--chsf-surface);
+  color:var(--chsf-ink);
+  box-shadow:0 12px 36px #0002;
+}
+.chsf-support-heading,.chsf-support-heading>span,.chsf-support-links a,.chsf-support-links a>span{display:flex;align-items:center;gap:10px}
+.chsf-support-heading>span{justify-content:center;width:40px;height:40px;border-radius:12px;background:var(--chsf-soft);flex:none}
+.chsf-support-heading :is(h2,p){margin:0}
+.chsf-support-heading p,.chsf-support-empty{color:var(--chsf-muted);line-height:1.75}
+.chsf-support-links{display:grid;gap:6px;margin-top:12px}
+.chsf-page.chsf-store-view .chsf-support-panel .chsf-support-links a{
+  justify-content:space-between;
+  padding:8px 10px;
+  min-height:40px;
+  border:1px solid var(--chsf-line);
+  border-radius:10px;
+  background:var(--chsf-soft);
+  color:var(--chsf-ink);
+}
+.chsf-support-empty{margin:12px 0 0}

@@ -3,6 +3,7 @@ import {Copy, NotebookPen, ReceiptText, ShoppingCart, BadgeCheck, ChevronDown, C
 import ShopHeader from './ShopHeader';
 import {SellerChoiceSelect} from '../shared/controls/SellerChoiceSelect';
 import './storefront-checkout.css';
+import './storefront-controls.css';
 export type CheckoutShipping={id:number;name:string;price:number;delivery_time?:string;requires_postal_code?:boolean};
 export type CheckoutSubmission={requestKey:string;expectedTotal:number;recipientName:string;mobile:string;province:string;city:string;address:string;postalCode:string;shippingMethodId:number;giftWrap:boolean;paymentMethod:CheckoutPaymentMethod;receipt?:string;discountCode?:string};
 export type CheckoutLine={id:string;name:string;quantity:number;price:number};
@@ -111,7 +112,13 @@ export default function StorefrontCheckout({storeName='فروشگاه نمونه
     reader.readAsDataURL(file);
    }):undefined;
    const normalize=(text:string)=>text.replace(/[۰-۹٠-٩]/g,d=>String(d.charCodeAt(0)-(d>='۰'?1776:1632)));
-   requestKey.current??=crypto.randomUUID();
+   if(!requestKey.current){
+    const bytes=globalThis.crypto.getRandomValues(new Uint8Array(16));
+    bytes[6]=(bytes[6]&0x0f)|0x40;
+    bytes[8]=(bytes[8]&0x3f)|0x80;
+    const hex=Array.from(bytes,byte=>byte.toString(16).padStart(2,'0')).join('');
+    requestKey.current=hex.replace(/^(........)(....)(....)(....)(............)$/,'$1-$2-$3-$4-$5');
+   }
    const result=await onContinue({...form,requestKey:requestKey.current,expectedTotal:total,mobile:normalize(form.mobile).replace(/\D/g,''),postalCode:normalize(form.postalCode).replace(/\D/g,''),address:[form.address,form.buildingNumber&&'پلاک '+form.buildingNumber,form.unit&&'واحد '+form.unit].filter(Boolean).join('، '),shippingMethodId:selectedShipping.id,giftWrap:gift,paymentMethod:payment,receipt,discountCode:couponApplied?coupon.trim():undefined});
    setOrderId(result.id);setCelebrationKey(v=>v+1);setCheckoutStep(3);
   }catch(error){setNotice(error instanceof Error?error.message:'ثبت سفارش انجام نشد.')}
