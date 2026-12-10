@@ -1,3 +1,5 @@
+import './storefront-controls.css';
+import {House} from 'lucide-react';
 import type {ButtonHTMLAttributes} from 'react';
 import {useEffect, useMemo, useRef, useState, type ReactNode, type ChangeEvent} from 'react';
 import {
@@ -181,8 +183,22 @@ export default function StorefrontLanding({data,onProduct,onCart,productOpen}:Pr
     observer.observe(endMarker.current);
     return ()=>observer.disconnect();
   },[productOpen]);
+  const contactLinks=[
+    ...phones.map(({label,kind,digits})=>({key:digits,label,href:'tel:'+digits,icon:kind==='landline'?<DeskTelephoneIcon/>:<MobileContactIcon/>,external:false})),
+    ...socials.flatMap(({key,name,value,Icon})=>{const href=safeExternalUrl(value,key);return href?[{key,label:name,href,icon:<Icon size={18}/>,external:true}]:[]}),
+  ];
   if(productOpen)return null;
   return <div className="chsf-page chsf-store-view" data-at-bottom={atBottom} dir="rtl">
+    <header className="chsf-shop-toolbar" aria-label="پیمایش فروشگاه">
+      <div className="chsf-shop-toolbar-group">
+        <a href="/account" aria-label="پروفایل دکان"><UserRound size={20}/></a>
+        <button type="button" onClick={onCart} aria-label="سبد خرید"><ShoppingBag size={20}/></button>
+      </div>
+      <div className="chsf-shop-toolbar-group">
+        <button type="button" className="chsf-shop-appearance" aria-label={theme==='light'?'حالت تاریک':'حالت روشن'} onClick={()=>setTheme(value=>value==='light'?'dark':'light')}>{theme==='light'?<Moon size={18}/>:<Sun size={18}/>}</button>
+        <a href="/" aria-label="صفحهٔ اصلی"><House size={20}/></a>
+      </div>
+    </header>
     <main id="chsf-top" className="chsf-layout">
       <div className={hasCover ? "chsf-cover" : "chsf-cover chsf-cover-blank"} aria-hidden={hasCover ? undefined : true}>
         {hasCover
@@ -208,19 +224,15 @@ export default function StorefrontLanding({data,onProduct,onCart,productOpen}:Pr
         {!!faqs.length && <AccordItem title="سؤالات متداول" expanded={section==='faqs'} toggle={()=>setSection(x=>x==='faqs'?null:'faqs')} disabled={!faqs.length} content={<TextEntries entries={faqs.map(f=>({id:f.id,title:f.question,body:f.answer}))}/>}/>}
       </div>
       <StorefrontShowcase products={products} onProduct={onProduct}/>
-      <StorefrontBottomNav theme={theme} onCart={onCart} homeActive
-        onToggleTheme={()=>setTheme(value=>value==='light'?'dark':'light')}/>
+
 
     </main>
     <div className="chsf-support" onKeyDown={event=>{if(event.key==='Escape'&&supportOpen){setSupportOpen(false);document.getElementById('chsf-support-button')?.focus();}}}>
         {supportOpen && <section className="chsf-support-panel" id="chsf-support-panel" aria-label="راه‌های ارتباط با پشتیبانی فروشگاه">
-          <strong>ارتباط با پشتیبانی فروشگاه</strong>
-          {phones.map(({label,kind,digits})=><a key={label} href={`tel:${digits}`}>{kind==='landline'?<DeskTelephoneIcon/>:<MobileContactIcon/>}<span>{label}</span></a>)}
-          {socials.map(({key,name,value,Icon})=>{
-            const href=safeExternalUrl(value,key);
-            return href && <a key={key} href={href} target="_blank" rel="noopener noreferrer"><Icon size={19}/><span>{name}</span></a>;
-          })}
-          {!phones.length && !socials.some(({value,key})=>safeExternalUrl(value,key)) && <p>راه ارتباطی ثبت نشده است.</p>}
+          <header className="chsf-support-heading"><span><Headset size={20}/></span><div><h2>پشتیبانی فروشگاه</h2><p>{store.name}</p></div></header>
+          {contactLinks.length?<nav className="chsf-support-links" aria-label="راه‌های ارتباطی">
+            {contactLinks.map(({key,label,href,icon,external})=><a key={key} href={href} target={external?'_blank':undefined} rel={external?'noopener noreferrer':undefined}><span>{icon}{label}</span><ArrowLeft size={15}/></a>)}
+          </nav>:<p className="chsf-support-empty">فروشگاه هنوز راه ارتباطی ثبت نکرده است.</p>}
         </section>}
         <FloatingAction id="chsf-support-button" className="chsf-support-button" title="ارتباط با پشتیبانی فروشگاه" aria-label={supportOpen?'بستن راه‌های ارتباط با پشتیبانی فروشگاه':'ارتباط با پشتیبانی فروشگاه'} aria-expanded={supportOpen} aria-controls={supportOpen?'chsf-support-panel':undefined} onClick={()=>setSupportOpen(open=>!open)}>
           {supportOpen?<X size={18}/>:<Headset size={18}/>}
