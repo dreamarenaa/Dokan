@@ -1,0 +1,110 @@
+@layer dokan-seller {
+  :is(.sellerApp,.sellerAccess),
+  :is(.sellerApp,.sellerAccess) :not(svg,svg *){
+    font-size:11px!important;
+    border-color:#f1f1f182!important;
+  }
+
+  .sellerApp .sellerDokanHeader .chsf-icon,
+  .sellerApp .menuPanel .topIcon{
+    display:grid!important;
+    place-items:center!important;
+    width:36px!important;
+    min-width:36px!important;
+    height:36px!important;
+    min-height:36px!important;
+    border-radius:12px!important;
+    padding:0!important;
+  }
+  .sellerApp .sellerDokanHeader .chsf-icon svg,
+  .sellerApp .menuPanel nav button>svg{width:16px!important;height:16px!important}
+  .sellerApp .menuPanel nav{gap:5px!important}
+  .sellerApp .menuPanel nav button,.sellerApp .menuPanel .menuLogout{
+    height:36px!important;
+    min-height:36px!important;
+  }
+  .sellerApp :is([class$="Badge"],[class$="badge"],[class*="Badge "],[class*="badge "]):not(.futureNavBadge){
+    box-sizing:border-box!important;
+    min-height:32px!important;
+    padding-block:4px!important;
+  }
+  .sellerApp .menuPanel nav .futureNavBadge{
+    box-sizing:border-box!important;
+    min-height:32px!important;
+    display:inline-flex!important;
+    align-items:center!important;
+  }
+}
+
+.sellerApp .sellerDokanHeader{
+  position:sticky;
+  top:0;
+  z-index:20;
+  display:grid;
+  grid-template-columns:1fr auto 1fr;
+  align-items:center;
+  gap:8px;
+  min-height:56px;
+  padding:6px 12px;
+  background:var(--surface,#fff);
+  border-bottom:1px solid #f1f1f182;
+}
+.sellerApp .sellerDokanHeader .chsf-header-side{display:flex;align-items:center;gap:6px}
+.sellerApp .sellerDokanHeader .chsf-header-left{justify-self:end}
+.sellerApp .sellerDokanHeader .chsf-platform-logo{display:block;width:94px;max-height:30px}
+.sellerApp .sellerDokanHeader .chsf-icon{
+  position:relative;
+  border:1px solid #f1f1f182;
+  background:var(--soft,#f4f4f4);
+  color:var(--ink,#151515);
+  cursor:pointer;
+}
+
+.sellerAccess{
+  min-height:100dvh;
+  background:var(--chsf-soft,#f7f7f7);
+  color:var(--chsf-ink,#151515);
+}
+.sellerAccessLayout{
+  display:grid;
+  grid-template-columns:minmax(0,320px) minmax(0,460px);
+  align-items:start;
+  justify-content:center;
+  gap:18px;
+  padding:32px 16px;
+}
+.sellerAccessIntro,.sellerAccessCard{
+  border:1px solid #f1f1f182;
+  border-radius:20px;
+  background:var(--chsf-surface,#fff);
+  padding:18px;
+}
+.sellerAccessIntro p{line-height:1.9;margin-bottom:0}
+.sellerAccessTabs,.sellerAccessActions{display:flex;gap:8px}
+.sellerAccessTabs button,.sellerAccessActions button{flex:1}
+.sellerAccessTabs button{
+  min-height:38px;
+  border:1px solid #f1f1f182;
+  border-radius:12px;
+  background:var(--chsf-soft,#f2f2f2);
+  color:var(--chsf-ink,#151515);
+  cursor:pointer;
+}
+.sellerAccessTabs [aria-pressed="true"]{background:var(--chsf-ink,#151515);color:var(--chsf-surface,#fff)}
+.sellerAccessForm,.sellerAccessForm label{display:grid;gap:8px}
+.sellerAccessForm{margin-top:16px}
+.sellerAccessForm :is(input,textarea){width:100%;min-height:40px}
+.sellerAccessSteps{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:4px;
+  margin:0 0 8px;
+  padding:0;
+  list-style:none;
+  text-align:center;
+}
+.sellerAccessSteps li{padding:7px 2px;border-bottom:1px solid #f1f1f182}
+.sellerAccessSteps [aria-current="step"]{font-weight:700;background:var(--chsf-soft,#f2f2f2)}
+@media(max-width:680px){
+  .sellerAccessLayout{grid-template-columns:minmax(0,460px);padding-top:16px}
+}
