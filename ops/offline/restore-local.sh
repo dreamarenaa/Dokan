@@ -8,8 +8,10 @@ case "${PGHOST:-}" in
 esac
 : "${PGDATABASE:?Set PGDATABASE to the new empty restore database}"
 : "${BACKUP_PATH:?Set BACKUP_PATH to a backup directory}"
+: "${BACKUP_KEY_FILE:?Set BACKUP_KEY_FILE to the protected backup key file}"
 : "${RESTORE_MEDIA_ROOT:?Set RESTORE_MEDIA_ROOT to a new empty media directory}"
-[[ -f "$BACKUP_PATH/database.dump" && -f "$BACKUP_PATH/media.tar.gz" && -f "$BACKUP_PATH/SHA256SUMS" ]] || { echo "Backup is incomplete." >&2; exit 1; }
+[[ -r "$BACKUP_KEY_FILE" ]] || { echo "BACKUP_KEY_FILE must be readable." >&2; exit 2; }
+[[ -f "$BACKUP_PATH/database.dump.enc" && -f "$BACKUP_PATH/media.tar.gz.enc" && -f "$BACKUP_PATH/SHA256SUMS" ]] || { echo "Encrypted backup is incomplete." >&2; exit 1; }
 (
   cd "$BACKUP_PATH"
   sha256sum -c SHA256SUMS
@@ -22,6 +24,8 @@ for dir in product-images store-media; do
   fi
 done
 mkdir -p "$RESTORE_MEDIA_ROOT"
-pg_restore --exit-on-error --no-owner --no-acl --dbname="$PGDATABASE" "$BACKUP_PATH/database.dump"
-tar -C "$RESTORE_MEDIA_ROOT" --no-same-owner -xzf "$BACKUP_PATH/media.tar.gz"
+openssl enc -d -aes-256-cbc -pbkdf2 -iter 250000 -md sha256 -pass "file:$BACKUP_KEY_FILE" -in "$BACKUP_PATH/media.tar.gz.enc" |
+  tar -C "$RESTORE_MEDIA_ROOT" --no-same-owner -xzf -
+openssl enc -d -aes-256-cbc -pbkdf2 -iter 250000 -md sha256 -pass "file:$BACKUP_KEY_FILE" -in "$BACKUP_PATH/database.dump.enc" |
+  pg_restore --exit-on-error --no-owner --no-acl --dbname="$PGDATABASE"
 echo "Restore completed to the new local target. Source backup and source database were not modified."

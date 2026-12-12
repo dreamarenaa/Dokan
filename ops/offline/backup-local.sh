@@ -7,19 +7,23 @@ case "${PGHOST:-}" in
 esac
 : "${PGDATABASE:?Set PGDATABASE}"
 : "${BACKUP_DIR:?Set BACKUP_DIR to a separate local disk or protected directory}"
+: "${BACKUP_KEY_FILE:?Set BACKUP_KEY_FILE to a protected file containing a random secret}"
 : "${MEDIA_ROOT:=/var/lib/dokan}"
 [[ "$BACKUP_DIR" = /* ]] || { echo "BACKUP_DIR must be absolute." >&2; exit 2; }
+[[ -r "$BACKUP_KEY_FILE" ]] || { echo "BACKUP_KEY_FILE must be readable." >&2; exit 2; }
 install -d -m 0700 "$BACKUP_DIR"
 stamp="$(date -u +%Y%m%dT%H%M%SZ)"
 tmp="$(mktemp -d "$BACKUP_DIR/.dokan-backup.XXXXXX")"
 cleanup(){ [[ -z "${tmp:-}" ]] || rm -rf -- "$tmp"; }
 trap cleanup EXIT
 
-pg_dump --format=custom --no-owner --no-acl --file "$tmp/database.dump"
-tar -C "$MEDIA_ROOT" -czf "$tmp/media.tar.gz" product-images store-media
+pg_dump --format=custom --no-owner --no-acl |
+  openssl enc -aes-256-cbc -salt -pbkdf2 -iter 250000 -md sha256 -pass "file:$BACKUP_KEY_FILE" -out "$tmp/database.dump.enc"
+tar -C "$MEDIA_ROOT" -czf - product-images store-media |
+  openssl enc -aes-256-cbc -salt -pbkdf2 -iter 250000 -md sha256 -pass "file:$BACKUP_KEY_FILE" -out "$tmp/media.tar.gz.enc"
 (
   cd "$tmp"
-  sha256sum database.dump media.tar.gz > SHA256SUMS
+  sha256sum database.dump.enc media.tar.gz.enc > SHA256SUMS
 )
 chmod 0600 "$tmp"/*
 dest="$BACKUP_DIR/dokan-$stamp"
@@ -27,4 +31,4 @@ dest="$BACKUP_DIR/dokan-$stamp"
 mv -- "$tmp" "$dest"
 tmp=""
 trap - EXIT
-printf 'Backup saved: %s\n' "$dest"
+printf 'Encrypted backup saved: %s\n' "$dest"
