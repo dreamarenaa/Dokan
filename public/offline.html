@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#ffffff">
+  <title>دکان آفلاین است</title>
+  <style>
+    @font-face{font-family:Vazirmatn;src:url('/fonts/vazirmatn/Vazirmatn-RD-wght.woff2') format('woff2');font-style:normal;font-weight:100 900;font-display:swap}
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;min-height:100dvh;background:#fff;color:#151515;display:grid;place-items:center;padding:24px;font:14px/2 Vazirmatn,system-ui,sans-serif}
+    .card{width:min(100%,500px);border:1px solid #15151518;border-radius:22px;padding:clamp(24px,6vw,42px);text-align:center}
+    .brand{width:128px;height:auto;max-height:72px;object-fit:contain;margin:0 auto 24px}
+    .icon{width:52px;height:52px;margin:0 auto 16px;border-radius:50%;display:grid;place-items:center;background:#1515150a;font-size:23px}
+    h1{font-size:23px;line-height:1.6;margin:0 0 8px}
+    p{margin:0;color:#151515b8}
+    button{font:inherit;margin-top:24px;border:0;border-radius:999px;background:#151515;color:white;padding:10px 22px;cursor:pointer}
+    @media(prefers-color-scheme:dark){body{background:#151515;color:white}.card{border-color:#ffffff20}.icon{background:#ffffff0d}p{color:#ffffffb8}button{background:white;color:#151515}}
+    @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+  </style>
+</head>
+<body>
+  <main class="card">
+    <img class="brand" src="/dokan.svg" alt="دکان">
+    <div class="icon" aria-hidden="true">⌁</div>
+    <h1>اتصال اینترنت در دسترس نیست</h1>
+    <p>اطلاعات شخصی، سفارش‌ها و پرداخت‌ها روی این دستگاه ذخیره نمی‌شوند. بعد از برگشت اتصال، دوباره تلاش کنید.</p>
+    <button type="button" onclick="window.location.reload()">تلاش دوباره</button>
+  </main>
+</body>
+</html>
