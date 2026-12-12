@@ -4,15 +4,28 @@ const { Pool } = pkg;
 const connectionString = process.env.DATABASE_URL;
 
 if (!connectionString) {
-  console.error('❌ ERROR: DATABASE_URL environment variable is not set. Please provide the Supabase PostgreSQL connection string.');
+  console.error('❌ ERROR: DATABASE_URL environment variable is not set.');
 }
 
-// Configure SSL appropriately for Supabase / hosted PostgreSQL
-const useSsl = process.env.DATABASE_SSL === 'true' || (connectionString && (connectionString.includes('sslmode=require') || connectionString.includes('supabase.co')));
+// Keep database connection usage explicit and configurable for small single-server
+// installations. Pool limits must be coordinated with PostgreSQL's max_connections.
+function positiveIntegerEnv(name: string, fallback: number, maximum: number) {
+  const value = Number(process.env[name]);
+  return Number.isSafeInteger(value) && value > 0 ? Math.min(value, maximum) : fallback;
+}
+
+// Configure SSL explicitly for hosted PostgreSQL. Local PostgreSQL stays unencrypted
+// on the private host/network unless DATABASE_SSL is enabled.
+const useSsl = process.env.DATABASE_SSL === 'true' || Boolean(
+  connectionString && (connectionString.includes('sslmode=require') || connectionString.includes('supabase.co'))
+);
 
 export const pool = new Pool({
   connectionString: connectionString || '',
   ssl: useSsl ? { rejectUnauthorized: true } : undefined,
+  max: positiveIntegerEnv('DB_POOL_MAX', 10, 50),
+  idleTimeoutMillis: positiveIntegerEnv('DB_IDLE_TIMEOUT_MS', 10_000, 300_000),
+  connectionTimeoutMillis: positiveIntegerEnv('DB_CONNECTION_TIMEOUT_MS', 5_000, 120_000),
 });
 
 pool.on('error', (err) => {
