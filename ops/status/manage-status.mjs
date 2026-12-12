@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { execFileSync } from 'node:child_process';
 import { mkdir, readFile, rename, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 
@@ -51,6 +52,13 @@ if(command==='on'){
   await rm(marker,{force:true});
 }
 const retryFile=path.join(directory,'retry-after.conf');
-const seconds=state.eta?Math.ceil((Date.parse(state.eta)-Date.now())/1000):0;
-await writeAtomic(retryFile,seconds>0?'add_header Retry-After '+seconds+' always;\n':'# Retry-After omitted because no return time is known.\n');
+const retryDate=state.eta?new Date(state.eta).toUTCString():'';
+await writeAtomic(retryFile,retryDate?'add_header Retry-After "'+retryDate+'" always;\n':'# Retry-After omitted because no return time is known.\n');
+try {
+  execFileSync('nginx',['-t'],{stdio:'inherit'});
+  execFileSync('systemctl',['reload','nginx'],{stdio:'inherit'});
+} catch (error) {
+  console.error('Status file updated, but Nginx configuration check/reload failed.');
+  process.exitCode=1;
+}
 console.log(command==='on'?'Maintenance mode enabled.':'Maintenance mode disabled.');
