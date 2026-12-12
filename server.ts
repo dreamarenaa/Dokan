@@ -168,7 +168,7 @@ function queueBotStateWrite(promise:Promise<unknown>){
   void promise.finally(()=>botStateWriteQueue.delete(promise));
 }
 class DurableUserStateMap extends Map<number|string,UserState>{
-  constructor(_namespace:string){super()}
+  constructor(private namespace:string){super()}
   set(key:number|string,value:UserState){
     super.set(key,value);
     if(databaseReady){
