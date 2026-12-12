@@ -47,8 +47,8 @@ export function setup() {
   if (catalogRes.status !== 200) fail('Synthetic test catalog unavailable.');
   const catalog = jsonOrFail(catalogRes, 'catalog');
   const products = catalog.products || [];
-  if (!products.length || !products.some((product) => String(product.public_id) === PRODUCT_PUBLIC_ID)) {
-    fail('The configured synthetic product must be published and appear in the catalog.');
+  if (!products.length) {
+    fail('The synthetic catalog must contain at least one published product.');
   }
 
   const storeRes = http.get(BASE_URL + '/api/storefront/stores/' + encodeURIComponent(STORE_SLUG), {

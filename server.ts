@@ -1,5 +1,5 @@
 import { verifyAdminKey } from './src/core/security.js';
-import { mediaDirectory } from './src/core/media-directory.js';
+import { createLocalMediaStorage } from './src/core/media-storage.js';
 import http from "node:http";
 import { assertOrderSubmissionAllowed } from './src/core/order-spam-guard.js';
 import https from "node:https";
@@ -39,7 +39,8 @@ if(process.env.NODE_ENV==='production'){
 app.get("/chooneh.svg", (_req, res) => res.redirect(301, "/dokan.svg"));
 let databaseReady = false;
 const PORT = Number(process.env.PORT || 3000);
-const PRODUCT_IMAGE_DIR=mediaDirectory('product-images');
+const productMediaStorage=createLocalMediaStorage('product-images','/media/products');
+const PRODUCT_IMAGE_DIR=productMediaStorage.root!;
 fs.mkdirSync(PRODUCT_IMAGE_DIR,{recursive:true});
 app.use('/media/products',express.static(PRODUCT_IMAGE_DIR,{
   fallthrough:false,

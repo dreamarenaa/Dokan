@@ -1448,6 +1448,23 @@ export async function runMigrations() {
         await client.query('CREATE INDEX IF NOT EXISTS idx_orders_store_recipient_mobile ON orders(store_id,recipient_mobile)');
         await client.query('INSERT INTO schema_migrations(version) VALUES(48)');
       }
+      if (!(await client.query('SELECT 1 FROM schema_migrations WHERE version=49')).rowCount) {
+        await client.query(`CREATE TABLE IF NOT EXISTS channel_bot_sessions (
+          session_key TEXT PRIMARY KEY, state JSONB NOT NULL,
+          updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+          expires_at TIMESTAMPTZ NOT NULL DEFAULT NOW() + INTERVAL '30 days'
+        )`);
+        await client.query('CREATE INDEX IF NOT EXISTS idx_channel_bot_sessions_expiry ON channel_bot_sessions(expires_at)');
+        await client.query("CREATE INDEX IF NOT EXISTS idx_products_public_catalog_created ON products(created_at DESC,id DESC) WHERE status='PUBLISHED' AND is_active=true");
+        await client.query("CREATE INDEX IF NOT EXISTS idx_products_store_catalog_created ON products(store_id,created_at DESC,id DESC) WHERE status='PUBLISHED' AND is_active=true");
+        await client.query('CREATE INDEX IF NOT EXISTS idx_product_variants_product_active ON product_variants(product_id,is_active)');
+        await client.query('CREATE INDEX IF NOT EXISTS idx_product_images_product_sort ON product_images(product_id,sort_order,id)');
+        await client.query('CREATE INDEX IF NOT EXISTS idx_product_reviews_visible_product ON product_reviews(product_id,created_at DESC) WHERE is_visible=true');
+        await client.query('CREATE INDEX IF NOT EXISTS idx_order_items_product_order ON order_items(product_id,order_id)');
+        await client.query('CREATE INDEX IF NOT EXISTS idx_web_product_uploads_created ON web_product_uploads(created_at)');
+        await client.query('CREATE INDEX IF NOT EXISTS idx_product_images_storage_path ON product_images(storage_path) WHERE storage_path IS NOT NULL');
+        await client.query('INSERT INTO schema_migrations(version) VALUES(49)');
+      }
       await client.query('COMMIT');
     } catch (err: any) {
       await client.query('ROLLBACK');
