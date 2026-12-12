@@ -20,6 +20,13 @@ jobs:
       - run: npm ci --no-audit --no-fund --cache .npm-cache
       - name: Verify install from npm cache without network
         run: npm ci --offline --no-audit --no-fund --cache .npm-cache
+      - name: Check offline and maintenance scripts
+        run: |
+          for script in perf/run-with-resource-guard.sh ops/status/install-status-page.sh ops/offline/build-release.sh ops/offline/activate-release.sh; do
+            bash -n "$script"
+          done
+          node --check perf/loadtest.js
+          node --check ops/status/manage-status.mjs
       - run: npm run lint
       - run: node scripts/test-mosaic-layout.mjs
       - run: npm run build
