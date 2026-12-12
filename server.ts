@@ -891,7 +891,7 @@ async function getActiveProductByPublicId(publicId: string) {
           const file = await sellerBot.getFile(img.telegram_file_id);
           if (file && file.file_path) {
             const fileUrl = `https://api.telegram.org/file/bot${SELLER_TOKEN}/${file.file_path}`;
-            const resp = await fetch(fileUrl);
+            const resp = await fetch(fileUrl, { signal: AbortSignal.timeout(15_000) });
             if (resp.ok) {
               const arrayBuf = await resp.arrayBuffer();
               imgData = Buffer.from(arrayBuf);
@@ -3421,7 +3421,7 @@ async function initSellerBot() {
                     const file = await sellerBot?.getFile(img.fileId);
                     if (file && file.file_path) {
                       const fileUrl = `https://api.telegram.org/file/bot${SELLER_TOKEN}/${file.file_path}`;
-                      const resp = await fetch(fileUrl);
+                      const resp = await fetch(fileUrl, { signal: AbortSignal.timeout(15_000) });
                       if (resp.ok) {
                         const arrayBuf = await resp.arrayBuffer();
                         imageData = Buffer.from(arrayBuf);
@@ -5187,7 +5187,7 @@ function setupOrderBotListeners() {
 
       const currentState = userStates.get(chatId) || { step: 'NONE' };
       if(currentState.step==='CUSTOMER_WAITING_RECEIPT' && msg.photo?.length){
-        const ph=msg.photo[msg.photo.length-1]; let receiptData:Buffer|null=null; try{const f=await orderBot?.getFile(ph.file_id);if(f?.file_path){const rr=await fetch(`https://api.telegram.org/file/bot${ORDER_TOKEN}/${f.file_path}`);if(rr.ok)receiptData=Buffer.from(await rr.arrayBuffer())}}catch{} await pool.query(`INSERT INTO payment_receipts(order_id,telegram_file_id,file_data) VALUES($1,$2,$3)`,[currentState.orderId,ph.file_id,receiptData]); await pool.query(`UPDATE orders SET payment_status='RECEIPT_SUBMITTED',updated_at=NOW() WHERE id=$1`,[currentState.orderId]); userStates.set(chatId,{step:'NONE'}); await orderBot?.sendMessage(chatId,'✅ رسید دریافت شد و برای فروشنده ارسال شد. پس از تأیید، وضعیت سفارش به‌روزرسانی می‌شود.',customerHomeKeyboard); return;
+        const ph=msg.photo[msg.photo.length-1]; let receiptData:Buffer|null=null; try{const f=await orderBot?.getFile(ph.file_id);if(f?.file_path){const rr=await fetch(`https://api.telegram.org/file/bot${ORDER_TOKEN}/${f.file_path}`, { signal: AbortSignal.timeout(15_000) });if(rr.ok)receiptData=Buffer.from(await rr.arrayBuffer())}}catch{} await pool.query(`INSERT INTO payment_receipts(order_id,telegram_file_id,file_data) VALUES($1,$2,$3)`,[currentState.orderId,ph.file_id,receiptData]); await pool.query(`UPDATE orders SET payment_status='RECEIPT_SUBMITTED',updated_at=NOW() WHERE id=$1`,[currentState.orderId]); userStates.set(chatId,{step:'NONE'}); await orderBot?.sendMessage(chatId,'✅ رسید دریافت شد و برای فروشنده ارسال شد. پس از تأیید، وضعیت سفارش به‌روزرسانی می‌شود.',customerHomeKeyboard); return;
       }
 
       if (currentState.step === 'CUSTOMER_CHECKOUT_READY' && (text === '✅ ثبت سفارش' || text === 'ثبت سفارش')) {
