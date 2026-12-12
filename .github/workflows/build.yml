@@ -31,6 +31,8 @@ jobs:
           node --check ops/status/manage-status.mjs
       - name: Check local media adapter
         run: node --import tsx scripts/test-media-storage.mjs
+      - name: Verify local Git bundle
+        run: |
           git bundle create "$RUNNER_TEMP/dokan-source.bundle" --all
           git bundle verify "$RUNNER_TEMP/dokan-source.bundle"
       - run: npm run lint
