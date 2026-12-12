@@ -39,6 +39,7 @@ jobs:
           npm prune --omit=dev --no-audit --no-fund --cache "$offline/npm-cache"
 
           bundle_tmp="$offline/.source.bundle.tmp"
+          rm -f -- "$bundle_tmp"
           git bundle create "$bundle_tmp" --all
           git bundle verify "$bundle_tmp"
           mv -f -- "$bundle_tmp" "$offline/source.bundle"
