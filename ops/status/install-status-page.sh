@@ -11,7 +11,7 @@ install -d -o root -g www-data -m 0750 "$status_dir"
 install -m 0644 "$repo_root/ops/status/maintenance.html" "$status_dir/maintenance.html"
 install -m 0644 "$repo_root/ops/status/manage-status.mjs" "$status_dir/manage-status.mjs"
 install -m 0644 "$repo_root/public/dokan.svg" "$status_dir/dokan.svg"
-install -m 0644 "$repo_root/public/fonts/vazirmatn/Vazirmatn-RD-wght.woff2" "$status_dir/Vazirmatn-RD-wght.woff2"
+install -m 0644 "$repo_root/public/fonts/vazirmatn/Vazirmatn-wght.woff2" "$status_dir/Vazirmatn-wght.woff2"
 install -m 0644 "$repo_root/public/fonts/vazirmatn/OFL.txt" "$status_dir/OFL.txt"
 
 if [[ ! -f "$status_dir/status.json" ]]; then
