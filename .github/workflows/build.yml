@@ -17,7 +17,9 @@ jobs:
         with:
           node-version: '24'
           cache: npm
-      - run: npm ci
+      - run: npm ci --no-audit --no-fund --cache .npm-cache
+      - name: Verify install from npm cache without network
+        run: npm ci --offline --no-audit --no-fund --cache .npm-cache
       - run: npm run lint
       - run: node scripts/test-mosaic-layout.mjs
       - run: npm run build
