@@ -65,14 +65,21 @@ jobs:
           previous="$(readlink -f "$app/current")"
           test -L "$app/current"
           test -f "$previous/dist/server.js"
-          test -r "$app/supabase-ca.crt"
+          extra_ca=()
+          if [[ -r "$app/postgres-ca.crt" ]]; then
+            extra_ca=(NODE_EXTRA_CA_CERTS="$app/postgres-ca.crt")
+          fi
           (
             cd "$release"
-            NODE_EXTRA_CA_CERTS="$app/supabase-ca.crt" node --env-file="$app/.env" <<'JS'
+            env "${extra_ca[@]}" node --env-file="$app/.env" <<'JS'
           const { Client } = require('pg')
+          const databaseUrl = process.env.DATABASE_URL || ''
+          const sslEnabled = process.env.DATABASE_SSL === 'true' ||
+            /sslmode=(?:require|verify-ca|verify-full)/i.test(databaseUrl) ||
+            /supabase\.co/i.test(databaseUrl)
           const db = new Client({
-            connectionString: process.env.DATABASE_URL,
-            ssl: { rejectUnauthorized: true },
+            connectionString: databaseUrl,
+            ssl: sslEnabled ? { rejectUnauthorized: true } : undefined,
             connectionTimeoutMillis: 5000,
             query_timeout: 5000
           })
