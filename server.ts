@@ -42,8 +42,8 @@ const PRODUCT_IMAGE_DIR=mediaDirectory('product-images');
 fs.mkdirSync(PRODUCT_IMAGE_DIR,{recursive:true});
 app.use('/media/products',express.static(PRODUCT_IMAGE_DIR,{
   fallthrough:false,
-  maxAge:'1d',
-  immutable:true
+  maxAge:0,
+  setHeaders:(res)=>res.setHeader('Cache-Control','no-store')
 }));
 
 app.use('/api/storefront/orders',express.json({limit:'8mb'}));
@@ -7219,10 +7219,13 @@ app.get('/api/public/products/:id/image', async (req,res) => {
   try {
     const q=await pool.query(
       `SELECT storage_path,mime,image_data
-       FROM product_images
-       WHERE product_id=$1
-         AND (storage_path IS NOT NULL OR image_data IS NOT NULL)
-       ORDER BY sort_order
+       FROM product_images pi
+       JOIN products p ON p.id=pi.product_id
+       WHERE p.id=$1
+         AND p.status='PUBLISHED'
+         AND p.is_active=true
+         AND (pi.storage_path IS NOT NULL OR pi.image_data IS NOT NULL)
+       ORDER BY pi.sort_order
        LIMIT 1 OFFSET $2`,
       [req.params.id,Math.max(0,Math.min(9,Number(req.query.index)||0))]
     );
