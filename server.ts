@@ -7335,7 +7335,7 @@ app.get('/api/demo/growth', (_req, res) => res.json({
 app.get("/api/health", async (_req, res) => {
   res.set('Cache-Control', 'no-store');
   try {
-    await pool.query({ text: 'SELECT 1', query_timeout: 2000 });
+    await pool.query('SELECT 1');
     if (!databaseReady) return res.status(503).json({ status: 'unavailable' });
     return res.json({ status: 'ok' });
   } catch {
