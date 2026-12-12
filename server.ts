@@ -18,7 +18,7 @@ import { syncCustomBotRuntimes, stopCustomBotRuntimes } from './src/channels-run
 
 const app = express();
 app.disable('x-powered-by');
-app.use((_req,res,next)=>{
+app.use((req,res,next)=>{
   res.set({
     'X-Content-Type-Options':'nosniff',
     'Referrer-Policy':'strict-origin-when-cross-origin',
@@ -26,6 +26,11 @@ app.use((_req,res,next)=>{
     'Content-Security-Policy':"frame-ancestors 'self'; object-src 'none'; base-uri 'self'",
     'Permissions-Policy':'camera=(), microphone=()',
   });
+  // Default-deny caching for APIs, HTML and private data. Public product media
+  // is opted in explicitly by its static mount or image endpoint.
+  if (!req.path.startsWith('/media/products/')) {
+    res.set('Cache-Control', 'no-store, max-age=0');
+  }
   next();
 });
 if(process.env.NODE_ENV==='production'){
@@ -7225,7 +7230,7 @@ app.get('/api/public/products/:id/image', async (req,res) => {
     if(!q.rowCount)return res.status(404).end();
 
     const image=q.rows[0];
-    res.setHeader('Cache-Control','public, max-age=3600');
+    res.setHeader('Cache-Control','public, max-age=86400');
 
     if(image.storage_path){
       const fileName=String(image.storage_path);
@@ -7729,7 +7734,9 @@ if (process.env.NODE_ENV !== "production") {
   });
 } else {
   const distPath = path.join(process.cwd(), 'dist');
-  app.use(express.static(distPath));
+  app.use(express.static(distPath, {
+    setHeaders: (res) => res.setHeader('Cache-Control', 'no-store'),
+  }));
   app.get('*', (req, res) => {
     res.sendFile(path.join(distPath, 'index.html'));
   });
