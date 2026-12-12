@@ -3,7 +3,7 @@ import { execFileSync } from 'node:child_process';
 import { mkdir, readFile, rename, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 
-const directory=process.env.DOKAN_STATUS_DIR||'/var/lib/dokan/status';
+const directory='/var/lib/dokan/status';
 const [command,...args]=process.argv.slice(2);
 if(!['on','off'].includes(command)){
   console.error('Usage: node manage-status.mjs on|off [--title value] [--reason value] [--message value] [--eta ISO-8601]');
