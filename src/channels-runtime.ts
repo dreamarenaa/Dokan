@@ -5,13 +5,13 @@ import { getActiveBotIntegrations, type BotChannel } from './core/bot-integratio
 type Integration={id:number;store_id:number;channel:BotChannel;token:string;bot_username?:string};
 type Session={storeId:number;productId?:number;selected?:Record<number,number>;variantId?:number;qty?:number;step?:string;name?:string;mobile?:string;address?:string;shippingId?:number;orderId?:number};
 async function readSession(sessionKey:string):Promise<Session|null>{
- const q=await pool.query(`SELECT state FROM channel_bot_sessions WHERE session_key=$1 AND expires_at>NOW()`,[sessionKey]);
+ const q=await pool.query(`SELECT state FROM bot_conversation_state WHERE session_key=$1 AND expires_at>NOW()`,[sessionKey]);
  if(q.rowCount)return q.rows[0].state as Session;
- await pool.query(`DELETE FROM channel_bot_sessions WHERE session_key=$1 AND expires_at<=NOW()`,[sessionKey]).catch(()=>{});
+ await pool.query(`DELETE FROM bot_conversation_state WHERE session_key=$1 AND expires_at<=NOW()`,[sessionKey]).catch(()=>{});
  return null;
 }
 async function writeSession(sessionKey:string,state:Session){
- await pool.query(`INSERT INTO channel_bot_sessions(session_key,state,updated_at,expires_at)
+ await pool.query(`INSERT INTO bot_conversation_state(session_key,state,updated_at,expires_at)
  VALUES($1,$2::jsonb,NOW(),NOW()+INTERVAL '30 days')
  ON CONFLICT(session_key) DO UPDATE SET state=EXCLUDED.state,updated_at=NOW(),expires_at=EXCLUDED.expires_at`,[sessionKey,JSON.stringify(state)]);
 }

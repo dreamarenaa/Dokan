@@ -1449,12 +1449,12 @@ export async function runMigrations() {
         await client.query('INSERT INTO schema_migrations(version) VALUES(48)');
       }
       if (!(await client.query('SELECT 1 FROM schema_migrations WHERE version=49')).rowCount) {
-        await client.query(`CREATE TABLE IF NOT EXISTS channel_bot_sessions (
+        await client.query(`CREATE TABLE IF NOT EXISTS bot_conversation_state (
           session_key TEXT PRIMARY KEY, state JSONB NOT NULL,
           updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
           expires_at TIMESTAMPTZ NOT NULL DEFAULT NOW() + INTERVAL '30 days'
         )`);
-        await client.query('CREATE INDEX IF NOT EXISTS idx_channel_bot_sessions_expiry ON channel_bot_sessions(expires_at)');
+        await client.query('CREATE INDEX IF NOT EXISTS idx_bot_conversation_state_expiry ON bot_conversation_state(expires_at)');
         await client.query("CREATE INDEX IF NOT EXISTS idx_products_public_catalog_created ON products(created_at DESC,id DESC) WHERE status='PUBLISHED' AND is_active=true");
         await client.query("CREATE INDEX IF NOT EXISTS idx_products_store_catalog_created ON products(store_id,created_at DESC,id DESC) WHERE status='PUBLISHED' AND is_active=true");
         await client.query('CREATE INDEX IF NOT EXISTS idx_product_variants_product_active ON product_variants(product_id,is_active)');

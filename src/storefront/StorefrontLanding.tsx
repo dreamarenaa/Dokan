@@ -277,7 +277,7 @@ export function StorefrontShowcase({products,onProduct,heading='محصولات �
     const observer=new IntersectionObserver(([entry])=>{if(entry.isIntersecting)onEndReached()},{rootMargin:'500px 0px'});
     observer.observe(endMarker.current);
     return()=>observer.disconnect();
-  },[onEndReached,products.length,filtered.length]);
+  },[onEndReached,products.length]);
   const stores = useMemo(()=>Array.from(new Map(products.filter(p=>p.store_slug).map(p=>[String(p.store_slug),{slug:String(p.store_slug),name:String(p.store_name||p.store_slug)}] as const)).values()),[products]);
   const normalizedPrice = (value:string)=>Number(value.replace(/[۰-۹٠-٩]/g,ch=>String('۰۱۲۳۴۵۶۷۸۹'.indexOf(ch)>=0?'۰۱۲۳۴۵۶۷۸۹'.indexOf(ch):'٠١٢٣٤٥٦٧٨٩'.indexOf(ch))).replace(/[^0-9]/g,''));
   const filtered = useMemo(()=>products.filter(item=>{

@@ -78,8 +78,6 @@ const bot = {
   answerCallbackQuery: (...args: any[]) => (sellerBot as any)?.answerCallbackQuery(...args),
 };
 
-const sellerStates = new Map<number | string, UserState>();
-const orderStates = new Map<number | string, UserState>();
 
 type UserStep = string;
 
@@ -163,7 +161,56 @@ interface UserState {
 }
 
 
-const userStates = new Map<number | string, UserState>();
+const botStateWriteQueue=new Set<Promise<unknown>>();
+const legacyStatePrefix=(namespace:string)=>`dokan:bot-state:${namespace}:`;
+function queueBotStateWrite(promise:Promise<unknown>){
+  botStateWriteQueue.add(promise);
+  void promise.finally(()=>botStateWriteQueue.delete(promise));
+}
+class DurableUserStateMap extends Map<number|string,UserState>{
+  constructor(_namespace:string){super()}
+  set(key:number|string,value:UserState){
+    super.set(key,value);
+    if(databaseReady){
+      const dbKey=legacyStatePrefix(this.namespace)+String(key);
+      const pending=pool.query(`INSERT INTO bot_conversation_state(session_key,state,updated_at,expires_at)
+        VALUES($1,$2::jsonb,NOW(),NOW()+INTERVAL '30 days')
+        ON CONFLICT(session_key) DO UPDATE SET state=EXCLUDED.state,updated_at=NOW(),expires_at=EXCLUDED.expires_at`,
+        [dbKey,JSON.stringify(value)]).catch(error=>console.error('[BOT-STATE] persist failed',error?.code||error?.name));
+      queueBotStateWrite(pending);
+    }
+    return this;
+  }
+  delete(key:number|string){
+    const removed=super.delete(key);
+    if(databaseReady){
+      const pending=pool.query('DELETE FROM bot_conversation_state WHERE session_key=$1',[legacyStatePrefix(this.namespace)+String(key)])
+        .catch(error=>console.error('[BOT-STATE] delete failed',error?.code||error?.name));
+      queueBotStateWrite(pending);
+    }
+    return removed;
+  }
+  restore(key:number|string,value:UserState){super.set(key,value)}
+}
+const sellerStates=new DurableUserStateMap('legacy-seller');
+const orderStates=new DurableUserStateMap('legacy-order');
+const userStates=new DurableUserStateMap('legacy-user');
+async function restoreLegacyBotStates(){
+  await pool.query('DELETE FROM bot_conversation_state WHERE expires_at<=NOW()');
+  for(const [namespace,target] of [['legacy-seller',sellerStates],['legacy-order',orderStates],['legacy-user',userStates]] as const){
+    const prefix=legacyStatePrefix(namespace);
+    const rows=await pool.query('SELECT session_key,state FROM bot_conversation_state WHERE session_key LIKE $1 AND expires_at>NOW()',[prefix+'%']);
+    for(const row of rows.rows){
+      const raw=String(row.session_key).slice(prefix.length);
+      const key=/^-?\d+$/.test(raw)?Number(raw):raw;
+      target.restore(key,row.state as UserState);
+    }
+  }
+}
+async function flushBotStateWrites(){
+  while(botStateWriteQueue.size)await Promise.allSettled([...botStateWriteQueue]);
+}
+
 const interactionLogs: Array<{
   id: string;
   timestamp: string;
@@ -7661,6 +7708,7 @@ app.all("/api/*all", (req, res) => {
 async function bootstrapRuntime() {
   try {
     await runMigrations();
+    await restoreLegacyBotStates();
     databaseReady = true;
     return true;
   } catch (err: any) {
@@ -7745,7 +7793,7 @@ async function shutdown() {
     .map(bot => bot!.stopPolling({ cancel: true }));
 
   const results = await Promise.allSettled([
-    closeServer.then(() => pool.end()),
+    closeServer.then(async () => { await flushBotStateWrites(); await pool.end(); }),
     ...botShutdowns,
   ]);
   clearTimeout(deadline);
