@@ -7,7 +7,7 @@ if [[ "$(id -u)" -ne 0 ]]; then
 fi
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 status_dir="${DOKAN_STATUS_DIR:-/var/lib/dokan/status}"
-install -d -o root -g www-data -m 0750 "$status_dir"
+install -d -o root -g www-data -m 2750 "$status_dir"
 install -m 0644 "$repo_root/ops/status/maintenance.html" "$status_dir/maintenance.html"
 install -m 0644 "$repo_root/ops/status/manage-status.mjs" "$status_dir/manage-status.mjs"
 install -m 0644 "$repo_root/public/dokan.svg" "$status_dir/dokan.svg"
