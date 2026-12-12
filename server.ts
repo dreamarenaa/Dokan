@@ -37,6 +37,7 @@ if(process.env.NODE_ENV==='production'){
   app.use(/^\/(?:demo(?:\/|$)|(?:reviews|questions|checkout|cart)-preview(?:\/|$))/,(_req,res)=>res.sendStatus(404));
 }
 app.get("/chooneh.svg", (_req, res) => res.redirect(301, "/dokan.svg"));
+let databaseReady = false;
 const PORT = Number(process.env.PORT || 3000);
 const PRODUCT_IMAGE_DIR=mediaDirectory('product-images');
 fs.mkdirSync(PRODUCT_IMAGE_DIR,{recursive:true});
@@ -7331,8 +7332,15 @@ app.get('/api/demo/growth', (_req, res) => res.json({
   metrics:{products:8,orders:128,sales_toman:28400000},
   products:growthDemoCatalog
 }));
-app.get("/api/health", (req, res) => {
-  res.json({ status: "ok" });
+app.get("/api/health", async (_req, res) => {
+  res.set('Cache-Control', 'no-store');
+  try {
+    await pool.query({ text: 'SELECT 1', query_timeout: 2000 });
+    if (!databaseReady) return res.status(503).json({ status: 'unavailable' });
+    return res.json({ status: 'ok' });
+  } catch {
+    return res.status(503).json({ status: 'unavailable' });
+  }
 });
 
 app.use('/api/bot',(req,res,next)=>{
@@ -7652,15 +7660,17 @@ app.all("/api/*all", (req, res) => {
 async function bootstrapRuntime() {
   try {
     await runMigrations();
-    await initBots();
-    await syncCustomBotRuntimes();
-    const customBotSyncTimer = setInterval(() => syncCustomBotRuntimes().catch(err => console.error('Custom bot sync failed:', err)), 30_000);
-    (customBotSyncTimer as any).unref?.();
+    databaseReady = true;
+    return true;
   } catch (err: any) {
-    console.error('Runtime bootstrap failed:', err?.message || err);
+    databaseReady = false;
+    console.error('Database bootstrap is unavailable:', err?.message || err);
+    return false;
   }
 }
-// Complete migrations and runtime initialization before accepting traffic.
+
+// Migrations are required for writes, but optional messaging integrations must
+// never delay the HTTP listener or prevent the static site from starting.
 await bootstrapRuntime();
 const useHttps = process.env.HTTPS === "true";
 let server: http.Server | https.Server;
@@ -7684,8 +7694,34 @@ if (useHttps) {
 server.keepAliveTimeout = 65000;
 server.headersTimeout = 66000;
 server.requestTimeout = 300000;
+let optionalServicesStarted = false;
+function startOptionalServices() {
+  if (!databaseReady || optionalServicesStarted) return;
+  optionalServicesStarted = true;
+  void initBots().catch(err => console.error('Bot startup failed:', err?.message || err));
+  void syncCustomBotRuntimes().catch(err => console.error('Custom bot startup failed:', err?.message || err));
+  const customBotSyncTimer = setInterval(
+    () => syncCustomBotRuntimes().catch(err => console.error('Custom bot sync failed:', err)),
+    30_000
+  );
+  (customBotSyncTimer as any).unref?.();
+}
 server.listen(PORT, "0.0.0.0", () => {
   console.log(`Server running on ${useHttps ? "https" : "http"}://0.0.0.0:${PORT}`);
+  startOptionalServices();
+  if (!databaseReady) {
+    const databaseRetryTimer = setInterval(async () => {
+      if (databaseReady) {
+        clearInterval(databaseRetryTimer);
+        return;
+      }
+      if (await bootstrapRuntime()) {
+        clearInterval(databaseRetryTimer);
+        startOptionalServices();
+      }
+    }, 30_000);
+    (databaseRetryTimer as any).unref?.();
+  }
 });
 
 let shuttingDown = false;
@@ -7719,6 +7755,17 @@ async function shutdown() {
 
 process.on("SIGTERM", shutdown);
 process.on("SIGINT", shutdown);
+
+// Convert database/network availability failures into an explicit 503 so
+// the reverse proxy can serve the independent maintenance page.
+app.use((err: any, _req: any, res: any, next: any) => {
+  const code = String(err?.code || '');
+  if (/^(ECONNREFUSED|ECONNRESET|ETIMEDOUT|EHOSTUNREACH|ENETUNREACH|57P0[123]|08)/.test(code)) {
+    res.set('Cache-Control', 'no-store');
+    return res.status(503).json({ error: 'SERVICE_TEMPORARILY_UNAVAILABLE' });
+  }
+  return next(err);
+});
 
 // Setup Vite middleware for development asynchronously
 if (process.env.NODE_ENV !== "production") {
