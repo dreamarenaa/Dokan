@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="referrer" content="no-referrer">
+  <title>وضعیت دکان</title>
+  <style>
+    @font-face{font-family:Vazirmatn;src:url('/Vazirmatn-RD-wght.woff2') format('woff2');font-style:normal;font-weight:100 900;font-display:swap}
+    :root{font-family:Vazirmatn,system-ui,sans-serif;color-scheme:light dark}
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;min-height:100dvh;background:#fff;color:#151515;display:grid;place-items:center;padding:24px;transition:background-color .2s ease,color .2s ease}
+    body[data-theme="night"]{background:#151515;color:#fff}
+    .card{width:min(100%,520px);border:1px solid #15151518;border-radius:22px;padding:clamp(24px,6vw,42px);text-align:center;background:#fff}
+    body[data-theme="night"] .card{background:#151515;border-color:#ffffff20}
+    .brand{width:128px;height:auto;max-height:72px;object-fit:contain;margin:0 auto 28px}
+    .mark{width:52px;height:52px;border-radius:50%;margin:0 auto 18px;display:grid;place-items:center;background:#1515150a}
+    body[data-theme="night"] .mark{background:#ffffff0d}
+    .spinner{width:24px;height:24px;border:2px solid #15151526;border-top-color:#151515;border-radius:50%;animation:turn 1.2s linear infinite}
+    body[data-theme="night"] .spinner{border-color:#ffffff30;border-top-color:#fff}
+    @keyframes turn{to{transform:rotate(360deg)}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+    h1{font-size:clamp(20px,5vw,25px);line-height:1.6;margin:0 0 10px}
+    p{font-size:14px;line-height:2;margin:0;color:#151515b8;white-space:pre-line}
+    body[data-theme="night"] p{color:#ffffffb8}
+    .reason{margin-top:8px}
+    .times{margin:22px 0 0;padding-top:16px;border-top:1px solid #15151512;display:grid;gap:8px;text-align:right;font-size:12px}
+    body[data-theme="night"] .times{border-color:#ffffff18}
+    .times div{display:flex;justify-content:space-between;gap:12px}
+    .times span:first-child{opacity:.68}
+    button{font:inherit;margin-top:24px;border:0;border-radius:999px;background:#151515;color:#fff;padding:11px 22px;cursor:pointer}
+    body[data-theme="night"] button{background:#fff;color:#151515}
+    button:focus-visible{outline:2px solid #8a6cff;outline-offset:3px}
+    [hidden]{display:none!important}
+  </style>
+</head>
+<body>
+  <main class="card" role="status" aria-live="polite">
+    <img class="brand" src="/dokan.svg" alt="دکان">
+    <div class="mark" aria-hidden="true"><div class="spinner"></div></div>
+    <h1 id="title">دکان موقتاً در دسترس نیست</h1>
+    <p id="message">در حال بررسی و آماده‌سازی سرویس هستیم. لطفاً کمی بعد دوباره تلاش کنید.</p>
+    <p class="reason" id="reason" hidden></p>
+    <section class="times" id="times" hidden aria-label="زمان‌بندی">
+      <div id="startedRow" hidden><span>شروع</span><span id="started"></span></div>
+      <div id="etaRow" hidden><span>زمان تقریبی بازگشت</span><span id="eta"></span></div>
+      <div><span>آخرین به‌روزرسانی</span><span id="updated"></span></div>
+    </section>
+    <button type="button" onclick="window.location.reload()">تلاش دوباره</button>
+  </main>
+  <script>
+    (function(){
+      try {
+        var saved=localStorage.getItem('sc_theme')||localStorage.getItem('dokan_theme')||'';
+        var dark=saved==='dark'||saved==='night'||(!saved&&window.matchMedia('(prefers-color-scheme: dark)').matches);
+        document.body.dataset.theme=dark?'night':'light';
+        document.querySelector('meta[name="theme-color"]').content=dark?'#151515':'#ffffff';
+      } catch (_) {}
+      function format(value){
+        if(!value)return '';
+        var date=new Date(value);
+        return Number.isNaN(date.getTime())?'':date.toLocaleString('fa-IR');
+      }
+      fetch('/status.json',{cache:'no-store',credentials:'omit'})
+        .then(function(response){if(!response.ok)throw Error('status');return response.json()})
+        .then(function(data){
+          if(data.title)document.getElementById('title').textContent=data.title;
+          if(data.message)document.getElementById('message').textContent=data.message;
+          if(data.reason){var reason=document.getElementById('reason');reason.textContent=data.reason;reason.hidden=false}
+          var started=format(data.startedAt),eta=format(data.eta),updated=format(data.updatedAt);
+          if(started){document.getElementById('started').textContent=started;document.getElementById('startedRow').hidden=false}
+          if(eta){document.getElementById('eta').textContent=eta;document.getElementById('etaRow').hidden=false}
+          if(updated){document.getElementById('updated').textContent=updated}
+          document.getElementById('times').hidden=!(started||eta||updated);
+        }).catch(function(){});
+    })();
+  </script>
+</body>
+</html>
