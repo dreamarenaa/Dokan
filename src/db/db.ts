@@ -1465,6 +1465,15 @@ export async function runMigrations() {
         await client.query('CREATE INDEX IF NOT EXISTS idx_product_images_storage_path ON product_images(storage_path) WHERE storage_path IS NOT NULL');
         await client.query('INSERT INTO schema_migrations(version) VALUES(49)');
       }
+      if (!(await client.query('SELECT 1 FROM schema_migrations WHERE version=50')).rowCount) {
+        await client.query(`CREATE TABLE IF NOT EXISTS customer_web_sessions (
+          id BIGSERIAL PRIMARY KEY, user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+          token_hash TEXT NOT NULL UNIQUE, expires_at TIMESTAMP NOT NULL, revoked_at TIMESTAMP NULL,
+          created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+        )`);
+        await client.query(`CREATE INDEX IF NOT EXISTS idx_customer_web_sessions_user ON customer_web_sessions(user_id,expires_at DESC)`);
+        await client.query('INSERT INTO schema_migrations(version) VALUES(50)');
+      }
       await client.query('COMMIT');
     } catch (err: any) {
       await client.query('ROLLBACK');
