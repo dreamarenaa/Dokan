@@ -26,7 +26,7 @@ jobs:
           cache: npm
       - name: Verify Ubuntu runner
         run: |
-          test "$RUNNER_NAME" = dokan-ubuntu
+          test "$RUNNER_NAME" = dokan-runner
           test "$(id -un)" = dokan-runner
       - name: Build and stage release
         shell: bash
