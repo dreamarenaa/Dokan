@@ -1,0 +1,36 @@
+name: Prepare local health test source
+
+on:
+  push:
+    branches: [local-health-test]
+    paths: [.github/workflows/local-health-source.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  prepare:
+    runs-on: [self-hosted, linux]
+    timeout-minutes: 10
+    steps:
+      - name: Check runner
+        shell: bash
+        run: |
+          test "$RUNNER_NAME" = dokan-runner
+          test "$(id -un)" = dokan-runner
+
+      - uses: actions/checkout@v6
+        with:
+          ref: e502d92d13bea7f16a8264ea02053ff98159820b
+          persist-credentials: false
+
+      - name: Save source for the local test
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          dest=$(mktemp -d "$HOME/dokan-health-source.XXXXXX")
+          git archive HEAD | tar -x -C "$dest"
+          test -s "$dest/server.ts"
+          test -s "$dest/package-lock.json"
+          echo "Source ready: $dest"
