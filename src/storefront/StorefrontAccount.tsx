@@ -47,7 +47,7 @@ const toEnglishDigits=(value:string)=>value.replace(/[۰-۹٠-٩]/g,char=>{
   return String(p>=0?p:arabic.indexOf(char));
 });
 
-export default function StorefrontAccount(){
+export default function StorefrontAccount({onSeller}:{onSeller?:(token:string)=>void}={}){
   const [theme,setTheme]=useState<'light'|'dark'>(()=>localStorage.getItem('sc_theme')==='dark'?'dark':'light');
 
   const [step,setStep]=useState<'phone'|'code'|'birthdate'>('phone');
@@ -105,6 +105,7 @@ export default function StorefrontAccount(){
     try {
       const result=await customerRequest<{token:string;account:CustomerAccount}>('/verify',{method:'POST',body:JSON.stringify({phone,code:value})});
       saveCustomerSession(result.token);setAccount(result.account);
+      if(onSeller)return;
       if(result.account.birthdate)returnAfterLogin();
       else setStep('birthdate');
     } catch (reason) {setError(reason.message)}
@@ -136,6 +137,7 @@ export default function StorefrontAccount(){
   };
 
   if(checking)return <DokanLoader/>;
+  if(account && onSeller)return <SellerSetup onSeller={onSeller} theme={theme}/>;
   if(account?.birthdate)return <StorefrontCustomerArea account={account} onAccountChange={saveAccount} onLogout={logout} theme={theme} onToggleTheme={toggleTheme}/>;
 
   return <main className={'chsf-page chacc-page'+(theme==='dark'?' chacc-dark':'')} dir="rtl">
@@ -166,6 +168,41 @@ export default function StorefrontAccount(){
           <label><input placeholder="1345" className="chacc-birth-input" id="chacc-birth-year" inputMode="numeric" autoComplete="bday-year" aria-label="سال تولد شمسی" maxLength={4} enterKeyHint="done" value={birth.year} onChange={event=>updateBirth('year',event.target.value)}/></label>
         </div>
       </form>}
+    </section>
+  </main>;
+}
+
+function SellerSetup({onSeller,theme}:{onSeller:(token:string)=>void;theme:string}){
+  const [step,setStep]=useState<'check'|'name'|'slug'>('check');
+  const [name,setName]=useState('');
+  const [slug,setSlug]=useState('');
+  const [error,setError]=useState('');
+  const [busy,setBusy]=useState(false);
+  const callback=useRef(onSeller);
+  const enter=async (create:boolean)=>{
+    if(busy)return;
+    setBusy(true);setError('');
+    try {
+      const result=await customerRequest<{needsStore?:boolean;token?:string}>('/seller-entry',{
+        method:'POST',body:JSON.stringify(create?{name,slug}:{})
+      });
+      if(result.token)callback.current(result.token);
+      else setStep('name');
+    }catch(e){setError((e as Error).message)}
+    finally{setBusy(false)}
+  };
+  useEffect(()=>{void enter(false)},[]);
+  if(step==='check'&&!error)return <DokanLoader/>;
+  return <main className={'chsf-page chacc-page'+(theme==='dark'?' chacc-dark':'')} dir="rtl">
+    <AccountShowcase/>
+    <section className="chacc-auth-card">
+      <div className="chacc-form-top"><a className="chacc-brand" href="/"><img src={theme==='dark'?'/account-night.svg':'/account-light.svg'} alt="دکان"/></a></div>
+      {error&&<p className="chacc-notice" role="alert">{error}</p>}
+      <form className="chacc-form" onSubmit={e=>{e.preventDefault();if(step==='check')void enter(false);else if(step==='name')setStep('slug');else void enter(true)}}>
+        {step==='name'&&<label>نام فروشگاه<input className="chacc-name-input" autoFocus required minLength={2} maxLength={100} value={name} onChange={e=>setName(e.target.value)}/></label>}
+        {step==='slug'&&<label>آدرس فروشگاه<input className="chacc-name-input" dir="ltr" autoFocus required pattern="[a-z0-9_\\-]{3,60}" value={slug} onChange={e=>setSlug(e.target.value.toLowerCase())}/></label>}
+        <button className="chacc-action" disabled={busy}>{step==='check'?'تلاش دوباره':step==='name'?'ادامه':'ساخت فروشگاه'}</button>
+      </form>
     </section>
   </main>;
 }
