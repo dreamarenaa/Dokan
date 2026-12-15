@@ -30,7 +30,13 @@ export function AccountShowcase(){
       {columns.map((items,column)=><div className={'chacc-column chacc-column-'+column} key={column}>
         <div className="chacc-track">{items.map(({image,size},index)=>
           <article className={"chacc-product chacc-product-size-"+size} key={image+'-'+index}>
-            <img src={image} loading="lazy" decoding="async" alt="محصول منتخب" onError={event=>{event.currentTarget.onerror=null;event.currentTarget.src='https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=900&h=1600&q=85'}}/>
+            <img src={image} loading="lazy" decoding="async" alt="محصول منتخب" onError={event=>{
+              const img=event.currentTarget;
+              if(img.dataset.localFallback)return;
+              img.dataset.localFallback='true';
+              const slot=1+showcasePhotoBank.indexOf(image)%10;
+              img.src='/account-showcase/'+String(slot).padStart(2,'0')+'.jpg';
+            }}/>
           </article>
         )}</div>
       </div>)}
