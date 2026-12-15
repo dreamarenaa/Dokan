@@ -21,7 +21,7 @@ jobs:
 
       - uses: actions/checkout@v6
         with:
-          ref: 18987da27d3b5b12b1fe89f41e1e9e39b591efa6
+          ref: 63ad6aa15dc66a05e360c2cdad9e498c412a6340
           persist-credentials: false
 
       - name: Save source for the local test
@@ -29,12 +29,13 @@ jobs:
         run: |
           set -euo pipefail
           umask 077
-          dest=$(mktemp -d "$HOME/dokan-release-18987da.XXXXXX")
+          dest=$(mktemp -d "$HOME/dokan-release-63ad6aa.XXXXXX")
           git archive HEAD | tar -x -C "$dest"
           test -s "$dest/server.ts"
           test -s "$dest/package-lock.json"
           cd "$dest"
           npm ci --no-audit --no-fund
           npm run build
+          for photo in $(seq -w 01 10); do test -s "dist/account-showcase/$photo.jpg"; done
           test -s dist/server.js
           echo "Release ready: $dest"
