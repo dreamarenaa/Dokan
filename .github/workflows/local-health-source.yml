@@ -21,7 +21,7 @@ jobs:
 
       - uses: actions/checkout@v6
         with:
-          ref: e502d92d13bea7f16a8264ea02053ff98159820b
+          ref: 427d94251ffe31041342408a1ae5ed00f2b2cf53
           persist-credentials: false
 
       - name: Save source for the local test
@@ -29,8 +29,12 @@ jobs:
         run: |
           set -euo pipefail
           umask 077
-          dest=$(mktemp -d "$HOME/dokan-health-source.XXXXXX")
+          dest=$(mktemp -d "$HOME/dokan-release-427d942.XXXXXX")
           git archive HEAD | tar -x -C "$dest"
           test -s "$dest/server.ts"
           test -s "$dest/package-lock.json"
-          echo "Source ready: $dest"
+          cd "$dest"
+          npm ci --no-audit --no-fund
+          npm run build
+          test -s dist/server.js
+          echo "Release ready: $dest"
