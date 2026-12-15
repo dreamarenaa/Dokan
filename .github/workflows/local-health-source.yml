@@ -21,7 +21,7 @@ jobs:
 
       - uses: actions/checkout@v6
         with:
-          ref: b5ac6077b463a527672b560ec951ca1f547d3a86
+          ref: 18987da27d3b5b12b1fe89f41e1e9e39b591efa6
           persist-credentials: false
 
       - name: Save source for the local test
@@ -29,7 +29,7 @@ jobs:
         run: |
           set -euo pipefail
           umask 077
-          dest=$(mktemp -d "$HOME/dokan-release-b5ac607.XXXXXX")
+          dest=$(mktemp -d "$HOME/dokan-release-18987da.XXXXXX")
           git archive HEAD | tar -x -C "$dest"
           test -s "$dest/server.ts"
           test -s "$dest/package-lock.json"
