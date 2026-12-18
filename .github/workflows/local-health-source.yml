@@ -21,7 +21,7 @@ jobs:
 
       - uses: actions/checkout@v6
         with:
-          ref: 7ad3d511cff846af9248d88f626b5e6bcf91008f
+          ref: db154b39843b4023bd383912fb3fb1c6562fb3de
           fetch-depth: 0
           persist-credentials: false
 
@@ -30,16 +30,17 @@ jobs:
         run: |
           set -euo pipefail
           umask 077
-          dest=$(mktemp -d "$HOME/dokan-gallery-7ad3d51.XXXXXX")
-          git archive 63ad6aa15dc66a05e360c2cdad9e498c412a6340 | tar -x -C "$dest"
-          git archive HEAD public/account-showcase | tar -x -C "$dest"
-          mv "$dest/public/account-showcase" "$dest/public/gallery-7ad3d51"
-          sed -i 's|/account-showcase/|/gallery-7ad3d51/|g' "$dest/src/storefront/StorefrontAccount.tsx"
+          dest=$(mktemp -d "$HOME/dokan-phone-db154b3.XXXXXX")
+          git archive HEAD | tar -x -C "$dest"
           test -s "$dest/server.ts"
           test -s "$dest/package-lock.json"
           cd "$dest"
           npm ci --no-audit --no-fund
+          sed -i 's/server.listen(PORT, "0.0.0.0"/server.listen(PORT, "127.0.0.1"/' server.ts
+          grep -Fq 'server.listen(PORT, "127.0.0.1"' server.ts
           npm run build
-          for photo in $(seq -w 01 10); do test -s "dist/gallery-7ad3d51/$photo.jpg"; done
+          grep -Fq '/seller-entry' dist/assets/*.js
+          grep -Fq '/account-showcase/' dist/assets/*.js
+          for photo in $(seq -w 01 10); do test -s "dist/account-showcase/$photo.jpg"; done
           test -s dist/server.js
           echo "Release ready: $dest"
