@@ -7,7 +7,7 @@ import {clearCustomerSession, CustomerApiError, customerRequest, customerSignedI
 import './storefront-account.css';
 
 const showcasePhotoBank = Array.from({length:10}, (_, index) =>
-  '/account-showcase/' + String(index + 1).padStart(2, '0') + '.jpg'
+  '/account-showcase/' + String(index + 1).padStart(2, '0') + '.jpg?v=7ad3d51'
 );
 
 export function AccountShowcase(){

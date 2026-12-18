@@ -1474,6 +1474,29 @@ export async function runMigrations() {
         await client.query(`CREATE INDEX IF NOT EXISTS idx_customer_web_sessions_user ON customer_web_sessions(user_id,expires_at DESC)`);
         await client.query('INSERT INTO schema_migrations(version) VALUES(50)');
       }
+      if (!(await client.query('SELECT 1 FROM schema_migrations WHERE version=51')).rowCount) {
+        await client.query(`CREATE TABLE IF NOT EXISTS customer_login_codes (
+          phone TEXT PRIMARY KEY, digest TEXT NOT NULL, challenge TEXT NOT NULL,
+          requested_at TIMESTAMPTZ NOT NULL DEFAULT NOW(), expires_at TIMESTAMPTZ NOT NULL,
+          attempts INT NOT NULL DEFAULT 0, consumed_at TIMESTAMPTZ
+        );
+        CREATE TABLE IF NOT EXISTS customer_login_requests (
+          source TEXT NOT NULL, phone TEXT NOT NULL, created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+        );
+        CREATE INDEX IF NOT EXISTS customer_login_requests_source_time ON customer_login_requests(source,created_at);
+        CREATE INDEX IF NOT EXISTS customer_login_requests_phone_time ON customer_login_requests(phone,created_at);
+        CREATE INDEX IF NOT EXISTS customer_login_requests_time ON customer_login_requests(created_at);
+        CREATE TABLE IF NOT EXISTS customer_login_accounts (
+          user_id INT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+          phone TEXT NOT NULL UNIQUE, birthdate JSONB
+        );
+        CREATE TABLE IF NOT EXISTS customer_favorite_products (
+          user_id INT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+          product_id INT NOT NULL REFERENCES products(id) ON DELETE CASCADE,
+          PRIMARY KEY(user_id,product_id)
+        )`);
+        await client.query('INSERT INTO schema_migrations(version) VALUES(51)');
+      }
       await client.query('COMMIT');
     } catch (err: any) {
       await client.query('ROLLBACK');
