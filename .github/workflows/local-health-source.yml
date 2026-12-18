@@ -19,12 +19,28 @@ jobs:
           test "$RUNNER_NAME" = dokan-runner
           test "$(id -un)" = dokan-runner
 
-      - name: Check release permissions
+      - uses: actions/checkout@v6
+        with:
+          ref: 7dc47343decefb74f4cb99551426a18504da9a20
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Save source for the local test
+        shell: bash
         run: |
-          live=$(systemctl show dokan.service -p WorkingDirectory --value)
-          for dir in "$live/dist" "$live/dist/assets" /etc/systemd/system; do
-            if test -w "$dir"; then echo "$dir writable"; else echo "$dir read-only"; fi
-          done
-          if systemctl show dokan.service -p Environment --value | grep -q 'MELIPAYAMAK_ENABLED=true'; then echo 'SMS enabled'; else echo 'SMS flag absent from service environment'; fi
-          if sudo -n -l /usr/bin/systemctl restart dokan.service >/dev/null 2>&1; then echo 'Service restart allowed'; fi
-          if test -d "$HOME/dokan/current"; then echo 'Release link present'; fi
+          set -euo pipefail
+          umask 077
+          dest=$(mktemp -d "$HOME/dokan-phone-7dc4734.XXXXXX")
+          git archive HEAD | tar -x -C "$dest"
+          test -s "$dest/server.ts"
+          test -s "$dest/package-lock.json"
+          cd "$dest"
+          npm ci --no-audit --no-fund
+          sed -i 's/server.listen(PORT, "0.0.0.0"/server.listen(PORT, "127.0.0.1"/' server.ts
+          grep -Fq 'server.listen(PORT, "127.0.0.1"' server.ts
+          npm run build
+          grep -Fq '/seller-entry' dist/assets/*.js
+          grep -Fq '/account-showcase/' dist/assets/*.js
+          for photo in $(seq -w 01 10); do test -s "dist/account-showcase/$photo.jpg"; done
+          test -s dist/server.js
+          echo "Release ready: $dest"
