@@ -172,52 +172,94 @@ export default function StorefrontAccount({onSeller}:{onSeller?:(token:string)=>
   </main>;
 }
 
+type SellerPhoto = 'logo' | 'cover';
+type SellerSession = {token:string;storeId:number};
+
 function SellerSetup({onSeller,theme}:{onSeller:(token:string)=>void;theme:string}){
-  const [step,setStep]=useState<'check'|'name'|'slug'>('check');
+  const [checking,setChecking]=useState(true);
   const [name,setName]=useState('');
   const [slug,setSlug]=useState('');
-  const [error,setError]=useState('');
   const [busy,setBusy]=useState(false);
-  const callback=useRef(onSeller);
+  const [error,setError]=useState('');
+  const [session,setSession]=useState<SellerSession|null>(null);
+  const [photos,setPhotos]=useState<Partial<Record<SellerPhoto,File>>>({});
   const started=useRef(false);
-  const enter=async (create:boolean)=>{
-    if(busy)return;
-    setBusy(true);setError('');
+  const check=async()=>{
+    setChecking(true);
+    setError('');
     try {
-      const result=await customerRequest<{needsStore?:boolean;token?:string}>('/seller-entry',{
-        method:'POST',body:JSON.stringify(create?{name,slug}:{})
-      });
-      if(result.token)callback.current(result.token);
-      else setStep('name');
+      const result=await customerRequest<{token?:string;needsStore?:boolean}>('/seller-entry',{method:'POST',body:'{}'});
+      if(result.token)onSeller(result.token);
+      else if(result.needsStore)setChecking(false);
+      else throw Error('پاسخ ورود معتبر نیست.');
     }catch(e){setError((e as Error).message)}
-    finally{setBusy(false)}
   };
   useEffect(()=>{
     if(started.current)return;
     started.current=true;
-    void enter(false);
+    void check();
   },[]);
-  if(step==='check'&&!error)return <DokanLoader/>;
-  return <main className={'chsf-page chacc-page'+(theme==='dark'?' chacc-dark':'')} dir="rtl">
-    <AccountShowcase/>
-    <section className="chacc-auth-card">
-      <div className="chacc-form-top"><a className="chacc-brand" href="/"><img src={theme==='dark'?'/account-night.svg':'/account-light.svg'} alt="دکان"/></a></div>
-      {error&&<p className="chacc-notice" aria-live="polite">{error}</p>}
-      <form className="chacc-form" onSubmit={e=>{e.preventDefault();if(step==='check')void enter(false);else if(step==='name'){if(name.trim().length<2){setError('نام فروشگاه را کامل وارد کنید.');return}setError('');setStep('slug');}else void enter(true)}}>
-        {step==='name'&&<>
-          <label htmlFor="seller-name">نام فروشگاه</label>
-          <input id="seller-name" className="chacc-phone-input" autoFocus required minLength={2}
-            maxLength={100} disabled={busy} enterKeyHint="next" value={name}
-            onChange={e=>setName(e.target.value)}/>
-        </>}
-        {step==='slug'&&<>
-          <label htmlFor="seller-slug">آدرس فروشگاه</label>
-          <input id="seller-slug" className="chacc-phone-input" dir="ltr" autoFocus required
-            minLength={3} maxLength={60} autoCapitalize="none" disabled={busy} enterKeyHint="done"
-            value={slug} onChange={e=>setSlug(e.target.value.toLowerCase().replace(/[^a-z0-9_-]/g,''))}/>
-        </>}
-        <button className="chacc-action" disabled={busy}>{step==='check'?'تلاش دوباره':step==='name'?'ادامه':'ساخت فروشگاه'}</button>
-      </form>
-    </section>
+  const save=async()=>{
+    if(busy)return;
+    setBusy(true);
+    setError('');
+    try{
+      const current=session||await customerRequest<SellerSession>('/seller-entry',{
+        method:'POST',body:JSON.stringify({name:name.trim(),slug})
+      });
+      setSession(current);
+      for(const kind of ['cover','logo'] as const){
+        const file=photos[kind];
+        if(!file)continue;
+        const body=new FormData();
+        body.append('storeId',String(current.storeId));
+        body.append('image',file);
+        const response=await fetch('/api/seller/store/media/'+kind,{
+          method:'POST',headers:{Authorization:'Bearer '+current.token},body
+        });
+        if(!response.ok)throw Error('فروشگاه ساخته شد. بارگذاری '+(kind==='cover'?'کاور':'لوگو')+' انجام نشد. تصویر را تغییر دهید یا دوباره تلاش کنید.');
+      }
+      onSeller(current.token);
+    }catch(e){setError((e as Error).message)}
+    finally{setBusy(false)}
+  };
+  if(checking)return error?<main dir="rtl"><p>{error}</p><button onClick={check}>تلاش دوباره</button></main>:<DokanLoader/>;
+  return <main className={'chsf-page seller-first-store'+(theme==='dark'?' chacc-dark':'')} dir="rtl">
+    <form className="pageSection storeSettingsPage" onSubmit={event=>{event.preventDefault();void save()}}>
+      <h1>فروشگاه من</h1>
+      <div className="storeIdentityMedia">
+        {(['cover','logo'] as const).map(kind=><SellerPhotoField key={kind} kind={kind} file={photos[kind]}
+          disabled={busy} onChange={file=>setPhotos(previous=>({...previous,[kind]:file}))}/>)}
+      </div>
+      <label>نام فروشگاه
+        <input required minLength={2} maxLength={100} disabled={busy||!!session} value={name}
+          placeholder="مثلاً گالری مهتاب" onChange={e=>setName(e.target.value)}/>
+      </label>
+      <label>آدرس فروشگاه (اختیاری)
+        <input dir="ltr" disabled={busy||!!session} minLength={3} maxLength={60}
+          placeholder="mahtab" value={slug} onChange={e=>setSlug(e.target.value.toLowerCase().replace(/[^a-z0-9_-]/g,''))}/>
+      </label>
+      <small>{slug?'dokan.one/store/'+slug:'اگر خالی بگذارید، دکان برایتان آدرس می‌سازد.'}</small>
+      {error&&<p aria-live="polite">{error}</p>}
+      <button className="primary" disabled={busy||name.trim().length<2}>{busy?'در حال ذخیره…':session?'تلاش دوباره':'ذخیره و ورود به پنل'}</button>
+      {session&&error&&<button type="button" onClick={()=>onSeller(session.token)}>ادامه بدون عکس</button>}
+    </form>
   </main>;
+}
+
+function SellerPhotoField({kind,file,disabled,onChange}:{
+  kind:SellerPhoto;file?:File;disabled:boolean;onChange:(file:File)=>void
+}){
+  const [preview,setPreview]=useState('');
+  useEffect(()=>{
+    if(!file)return;
+    const url=URL.createObjectURL(file);
+    setPreview(url);
+    return ()=>URL.revokeObjectURL(url);
+  },[file]);
+  return <label className={'seller-first-photo '+kind}>
+    {preview?<img src={preview} alt={kind==='cover'?'کاور':'لوگو'}/>:kind==='cover'?'+ عکس کاور':'+ لوگو'}
+    <input type="file" accept="image/jpeg,image/png,image/webp" disabled={disabled}
+      onChange={e=>{const selected=e.target.files?.[0];if(selected)onChange(selected)}}/>
+  </label>;
 }

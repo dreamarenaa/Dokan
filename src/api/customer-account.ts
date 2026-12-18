@@ -148,9 +148,10 @@ export function createCustomerAccountRouter() {
       const user = res.locals.userId;
       await client.query('SELECT id FROM users WHERE id=$1 FOR UPDATE',[user]);
       const existing = await client.query('SELECT id FROM stores WHERE owner_id=$1 LIMIT 1',[user]);
+      let storeId=existing.rows[0]?.id;
       if (!existing.rowCount) {
         const name = String(req.body?.name || '').trim();
-        const slug = String(req.body?.slug || '').trim();
+        const slug = String(req.body?.slug || '').trim() || (name ? 'shop-'+randomBytes(6).toString('hex') : '');
         if (!name && !slug) {
           await client.query('ROLLBACK');
           return res.json({needsStore:true});
@@ -160,12 +161,13 @@ export function createCustomerAccountRouter() {
           return res.status(400).json({error:'نام یا آدرس فروشگاه معتبر نیست.'});
         }
         const store=await client.query('INSERT INTO stores(owner_id,name,slug) VALUES($1,$2,$3) RETURNING id',[user,name,slug]);
+        storeId=store.rows[0].id;
         await client.query("INSERT INTO subscriptions(store_id,plan,status,amount_toman) VALUES($1,'NOVPA','ACTIVE',0)",[store.rows[0].id]);
       }
       const sellerToken=randomBytes(32).toString('hex');
       await client.query("INSERT INTO web_sessions(user_id,token_hash,expires_at) VALUES($1,$2,NOW()+INTERVAL '30 days')",[user,hash(sellerToken)]);
       await client.query('COMMIT');
-      res.json({token:sellerToken});
+      res.json({token:sellerToken,storeId});
     } catch (error) {
       await client.query('ROLLBACK');
       if ((error as {code?:string}).code==='23505') return res.status(409).json({error:'این آدرس فروشگاه قبلاً انتخاب شده است.'});
