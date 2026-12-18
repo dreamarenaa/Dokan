@@ -7,7 +7,7 @@ import {clearCustomerSession, CustomerApiError, customerRequest, customerSignedI
 import './storefront-account.css';
 
 const showcasePhotoBank = Array.from({length:10}, (_, index) =>
-  '/account-showcase/' + String(index + 1).padStart(2, '0') + '.jpg?v=7ad3d51'
+  '/account-showcase/' + String(index + 1).padStart(2, '0') + '.jpg?v=products-10'
 );
 
 export function AccountShowcase(){
@@ -55,7 +55,7 @@ export default function StorefrontAccount({onSeller}:{onSeller?:(token:string)=>
   const [code,setCode]=useState('');
   const [birth,setBirth]=useState<PersianBirthday>(emptyBirth);
   const [account,setAccount]=useState<CustomerAccount|null>(null);
-  const [checking,setChecking]=useState(customerSignedIn);
+  const [checking,setChecking]=useState(()=>!onSeller && customerSignedIn());
   const [busy,setBusy]=useState(false);
   const [error,setError]=useState('');
   const pending=useRef(false);
@@ -70,7 +70,7 @@ export default function StorefrontAccount({onSeller}:{onSeller?:(token:string)=>
   },[theme]);
 
   useEffect(()=>{
-    if(!customerSignedIn())return;
+    if(onSeller || !customerSignedIn())return;
     const controller=new AbortController();
     customerRequest<CustomerAccount>('',{signal:controller.signal})
       .then(profile=>{setAccount(profile);if(!profile.birthdate)setStep('birthdate')})
@@ -179,6 +179,7 @@ function SellerSetup({onSeller,theme}:{onSeller:(token:string)=>void;theme:strin
   const [error,setError]=useState('');
   const [busy,setBusy]=useState(false);
   const callback=useRef(onSeller);
+  const started=useRef(false);
   const enter=async (create:boolean)=>{
     if(busy)return;
     setBusy(true);setError('');
@@ -191,16 +192,30 @@ function SellerSetup({onSeller,theme}:{onSeller:(token:string)=>void;theme:strin
     }catch(e){setError((e as Error).message)}
     finally{setBusy(false)}
   };
-  useEffect(()=>{void enter(false)},[]);
+  useEffect(()=>{
+    if(started.current)return;
+    started.current=true;
+    void enter(false);
+  },[]);
   if(step==='check'&&!error)return <DokanLoader/>;
   return <main className={'chsf-page chacc-page'+(theme==='dark'?' chacc-dark':'')} dir="rtl">
     <AccountShowcase/>
     <section className="chacc-auth-card">
       <div className="chacc-form-top"><a className="chacc-brand" href="/"><img src={theme==='dark'?'/account-night.svg':'/account-light.svg'} alt="دکان"/></a></div>
       {error&&<p className="chacc-notice" aria-live="polite">{error}</p>}
-      <form className="chacc-form" onSubmit={e=>{e.preventDefault();if(step==='check')void enter(false);else if(step==='name')setStep('slug');else void enter(true)}}>
-        {step==='name'&&<label>نام فروشگاه<input className="chacc-name-input" autoFocus required minLength={2} maxLength={100} value={name} onChange={e=>setName(e.target.value)}/></label>}
-        {step==='slug'&&<label>آدرس فروشگاه<input className="chacc-name-input" dir="ltr" autoFocus required pattern="[a-z0-9_\\-]{3,60}" value={slug} onChange={e=>setSlug(e.target.value.toLowerCase())}/></label>}
+      <form className="chacc-form" onSubmit={e=>{e.preventDefault();if(step==='check')void enter(false);else if(step==='name'){if(name.trim().length<2){setError('نام فروشگاه را کامل وارد کنید.');return}setError('');setStep('slug');}else void enter(true)}}>
+        {step==='name'&&<>
+          <label htmlFor="seller-name">نام فروشگاه</label>
+          <input id="seller-name" className="chacc-phone-input" autoFocus required minLength={2}
+            maxLength={100} disabled={busy} enterKeyHint="next" value={name}
+            onChange={e=>setName(e.target.value)}/>
+        </>}
+        {step==='slug'&&<>
+          <label htmlFor="seller-slug">آدرس فروشگاه</label>
+          <input id="seller-slug" className="chacc-phone-input" dir="ltr" autoFocus required
+            minLength={3} maxLength={60} autoCapitalize="none" disabled={busy} enterKeyHint="done"
+            value={slug} onChange={e=>setSlug(e.target.value.toLowerCase().replace(/[^a-z0-9_-]/g,''))}/>
+        </>}
         <button className="chacc-action" disabled={busy}>{step==='check'?'تلاش دوباره':step==='name'?'ادامه':'ساخت فروشگاه'}</button>
       </form>
     </section>
