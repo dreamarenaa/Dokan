@@ -32,7 +32,7 @@ export function AccountShowcase(){
       {columns.map((items,column)=><div className={'chacc-column chacc-column-'+column} key={column}>
         <div className="chacc-track">{items.map(({image,size},index)=>
           <article className={"chacc-product chacc-product-size-"+size} key={image+'-'+index}>
-            <img src={image} loading="lazy" decoding="async" alt="محصول منتخب"/>
+            <img src={image} loading="eager" decoding="async" alt="محصول منتخب"/>
           </article>
         )}</div>
       </div>)}
@@ -151,7 +151,7 @@ export default function StorefrontAccount({onSeller}:{onSeller?:(token:string)=>
         <a className="chacc-brand" href="/" aria-label="دکان، صفحه اصلی"><img src={theme==='dark'?'/account-night.svg':'/account-light.svg'} alt="دکان"/></a>
       </div>
       <div className="chacc-login-copy"><h4 className="chacc-tagline" dir="ltr">One ecosystem to help your life grow.</h4></div>
-      {error&&<p className="chacc-notice" role="alert">{error}</p>}
+      {error&&<p className="chacc-field-hint" aria-live="polite">{error}</p>}
       {step==='phone'&&<form className="chacc-form" onSubmit={event=>{event.preventDefault();void submitPhone(phone)}}>
         <label htmlFor="chacc-phone">شماره تماس خود را برای دریافت کد ورود وارد نمایید.</label>
         <input className="chacc-phone-input" id="chacc-phone" type="tel" inputMode="numeric" autoComplete="tel" dir="ltr" value={phone} maxLength={11} disabled={busy} onChange={event=>{const value=toEnglishDigits(event.target.value).replace(/\D/g,'').slice(0,11);setPhone(value);if(value.length===11)void submitPhone(value)}}/>
@@ -197,7 +197,7 @@ function SellerSetup({onSeller,theme}:{onSeller:(token:string)=>void;theme:strin
     <AccountShowcase/>
     <section className="chacc-auth-card">
       <div className="chacc-form-top"><a className="chacc-brand" href="/"><img src={theme==='dark'?'/account-night.svg':'/account-light.svg'} alt="دکان"/></a></div>
-      {error&&<p className="chacc-notice" role="alert">{error}</p>}
+      {error&&<p className="chacc-notice" aria-live="polite">{error}</p>}
       <form className="chacc-form" onSubmit={e=>{e.preventDefault();if(step==='check')void enter(false);else if(step==='name')setStep('slug');else void enter(true)}}>
         {step==='name'&&<label>نام فروشگاه<input className="chacc-name-input" autoFocus required minLength={2} maxLength={100} value={name} onChange={e=>setName(e.target.value)}/></label>}
         {step==='slug'&&<label>آدرس فروشگاه<input className="chacc-name-input" dir="ltr" autoFocus required pattern="[a-z0-9_\\-]{3,60}" value={slug} onChange={e=>setSlug(e.target.value.toLowerCase())}/></label>}

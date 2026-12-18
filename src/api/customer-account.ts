@@ -231,7 +231,7 @@ export function createCustomerAccountRouter() {
   router.put('/addresses',async (req,res,next) => {
     const {id,title,recipient,phone,address,postal,province,city} = req.body ?? {};
     if (![title,recipient,address,province,city].every(x=>typeof x==='string' && x.trim() && x.length<=600)
-      || !/^09\d{9}$/.test(digits(phone)) || !/^\d{10}$/.test(digits(postal))
+      || !/^09\d{9}$/.test(digits(phone)) || (postal!=='' && !/^\d{10}$/.test(digits(postal)))
       || (id && !/^\d+$/.test(digits(id)))) return res.status(400).json({error:'اطلاعات نشانی را کامل و درست وارد کنید.'});
     try {
       const params = [res.locals.userId,title.trim(),recipient.trim(),phone,address.trim(),postal,province.trim(),city.trim()];
@@ -241,7 +241,7 @@ export function createCustomerAccountRouter() {
         : await pool.query(`INSERT INTO customer_addresses(user_id,title,recipient_name,mobile,postal_address,postal_code,province,city)
           VALUES($1,$2,$3,$4,$5,$6,$7,$8) RETURNING id`,params);
       if (!result.rowCount) return res.status(404).json({error:'نشانی پیدا نشد.'});
-      res.sendStatus(204);
+      res.json({id:String(result.rows[0].id)});
     } catch (error) { next(error); }
   });
   router.delete('/addresses/:id',async (req,res,next) => {

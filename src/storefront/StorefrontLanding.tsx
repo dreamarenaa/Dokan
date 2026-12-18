@@ -1,3 +1,4 @@
+import {showMarketplace} from './marketplace-visibility';
 import './storefront-controls.css';
 import type {ButtonHTMLAttributes} from 'react';
 import {useEffect, useMemo, useRef, useState, type ReactNode, type ChangeEvent} from 'react';
@@ -359,8 +360,8 @@ export function StorefrontBottomNav({theme='light',onCart,onHome,onToggleTheme,h
   return <>
     <nav className={'chsf-bottom-nav'+(!showCart?' chsf-bottom-nav-no-cart':'')} aria-label="پیمایش فروشگاه">
       {showCart&&<button type="button" aria-label="سبد خرید" onClick={onCart}><ShoppingBag size={21}/></button>}
-      {onHome?<button type="button" aria-label="خانه" onClick={onHome}><Flame size={22}/></button>:
-        <a className={homeActive?'chsf-nav-home':undefined} href={homeActive?'/':'#chsf-top'} aria-label={homeActive?'ویترین همه فروشگاه‌ها':'خانه'}><Flame size={22}/></a>}
+      {showMarketplace&&(onHome?<button type="button" aria-label="خانه" onClick={onHome}><Flame size={22}/></button>:
+        <a className={homeActive?'chsf-nav-home':undefined} href={homeActive?'/':'#chsf-top'} aria-label={homeActive?'ویترین همه فروشگاه‌ها':'خانه'}><Flame size={22}/></a>)}
       <a href="/account" aria-label="پروفایل دکان"><UserRound size={21}/></a>
     </nav>
     {onToggleTheme&&<FloatingAction aria-label={theme==='light'?'حالت تاریک':'حالت روشن'} onClick={onToggleTheme}>
