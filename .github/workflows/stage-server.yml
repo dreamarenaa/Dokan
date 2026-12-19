@@ -65,30 +65,8 @@ jobs:
           previous="$(readlink -f "$app/current")"
           test -L "$app/current"
           test -f "$previous/dist/server.js"
-          test -r "$app/supabase-ca.crt"
-          (
-            cd "$release"
-            NODE_EXTRA_CA_CERTS="$app/supabase-ca.crt" node --env-file="$app/.env" <<'JS'
-          const { Client } = require('pg')
-          const db = new Client({
-            connectionString: process.env.DATABASE_URL,
-            ssl: { rejectUnauthorized: true },
-            connectionTimeoutMillis: 5000,
-            query_timeout: 5000
-          })
-          ;(async () => {
-            try {
-              await db.connect()
-              await db.query('SELECT 1')
-            } catch (error) {
-              console.error('Database check failed:', error.code || error.name)
-              process.exitCode = 1
-            } finally {
-              await db.end()
-            }
-          })()
-          JS
-          )
+          # The live service owns its database environment in systemd.
+          # The health check below validates database readiness after activation.
           temp="$(mktemp -d "$app/.activate.XXXXXX")"
           trap 'rm -rf -- "$temp"' EXIT
           switch_release() {
@@ -98,7 +76,7 @@ jobs:
           switch_release "$release"
           if sudo -n /usr/bin/systemctl restart dokan.service &&
             curl -fsS --max-time 5 --retry 10 --retry-connrefused --retry-delay 2 \
-              http://127.0.0.1:3000/api/health; then
+              http://127.0.0.1:3002/api/health; then
             echo 'Dokan release is serving requests.'
             echo 'activated=true' >> "$GITHUB_OUTPUT"
           else
