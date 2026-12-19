@@ -1,5 +1,7 @@
 import { Router, type Request } from 'express';
 import { createHash, createHmac, randomBytes, randomInt } from 'node:crypto';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { pool } from '../db/db.js';
 import { persianBirthday } from '../core/persian-birthday.js';
 
@@ -21,7 +23,12 @@ const accountSql = `SELECT a.phone, COALESCE(p.full_name,'کاربر جدید') 
   FROM customer_login_accounts a LEFT JOIN customer_profiles p ON p.user_id=a.user_id WHERE a.user_id=$1`;
 const testMode = (phone:string) => (process.env.NODE_ENV === 'development' || process.env.NODE_ENV === 'test')
   && process.env.CUSTOMER_LOGIN_TEST_PHONE === phone;
-const secret = () => process.env.APP_ENCRYPTION_KEY || (process.env.NODE_ENV === 'test' || process.env.NODE_ENV === 'development' ? 'dokan-development-only' : '');
+const systemdAppKey = () => {
+  const directory = process.env.CREDENTIALS_DIRECTORY;
+  if (!directory) return '';
+  try { return readFileSync(join(directory,'appkey'),'utf8').trim(); } catch { return ''; }
+};
+const secret = () => process.env.APP_ENCRYPTION_KEY || systemdAppKey() || (process.env.NODE_ENV === 'test' || process.env.NODE_ENV === 'development' ? 'dokan-development-only' : '');
 const codeHash = (phone:string, code:string) => createHmac('sha256', secret()).update(phone + ':' + code).digest('hex');
 
 export function createCustomerAccountRouter() {
