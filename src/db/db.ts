@@ -1,7 +1,13 @@
 import pkg from 'pg';
+import { readFileSync } from 'node:fs';
 const { Pool } = pkg;
 
 const connectionString = process.env.DATABASE_URL;
+const credentialDirectory = process.env.CREDENTIALS_DIRECTORY;
+const credentialPassword = credentialDirectory
+  ? readFileSync(`${credentialDirectory}/dbpass`, 'utf8').replace(/[\\r\\n]+$/, '')
+  : undefined;
+const databasePassword = process.env.DATABASE_PASSWORD || credentialPassword;
 
 if (!connectionString) {
   console.error('❌ ERROR: DATABASE_URL environment variable is not set. Please provide the Supabase PostgreSQL connection string.');
@@ -12,6 +18,7 @@ const useSsl = process.env.DATABASE_SSL === 'true' || (connectionString && (conn
 
 export const pool = new Pool({
   connectionString: connectionString || '',
+  password: databasePassword,
   ssl: useSsl ? { rejectUnauthorized: true } : undefined,
 });
 
