@@ -150,7 +150,7 @@ export default function StorefrontProductDetail({data,store,storeRules=[],storeF
  const toggleInfo=(key:'rules'|'faqs')=>setInfoExpanded(v=>({...v,[key]:!v[key]}));
  const imageCount=Math.max(1,Math.min(200,Number(listingImageCount||product.image_count||1)));
  const onSwipeEnd=(x:number)=>{if(touchStart.current===null)return;const delta=x-touchStart.current;touchStart.current=null;if(Math.abs(delta)>45)setPhoto(i=>Math.min(imageCount-1,Math.max(0,i+(delta>0?1:-1))));};
- const photoUrl=(i:number)=>i===0?`/api/public/products/${product.id}/image`:`/api/public/products/${product.id}/image?index=${i}`;
+ const photoUrl=(i:number)=>`/api/public/products/${product.id}/image/${i}`;
 
  const tomanIcon=<svg className="chpd-price-unit" viewBox="0 0 67.66 125.53" width="10" height="19" fill="currentColor" aria-hidden="true">
   <rect x="28.83" y="86.99" width="9.66" height="9.67"/>
