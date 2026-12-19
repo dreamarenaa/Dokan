@@ -5,7 +5,7 @@ const { Pool } = pkg;
 const connectionString = process.env.DATABASE_URL;
 const credentialDirectory = process.env.CREDENTIALS_DIRECTORY;
 const credentialPassword = credentialDirectory
-  ? readFileSync(`${credentialDirectory}/dbpass`, 'utf8').replace(/[\\r\\n]+$/, '')
+  ? readFileSync(`${credentialDirectory}/dbpass`, 'utf8').replace(/\r?\n$/, '')
   : undefined;
 const databasePassword = process.env.DATABASE_PASSWORD || credentialPassword;
 
