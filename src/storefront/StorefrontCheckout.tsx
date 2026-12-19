@@ -105,12 +105,27 @@ export default function StorefrontCheckout({storeName='فروشگاه نمونه
   submitting.current=true;setSavingOrder(true);setNotice('');
   try{
    const file=payment==='card'?selectedReceipt.current:null;
-   const receipt=file?await new Promise<string>((resolve,reject)=>{
-    const reader=new FileReader();
-    reader.onload=()=>resolve(String(reader.result));
-    reader.onerror=()=>reject(new Error('خواندن تصویر رسید انجام نشد.'));
-    reader.readAsDataURL(file);
-   }):undefined;
+   const receipt=file?await (async()=>{
+    if(typeof file.arrayBuffer==='function'){
+     try{
+      const bytes=new Uint8Array(await file.arrayBuffer());
+      let base64='';
+      const chunkSize=0x6000;
+      for(let offset=0;offset<bytes.length;offset+=chunkSize){
+       const chunk=bytes.subarray(offset,Math.min(offset+chunkSize,bytes.length));
+       base64+=btoa(String.fromCharCode(...chunk));
+      }
+      return `data:${file.type};base64,${base64}`;
+     }catch{}
+    }
+    return await new Promise<string>((resolve,reject)=>{
+     const reader=new FileReader();
+     reader.onload=()=>typeof reader.result==='string'?resolve(reader.result):reject(new Error('خواندن تصویر رسید انجام نشد.'));
+     reader.onerror=()=>reject(new Error('خواندن تصویر رسید انجام نشد.'));
+     reader.onabort=()=>reject(new Error('خواندن تصویر رسید متوقف شد؛ دوباره انتخاب کنید.'));
+     try{reader.readAsDataURL(file)}catch{reject(new Error('خواندن تصویر رسید انجام نشد؛ دوباره انتخاب کنید.'))}
+    });
+   })():undefined;
    const normalize=(text:string)=>text.replace(/[۰-۹٠-٩]/g,d=>String(d.charCodeAt(0)-(d>='۰'?1776:1632)));
    if(!requestKey.current){
     const bytes=globalThis.crypto.getRandomValues(new Uint8Array(16));
@@ -176,7 +191,7 @@ export default function StorefrontCheckout({storeName='فروشگاه نمونه
    {enabled.length?<div className="chco-payment-grid">{enabled.map(method=><button type="button" key={method} className={'chco-payment-choice '+(payment===method?'selected':'')} onClick={()=>setPayment(method)}><span className="chco-radio">{payment===method&&<Check size={14}/>}</span><span>{methodLabel[method]}</span><CreditCard size={18}/></button>)}</div>:<p className="chco-note">روش پرداخت فعالی برای این فروشگاه وجود ندارد.</p>}
    {payment==='online'&&enabled.includes('online')&&<><button className="chco-select" onClick={()=>setGatewayOpen(v=>!v)} type="button">انتخاب درگاه پرداخت <ChevronDown size={18}/></button>{gatewayOpen&&<p className="chco-note">درگاه‌های فعال فروشگاه پس از اتصال به تنظیمات فروشنده نمایش داده می‌شوند.</p>}</>}
    {payment==='installments'&&enabled.includes('installments')&&<><button className="chco-select" onClick={()=>setInstallmentOpen(v=>!v)} type="button">انتخاب طرح اقساط <ChevronDown size={18}/></button>{installmentOpen&&<p className="chco-note">طرح‌های اقساط فعال فروشگاه پس از اتصال نمایش داده می‌شوند.</p>}</>}
-   <div className={"chco-coupon-card "+(couponApplied?"chco-coupon-valid":"")}><label className="chco-gift chco-gift-invoice chco-coupon-activate"><Percent size={18}/><span>کد تخفیف</span><input type="checkbox" checked={couponOpen} onChange={e=>setCouponOpen(e.target.checked)} aria-label="فعال‌سازی کد تخفیف"/></label>{couponOpen&&<div className="chco-coupon-field"><input value={coupon} onChange={e=>setCoupon(e.target.value)} aria-label="کد تخفیف"/><span className="chco-coupon-status" aria-live="polite">{couponApplied?<Check size={19} aria-label="کد معتبر"/>:couponChecking?<span className="chco-coupon-spinner" aria-label="در حال بررسی"/>:null}</span></div>}{couponOpen&&coupon.trim()&&!validateCoupon&&<small className="chco-coupon-note">اعتبارسنجی کد تخفیف پس از اتصال به سرور فعال می‌شود.</small>}</div>
+   <div className={"chco-coupon-card "+(couponApplied?"chco-coupon-valid":"")}><label className="chco-gift chco-gift-invoice chco-coupon-activate"><Percent size={18}/><span>کد تخفیف</span><input type="checkbox" checked={couponOpen} onChange={e=>setCouponOpen(e.target.checked)} aria-label="فعال‌سازی کد تخفیف"/></label>{couponOpen&&<div className="chco-coupon-field"><input value={coupon} onChange={e=>setCoupon(e.target.value)} aria-label="کد تخفیف" placeholder="کد تخفیف را وارد کنید"/><span className="chco-coupon-status" aria-live="polite">{couponApplied?<Check size={19} aria-label="کد معتبر"/>:couponChecking?<span className="chco-coupon-spinner" aria-label="در حال بررسی"/>:null}</span></div>}{couponOpen&&coupon.trim()&&!validateCoupon&&<small className="chco-coupon-note">اعتبارسنجی کد تخفیف پس از اتصال به سرور فعال می‌شود.</small>}</div>
    {payment==='card'&&enabled.includes('card')&&<>
     <div className="chco-bank-accounts">{(paymentCards.length?paymentCards.filter(account=>account.is_active!==false):cardNumber?[{card_holder:cardHolder,card_number:cardNumber}]:[]).map((account,i)=><div className="chco-bank-card" key={account.id??i}>
        <button type="button" className="chco-bank-holder" title="کپی نام دارنده حساب" onClick={()=>copyText(account.card_holder)}>{account.card_holder}</button>

@@ -2780,11 +2780,8 @@
 .chco.chco-dark .chco-invoice .chco-coupon-field input:focus-visible{
   background:#151515!important;background-color:#151515!important;
 }
-.chco:not(.chco-dark) .chco-invoice .chco-coupon-card:has(.chco-coupon-field) .chco-coupon-activate{
-  border-bottom:1px solid #f1f1f182!important;
-}
-.chco.chco-dark .chco-invoice .chco-coupon-card:has(.chco-coupon-field) .chco-coupon-activate{
-  border-bottom:1px solid #1f1f1fb8!important;
+.chco .chco-invoice .chco-coupon-card:has(.chco-coupon-field) .chco-coupon-activate{
+  border-bottom:1px solid var(--chco-soft-separator)!important;
 }
 /* Clear every separator, edge, and shadow from bank account rows and their contents. */
 .chco .chco-invoice .chco-bank-accounts,
