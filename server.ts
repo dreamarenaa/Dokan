@@ -7215,12 +7215,12 @@ const sendPublicProductImage = async (req,res) => {
   try {
     const imageIndex=req.params.index ?? req.query.index;
     const q=await pool.query(
-      \`SELECT storage_path,mime,image_data
+      `SELECT storage_path,mime,image_data
        FROM product_images
        WHERE product_id=$1
          AND (storage_path IS NOT NULL OR image_data IS NOT NULL)
        ORDER BY sort_order,id
-       LIMIT 1 OFFSET $2\`,
+       LIMIT 1 OFFSET $2`,
       [req.params.id,Math.max(0,Math.min(9,Number(imageIndex)||0))]
     );
 
