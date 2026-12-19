@@ -1,5 +1,12 @@
 import crypto from 'node:crypto';
-const encryptionSecret = process.env.APP_ENCRYPTION_KEY || (process.env.NODE_ENV === 'production' ? '' : 'development-only-key');
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+const systemdAppKey = () => {
+  const directory = process.env.CREDENTIALS_DIRECTORY;
+  if (!directory) return '';
+  try { return readFileSync(join(directory,'appkey'),'utf8').trim(); } catch { return ''; }
+};
+const encryptionSecret = process.env.APP_ENCRYPTION_KEY || systemdAppKey() || (process.env.NODE_ENV === 'production' ? '' : 'development-only-key');
 if (!encryptionSecret) throw new Error('APP_ENCRYPTION_KEY is required in production');
 const key = crypto.createHash('sha256').update(encryptionSecret).digest();
 export const hashToken=(v:string)=>crypto.createHash('sha256').update(v).digest('hex');
