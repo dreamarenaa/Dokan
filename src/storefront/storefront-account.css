@@ -171,8 +171,20 @@ html[data-theme="dark"] .chacc-name-input::placeholder{color:#151515a8}
 .chacc-phone-input,.chacc-code-input,.chacc-name-input,.chacc-birth-input,
 .chacc-phone-input::placeholder,.chacc-code-input::placeholder,.chacc-name-input::placeholder,.chacc-birth-input::placeholder{font-size:14px!important}
 
-.chacc-column .chacc-track{animation:none}
+
 .chacc-page .chacc-birth-input,.chacc-page .chacc-birth-input::placeholder{font-size:11px!important}
 .chacc-action{margin-top:8px;padding:8px 14px;border:0;border-radius:999px;background:var(--chsf-soft);color:var(--chsf-ink);font:inherit;cursor:pointer}
 .chacc-action:disabled{opacity:.55;cursor:wait}
 .chacc-notice{margin:0 0 8px;padding:8px 12px;border-radius:999px;background:var(--chsf-soft);color:var(--chsf-ink);font-size:11px}
+
+.seller-first-store .storeSettingsPage { display:grid; gap:18px; max-width:540px; margin:auto; padding:24px 18px 48px; }
+.seller-first-store h1 { font-size:22px; }
+.seller-first-store .storeIdentityMedia { position:relative;display:block;margin-bottom:32px; }
+.seller-first-store label { display:grid;gap:8px; }
+.seller-first-store input:not([type=file]) { padding:14px;border:1px solid #8885;border-radius:14px;background:transparent;color:inherit;font:inherit;width:100%; }
+.seller-first-store .seller-first-photo { position:relative;place-items:center;overflow:hidden;background:var(--chsf-soft,#8882);cursor:pointer;border:1px dashed #8888; }
+.seller-first-photo.cover { width:100%;height:164px;border-radius:20px; }
+.seller-first-store .seller-first-photo.logo { position:absolute;right:18px;bottom:-32px;width:86px;height:86px;border-radius:50%;background:var(--chsf-bg,#fff); }
+.seller-first-photo input,.seller-first-photo img { position:absolute;inset:0;width:100%;height:100%;object-fit:cover; }
+.seller-first-photo input { opacity:0;cursor:pointer; }
+.seller-first-photo:focus-within { outline:2px solid currentColor; }

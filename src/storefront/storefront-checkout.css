@@ -2780,11 +2780,8 @@
 .chco.chco-dark .chco-invoice .chco-coupon-field input:focus-visible{
   background:#151515!important;background-color:#151515!important;
 }
-.chco:not(.chco-dark) .chco-invoice .chco-coupon-card:has(.chco-coupon-field) .chco-coupon-activate{
-  border-bottom:1px solid #f1f1f182!important;
-}
-.chco.chco-dark .chco-invoice .chco-coupon-card:has(.chco-coupon-field) .chco-coupon-activate{
-  border-bottom:1px solid #1f1f1fb8!important;
+.chco .chco-invoice .chco-coupon-card:has(.chco-coupon-field) .chco-coupon-activate{
+  border-bottom:1px solid var(--chco-soft-separator)!important;
 }
 /* Clear every separator, edge, and shadow from bank account rows and their contents. */
 .chco .chco-invoice .chco-bank-accounts,
@@ -2857,3 +2854,44 @@
 .chco .chco-success-bottom .chco-success-thanks{align-self:stretch;width:100%;margin:0!important;border-radius:0!important;border-top:1px solid var(--chco-line);justify-content:center}
 .chco .chco-success-bottom .chco-footer,.chco .chco-success-bottom .chco-footer button{width:100%;margin:0!important;border-radius:0!important}
 .chco .chco-success-bottom .chco-footer{padding:0!important}
+
+.chco .chco-invoice .chco-coupon-card .chco-coupon-activate:has(+ .chco-coupon-field) {
+  border-bottom: 1px solid var(--chco-soft-separator) !important;
+}
+.chco.chsf-page .chco-invoice .chco-coupon-card .chco-coupon-field input:is(:focus,:not(:focus)) {
+  background: #f1f1f1 !important;
+  color: #151515 !important;
+  -webkit-text-fill-color: #151515 !important;
+}
+.chco.chsf-page:has(.chco-success) {padding-bottom:0!important;transform:none!important}
+.chco .chco-success {padding-bottom:calc(145px + env(safe-area-inset-bottom))!important}
+.chco.chsf-page .chco-success .chco-success-bottom {
+  --thanks-bg:#fff;
+  --thanks-text:#151515;
+  position:fixed!important;
+  inset:auto 0 0!important;
+  z-index:20;
+  margin:0 auto!important;
+  max-width:100%;
+  display:grid!important;
+  gap:0!important;
+}
+.chco.chsf-page.chco-dark .chco-success .chco-success-bottom {
+  --thanks-bg:#151515;
+  --thanks-text:#fff;
+}
+.chco.chsf-page .chco-success .chco-success-bottom .chco-success-thanks {
+  background:var(--thanks-bg)!important;
+  color:var(--thanks-text)!important;
+  border-top:1px solid #ff010105!important;
+  border-bottom:1px solid #ff010105!important;
+}
+.chco.chsf-page .chco-success .chco-success-bottom .chco-footer,
+.chco.chsf-page .chco-success .chco-success-bottom .chco-footer button {
+  position:static!important;
+  background:var(--thanks-text)!important;
+  color:var(--thanks-bg)!important;
+}
+.chco.chsf-page .chco-success .chco-success-bottom .chco-footer {
+  padding-bottom:env(safe-area-inset-bottom)!important;
+}

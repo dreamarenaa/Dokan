@@ -1,5 +1,5 @@
 import StorefrontCart,{type CartGroup,type CartLine} from './StorefrontCart';
-import {useEffect,useState} from 'react';
+import {useEffect,useRef,useState} from 'react';
 import {StorefrontShowcase} from './StorefrontLanding';
 import ShopHeader from './ShopHeader';
 import DokanLoader from '../DokanLoader';
@@ -27,6 +27,10 @@ export default function StorefrontCatalog(){
   const [products,setProducts]=useState<CatalogProduct[]>([]);
   const [loading,setLoading]=useState(true);
   const [error,setError]=useState('');
+  const [nextOffset,setNextOffset]=useState<number|null>(null);
+  const [hasMore,setHasMore]=useState(false);
+  const [loadingMore,setLoadingMore]=useState(false);
+  const pageBusy=useRef(false);
   const [theme,setTheme]=useState<'light'|'dark'>(()=>localStorage.getItem('sc_theme')==='dark'?'dark':'light');
 
   useEffect(()=>{
@@ -38,16 +42,33 @@ export default function StorefrontCatalog(){
 
   useEffect(()=>{
     const controller=new AbortController();
-    fetch('/api/storefront/catalog',{signal:controller.signal})
+    fetch('/api/storefront/catalog?limit=36&offset=0',{signal:controller.signal})
       .then(async response=>{
         const body=await response.json();
         if(!response.ok)throw new Error(body.error||'ویترین محصولات دریافت نشد.');
         setProducts(Array.isArray(body.products)?body.products:[]);
+        setNextOffset(Number.isSafeInteger(body.nextOffset)?body.nextOffset:null);
+        setHasMore(body.hasMore===true);
       })
       .catch(reason=>{if(reason?.name!=='AbortError')setError(reason?.message||'بارگذاری ویترین ناموفق بود.')})
       .finally(()=>{if(!controller.signal.aborted)setLoading(false)});
     return()=>controller.abort();
   },[]);
+
+  const loadNextPage=async()=>{
+    if(pageBusy.current||!hasMore||nextOffset===null)return;
+    pageBusy.current=true;setLoadingMore(true);
+    try{
+      const response=await fetch(`/api/storefront/catalog?limit=36&offset=${nextOffset}`);
+      const body=await response.json();
+      if(!response.ok)throw new Error(body.error||'بارگذاری ادامهٔ ویترین ناموفق بود.');
+      setProducts(current=>[...current,...(Array.isArray(body.products)?body.products:[])]);
+      setNextOffset(Number.isSafeInteger(body.nextOffset)?body.nextOffset:null);
+      setHasMore(body.hasMore===true);
+    }catch(reason){console.error('Catalog next page failed:',reason)}
+    finally{pageBusy.current=false;setLoadingMore(false)}
+  };
+
 
   const openStoreCart=()=>{
     const names=new Map(products.map(product=>[product.store_slug,product.store_name]));
@@ -91,7 +112,7 @@ export default function StorefrontCatalog(){
     <ShopHeader theme={theme} action="close" showBack={false} showCheckoutCart onCart={openStoreCart} onToggleTheme={()=>setTheme(value=>value==='light'?'dark':'light')}/>
     {loading?<div className="chsf-catalog-state" role="status"><DokanLoader compact/></div>
       :error?<div className="chsf-catalog-state" role="alert">{error}</div>
-      :products.length?<StorefrontShowcase products={products} onProduct={openProduct} heading="ویترین همه‌ی محصولات" showStoreFilter searchAtTop onlyAvailableByDefault stateStorageKey="dokan-home-state"/>
+      :products.length?<StorefrontShowcase products={products} onProduct={openProduct} heading="ویترین همه‌ی محصولات" showStoreFilter searchAtTop onlyAvailableByDefault stateStorageKey="dokan-home-state" onEndReached={loadNextPage}/>
       :<div className="chsf-catalog-state">هنوز محصولی برای نمایش وجود ندارد.</div>}
   </main>;
 }

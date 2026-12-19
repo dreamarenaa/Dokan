@@ -4,15 +4,28 @@ const { Pool } = pkg;
 const connectionString = process.env.DATABASE_URL;
 
 if (!connectionString) {
-  console.error('❌ ERROR: DATABASE_URL environment variable is not set. Please provide the Supabase PostgreSQL connection string.');
+  console.error('❌ ERROR: DATABASE_URL environment variable is not set.');
 }
 
-// Configure SSL appropriately for Supabase / hosted PostgreSQL
-const useSsl = process.env.DATABASE_SSL === 'true' || (connectionString && (connectionString.includes('sslmode=require') || connectionString.includes('supabase.co')));
+// Keep database connection usage explicit and configurable for small single-server
+// installations. Pool limits must be coordinated with PostgreSQL's max_connections.
+function positiveIntegerEnv(name: string, fallback: number, maximum: number) {
+  const value = Number(process.env[name]);
+  return Number.isSafeInteger(value) && value > 0 ? Math.min(value, maximum) : fallback;
+}
+
+// Configure SSL explicitly for hosted PostgreSQL. Local PostgreSQL stays unencrypted
+// on the private host/network unless DATABASE_SSL is enabled.
+const useSsl = process.env.DATABASE_SSL === 'true' || Boolean(
+  connectionString && (connectionString.includes('sslmode=require') || connectionString.includes('supabase.co'))
+);
 
 export const pool = new Pool({
   connectionString: connectionString || '',
   ssl: useSsl ? { rejectUnauthorized: true } : undefined,
+  max: positiveIntegerEnv('DB_POOL_MAX', 10, 50),
+  idleTimeoutMillis: positiveIntegerEnv('DB_IDLE_TIMEOUT_MS', 10_000, 300_000),
+  connectionTimeoutMillis: positiveIntegerEnv('DB_CONNECTION_TIMEOUT_MS', 5_000, 120_000),
 });
 
 pool.on('error', (err) => {
@@ -1434,6 +1447,55 @@ export async function runMigrations() {
       if (!(await client.query('SELECT 1 FROM schema_migrations WHERE version=48')).rowCount) {
         await client.query('CREATE INDEX IF NOT EXISTS idx_orders_store_recipient_mobile ON orders(store_id,recipient_mobile)');
         await client.query('INSERT INTO schema_migrations(version) VALUES(48)');
+      }
+      if (!(await client.query('SELECT 1 FROM schema_migrations WHERE version=49')).rowCount) {
+        await client.query(`CREATE TABLE IF NOT EXISTS bot_conversation_state (
+          session_key TEXT PRIMARY KEY, state JSONB NOT NULL,
+          updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+          expires_at TIMESTAMPTZ NOT NULL DEFAULT NOW() + INTERVAL '30 days'
+        )`);
+        await client.query('CREATE INDEX IF NOT EXISTS idx_bot_conversation_state_expiry ON bot_conversation_state(expires_at)');
+        await client.query("CREATE INDEX IF NOT EXISTS idx_products_public_catalog_created ON products(created_at DESC,id DESC) WHERE status='PUBLISHED' AND is_active=true");
+        await client.query("CREATE INDEX IF NOT EXISTS idx_products_store_catalog_created ON products(store_id,created_at DESC,id DESC) WHERE status='PUBLISHED' AND is_active=true");
+        await client.query('CREATE INDEX IF NOT EXISTS idx_product_variants_product_active ON product_variants(product_id,is_active)');
+        await client.query('CREATE INDEX IF NOT EXISTS idx_product_images_product_sort ON product_images(product_id,sort_order,id)');
+        await client.query('CREATE INDEX IF NOT EXISTS idx_product_reviews_visible_product ON product_reviews(product_id,created_at DESC) WHERE is_visible=true');
+        await client.query('CREATE INDEX IF NOT EXISTS idx_order_items_product_order ON order_items(product_id,order_id)');
+        await client.query('CREATE INDEX IF NOT EXISTS idx_web_product_uploads_created ON web_product_uploads(created_at)');
+        await client.query('CREATE INDEX IF NOT EXISTS idx_product_images_storage_path ON product_images(storage_path) WHERE storage_path IS NOT NULL');
+        await client.query('INSERT INTO schema_migrations(version) VALUES(49)');
+      }
+      if (!(await client.query('SELECT 1 FROM schema_migrations WHERE version=50')).rowCount) {
+        await client.query(`CREATE TABLE IF NOT EXISTS customer_web_sessions (
+          id BIGSERIAL PRIMARY KEY, user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+          token_hash TEXT NOT NULL UNIQUE, expires_at TIMESTAMP NOT NULL, revoked_at TIMESTAMP NULL,
+          created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+        )`);
+        await client.query(`CREATE INDEX IF NOT EXISTS idx_customer_web_sessions_user ON customer_web_sessions(user_id,expires_at DESC)`);
+        await client.query('INSERT INTO schema_migrations(version) VALUES(50)');
+      }
+      if (!(await client.query('SELECT 1 FROM schema_migrations WHERE version=51')).rowCount) {
+        await client.query(`CREATE TABLE IF NOT EXISTS customer_login_codes (
+          phone TEXT PRIMARY KEY, digest TEXT NOT NULL, challenge TEXT NOT NULL,
+          requested_at TIMESTAMPTZ NOT NULL DEFAULT NOW(), expires_at TIMESTAMPTZ NOT NULL,
+          attempts INT NOT NULL DEFAULT 0, consumed_at TIMESTAMPTZ
+        );
+        CREATE TABLE IF NOT EXISTS customer_login_requests (
+          source TEXT NOT NULL, phone TEXT NOT NULL, created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+        );
+        CREATE INDEX IF NOT EXISTS customer_login_requests_source_time ON customer_login_requests(source,created_at);
+        CREATE INDEX IF NOT EXISTS customer_login_requests_phone_time ON customer_login_requests(phone,created_at);
+        CREATE INDEX IF NOT EXISTS customer_login_requests_time ON customer_login_requests(created_at);
+        CREATE TABLE IF NOT EXISTS customer_login_accounts (
+          user_id INT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+          phone TEXT NOT NULL UNIQUE, birthdate JSONB
+        );
+        CREATE TABLE IF NOT EXISTS customer_favorite_products (
+          user_id INT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+          product_id INT NOT NULL REFERENCES products(id) ON DELETE CASCADE,
+          PRIMARY KEY(user_id,product_id)
+        )`);
+        await client.query('INSERT INTO schema_migrations(version) VALUES(51)');
       }
       await client.query('COMMIT');
     } catch (err: any) {

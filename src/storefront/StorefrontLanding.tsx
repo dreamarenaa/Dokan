@@ -1,3 +1,4 @@
+import {showMarketplace} from './marketplace-visibility';
 import './storefront-controls.css';
 import type {ButtonHTMLAttributes} from 'react';
 import {useEffect, useMemo, useRef, useState, type ReactNode, type ChangeEvent} from 'react';
@@ -42,6 +43,8 @@ type StoreInfo = {
   social_rubika?: string | null;
   social_bale?: string | null;
   social_eitaa?: string | null;
+  avg_rating?: number | null;
+  review_count?: number;
 };
 type StoreItem = {
   id: number;
@@ -71,6 +74,7 @@ type Props = {
   data: {store: StoreInfo;products: StoreItem[];rules?: Rule[];faqs?: Faq[]};
   onProduct: (item: StoreItem) => void;
   onCart?: () => void;
+  onProductsEndReached?: () => void;
 };
 
 const persian = (n: number) => n.toLocaleString('fa-IR');
@@ -138,11 +142,12 @@ function ProductImage({item,onRatio,onOpen,onShare,isFavorite,onFavorite}: {item
   </div>;
 }
 
-export default function StorefrontLanding({data,onProduct,onCart,productOpen}:Props) {
+export default function StorefrontLanding({data,onProduct,onCart,productOpen,onProductsEndReached}:Props) {
   const {store,products} = data;
   const ratedProducts=products.filter(item=>Number(item.review_count)>0&&Number(item.avg_rating)>0);
   const storeRatingCount=ratedProducts.reduce((sum,item)=>sum+Number(item.review_count),0);
-  const storeRating=storeRatingCount?ratedProducts.reduce((sum,item)=>sum+Number(item.avg_rating)*Number(item.review_count),0)/storeRatingCount:0;
+  const computedStoreRating=storeRatingCount?ratedProducts.reduce((sum,item)=>sum+Number(item.avg_rating)*Number(item.review_count),0)/storeRatingCount:0;
+  const storeRating=Number(store.avg_rating??computedStoreRating);
   const [theme,setTheme] = useState<'light'|'dark'>(()=>localStorage.getItem('sc_theme')==='dark'?'dark':'light');
   const [menuOpen,setMenuOpen] = useState(false);
   const [supportOpen,setSupportOpen] = useState(false);
@@ -212,7 +217,7 @@ export default function StorefrontLanding({data,onProduct,onCart,productOpen}:Pr
         {!!rules.length && <AccordItem icon={Scale} title="قوانین فروشگاه" expanded={section==='rules'} toggle={()=>setSection(x=>x==='rules'?null:'rules')} disabled={!rules.length} content={<TextEntries icon={Scale} entries={rules.map(r=>({id:r.id,title:r.title,body:r.description}))}/>}/>}
         {!!faqs.length && <AccordItem title="سؤالات متداول" expanded={section==='faqs'} toggle={()=>setSection(x=>x==='faqs'?null:'faqs')} disabled={!faqs.length} content={<TextEntries entries={faqs.map(f=>({id:f.id,title:f.question,body:f.answer}))}/>}/>}
       </div>
-      <StorefrontShowcase products={products} onProduct={onProduct}/>
+      <StorefrontShowcase products={products} onProduct={onProduct} onEndReached={onProductsEndReached}/>
       <StorefrontBottomNav theme={theme} onCart={onCart} homeActive onToggleTheme={()=>setTheme(value=>value==='light'?'dark':'light')}/>
     </main>
     <div className="chsf-support" onKeyDown={event=>{if(event.key==='Escape'&&supportOpen){setSupportOpen(false);document.getElementById('chsf-support-button')?.focus();}}}>
@@ -230,7 +235,7 @@ export default function StorefrontLanding({data,onProduct,onCart,productOpen}:Pr
   </div>;
 }
 
-export function StorefrontShowcase({products,onProduct,heading='محصولات فروشگاه',searchPlaceholder='جست‌وجو در محصولات',showStoreFilter=false,searchAtTop=false,onlyAvailableByDefault=false,stateStorageKey}:{
+export function StorefrontShowcase({products,onProduct,heading='محصولات فروشگاه',searchPlaceholder='جست‌وجو در محصولات',showStoreFilter=false,searchAtTop=false,onlyAvailableByDefault=false,stateStorageKey,onEndReached}:{
   products:StoreItem[];
   onProduct:Props['onProduct'];
   heading?:string;
@@ -239,6 +244,7 @@ export function StorefrontShowcase({products,onProduct,heading='محصولات �
   searchAtTop?:boolean;
   onlyAvailableByDefault?:boolean;
   stateStorageKey?:string;
+  onEndReached?:()=>void;
 }){
   const restoredState=useMemo(()=>{
     if(!stateStorageKey)return null;
@@ -266,6 +272,13 @@ export function StorefrontShowcase({products,onProduct,heading='محصولات �
   const [favorites,setFavorites] = useState<number[]>(readFavoriteProductIds);
   useEffect(()=>subscribeToFavoriteProducts(()=>setFavorites(readFavoriteProductIds())),[]);
   const [notice,setNotice] = useState('');
+  const endMarker=useRef<HTMLSpanElement>(null);
+  useEffect(()=>{
+    if(!onEndReached||!endMarker.current)return;
+    const observer=new IntersectionObserver(([entry])=>{if(entry.isIntersecting)onEndReached()},{rootMargin:'500px 0px'});
+    observer.observe(endMarker.current);
+    return()=>observer.disconnect();
+  },[onEndReached,products.length]);
   const stores = useMemo(()=>Array.from(new Map(products.filter(p=>p.store_slug).map(p=>[String(p.store_slug),{slug:String(p.store_slug),name:String(p.store_name||p.store_slug)}] as const)).values()),[products]);
   const normalizedPrice = (value:string)=>Number(value.replace(/[۰-۹٠-٩]/g,ch=>String('۰۱۲۳۴۵۶۷۸۹'.indexOf(ch)>=0?'۰۱۲۳۴۵۶۷۸۹'.indexOf(ch):'٠١٢٣٤٥٦٧٨٩'.indexOf(ch))).replace(/[^0-9]/g,''));
   const filtered = useMemo(()=>products.filter(item=>{
@@ -326,6 +339,7 @@ export function StorefrontShowcase({products,onProduct,heading='محصولات �
           
         </article>)}</div>)}</div>
         {!filtered.length&&<div className="chsf-empty"><Search size={20} aria-hidden="true"/><span>نتیجه‌ای پیدا نشد</span></div>}
+        <span ref={endMarker} aria-hidden="true" style={{display:'block',height:1}}/>
       </section>
       {notice&&<div className="chsf-toast" role="status" onClick={()=>setNotice('')}>{notice}</div>}
   </>;
@@ -346,8 +360,8 @@ export function StorefrontBottomNav({theme='light',onCart,onHome,onToggleTheme,h
   return <>
     <nav className={'chsf-bottom-nav'+(!showCart?' chsf-bottom-nav-no-cart':'')} aria-label="پیمایش فروشگاه">
       {showCart&&<button type="button" aria-label="سبد خرید" onClick={onCart}><ShoppingBag size={21}/></button>}
-      {onHome?<button type="button" aria-label="خانه" onClick={onHome}><Flame size={22}/></button>:
-        <a className={homeActive?'chsf-nav-home':undefined} href={homeActive?'/':'#chsf-top'} aria-label={homeActive?'ویترین همه فروشگاه‌ها':'خانه'}><Flame size={22}/></a>}
+      {showMarketplace&&(onHome?<button type="button" aria-label="خانه" onClick={onHome}><Flame size={22}/></button>:
+        <a className={homeActive?'chsf-nav-home':undefined} href={homeActive?'/':'#chsf-top'} aria-label={homeActive?'ویترین همه فروشگاه‌ها':'خانه'}><Flame size={22}/></a>)}
       <a href="/account" aria-label="پروفایل دکان"><UserRound size={21}/></a>
     </nav>
     {onToggleTheme&&<FloatingAction aria-label={theme==='light'?'حالت تاریک':'حالت روشن'} onClick={onToggleTheme}>

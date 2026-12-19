@@ -1,4 +1,4 @@
-import {useEffect,useRef,useState} from 'react';
+import {useEffect,useMemo,useRef,useState} from 'react';
 import {ArrowRight,Moon,Sun} from 'lucide-react';
 import DokanLoader from '../DokanLoader';
 import {persianBirthday,type PersianBirthday} from '../core/persian-birthday';
@@ -6,7 +6,39 @@ import StorefrontCustomerArea from './StorefrontCustomerArea';
 import {clearCustomerSession, CustomerApiError, customerRequest, customerSignedIn, logoutCustomer, saveCustomerSession, type CustomerAccount} from './customer-session';
 import './storefront-account.css';
 
-const showcasePhotoBank=["1542291026-7eec264c27ff","1523275335684-37898b6baf30","1505740420928-5e560c06d30e","1526170375885-4d8ecf77b99f","1511499767150-a48a237f0083","1521572163474-6864f9cf17ab","1548036328-c9fa89d128fa","1585386959984-a4155224a1ad","1543163521-1bf539c55dd2","1591047139829-d91aecb6caea","1553062407-98eeb64c6a62","1700407592504-f4de855d559a","1656944227480-98180d2a5155","1726133731483-d4b8bcabeb43","1621610208303-58825c5fb81f","1732605559386-bc59426d1b16","1713425886143-6ea8c776bf2d","1608256246200-53e635b5b65f","1770217613980-75974d128acc","1491933382434-500287f9b54b","1642005600744-545f6fa6773c","1522312346375-d1a52e2b99b3","1508685096489-7aacd43bd3b1","1572635196237-14b3f281503f","1546868871-7041f2a55e12","1599643478518-a784e5dc4c8f","1594035910387-fea47794261f","1592945403244-b3fbafd7f539","1583394838336-acd977736f90","1484704849700-f032a568e944","1546435770-a3e426bf472b","1531297484001-80022131f5a1","1517336714731-489689fd1ca8","1496181133206-80ce9b88a853","1511707171634-5f897ff02aa9","1523206489230-c012c64b2b48","1546054454-aa26e2b734c7","1498049794561-7780e7231661","1535632066927-ab7c9ab60908","1611652022419-a9419f74343d","1515562141207-7a88fb7ce338","1584917865442-de89df76afd3","1590874103328-eac38a683ce7","1525966222134-fcfa99b8ae77","1495555961986-6d4c1ecb7be3","1539185441755-769473a23570","1552346154-21d32810aba3","1505740420928-5e560c06d30e"].map(id=>`https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=900&h=1600&q=85`);
+const showcasePhotoBank = Array.from({length:10}, (_, index) =>
+  '/account-showcase/' + String(index + 1).padStart(2, '0') + '.jpg?v=products-10'
+);
+
+export function AccountShowcase(){
+  const [showcasePhotos]=useState(()=>{
+    let batch=0;
+    try{
+      const saved=Number(localStorage.getItem('dokan_account_photo_batch')||'0');
+      batch=Number.isFinite(saved)?Math.abs(Math.trunc(saved))%showcasePhotoBank.length:0;
+      localStorage.setItem('dokan_account_photo_batch',String((batch+1)%showcasePhotoBank.length));
+    }catch{}
+    return [...showcasePhotoBank.slice(batch), ...showcasePhotoBank.slice(0,batch)];
+  });
+  const [showcasePaused,setShowcasePaused]=useState(false);
+  const columns=useMemo(()=>[0,1,2].map(column=>{
+    const selected=showcasePhotos.filter((_,index)=>index%3===column);
+    const base=Array.from({length:4},()=>selected).flat();
+    return [...base,...base].map((image,index)=>({image,size:index%6}));
+  }),[showcasePhotos]);
+
+  return (
+    <section onClick={()=>setShowcasePaused(value=>!value)} className={'chacc-showcase'+(showcasePaused?' chacc-paused':'')} aria-label="محصولات فروشگاه‌ها" aria-hidden="true">
+      {columns.map((items,column)=><div className={'chacc-column chacc-column-'+column} key={column}>
+        <div className="chacc-track">{items.map(({image,size},index)=>
+          <article className={"chacc-product chacc-product-size-"+size} key={image+'-'+index}>
+            <img src={image} loading="eager" decoding="async" alt="محصول منتخب"/>
+          </article>
+        )}</div>
+      </div>)}
+    </section>
+  );
+}
 
 const emptyBirth={day:'',month:'',year:''};
 const toEnglishDigits=(value:string)=>value.replace(/[۰-۹٠-٩]/g,char=>{
@@ -15,15 +47,15 @@ const toEnglishDigits=(value:string)=>value.replace(/[۰-۹٠-٩]/g,char=>{
   return String(p>=0?p:arabic.indexOf(char));
 });
 
-export default function StorefrontAccount(){
+export default function StorefrontAccount({onSeller}:{onSeller?:(token:string)=>void}={}){
   const [theme,setTheme]=useState<'light'|'dark'>(()=>localStorage.getItem('sc_theme')==='dark'?'dark':'light');
-  const photos=[...new Set(showcasePhotoBank)].slice(0,24);
+
   const [step,setStep]=useState<'phone'|'code'|'birthdate'>('phone');
   const [phone,setPhone]=useState('');
   const [code,setCode]=useState('');
   const [birth,setBirth]=useState<PersianBirthday>(emptyBirth);
   const [account,setAccount]=useState<CustomerAccount|null>(null);
-  const [checking,setChecking]=useState(customerSignedIn);
+  const [checking,setChecking]=useState(()=>!onSeller && customerSignedIn());
   const [busy,setBusy]=useState(false);
   const [error,setError]=useState('');
   const pending=useRef(false);
@@ -38,7 +70,7 @@ export default function StorefrontAccount(){
   },[theme]);
 
   useEffect(()=>{
-    if(!customerSignedIn())return;
+    if(onSeller || !customerSignedIn())return;
     const controller=new AbortController();
     customerRequest<CustomerAccount>('',{signal:controller.signal})
       .then(profile=>{setAccount(profile);if(!profile.birthdate)setStep('birthdate')})
@@ -73,6 +105,7 @@ export default function StorefrontAccount(){
     try {
       const result=await customerRequest<{token:string;account:CustomerAccount}>('/verify',{method:'POST',body:JSON.stringify({phone,code:value})});
       saveCustomerSession(result.token);setAccount(result.account);
+      if(onSeller)return;
       if(result.account.birthdate)returnAfterLogin();
       else setStep('birthdate');
     } catch (reason) {setError(reason.message)}
@@ -104,16 +137,11 @@ export default function StorefrontAccount(){
   };
 
   if(checking)return <DokanLoader/>;
+  if(account && onSeller)return <SellerSetup onSeller={onSeller} theme={theme}/>;
   if(account?.birthdate)return <StorefrontCustomerArea account={account} onAccountChange={saveAccount} onLogout={logout} theme={theme} onToggleTheme={toggleTheme}/>;
 
   return <main className={'chsf-page chacc-page'+(theme==='dark'?' chacc-dark':'')} dir="rtl">
-    <section className="chacc-showcase" aria-hidden="true">
-      {[0,1,2].map(column=><div className="chacc-column" key={column}><div className="chacc-track">
-        {photos.filter((_,index)=>index%3===column).map(id=><article className="chacc-product" key={id}>
-          <img src={id} loading="lazy" decoding="async" alt=""/>
-        </article>)}
-      </div></div>)}
-    </section>
+    <AccountShowcase/>
     <section className="chacc-auth-card" aria-label="حساب کاربری">
       <div className="chacc-form-top">
         <div className="chacc-appearance-actions">
@@ -123,7 +151,7 @@ export default function StorefrontAccount(){
         <a className="chacc-brand" href="/" aria-label="دکان، صفحه اصلی"><img src={theme==='dark'?'/account-night.svg':'/account-light.svg'} alt="دکان"/></a>
       </div>
       <div className="chacc-login-copy"><h4 className="chacc-tagline" dir="ltr">One ecosystem to help your life grow.</h4></div>
-      {error&&<p className="chacc-notice" role="alert">{error}</p>}
+      {error&&<p className="chacc-field-hint" aria-live="polite">{error}</p>}
       {step==='phone'&&<form className="chacc-form" onSubmit={event=>{event.preventDefault();void submitPhone(phone)}}>
         <label htmlFor="chacc-phone">شماره تماس خود را برای دریافت کد ورود وارد نمایید.</label>
         <input className="chacc-phone-input" id="chacc-phone" type="tel" inputMode="numeric" autoComplete="tel" dir="ltr" value={phone} maxLength={11} disabled={busy} onChange={event=>{const value=toEnglishDigits(event.target.value).replace(/\D/g,'').slice(0,11);setPhone(value);if(value.length===11)void submitPhone(value)}}/>
@@ -142,4 +170,96 @@ export default function StorefrontAccount(){
       </form>}
     </section>
   </main>;
+}
+
+type SellerPhoto = 'logo' | 'cover';
+type SellerSession = {token:string;storeId:number};
+
+function SellerSetup({onSeller,theme}:{onSeller:(token:string)=>void;theme:string}){
+  const [checking,setChecking]=useState(true);
+  const [name,setName]=useState('');
+  const [slug,setSlug]=useState('');
+  const [busy,setBusy]=useState(false);
+  const [error,setError]=useState('');
+  const [session,setSession]=useState<SellerSession|null>(null);
+  const [photos,setPhotos]=useState<Partial<Record<SellerPhoto,File>>>({});
+  const started=useRef(false);
+  const check=async()=>{
+    setChecking(true);
+    setError('');
+    try {
+      const result=await customerRequest<{token?:string;needsStore?:boolean}>('/seller-entry',{method:'POST',body:'{}'});
+      if(result.token)onSeller(result.token);
+      else if(result.needsStore)setChecking(false);
+      else throw Error('پاسخ ورود معتبر نیست.');
+    }catch(e){setError((e as Error).message)}
+  };
+  useEffect(()=>{
+    if(started.current)return;
+    started.current=true;
+    void check();
+  },[]);
+  const save=async()=>{
+    if(busy)return;
+    setBusy(true);
+    setError('');
+    try{
+      const current=session||await customerRequest<SellerSession>('/seller-entry',{
+        method:'POST',body:JSON.stringify({name:name.trim(),slug})
+      });
+      setSession(current);
+      for(const kind of ['cover','logo'] as const){
+        const file=photos[kind];
+        if(!file)continue;
+        const body=new FormData();
+        body.append('storeId',String(current.storeId));
+        body.append('image',file);
+        const response=await fetch('/api/seller/store/media/'+kind,{
+          method:'POST',headers:{Authorization:'Bearer '+current.token},body
+        });
+        if(!response.ok)throw Error('فروشگاه ساخته شد. بارگذاری '+(kind==='cover'?'کاور':'لوگو')+' انجام نشد. تصویر را تغییر دهید یا دوباره تلاش کنید.');
+      }
+      onSeller(current.token);
+    }catch(e){setError((e as Error).message)}
+    finally{setBusy(false)}
+  };
+  if(checking)return error?<main dir="rtl"><p>{error}</p><button onClick={check}>تلاش دوباره</button></main>:<DokanLoader/>;
+  return <main className={'chsf-page seller-first-store'+(theme==='dark'?' chacc-dark':'')} dir="rtl">
+    <form className="pageSection storeSettingsPage" onSubmit={event=>{event.preventDefault();void save()}}>
+      <h1>فروشگاه من</h1>
+      <div className="storeIdentityMedia">
+        {(['cover','logo'] as const).map(kind=><SellerPhotoField key={kind} kind={kind} file={photos[kind]}
+          disabled={busy} onChange={file=>setPhotos(previous=>({...previous,[kind]:file}))}/>)}
+      </div>
+      <label>نام فروشگاه
+        <input required minLength={2} maxLength={100} disabled={busy||!!session} value={name}
+          placeholder="مثلاً گالری مهتاب" onChange={e=>setName(e.target.value)}/>
+      </label>
+      <label>آدرس فروشگاه (اختیاری)
+        <input dir="ltr" disabled={busy||!!session} minLength={3} maxLength={60}
+          placeholder="mahtab" value={slug} onChange={e=>setSlug(e.target.value.toLowerCase().replace(/[^a-z0-9_-]/g,''))}/>
+      </label>
+      <small>{slug?'dokan.one/store/'+slug:'اگر خالی بگذارید، دکان برایتان آدرس می‌سازد.'}</small>
+      {error&&<p aria-live="polite">{error}</p>}
+      <button className="primary" disabled={busy||name.trim().length<2}>{busy?'در حال ذخیره…':session?'تلاش دوباره':'ذخیره و ورود به پنل'}</button>
+      {session&&error&&<button type="button" onClick={()=>onSeller(session.token)}>ادامه بدون عکس</button>}
+    </form>
+  </main>;
+}
+
+function SellerPhotoField({kind,file,disabled,onChange}:{
+  kind:SellerPhoto;file?:File;disabled:boolean;onChange:(file:File)=>void
+}){
+  const [preview,setPreview]=useState('');
+  useEffect(()=>{
+    if(!file)return;
+    const url=URL.createObjectURL(file);
+    setPreview(url);
+    return ()=>URL.revokeObjectURL(url);
+  },[file]);
+  return <label className={'seller-first-photo '+kind}>
+    {preview?<img src={preview} alt={kind==='cover'?'کاور':'لوگو'}/>:kind==='cover'?'+ عکس کاور':'+ لوگو'}
+    <input type="file" accept="image/jpeg,image/png,image/webp" disabled={disabled}
+      onChange={e=>{const selected=e.target.files?.[0];if(selected)onChange(selected)}}/>
+  </label>;
 }

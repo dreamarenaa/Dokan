@@ -13,11 +13,28 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v7
         with:
           node-version: '24'
           cache: npm
-      - run: npm ci
+      - run: npm ci --no-audit --no-fund --cache .npm-cache
+      - name: Verify install from npm cache without network
+        run: npm ci --offline --no-audit --no-fund --cache .npm-cache
+      - name: Check offline and maintenance scripts
+        run: |
+          for script in perf/run-with-resource-guard.sh ops/status/install-status-page.sh ops/offline/build-release.sh ops/offline/activate-release.sh ops/offline/backup-local.sh ops/offline/restore-local.sh ops/offline/explain-catalog.sh ops/offline/install-runtime.sh ops/offline/bootstrap-release.sh; do
+            bash -n "$script"
+          done
+          node --check perf/loadtest.js
+          node --check ops/status/manage-status.mjs
+      - name: Check local media adapter
+        run: node --import tsx scripts/test-media-storage.mjs
+      - name: Verify local Git bundle
+        run: |
+          git bundle create "$RUNNER_TEMP/dokan-source.bundle" --all
+          git bundle verify "$RUNNER_TEMP/dokan-source.bundle"
       - run: npm run lint
       - run: node scripts/test-mosaic-layout.mjs
       - run: npm run build

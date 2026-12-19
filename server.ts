@@ -1,5 +1,5 @@
 import { verifyAdminKey } from './src/core/security.js';
-import { mediaDirectory } from './src/core/media-directory.js';
+import { createLocalMediaStorage } from './src/core/media-storage.js';
 import http from "node:http";
 import { assertOrderSubmissionAllowed } from './src/core/order-spam-guard.js';
 import https from "node:https";
@@ -18,7 +18,7 @@ import { syncCustomBotRuntimes, stopCustomBotRuntimes } from './src/channels-run
 
 const app = express();
 app.disable('x-powered-by');
-app.use((_req,res,next)=>{
+app.use((req,res,next)=>{
   res.set({
     'X-Content-Type-Options':'nosniff',
     'Referrer-Policy':'strict-origin-when-cross-origin',
@@ -26,19 +26,26 @@ app.use((_req,res,next)=>{
     'Content-Security-Policy':"frame-ancestors 'self'; object-src 'none'; base-uri 'self'",
     'Permissions-Policy':'camera=(), microphone=()',
   });
+  // Default-deny caching for APIs, HTML and private data. Public product media
+  // is opted in explicitly by its static mount or image endpoint.
+  if (!req.path.startsWith('/media/products/')) {
+    res.set('Cache-Control', 'no-store, max-age=0');
+  }
   next();
 });
 if(process.env.NODE_ENV==='production'){
   app.use(/^\/(?:demo(?:\/|$)|(?:reviews|questions|checkout|cart)-preview(?:\/|$))/,(_req,res)=>res.sendStatus(404));
 }
 app.get("/chooneh.svg", (_req, res) => res.redirect(301, "/dokan.svg"));
+let databaseReady = false;
 const PORT = Number(process.env.PORT || 3000);
-const PRODUCT_IMAGE_DIR=mediaDirectory('product-images');
+const productMediaStorage=createLocalMediaStorage('product-images','/media/products');
+const PRODUCT_IMAGE_DIR=productMediaStorage.root!;
 fs.mkdirSync(PRODUCT_IMAGE_DIR,{recursive:true});
 app.use('/media/products',express.static(PRODUCT_IMAGE_DIR,{
   fallthrough:false,
-  maxAge:'1d',
-  immutable:true
+  maxAge:0,
+  setHeaders:(res)=>res.setHeader('Cache-Control','no-store')
 }));
 
 app.use('/api/storefront/orders',express.json({limit:'8mb'}));
@@ -71,8 +78,6 @@ const bot = {
   answerCallbackQuery: (...args: any[]) => (sellerBot as any)?.answerCallbackQuery(...args),
 };
 
-const sellerStates = new Map<number | string, UserState>();
-const orderStates = new Map<number | string, UserState>();
 
 type UserStep = string;
 
@@ -156,7 +161,56 @@ interface UserState {
 }
 
 
-const userStates = new Map<number | string, UserState>();
+const botStateWriteQueue=new Set<Promise<unknown>>();
+const legacyStatePrefix=(namespace:string)=>`dokan:bot-state:${namespace}:`;
+function queueBotStateWrite(promise:Promise<unknown>){
+  botStateWriteQueue.add(promise);
+  void promise.finally(()=>botStateWriteQueue.delete(promise));
+}
+class DurableUserStateMap extends Map<number|string,UserState>{
+  constructor(private namespace:string){super()}
+  set(key:number|string,value:UserState){
+    super.set(key,value);
+    if(databaseReady){
+      const dbKey=legacyStatePrefix(this.namespace)+String(key);
+      const pending=pool.query(`INSERT INTO bot_conversation_state(session_key,state,updated_at,expires_at)
+        VALUES($1,$2::jsonb,NOW(),NOW()+INTERVAL '30 days')
+        ON CONFLICT(session_key) DO UPDATE SET state=EXCLUDED.state,updated_at=NOW(),expires_at=EXCLUDED.expires_at`,
+        [dbKey,JSON.stringify(value)]).catch(error=>console.error('[BOT-STATE] persist failed',error?.code||error?.name));
+      queueBotStateWrite(pending);
+    }
+    return this;
+  }
+  delete(key:number|string){
+    const removed=super.delete(key);
+    if(databaseReady){
+      const pending=pool.query('DELETE FROM bot_conversation_state WHERE session_key=$1',[legacyStatePrefix(this.namespace)+String(key)])
+        .catch(error=>console.error('[BOT-STATE] delete failed',error?.code||error?.name));
+      queueBotStateWrite(pending);
+    }
+    return removed;
+  }
+  restore(key:number|string,value:UserState){super.set(key,value)}
+}
+const sellerStates=new DurableUserStateMap('legacy-seller');
+const orderStates=new DurableUserStateMap('legacy-order');
+const userStates=new DurableUserStateMap('legacy-user');
+async function restoreLegacyBotStates(){
+  await pool.query('DELETE FROM bot_conversation_state WHERE expires_at<=NOW()');
+  for(const [namespace,target] of [['legacy-seller',sellerStates],['legacy-order',orderStates],['legacy-user',userStates]] as const){
+    const prefix=legacyStatePrefix(namespace);
+    const rows=await pool.query('SELECT session_key,state FROM bot_conversation_state WHERE session_key LIKE $1 AND expires_at>NOW()',[prefix+'%']);
+    for(const row of rows.rows){
+      const raw=String(row.session_key).slice(prefix.length);
+      const key=/^-?\d+$/.test(raw)?Number(raw):raw;
+      target.restore(key,row.state as UserState);
+    }
+  }
+}
+async function flushBotStateWrites(){
+  while(botStateWriteQueue.size)await Promise.allSettled([...botStateWriteQueue]);
+}
+
 const interactionLogs: Array<{
   id: string;
   timestamp: string;
@@ -885,7 +939,7 @@ async function getActiveProductByPublicId(publicId: string) {
           const file = await sellerBot.getFile(img.telegram_file_id);
           if (file && file.file_path) {
             const fileUrl = `https://api.telegram.org/file/bot${SELLER_TOKEN}/${file.file_path}`;
-            const resp = await fetch(fileUrl);
+            const resp = await fetch(fileUrl, { signal: AbortSignal.timeout(15_000) });
             if (resp.ok) {
               const arrayBuf = await resp.arrayBuffer();
               imgData = Buffer.from(arrayBuf);
@@ -3415,7 +3469,7 @@ async function initSellerBot() {
                     const file = await sellerBot?.getFile(img.fileId);
                     if (file && file.file_path) {
                       const fileUrl = `https://api.telegram.org/file/bot${SELLER_TOKEN}/${file.file_path}`;
-                      const resp = await fetch(fileUrl);
+                      const resp = await fetch(fileUrl, { signal: AbortSignal.timeout(15_000) });
                       if (resp.ok) {
                         const arrayBuf = await resp.arrayBuffer();
                         imageData = Buffer.from(arrayBuf);
@@ -5181,7 +5235,7 @@ function setupOrderBotListeners() {
 
       const currentState = userStates.get(chatId) || { step: 'NONE' };
       if(currentState.step==='CUSTOMER_WAITING_RECEIPT' && msg.photo?.length){
-        const ph=msg.photo[msg.photo.length-1]; let receiptData:Buffer|null=null; try{const f=await orderBot?.getFile(ph.file_id);if(f?.file_path){const rr=await fetch(`https://api.telegram.org/file/bot${ORDER_TOKEN}/${f.file_path}`);if(rr.ok)receiptData=Buffer.from(await rr.arrayBuffer())}}catch{} await pool.query(`INSERT INTO payment_receipts(order_id,telegram_file_id,file_data) VALUES($1,$2,$3)`,[currentState.orderId,ph.file_id,receiptData]); await pool.query(`UPDATE orders SET payment_status='RECEIPT_SUBMITTED',updated_at=NOW() WHERE id=$1`,[currentState.orderId]); userStates.set(chatId,{step:'NONE'}); await orderBot?.sendMessage(chatId,'✅ رسید دریافت شد و برای فروشنده ارسال شد. پس از تأیید، وضعیت سفارش به‌روزرسانی می‌شود.',customerHomeKeyboard); return;
+        const ph=msg.photo[msg.photo.length-1]; let receiptData:Buffer|null=null; try{const f=await orderBot?.getFile(ph.file_id);if(f?.file_path){const rr=await fetch(`https://api.telegram.org/file/bot${ORDER_TOKEN}/${f.file_path}`, { signal: AbortSignal.timeout(15_000) });if(rr.ok)receiptData=Buffer.from(await rr.arrayBuffer())}}catch{} await pool.query(`INSERT INTO payment_receipts(order_id,telegram_file_id,file_data) VALUES($1,$2,$3)`,[currentState.orderId,ph.file_id,receiptData]); await pool.query(`UPDATE orders SET payment_status='RECEIPT_SUBMITTED',updated_at=NOW() WHERE id=$1`,[currentState.orderId]); userStates.set(chatId,{step:'NONE'}); await orderBot?.sendMessage(chatId,'✅ رسید دریافت شد و برای فروشنده ارسال شد. پس از تأیید، وضعیت سفارش به‌روزرسانی می‌شود.',customerHomeKeyboard); return;
       }
 
       if (currentState.step === 'CUSTOMER_CHECKOUT_READY' && (text === '✅ ثبت سفارش' || text === 'ثبت سفارش')) {
@@ -7214,10 +7268,13 @@ app.get('/api/public/products/:id/image', async (req,res) => {
   try {
     const q=await pool.query(
       `SELECT storage_path,mime,image_data
-       FROM product_images
-       WHERE product_id=$1
-         AND (storage_path IS NOT NULL OR image_data IS NOT NULL)
-       ORDER BY sort_order
+       FROM product_images pi
+       JOIN products p ON p.id=pi.product_id
+       WHERE p.id=$1
+         AND p.status='PUBLISHED'
+         AND p.is_active=true
+         AND (pi.storage_path IS NOT NULL OR pi.image_data IS NOT NULL)
+       ORDER BY pi.sort_order
        LIMIT 1 OFFSET $2`,
       [req.params.id,Math.max(0,Math.min(9,Number(req.query.index)||0))]
     );
@@ -7225,7 +7282,7 @@ app.get('/api/public/products/:id/image', async (req,res) => {
     if(!q.rowCount)return res.status(404).end();
 
     const image=q.rows[0];
-    res.setHeader('Cache-Control','public, max-age=3600');
+    res.setHeader('Cache-Control','public, max-age=86400');
 
     if(image.storage_path){
       const fileName=String(image.storage_path);
@@ -7323,8 +7380,15 @@ app.get('/api/demo/growth', (_req, res) => res.json({
   metrics:{products:8,orders:128,sales_toman:28400000},
   products:growthDemoCatalog
 }));
-app.get("/api/health", (req, res) => {
-  res.json({ status: "ok" });
+app.get("/api/health", async (_req, res) => {
+  res.set('Cache-Control', 'no-store');
+  try {
+    await pool.query('SELECT 1');
+    if (!databaseReady) return res.status(503).json({ status: 'unavailable' });
+    return res.json({ status: 'ok' });
+  } catch {
+    return res.status(503).json({ status: 'unavailable' });
+  }
 });
 
 app.use('/api/bot',(req,res,next)=>{
@@ -7644,15 +7708,18 @@ app.all("/api/*all", (req, res) => {
 async function bootstrapRuntime() {
   try {
     await runMigrations();
-    await initBots();
-    await syncCustomBotRuntimes();
-    const customBotSyncTimer = setInterval(() => syncCustomBotRuntimes().catch(err => console.error('Custom bot sync failed:', err)), 30_000);
-    (customBotSyncTimer as any).unref?.();
+    await restoreLegacyBotStates();
+    databaseReady = true;
+    return true;
   } catch (err: any) {
-    console.error('Runtime bootstrap failed:', err?.message || err);
+    databaseReady = false;
+    console.error('Database bootstrap is unavailable:', err?.message || err);
+    return false;
   }
 }
-// Complete migrations and runtime initialization before accepting traffic.
+
+// Migrations are required for writes, but optional messaging integrations must
+// never delay the HTTP listener or prevent the static site from starting.
 await bootstrapRuntime();
 const useHttps = process.env.HTTPS === "true";
 let server: http.Server | https.Server;
@@ -7676,8 +7743,34 @@ if (useHttps) {
 server.keepAliveTimeout = 65000;
 server.headersTimeout = 66000;
 server.requestTimeout = 300000;
+let optionalServicesStarted = false;
+function startOptionalServices() {
+  if (!databaseReady || optionalServicesStarted) return;
+  optionalServicesStarted = true;
+  void initBots().catch(err => console.error('Bot startup failed:', err?.message || err));
+  void syncCustomBotRuntimes().catch(err => console.error('Custom bot startup failed:', err?.message || err));
+  const customBotSyncTimer = setInterval(
+    () => syncCustomBotRuntimes().catch(err => console.error('Custom bot sync failed:', err)),
+    30_000
+  );
+  (customBotSyncTimer as any).unref?.();
+}
 server.listen(PORT, "0.0.0.0", () => {
   console.log(`Server running on ${useHttps ? "https" : "http"}://0.0.0.0:${PORT}`);
+  startOptionalServices();
+  if (!databaseReady) {
+    const databaseRetryTimer = setInterval(async () => {
+      if (databaseReady) {
+        clearInterval(databaseRetryTimer);
+        return;
+      }
+      if (await bootstrapRuntime()) {
+        clearInterval(databaseRetryTimer);
+        startOptionalServices();
+      }
+    }, 30_000);
+    (databaseRetryTimer as any).unref?.();
+  }
 });
 
 let shuttingDown = false;
@@ -7700,7 +7793,7 @@ async function shutdown() {
     .map(bot => bot!.stopPolling({ cancel: true }));
 
   const results = await Promise.allSettled([
-    closeServer.then(() => pool.end()),
+    closeServer.then(async () => { await flushBotStateWrites(); await pool.end(); }),
     ...botShutdowns,
   ]);
   clearTimeout(deadline);
@@ -7711,6 +7804,17 @@ async function shutdown() {
 
 process.on("SIGTERM", shutdown);
 process.on("SIGINT", shutdown);
+
+// Convert database/network availability failures into an explicit 503 so
+// the reverse proxy can serve the independent maintenance page.
+app.use((err: any, _req: any, res: any, next: any) => {
+  const code = String(err?.code || '');
+  if (/^(ECONNREFUSED|ECONNRESET|ETIMEDOUT|EHOSTUNREACH|ENETUNREACH|57P0[123]|08)/.test(code)) {
+    res.set('Cache-Control', 'no-store');
+    return res.status(503).json({ error: 'SERVICE_TEMPORARILY_UNAVAILABLE' });
+  }
+  return next(err);
+});
 
 // Setup Vite middleware for development asynchronously
 if (process.env.NODE_ENV !== "production") {
@@ -7729,7 +7833,9 @@ if (process.env.NODE_ENV !== "production") {
   });
 } else {
   const distPath = path.join(process.cwd(), 'dist');
-  app.use(express.static(distPath));
+  app.use(express.static(distPath, {
+    setHeaders: (res) => res.setHeader('Cache-Control', 'no-store'),
+  }));
   app.get('*', (req, res) => {
     res.sendFile(path.join(distPath, 'index.html'));
   });
