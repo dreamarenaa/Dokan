@@ -30,7 +30,7 @@ export default function StorefrontCheckout({storeName='فروشگاه نمونه
  const [dark,setDark]=useState(readTheme);
  useEffect(()=>{document.documentElement.dataset.theme=dark?'dark':'light'},[dark]);
  useEffect(()=>{const sync=()=>setDark(readTheme());window.addEventListener('pageshow',sync);window.addEventListener('storage',sync);window.addEventListener('popstate',sync);window.addEventListener('dokan-theme-change',sync);return()=>{window.removeEventListener('pageshow',sync);window.removeEventListener('storage',sync);window.removeEventListener('popstate',sync);window.removeEventListener('dokan-theme-change',sync)}},[]);
- const [couponApplied,setCouponApplied]=useState(false);const [couponChecking,setCouponChecking]=useState(false);const [validatedDiscount,setValidatedDiscount]=useState(0);const [form,setForm]=useState({recipientName:'',mobile:'',province:'',city:'',address:'',buildingNumber:'',unit:'',postalCode:''});
+ const [couponApplied,setCouponApplied]=useState(false);const [couponChecking,setCouponChecking]=useState(false);const [validatedDiscount,setValidatedDiscount]=useState(0);const [form,setForm]=useState({recipientName:'',mobile:'',province:'',city:'',address:'',buildingNumber:'',unit:'',postalCode:''});const normalizedMobile=()=>normalizeCheckoutDigits(form.mobile).replace(/\D/g,'');const validMobile=()=>/^0\d{10}$/.test(normalizedMobile());
  const [birth,setBirth]=useState<{day:string;month:string;year:string}>({day:'',month:'',year:''});const [ship,setShip]=useState<number|null>(null);const [gift,setGift]=useState(false);const [club,setClub]=useState(false);
  type ProfileAddress={id:string;title:string;recipient:string;phone:string;address:string;postal:string;province:string;city:string};
  type SavedAddress={id:string;title:string;recipientName:string;mobile:string;province:string;city:string;address:string;buildingNumber:string;unit:string;postalCode:string};
@@ -68,6 +68,7 @@ export default function StorefrontCheckout({storeName='فروشگاه نمونه
  },[]);
  const advance=()=>setCheckoutStep(2);
  const saveAddress=async()=>{
+  if(!validMobile()){setNotice('شماره موبایل باید ۱۱ رقم باشد و با صفر شروع شود.');return}
   const title=addressTitle.trim();
   if(!title){setNotice('لطفاً عنوان نشانی را وارد کنید.');return}
   if(!/^\d{10}$/.test(normalizeCheckoutDigits(form.postalCode))){
@@ -93,7 +94,7 @@ export default function StorefrontCheckout({storeName='فروشگاه نمونه
  useEffect(()=>{setShip(current=>shipping.length&&(current===null||!shipping.some(option=>option.id===current))?shipping[0].id:current)},[shipping]);
  const selectedShipping=shipping.find(s=>s.id===ship);
  const postalRequired=selectedShipping?.requires_postal_code!==false;
- const submit=(e:FormEvent)=>{e.preventDefault();const labels:{[key:string]:string}={recipientName:'نام و نام خانوادگی',mobile:'شماره موبایل',province:'استان',city:'شهر',address:'نشانی پستی'};for(const [key,label] of Object.entries(labels)){if(!form[key as keyof typeof form].trim()){setNotice(`لطفاً ${label} را وارد کنید.`);return}}if(!/^[0-9۰-۹٠-٩+\- ]{10,16}$/.test(form.mobile)){setNotice('شماره موبایل معتبر وارد کنید.');return}if(postalRequired&&!/^[0-9۰-۹٠-٩]{10}$/.test(form.postalCode)){setNotice('لطفا کد پستی ۱۰ رقمی را وارد کنید.');return}if(ship===null){setNotice('لطفاً روش ارسال را انتخاب کنید.');return}setNotice('');completeAddress();};
+ const submit=(e:FormEvent)=>{e.preventDefault();const labels:{[key:string]:string}={recipientName:'نام و نام خانوادگی',mobile:'شماره موبایل',province:'استان',city:'شهر',address:'نشانی پستی'};for(const [key,label] of Object.entries(labels)){if(!form[key as keyof typeof form].trim()){setNotice(`لطفاً ${label} را وارد کنید.`);return}}if(!validMobile()){setNotice('شماره موبایل باید ۱۱ رقم باشد و با صفر شروع شود.');return}if(postalRequired&&!/^[0-9۰-۹٠-٩]{10}$/.test(form.postalCode)){setNotice('لطفا کد پستی ۱۰ رقمی را وارد کنید.');return}if(ship===null){setNotice('لطفاً روش ارسال را انتخاب کنید.');return}setNotice('');completeAddress();};
  const validBirth=()=>{const d=Number(birth.day),m=Number(birth.month),y=Number(birth.year);if(!/^\d{4}$/.test(birth.year)||y<1200||y>1600||m<1||m>12||d<1||d>(m<=6?31:m<=11?30:30))return false;if(m===12&&d===30){const a=y-474,b=474+(a%2820+2820)%2820;return ((b+38)*682)%2816<682}return true};
  const copyText=async(value:string)=>{const text=String(value||'').trim();if(!text){setNotice('اطلاعاتی برای کپی وجود ندارد.');return}try{if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(text)}else{throw new Error('clipboard unavailable')}setNotice('با موفقیت ذخیره شد.')}catch{try{const area=document.createElement('textarea');area.value=text;area.setAttribute('readonly','');area.style.position='fixed';area.style.opacity='0';document.body.appendChild(area);area.select();const copied=document.execCommand('copy');area.remove();setNotice(copied?'با موفقیت ذخیره شد.':'کپی انجام نشد.')}catch{setNotice('کپی انجام نشد.')}}};
  const money=(n:number)=>n.toLocaleString('fa-IR')+' تومان';
@@ -130,6 +131,7 @@ export default function StorefrontCheckout({storeName='فروشگاه نمونه
  const submitOrder=async()=>{
   if(submitting.current)return;
   if(!onContinue){setNotice('این صفحه پیش‌نمایش است.');return}
+  if(!validMobile()){setNotice('شماره موبایل باید ۱۱ رقم باشد و با صفر شروع شود.');return}
   if(!selectedShipping){setNotice('روش ارسال را انتخاب کنید.');return}
   if(payment==='card'&&!selectedReceipt.current){setNotice('لطفاً تصویر رسید پرداخت را بارگذاری کنید.');return}
   submitting.current=true;setSavingOrder(true);setNotice('');
@@ -189,7 +191,7 @@ export default function StorefrontCheckout({storeName='فروشگاه نمونه
   </section>:step===1?<form className="chco-form" noValidate onSubmit={submit}>
    <div className="chco-two chco-contact-row">
     <label><span className="chco-recipient-title">نام و نام خانوادگی</span><input required autoComplete="name" value={form.recipientName} onChange={e=>update('recipientName',e.target.value)}/></label>
-    <label>شماره موبایل<input required inputMode="tel" autoComplete="tel" value={form.mobile} onChange={e=>update('mobile',e.target.value)}/></label>
+    <label>شماره موبایل<input required type="tel" inputMode="numeric" autoComplete="tel" pattern="0[0-9]{10}" minLength={11} maxLength={11} value={form.mobile} onChange={e=>update('mobile',normalizeCheckoutDigits(e.target.value).replace(/\D/g,'').slice(0,11))}/></label>
    </div>
    <div className="chco-two"><label>استان<input required autoComplete="address-level1" value={form.province} onChange={e=>update('province',e.target.value)}/></label><label>شهر<input required autoComplete="address-level2" value={form.city} onChange={e=>update('city',e.target.value)}/></label></div>
    <label>نشانی کامل پستی<textarea required rows={3} autoComplete="street-address" value={form.address} onChange={e=>update('address',e.target.value)}/></label>
@@ -221,7 +223,7 @@ export default function StorefrontCheckout({storeName='فروشگاه نمونه
    {enabled.length?<div className="chco-payment-grid">{enabled.map(method=><button type="button" key={method} className={'chco-payment-choice '+(payment===method?'selected':'')} onClick={()=>setPayment(method)}><span className="chco-radio">{payment===method&&<Check size={14}/>}</span><span>{methodLabel[method]}</span><CreditCard size={18}/></button>)}</div>:<p className="chco-note">روش پرداخت فعالی برای این فروشگاه وجود ندارد.</p>}
    {payment==='online'&&enabled.includes('online')&&<><button className="chco-select" onClick={()=>setGatewayOpen(v=>!v)} type="button">انتخاب درگاه پرداخت <ChevronDown size={18}/></button>{gatewayOpen&&<p className="chco-note">درگاه‌های فعال فروشگاه پس از اتصال به تنظیمات فروشنده نمایش داده می‌شوند.</p>}</>}
    {payment==='installments'&&enabled.includes('installments')&&<><button className="chco-select" onClick={()=>setInstallmentOpen(v=>!v)} type="button">انتخاب طرح اقساط <ChevronDown size={18}/></button>{installmentOpen&&<p className="chco-note">طرح‌های اقساط فعال فروشگاه پس از اتصال نمایش داده می‌شوند.</p>}</>}
-   <div className={"chco-coupon-card "+(couponApplied?"chco-coupon-valid":"")}><div className="chco-coupon-field"><input value={coupon} onChange={e=>setCoupon(e.target.value)} aria-label="کد تخفیف" placeholder="کد تخفیف"/><span className="chco-coupon-status" aria-live="polite">{couponApplied?<Check size={19} aria-label="کد معتبر"/>:couponChecking?<span className="chco-coupon-spinner" aria-label="در حال بررسی"/>:null}</span></div>{coupon.trim()&&!validateCoupon&&<small className="chco-coupon-note">اعتبارسنجی کد تخفیف پس از اتصال به سرور فعال می‌شود.</small>}</div>
+   <div className={"chco-coupon-card "+(couponApplied?"chco-coupon-valid":"")}><div className="chco-coupon-field"><input value={coupon} onChange={e=>setCoupon(e.target.value)} aria-label="کد تخفیف" placeholder="کد تخفیف خود را وارد نمایید!"/><span className="chco-coupon-status" aria-live="polite">{couponApplied?<Check size={19} aria-label="کد معتبر"/>:couponChecking?<span className="chco-coupon-spinner" aria-label="در حال بررسی"/>:null}</span></div>{coupon.trim()&&!validateCoupon&&<small className="chco-coupon-note">اعتبارسنجی کد تخفیف پس از اتصال به سرور فعال می‌شود.</small>}</div>
    {payment==='card'&&enabled.includes('card')&&<>
     <div className="chco-bank-accounts">{(paymentCards.length?paymentCards.filter(account=>account.is_active!==false):cardNumber?[{card_holder:cardHolder,card_number:cardNumber}]:[]).map((account,i)=><div className="chco-bank-card" key={account.id??i}>
        <button type="button" className="chco-bank-holder" title="کپی نام دارنده حساب" onClick={()=>copyText(account.card_holder)}>{account.card_holder}</button>
