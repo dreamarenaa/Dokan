@@ -56,3 +56,20 @@ html[data-theme="dark"] .chsf-page.chsf-store-view .chsf-bottom-nav{background:#
   background:#1f1f1f!important;
   background-color:#1f1f1f!important;
 }
+
+
+/* Final invoice row sizing and clean edges. */
+.chco .chco-invoice .chco-invoice-card,
+.chco .chco-invoice .chco-invoice-total-outside{
+  box-sizing:border-box!important;
+  width:100%!important;
+  min-width:100%!important;
+  max-width:100%!important;
+  align-self:stretch!important;
+}
+.chco .chco-invoice .chco-invoice-card>.chco-invoice-line:last-child{
+  border-bottom:0!important;
+}
+.chco .chco-invoice .chco-coupon-card .chco-coupon-field{
+  border-radius:15px!important;
+}
