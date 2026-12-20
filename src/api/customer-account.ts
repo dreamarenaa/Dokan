@@ -81,15 +81,53 @@ export function createCustomerAccountRouter() {
         throw error;
       } finally { client.release(); }
       if (!testing) {
+        let smsHttpStatus: number | undefined;
+        let smsContentType: string | undefined;
+        let smsResponseKeys: string[] = [];
+        let smsProviderStatus: string | undefined;
+        let smsFailure = 'NETWORK_OR_TIMEOUT';
         try {
           const response = await fetch('https://console.melipayamak.com/api/send/shared/'+encodeURIComponent(key!),{
             method:'POST',headers:{'Content-Type':'application/json'},
             body:JSON.stringify({bodyId:template,to:phone,args:[code]}),
             redirect:'error',signal:AbortSignal.timeout(10_000)
           });
-          const result = await response.json();
-          if (!response.ok || !/^\d+$/.test(String(result.recId)) || BigInt(result.recId) <= 0n) throw Error('SMS rejected');
-        } catch {
+          smsHttpStatus = response.status;
+          smsContentType = response.headers.get('content-type') || undefined;
+          let result: any;
+          try {
+            result = await response.json();
+          } catch {
+            smsFailure = 'NON_JSON_RESPONSE';
+            throw new Error('SMS provider returned non-JSON');
+          }
+          smsResponseKeys = result && typeof result === 'object' ? Object.keys(result).slice(0,8) : [];
+          const providerStatus = String(result?.status || '').replace(/\\d{4,}/g,'[redacted]').slice(0,120);
+          if (providerStatus) smsProviderStatus = providerStatus;
+          if (!response.ok) {
+            smsFailure = 'HTTP_REJECTED';
+            throw new Error('SMS provider HTTP error');
+          }
+          const recId = String(result?.recId ?? '');
+          if (!/^\\d+$/.test(recId)) {
+            smsFailure = 'MISSING_OR_INVALID_REC_ID';
+            throw new Error('SMS provider response missing recId');
+          }
+          if (BigInt(recId) <= 0n) {
+            smsFailure = 'PROVIDER_REJECTED';
+            throw new Error('SMS provider rejected request');
+          }
+        } catch (error) {
+          const reason = smsFailure === 'NETWORK_OR_TIMEOUT'
+            ? (error instanceof Error ? error.name : 'UNKNOWN')
+            : smsFailure;
+          console.error('[MELIPAYAMAK] SMS request failed', {
+            httpStatus: smsHttpStatus,
+            contentType: smsContentType,
+            responseKeys: smsResponseKeys,
+            providerStatus: smsProviderStatus,
+            reason
+          });
           await pool.query('UPDATE customer_login_codes SET consumed_at=NOW() WHERE phone=$1 AND challenge=$2',[phone,challenge]);
           return res.status(502).json({error:'ارسال پیامک انجام نشد. کمی بعد دوباره تلاش کنید.'});
         }
