@@ -2923,3 +2923,63 @@
   border-radius:15px!important;
   background:var(--chco-entry)!important;
 }
+
+
+/* Follow-up checkout surface and alignment refinements. */
+.chco .chco-club-toggle>.chco-club-status{
+  order:4!important;
+}
+.chco .chco-coupon-card{
+  min-height:0!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+}
+.chco .chco-coupon-card.chco-coupon-valid{
+  border:0!important;
+}
+.chco .chco-coupon-field{
+  box-sizing:border-box!important;
+  width:100%!important;
+  min-height:48px!important;
+  padding:0 14px!important;
+  border:0!important;
+  border-radius:15px!important;
+  background:var(--chco-entry)!important;
+}
+.chco .chco-coupon-field input{
+  box-sizing:border-box!important;
+  min-height:46px!important;
+  margin:0!important;
+  padding:0 4px!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+}
+.chco .chco-invoice-total-outside{
+  padding:12px 14px!important;
+  background:var(--chco-entry)!important;
+  border-radius:15px!important;
+}
+.chco .chco-bank-accounts{
+  border-radius:16px 16px 0 0!important;
+  border-bottom:0!important;
+}
+.chco .chco-bank-hint{
+  box-sizing:border-box!important;
+  width:100%!important;
+  margin:0!important;
+  padding:10px 14px!important;
+  border:1px solid var(--chco-line)!important;
+  border-top:0!important;
+  border-radius:0 0 16px 16px!important;
+  color:var(--chco-text)!important;
+}
+.chco:not(.chco-dark) .chco-bank-hint{
+  background:#f1f1f1!important;
+}
+.chco.chco-dark .chco-bank-hint{
+  background:#151515!important;
+}
