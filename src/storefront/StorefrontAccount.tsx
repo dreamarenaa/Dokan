@@ -56,7 +56,8 @@ export default function StorefrontAccount(){
     pending.current=true;setBusy(true);setError('');
     try {
       const result=await customerRequest<{codeLength:number}>('/start',{method:'POST',body:JSON.stringify({phone:phoneValue})});
-      setCodeLength(result.codeLength===4?4:6);
+      const length=Number(result.codeLength);
+      setCodeLength(Number.isInteger(length)&&length>=4&&length<=10?length:6);
       setCode('');setStep('code');
     } catch (reason) {setError(reason.message)}
     finally {pending.current=false;setBusy(false)}
