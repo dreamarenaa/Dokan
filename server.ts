@@ -7210,23 +7210,23 @@ app.use('/api/admin', createAdminRouter());
 app.use('/api/affiliate', createAffiliateRouter());
 app.use('/api/storefront', createStorefrontRouter());
 
-const sendPublicProductImage = async (req,res) => {
-  res.setHeader('Cache-Control','no-store');
+app.get('/api/public/products/:id/image', async (req,res) => {
   try {
-    const imageIndex=req.params.index ?? req.query.index;
     const q=await pool.query(
       `SELECT storage_path,mime,image_data
        FROM product_images
        WHERE product_id=$1
          AND (storage_path IS NOT NULL OR image_data IS NOT NULL)
-       ORDER BY sort_order,id
+       ORDER BY sort_order
        LIMIT 1 OFFSET $2`,
-      [req.params.id,Math.max(0,Math.min(9,Number(imageIndex)||0))]
+      [req.params.id,Math.max(0,Math.min(9,Number(req.query.index)||0))]
     );
 
     if(!q.rowCount)return res.status(404).end();
 
     const image=q.rows[0];
+    res.setHeader('Cache-Control','public, max-age=3600');
+
     if(image.storage_path){
       const fileName=String(image.storage_path);
       if(!/^[0-9a-f-]+\.(jpg|png|webp)$/i.test(fileName)){
@@ -7244,9 +7244,7 @@ const sendPublicProductImage = async (req,res) => {
   } catch {
     res.status(404).end();
   }
-};
-app.get('/api/public/products/:id/image', sendPublicProductImage);
-app.get('/api/public/products/:id/image/:index', sendPublicProductImage);
+});
 
 // Public growth-demo data: immutable, synthetic, and never backed by a real store.
 const growthDemoCatalog = Object.freeze([
