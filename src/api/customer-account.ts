@@ -40,12 +40,12 @@ export function createCustomerAccountRouter() {
     if (!/^09\d{9}$/.test(phone)) return res.status(400).json({error:'شماره تماس معتبر وارد کنید.'});
     // Live SMS stays off until the production connector is configured.
     const key = process.env.MELIPAYAMAK_ENABLED==='true' ? process.env.MELIPAYAMAK_API_KEY : undefined;
-    const otpRecordId = (process.env.MELIPAYAMAK_OTP_RECORD_ID || '').trim();
+    const bodyId = Number(process.env.MELIPAYAMAK_OTP_BODY_ID);
     const testing = testMode(phone);
-    if (!secret() || (!testing && (!key || (otpRecordId && !/^\d+$/.test(otpRecordId))))) {
+    if (!secret() || (!testing && (!key || !Number.isSafeInteger(bodyId) || bodyId < 1))) {
       return res.status(503).json({error:'ارسال کد ورود فعلاً در دسترس نیست.'});
     }
-    let code = testing ? '1234' : String(randomInt(100000,1000000));
+    const code = testing ? '1234' : String(randomInt(100000,1000000));
     const digest = codeHash(phone,code);
     const localProxy = ['127.0.0.1','::1','::ffff:127.0.0.1'].includes(req.socket.remoteAddress || '');
     const source = hash((localProxy && req.get('X-Forwarded-For')?.split(',').at(-1)?.trim()) || req.ip || 'unknown');
@@ -96,11 +96,9 @@ export function createCustomerAccountRouter() {
         };
         let smsFailure = 'NETWORK_OR_TIMEOUT';
         try {
-          const smsPayload: {to:string;with?:string} = {to:phone};
-          if (otpRecordId) smsPayload.with = otpRecordId;
-          const response = await fetch('https://console.melipayamak.com/api/send/otp/'+encodeURIComponent(key!),{
+          const response = await fetch('https://console.melipayamak.com/api/send/shared/'+encodeURIComponent(key!),{
             method:'POST',headers:{'Content-Type':'application/json'},
-            body:JSON.stringify(smsPayload),
+            body:JSON.stringify({bodyId,to:phone,args:[code]}),
             redirect:'error',signal:AbortSignal.timeout(10_000)
           });
           smsHttpStatus = response.status;
@@ -114,38 +112,27 @@ export function createCustomerAccountRouter() {
           }
           smsResponseKeys = result && typeof result === 'object' ? Object.keys(result).slice(0,8) : [];
           smsProviderStatus = scrubProviderText(result?.status);
-          if (!response.ok) {
-            smsFailure = 'HTTP_REJECTED';
-            smsProviderMessage = scrubProviderText(
-              result?.message ?? result?.error ?? result?.description ?? result?.statusMessage ?? result?.status_message
-            );
-            throw new Error('SMS provider HTTP error');
-          }
-          const providerCode = String(result?.code ?? '');
-          if (!/^\d{4,10}$/.test(providerCode)) {
-            smsFailure = 'MISSING_OR_INVALID_OTP_CODE';
-            smsProviderMessage = scrubProviderText(
-              result?.message ?? result?.error ?? result?.description ?? result?.statusMessage ?? result?.status_message
-            );
-            throw new Error('SMS provider response missing OTP code');
-          }
-          code = providerCode;
           smsProviderMessage = scrubProviderText(
             result?.message ?? result?.error ?? result?.description ?? result?.statusMessage ?? result?.status_message
           );
-          const saved = await pool.query(
-            'UPDATE customer_login_codes SET digest=$3 WHERE phone=$1 AND challenge=$2',
-            [phone,challenge,codeHash(phone,code)]
-          );
-          if (!saved.rowCount) {
-            smsFailure = 'OTP_CHALLENGE_NOT_SAVED';
-            throw new Error('OTP challenge could not be updated');
+          if (!response.ok) {
+            smsFailure = 'HTTP_REJECTED';
+            throw new Error('SMS provider HTTP error');
+          }
+          const recId = String(result?.recId ?? '');
+          if (!/^\d+$/.test(recId)) {
+            smsFailure = 'MISSING_OR_INVALID_REC_ID';
+            throw new Error('SMS provider response missing recId');
+          }
+          if (BigInt(recId) <= 0n) {
+            smsFailure = 'PROVIDER_REJECTED';
+            throw new Error('SMS provider rejected request');
           }
         } catch (error) {
           const reason = smsFailure === 'NETWORK_OR_TIMEOUT'
             ? (error instanceof Error ? error.name : 'UNKNOWN')
             : smsFailure;
-          console.error('[MELIPAYAMAK] OTP request failed', {
+          console.error('[MELIPAYAMAK] SMS request failed', {
             httpStatus: smsHttpStatus,
             contentType: smsContentType,
             responseKeys: smsResponseKeys,
