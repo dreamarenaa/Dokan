@@ -123,7 +123,7 @@ export default function StorefrontCustomerArea({account,onAccountChange,onLogout
  const quickLinks=useMemo(()=>views,[]);
  if(pageLoading || dataLoading || (view==='favorites' && favoritesLoading))return <DokanLoader/>;
  return <main className={'chsf-page chca-page'+(view==='favorites'?' chca-favorites-screen':'')+(view==='orders'?' chca-orders-screen':'')} dir="rtl">
-  <ShopHeader theme={theme} action="close" showBack={false} profileAsHome onToggleTheme={onToggleTheme}/>
+  <ShopHeader theme={theme} action="close" showBack={false} onToggleTheme={onToggleTheme}/>
   <div className={'chca-shell'+(view==='favorites'?' chca-favorites-shell':'')}>
    {view!=='orders'&&<div className={'chca-welcome-row'+(view==='profile'?' chca-welcome-profile':view==='favorites'?' chca-welcome-favorites':'')}><div className="chca-welcome-title">{view!=='profile'&&view!=='favorites'&&<h1>{view==='home'?<>خوش اومدی، {account.name}</>:title}</h1>}</div>{view!=='profile'&&view!=='favorites'&&<div className="chca-user-chip"><span className="chca-new-user-badge"><Leaf size={15} aria-hidden="true"/>{account.name}</span></div>}</div>}
    <div className={'chca-layout'+(view==='favorites'?' chca-favorites-layout':'')+(view==='orders'?' chca-orders-layout':'')}><aside className="chca-sidebar"><div className="chca-side-title">حساب من</div>{nav}<div className="chca-sidebar-divider"/><button className="chca-store-link" type="button" onClick={()=>go('create-store')}><span className="chca-side-icon"><Store size={18}/></span><span><b>ساخت فروشگاه</b><small>شروع فروش در دکان</small></span><ArrowUpLeft size={16}/></button></aside>

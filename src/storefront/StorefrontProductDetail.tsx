@@ -148,7 +148,7 @@ export default function StorefrontProductDetail({data,store,storeRules=[],storeF
  const rules=(Array.isArray(data.rules)?data.rules:storeRules).filter((x:any)=>String(x?.title||'').trim()&&String(x?.description||'').trim());
  const faqs=(Array.isArray(data.faqs)?data.faqs:storeFaqs).filter((x:any)=>String(x?.question||'').trim()&&String(x?.answer||'').trim());
  const toggleInfo=(key:'rules'|'faqs')=>setInfoExpanded(v=>({...v,[key]:!v[key]}));
- const imageCount=Math.max(1,Math.min(200,Number(listingImageCount||product.image_count||1)));
+ const imageCount=Math.max(1,Math.min(10,Number(listingImageCount||product.image_count||1)));
  const onSwipeEnd=(x:number)=>{if(touchStart.current===null)return;const delta=x-touchStart.current;touchStart.current=null;if(Math.abs(delta)>45)setPhoto(i=>Math.min(imageCount-1,Math.max(0,i+(delta>0?1:-1))));};
  const photoUrl=(i:number)=>i===0?`/api/public/products/${product.id}/image`:`/api/public/products/${product.id}/image?index=${i}`;
 
@@ -282,10 +282,10 @@ export default function StorefrontProductDetail({data,store,storeRules=[],storeF
     const now=Date.now();if(now-lastTap.current<300){updateZoom(zoomLive.current>1?1:2.5);updatePan({x:0,y:0});lastTap.current=0;}
     else{lastTap.current=now;setTrayVisible(v=>!v)};
    }}>
-    <img src={photoUrl(photo)} alt={product.name} draggable={false} style={{transform:`translate(${pan.x}px,${pan.y}px) scale(${zoom})`}}/>
+    <img src={photoUrl(photo)} alt={product.name} draggable={false} onError={event=>{const image=event.currentTarget;if(photo>0&&image.dataset.fallback!=='main'){image.dataset.fallback='main';image.src=photoUrl(0)}else image.style.visibility='hidden'}} style={{transform:`translate(${pan.x}px,${pan.y}px) scale(${zoom})`}}/>
    </div>
    {imageCount>1&&trayVisible&&<div className="chpd-spotlight-tray" onClick={e=>e.stopPropagation()}>
-    <div className="chpd-spotlight-thumbs" dir="ltr" ref={trayRef}>{Array.from({length:imageCount},(_,i)=>{return <button data-photo-index={i} key={i} type="button" className={'chpd-spotlight-thumb'+(photo===i?' active':'')} onClick={()=>choosePhoto(i)} aria-label={`نمایش تصویر ${i+1}`} aria-pressed={photo===i}><img src={photoUrl(i)} alt="" loading="lazy"/></button>})}</div>
+    <div className="chpd-spotlight-thumbs" dir="ltr" ref={trayRef}>{Array.from({length:imageCount},(_,i)=>{return <button data-photo-index={i} key={i} type="button" className={'chpd-spotlight-thumb'+(photo===i?' active':'')} onClick={()=>choosePhoto(i)} aria-label={`نمایش تصویر ${i+1}`} aria-pressed={photo===i}><img src={photoUrl(i)} alt="" loading="lazy" onError={event=>{const image=event.currentTarget;if(i>0&&image.dataset.fallback!=="main"){image.dataset.fallback="main";image.src=photoUrl(0)}else image.style.visibility="hidden"}}/></button>})}</div>
    </div>}
   </div>}
  </div>;

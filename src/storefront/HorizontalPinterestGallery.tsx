@@ -69,7 +69,7 @@ export default function HorizontalPinterestGallery({count,url,name,onOpen}:{coun
   <div className="chpd-pinterest-track">
    {columns.map((column,c)=><div className="chpd-pinterest-column" key={c} style={{width:column.width}}>
     {column.items.map((index,j)=><button type="button" className="chpd-pinterest-image" key={index} style={{height:column.heights[j]}} onClick={()=>onOpen(index)} aria-label={`مشاهده تصویر ${index+1} از ${count}`}>
-     <img src={url(index)} alt={`${name}، تصویر ${index+1}`} loading={index<6?'eager':'lazy'} draggable={false}/>
+     <img src={url(index)} alt={`${name}، تصویر ${index+1}`} loading={index<6?'eager':'lazy'} draggable={false} onError={event=>{const image=event.currentTarget;if(index>0&&image.dataset.fallback!=='main'){image.dataset.fallback='main';image.src=url(0)}else image.style.visibility='hidden'}}/>
     </button>)}
    </div>)}
   </div>

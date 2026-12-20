@@ -2854,3 +2854,12 @@
 .chco .chco-success-bottom .chco-success-thanks{align-self:stretch;width:100%;margin:0!important;border-radius:0!important;border-top:1px solid var(--chco-line);justify-content:center}
 .chco .chco-success-bottom .chco-footer,.chco .chco-success-bottom .chco-footer button{width:100%;margin:0!important;border-radius:0!important}
 .chco .chco-success-bottom .chco-footer{padding:0!important}
+
+
+/* Checkout details requested for payment, coupon, and total rows. */
+.chco .chco-invoice-total{padding-top:14px!important}
+.chco .chco-coupon-card{border-top:1px solid var(--chco-soft-separator)!important}
+.chco .chco-coupon-field input{padding-inline-start:10px!important}
+.chco .chco-bank-card{position:relative}
+.chco .chco-bank-hint{display:flex;align-items:center;gap:5px;margin:6px 0 0;color:var(--chco-muted);font-size:10px;line-height:1.55}
+.chco .chco-bank-hint svg{flex:0 0 auto}

@@ -3437,3 +3437,20 @@ html[data-theme="dark"] .chsf-page .chsf-bottom-nav :is(button,a):hover,html[dat
 .chsf-store-view button.chsf-appearance-button::before{content:"";position:absolute;inset:50% auto auto 50%;z-index:-1;width:38px;height:38px;transform:translate(-50%,-50%);border-radius:50%;background:#fff;opacity:0;pointer-events:none;transition:opacity .16s ease}
 .chsf-store-view button.chsf-appearance-button:is(:hover,:focus-visible)::before{opacity:1}
 html[data-theme="dark"] .chsf-store-view button.chsf-appearance-button::before{background:#151515}
+
+
+/* Store identity and four action navigation refinements. */
+.chsf-page .chsf-accordions>.chsf-accordion:first-child .chsf-accordion-chevron{display:none!important}
+html:not([data-theme="dark"]) .chsf-page .chsf-store-badges>span{background:#fff!important;color:#151515!important}
+html[data-theme="dark"] .chsf-page .chsf-store-badges>span{background:#151515!important;color:#fff!important}
+.chsf-page #chsf-profile.chsf-identity{--chsf-logo-size:clamp(68px,18vw,108px)!important}
+@media(max-width:660px){.chsf-page #chsf-profile.chsf-identity{--chsf-logo-size:clamp(68px,18vw,96px)!important}}
+.chsf-page .chsf-bottom-nav{direction:rtl;grid-template-columns:repeat(4,minmax(0,1fr));height:52px;padding:0 6px}
+.chsf-page .chsf-bottom-nav>button,.chsf-page .chsf-bottom-nav>a{width:42px;height:42px;min-height:42px}
+.chsf-page .chsf-bottom-nav>button.active::before{opacity:1}
+.chsf-page .chsf-bottom-nav .chsf-nav-profile{display:flex}
+.chsf-page .chsf-support{position:static!important}
+.chsf-page .chsf-support-panel{position:fixed!important;z-index:110;right:12px;bottom:calc(76px + env(safe-area-inset-bottom));width:min(280px,calc(100vw - 24px));max-width:calc(100vw - 24px);max-height:calc(100dvh - 110px);box-sizing:border-box;border-radius:16px!important;overflow:auto}
+@media(max-width:440px){.chsf-page .chsf-support-panel{right:12px;bottom:calc(72px + env(safe-area-inset-bottom));width:calc(100vw - 24px);max-height:calc(100dvh - 100px)}}
+
+.chsf-page .chsf-bottom-nav .chsf-appearance-button{position:relative!important;inset:auto!important;box-shadow:none!important;display:flex!important}
