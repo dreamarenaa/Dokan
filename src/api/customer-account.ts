@@ -40,9 +40,9 @@ export function createCustomerAccountRouter() {
     if (!/^09\d{9}$/.test(phone)) return res.status(400).json({error:'شماره تماس معتبر وارد کنید.'});
     // Live SMS stays off until the production connector is configured.
     const key = process.env.MELIPAYAMAK_ENABLED==='true' ? process.env.MELIPAYAMAK_API_KEY : undefined;
-    const template = Number(process.env.MELIPAYAMAK_OTP_BODY_ID);
+    const otpRecordId = (process.env.MELIPAYAMAK_OTP_RECORD_ID || '').trim();
     const testing = testMode(phone);
-    if (!secret() || (!testing && (!key || !Number.isSafeInteger(template) || template < 1))) {
+    if (!secret() || (!testing && (!key || (otpRecordId && !/^\d+$/.test(otpRecordId))))) {
       return res.status(503).json({error:'ارسال کد ورود فعلاً در دسترس نیست.'});
     }
     let code = testing ? '1234' : String(randomInt(100000,1000000));
@@ -96,9 +96,11 @@ export function createCustomerAccountRouter() {
         };
         let smsFailure = 'NETWORK_OR_TIMEOUT';
         try {
+          const smsPayload: {to:string;with?:string} = {to:phone};
+          if (otpRecordId) smsPayload.with = otpRecordId;
           const response = await fetch('https://console.melipayamak.com/api/send/otp/'+encodeURIComponent(key!),{
             method:'POST',headers:{'Content-Type':'application/json'},
-            body:JSON.stringify({to:phone,with:String(template)}),
+            body:JSON.stringify(smsPayload),
             redirect:'error',signal:AbortSignal.timeout(10_000)
           });
           smsHttpStatus = response.status;
