@@ -1,8 +1,8 @@
 .chco:not(.chco-dark) .chco-invoice .chco-coupon-card .chco-coupon-field input[aria-label="کد تخفیف"]:not([type=checkbox]):not([type=radio]):not([type=file]){
-  background:#fff!important;
+  background:#f1f1f1!important;
 }
 .chco.chco-dark .chco-invoice .chco-coupon-card .chco-coupon-field input[aria-label="کد تخفیف"]:not([type=checkbox]):not([type=radio]):not([type=file]){
-  background:#151515!important;
+  background:#1f1f1f!important;
 }
 
 .chsf-page.chsf-store-view .chsf-appearance-button{background:#151515!important;color:#fff!important}
@@ -37,3 +37,22 @@ html[data-theme="dark"] .chsf-page.chsf-store-view .chsf-appearance-button:is(:h
 
 .chsf-page.chsf-store-view .chsf-bottom-nav{background:#151515!important;color:#fff!important}
 html[data-theme="dark"] .chsf-page.chsf-store-view .chsf-bottom-nav{background:#fff!important;color:#151515!important}
+
+
+/* Checkout surfaces must win over the generic checkout input colors above. */
+.chco:not(.chco-dark) .chco-invoice .chco-invoice-total-outside{
+  background:#f1f1f1!important;
+}
+.chco.chco-dark .chco-invoice .chco-invoice-total-outside{
+  background:#1f1f1f!important;
+}
+.chco:not(.chco-dark) .chco-invoice .chco-coupon-card .chco-coupon-field,
+.chco:not(.chco-dark) .chco-invoice .chco-coupon-card .chco-coupon-field input[aria-label="کد تخفیف"]:not([type=checkbox]):not([type=radio]):not([type=file]){
+  background:#f1f1f1!important;
+  background-color:#f1f1f1!important;
+}
+.chco.chco-dark .chco-invoice .chco-coupon-card .chco-coupon-field,
+.chco.chco-dark .chco-invoice .chco-coupon-card .chco-coupon-field input[aria-label="کد تخفیف"]:not([type=checkbox]):not([type=radio]):not([type=file]){
+  background:#1f1f1f!important;
+  background-color:#1f1f1f!important;
+}
