@@ -85,6 +85,15 @@ export function createCustomerAccountRouter() {
         let smsContentType: string | undefined;
         let smsResponseKeys: string[] = [];
         let smsProviderStatus: string | undefined;
+        let smsProviderMessage: string | undefined;
+        const scrubProviderText = (value: unknown) => {
+          if (typeof value !== 'string' && typeof value !== 'number' && typeof value !== 'boolean') return undefined;
+          let text = String(value);
+          for (const sensitive of [key, phone, code]) {
+            if (sensitive) text = text.split(sensitive).join('[redacted]');
+          }
+          return text.replace(/\\b09\\d{9}\\b/g, '[phone]').slice(0, 160) || undefined;
+        };
         let smsFailure = 'NETWORK_OR_TIMEOUT';
         try {
           const response = await fetch('https://console.melipayamak.com/api/send/shared/'+encodeURIComponent(key!),{
@@ -102,8 +111,10 @@ export function createCustomerAccountRouter() {
             throw new Error('SMS provider returned non-JSON');
           }
           smsResponseKeys = result && typeof result === 'object' ? Object.keys(result).slice(0,8) : [];
-          const providerStatus = String(result?.status || '').replace(/\\d{4,}/g,'[redacted]').slice(0,120);
-          if (providerStatus) smsProviderStatus = providerStatus;
+          smsProviderStatus = scrubProviderText(result?.status);
+          smsProviderMessage = scrubProviderText(
+            result?.message ?? result?.error ?? result?.description ?? result?.statusMessage ?? result?.status_message
+          );
           if (!response.ok) {
             smsFailure = 'HTTP_REJECTED';
             throw new Error('SMS provider HTTP error');
@@ -126,6 +137,7 @@ export function createCustomerAccountRouter() {
             contentType: smsContentType,
             responseKeys: smsResponseKeys,
             providerStatus: smsProviderStatus,
+            providerMessage: smsProviderMessage,
             reason
           });
           await pool.query('UPDATE customer_login_codes SET consumed_at=NOW() WHERE phone=$1 AND challenge=$2',[phone,challenge]);
