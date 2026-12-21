@@ -7715,6 +7715,14 @@ async function shutdown() {
 process.on("SIGTERM", shutdown);
 process.on("SIGINT", shutdown);
 
+// Public seasonal landing: leave the seller host and all application routes unchanged.
+app.get("/", (req, res, next) => {
+  if (['store.dokan.one', 'store.localhost'].includes(req.hostname)) return next();
+  const landingDir = process.env.NODE_ENV === 'production' ? 'dist' : 'public';
+  res.set('Cache-Control', 'no-store');
+  res.sendFile(path.join(process.cwd(), landingDir, 'yalda.html'), { cacheControl: false });
+});
+
 // Setup Vite middleware for development asynchronously
 if (process.env.NODE_ENV !== "production") {
   createViteServer({
