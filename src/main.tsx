@@ -59,7 +59,7 @@ window.fetch=(input,init)=>{
     return response;
   });
 };
-const ownLoginPage=()=>isSellerHost()||isDemoPath()||isOldSellerPath()||/^\/(?:account|my-account|admin|affiliate)(?:\/|$)/.test(location.pathname);
+const ownLoginPage=()=>(/^\/(?:store|s)\/dokan\/?$/.test(location.pathname)&&new URLSearchParams(location.search).get('demo')==='1')||isSellerHost()||isDemoPath()||isOldSellerPath()||/^\/(?:account|my-account|admin|affiliate)(?:\/|$)/.test(location.pathname);
 function CustomerGate({children}:React.PropsWithChildren){
   const [ready,setReady]=useState(ownLoginPage);
   const [failed,setFailed]=useState(false);
