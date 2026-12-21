@@ -11,7 +11,7 @@ export async function customerUser(req:Request, database:Pick<typeof pool,'query
   const value = token(req);
   if (!value) return null;
   const result = await database.query(
-    'SELECT user_id FROM customer_web_sessions WHERE token_hash=$1 AND revoked_at IS NULL AND expires_at>NOW()',
+    'SELECT s.user_id FROM customer_web_sessions s JOIN customer_login_accounts a ON a.user_id=s.user_id WHERE s.token_hash=$1 AND s.revoked_at IS NULL AND s.expires_at>NOW()',
     [hash(value)]
   );
   return result.rows[0]?.user_id ?? null;

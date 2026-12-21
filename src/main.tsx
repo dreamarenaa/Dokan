@@ -6,6 +6,8 @@ import App from './App.tsx';
 import './index.css';
 import './site-typography.css';
 import './dokan-loader.css';
+import './storefront/dokan-final.css';
+import {customerRequest,customerSignedIn,clearCustomerSession,CustomerApiError,type CustomerAccount} from './storefront/customer-session';
 
 type State = {error: Error | null};
 const copyErrorReport=async(report:string)=>{try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(report);return;}const input=document.createElement('textarea');input.value=report;input.style.position='fixed';input.style.top='0';input.style.opacity='0';document.body.appendChild(input);input.focus();input.select();const copied=document.execCommand('copy');input.remove();if(copied)return;throw new Error('copy failed')}catch{window.prompt('گزارش خطا را انتخاب و کپی کنید:',report)}};
@@ -40,6 +42,49 @@ function migrateBrowserStorage() {
   }
 }
 migrateBrowserStorage();
+// Authenticated customer requests only; do not attach customer tokens to other origins or seller APIs.
+const originalFetch=window.fetch.bind(window);
+window.fetch=(input,init)=>{
+  const url=new URL(typeof input==='string'?input:input instanceof URL?input.href:input.url,location.href);
+  if(url.origin!==location.origin||!url.pathname.startsWith('/api/storefront/')||url.pathname.startsWith('/api/storefront/account'))return originalFetch(input,init);
+  const headers=new Headers(init?.headers??(input instanceof Request?input.headers:undefined));
+  const token=localStorage.getItem('dokan_customer_token');
+  if(token)headers.set('Authorization','Bearer '+token);
+  return originalFetch(input,{...init,headers}).then(response=>{
+    if(response.status===401&&!location.pathname.startsWith('/account')){
+      clearCustomerSession();sessionStorage.setItem('dokan_login_return_to',location.pathname+location.search+location.hash);location.replace('/account');
+    }
+    return response;
+  });
+};
+const ownLoginPage=()=>/^\/(?:account|my-account|seller|admin|affiliate)(?:\/|$)/.test(location.pathname);
+function CustomerGate({children}:React.PropsWithChildren){
+  const [ready,setReady]=useState(ownLoginPage);
+  const [failed,setFailed]=useState(false);
+  useEffect(()=>{
+    if(ownLoginPage())return;
+    const controller=new AbortController();
+    const redirect=()=>{sessionStorage.setItem('dokan_login_return_to',location.pathname+location.search+location.hash);location.replace('/account')};
+    const check=()=>{
+      if(!customerSignedIn()){redirect();return;}
+      customerRequest<CustomerAccount>('',{signal:controller.signal}).then(profile=>{
+        if(controller.signal.aborted)return;
+        if(!profile.birthdate){redirect();return;}setReady(true);setFailed(false);
+      }).catch(error=>{
+        if(controller.signal.aborted)return;
+        if(error instanceof CustomerApiError&&error.status===401){clearCustomerSession();redirect();}
+        else setFailed(true);
+      });
+    };
+    check();
+    const restore=(event:PageTransitionEvent)=>{if(event.persisted){setReady(false);check();}};
+    window.addEventListener('pageshow',restore);
+    return()=>{controller.abort();window.removeEventListener('pageshow',restore)};
+  },[]);
+  if(failed)return <main dir="rtl" style={{padding:24,textAlign:'center'}}><p>ارتباط با حساب برقرار نشد.</p><button onClick={()=>location.reload()}>تلاش دوباره</button></main>;
+  return ready?<>{children}</>:<DokanLoader/>;
+}
+
 
 const profileLoaderOwnsPage=()=>['/account','/profile'].includes(window.location.pathname);
 
@@ -68,4 +113,4 @@ function PageLoaderRoot({children}:React.PropsWithChildren){
   return <>{children}{visible&&<DokanLoader label="در حال بارگذاری صفحه"/>}</>;
 }
 
-if(!document.documentElement.classList.contains('dokan-desktop-viewport'))createRoot(document.getElementById('root')!).render(<StrictMode><AppErrorBoundary><PageLoaderRoot><App/></PageLoaderRoot></AppErrorBoundary></StrictMode>);
+if(!document.documentElement.classList.contains('dokan-desktop-viewport'))createRoot(document.getElementById('root')!).render(<StrictMode><AppErrorBoundary><CustomerGate><PageLoaderRoot><App/></PageLoaderRoot></CustomerGate></AppErrorBoundary></StrictMode>);

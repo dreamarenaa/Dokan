@@ -7,6 +7,7 @@ import {
   MessageCircle, Navigation, Image as ImageIcon, Check, SlidersHorizontal, PackageX, UserRound,
 } from 'lucide-react';
 import './storefront.css';
+import ShopHeader from './ShopHeader';
 import AccordItem from './AccordItem';
 import TextEntries from './TextEntries';
 import {readFavoriteProductIds,subscribeToFavoriteProducts,toggleFavoriteProductId} from './favorite-products';
@@ -186,7 +187,8 @@ export default function StorefrontLanding({data,onProduct,onCart,productOpen}:Pr
     ...socials.flatMap(({key,name,value,Icon})=>{const href=safeExternalUrl(value,key);return href?[{key,label:name,href,icon:<Icon size={18}/>,external:true}]:[]}),
   ];
   if(productOpen)return null;
-  return <div className="chsf-page chsf-store-view" data-at-bottom={atBottom} dir="rtl">
+  return <div id="dokan-store" className="chsf-page chsf-store-view" data-at-bottom={atBottom} dir="rtl">
+    <ShopHeader theme={theme} action="close" showBack={false} showCheckoutCart onCart={onCart} supportOpen={supportOpen} onSupport={()=>setSupportOpen(open=>!open)} onToggleTheme={()=>setTheme(value=>value==='light'?'dark':'light')}/>
     <main id="chsf-top" className="chsf-layout">
       <div className={hasCover ? "chsf-cover" : "chsf-cover chsf-cover-blank"} aria-hidden={hasCover ? undefined : true}>
         {hasCover
@@ -212,7 +214,6 @@ export default function StorefrontLanding({data,onProduct,onCart,productOpen}:Pr
         {!!faqs.length && <AccordItem title="سؤالات متداول" expanded={section==='faqs'} toggle={()=>setSection(x=>x==='faqs'?null:'faqs')} disabled={!faqs.length} content={<TextEntries entries={faqs.map(f=>({id:f.id,title:f.question,body:f.answer}))}/>}/>}
       </div>
       <StorefrontShowcase products={products} onProduct={onProduct}/>
-      <StorefrontBottomNav theme={theme} onCart={onCart} supportOpen={supportOpen} onSupport={()=>setSupportOpen(open=>!open)} onToggleTheme={()=>setTheme(value=>value==='light'?'dark':'light')}/>
     </main>
     <div className="chsf-support" onKeyDown={event=>{if(event.key==='Escape'&&supportOpen){setSupportOpen(false);document.getElementById('chsf-support-button')?.focus();}}}>
         {supportOpen && <section className="chsf-support-panel" id="chsf-support-panel" aria-label="راه‌های ارتباط با پشتیبانی فروشگاه">

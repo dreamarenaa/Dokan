@@ -1,0 +1,98 @@
+/* Final storefront, profile and checkout overrides, loaded after component styles. */
+#dokan-store > .chsf-header{position:sticky!important;top:0!important;z-index:110!important}
+#dokan-store #chsf-profile.chsf-identity{--chsf-logo-size:72px!important}
+#dokan-store #chsf-profile.chsf-identity>.chsf-avatar{position:absolute!important;right:12px!important;left:auto!important;top:auto!important;bottom:8px!important;margin:0!important;transform:none!important;width:72px!important;height:72px!important}
+#dokan-store .chsf-header .dokan-support-trigger[aria-expanded="true"]{background:#151515!important;color:#fff!important;border-radius:50%!important}
+#dokan-store .dokan-support-trigger[aria-expanded="true"] svg{color:#fff!important;stroke:#fff!important}
+#dokan-store>.chsf-layout{padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))!important}
+#dokan-store>.chsf-support{position:static!important}
+#dokan-store #chsf-support-panel{position:fixed!important;inset:56px 12px auto auto!important;width:min(280px,calc(100vw - 24px))!important;max-height:calc(100dvh - 68px)!important;overflow:auto!important;z-index:120!important}
+#dokan-login .chacc-notice{border-radius:13px!important;background:#151515!important;color:#fff!important}
+#dokan-login.chacc-dark .chacc-notice{background:#fff!important;color:#151515!important}
+
+#dokan-checkout.chco .chco-invoice :is(.chco-invoice-card,.chco-invoice-total-outside){box-sizing:border-box!important;width:100%!important;min-width:100%!important;max-width:100%!important;margin-inline:0!important;align-self:stretch!important}
+#dokan-checkout.chco .chco-invoice .chco-invoice-total-outside{background:#f1f1f1!important}
+#dokan-checkout.chco-dark .chco-invoice .chco-invoice-total-outside{background:#1f1f1f!important}
+#dokan-checkout .chco-invoice-card>.chco-invoice-line:last-child{border-bottom:0!important}
+#dokan-checkout .chco-invoice-card>.chco-invoice-line:last-child::after{display:none!important}
+#dokan-checkout .chco-club-status{display:none!important}
+#dokan-checkout.chco .chco-invoice .chco-coupon-card,
+#dokan-checkout.chco .chco-invoice .chco-coupon-activate,
+#dokan-checkout.chco .chco-invoice .chco-coupon-field,
+#dokan-checkout.chco .chco-invoice .chco-coupon-field input,
+#dokan-checkout.chco .chco-invoice .chco-coupon-field input:focus,
+#dokan-checkout.chco .chco-invoice .chco-coupon-field input:focus-visible{border-radius:15px!important;background:#f1f1f1!important;background-color:#f1f1f1!important}
+#dokan-checkout .chco-coupon-card{padding:0!important}
+#dokan-checkout .chco-coupon-field input{padding-right:8px!important}
+.chco.chco-dark .chco-invoice .chco-coupon-card .chco-coupon-field,
+.chco.chco-dark .chco-invoice .chco-coupon-card .chco-coupon-field input[aria-label="کد تخفیف"]:not([type=checkbox]):not([type=radio]):not([type=file]),
+#dokan-checkout.chco.chco-dark .chco-invoice .chco-coupon-card .chco-coupon-field,
+#dokan-checkout.chco.chco-dark .chco-invoice .chco-coupon-card .chco-coupon-field input[aria-label="کد تخفیف"]:not([type=checkbox]):not([type=radio]):not([type=file]){
+ background:#1f1f1f!important;background-color:#1f1f1f!important;border-radius:15px!important;
+}
+.chco.chco-dark .chco-invoice .chco-coupon-card,
+.chco.chco-dark .chco-invoice .chco-coupon-activate,
+.chco.chco-dark .chco-invoice .chco-coupon-field,
+.chco.chco-dark .chco-invoice .chco-coupon-field input,
+.chco.chco-dark .chco-invoice .chco-coupon-field input:focus,
+.chco.chco-dark .chco-invoice .chco-coupon-field input:focus-visible,
+#dokan-checkout.chco.chco-dark .chco-invoice :is(.chco-coupon-card,.chco-coupon-activate,.chco-coupon-field,.chco-coupon-field input,.chco-coupon-field input:focus,.chco-coupon-field input:focus-visible){
+ background:#1f1f1f!important;background-color:#1f1f1f!important;border-radius:15px!important;
+}
+.chco .chco-bank-hint,
+#dokan-checkout.chco .chco-bank-hint{
+ box-sizing:border-box!important;
+ width:100%!important;
+ margin:-16px 0px 0px 0px!important;
+ padding:10px 14px!important;
+ border:1px solid var(--chco-line)!important;
+ border-top:0!important;
+ border-radius:0 0 16px 16px!important;
+ color:var(--chco-text)!important;
+ overflow-wrap:anywhere;white-space:normal!important;
+}
+#dokan-checkout .chco-bank-accounts>.chco-bank-card:last-child{border-bottom:1px solid #38383814!important}
+#dokan-checkout .chco-bank-accounts{padding-bottom:16px!important}
+#dokan-checkout .chco-success-main{padding-bottom:150px!important}
+#dokan-checkout .chco-success-bottom{position:fixed!important;bottom:0!important;inset-inline:0!important;box-sizing:border-box!important;z-index:50!important;width:100%!important;max-width:100%!important;padding:0 0 env(safe-area-inset-bottom,0px)!important;background:#fff!important}
+#dokan-checkout.chco-dark .chco-success-bottom{background:#151515!important}
+#dokan-checkout .chco-success-thanks{background:#fff!important;color:#151515!important;border-top:1px solid #f1f1f182!important;border-bottom:1px solid #f1f1f182!important;margin:0!important}
+#dokan-checkout.chco-dark .chco-success-thanks{background:#151515!important;color:#fff!important;border-top:1px solid #1f1f1fb8!important;border-bottom:1px solid #1f1f1fb8!important}
+#dokan-checkout .chco-success-bottom .chco-footer{position:static!important;width:100%!important;box-sizing:border-box!important;margin:0!important;padding:10px 14px!important;background:inherit!important}
+#dokan-checkout .chco-success-bottom .chco-footer button{background:#151515!important;color:#fff!important;white-space:normal!important;overflow-wrap:anywhere}
+#dokan-checkout.chco-dark .chco-success-bottom .chco-footer button{background:#fff!important;color:#151515!important}
+#dokan-checkout .chco-confetti{display:block!important;position:absolute!important;top:50%!important;left:50%!important;pointer-events:none!important}
+#dokan-checkout .chco-confetti i{animation:dokan-confetti 3.75s var(--delay,0ms) cubic-bezier(.15,.55,.3,1) both!important}
+#dokan-checkout .chco-success-cloud path:last-of-type{stroke-dasharray:12;stroke-dashoffset:12;animation:dokan-tick .8s .18s ease-out forwards!important}
+@keyframes dokan-tick{to{stroke-dashoffset:0}}
+@keyframes dokan-confetti{
+ 0%{opacity:0;transform:rotate(var(--angle)) translateY(0) scale(.3)}
+ 8%{opacity:1}
+ 38%{opacity:1;transform:rotate(var(--angle)) translateY(var(--distance)) rotate(190deg) scale(1)}
+ 78%{opacity:.9;transform:translateY(120px) rotate(var(--angle)) translateY(var(--distance)) rotate(390deg)}
+ 100%{opacity:0;transform:translateY(300px) rotate(var(--angle)) translateY(var(--distance)) rotate(600deg)}
+}
+@media(prefers-reduced-motion:reduce){#dokan-checkout .chco-confetti i,#dokan-checkout .chco-success-cloud path:last-of-type{animation:none!important;stroke-dashoffset:0}}
+
+html:has(#dokan-profile),body:has(#dokan-profile),#dokan-profile,#dokan-profile *{scrollbar-width:none!important}
+html:has(#dokan-profile)::-webkit-scrollbar,body:has(#dokan-profile)::-webkit-scrollbar,#dokan-profile::-webkit-scrollbar,#dokan-profile *::-webkit-scrollbar{display:none!important}
+#dokan-profile .chca-order-heading[aria-expanded="true"]{border-bottom:1px solid #f1f1f182!important}
+html[data-theme="dark"] #dokan-profile .chca-order-heading[aria-expanded="true"]{border-bottom:1px solid #1f1f1fb8!important}
+#dokan-profile .chca-order-heading .chca-order-id{min-width:0!important;flex:1 1 0%!important}
+#dokan-profile .chca-order-store{background:#151515!important;color:#fff!important;border-radius:999px!important;padding:3px 9px!important;max-width:100%!important;box-sizing:border-box!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;display:block!important;width:fit-content!important}
+html[data-theme="dark"] #dokan-profile .chca-order-store{background:#fff!important;color:#151515!important}
+#dokan-profile .chca-order-status,#dokan-profile .chca-payment-status{color:#151515!important}
+html[data-theme="dark"] #dokan-profile .chca-order-status,html[data-theme="dark"] #dokan-profile .chca-payment-status{color:#fff!important}
+#dokan-profile .dokan-public-order-id{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#dokan-profile .chca-profile-form .chca-dark-button,#dokan-profile .chca-profile-form .chca-dark-button:hover{background:#151515!important;color:#fff!important}
+html[data-theme="dark"] #dokan-profile .chca-profile-form .chca-dark-button,html[data-theme="dark"] #dokan-profile .chca-profile-form .chca-dark-button:hover{background:#fff!important;color:#151515!important}
+#dokan-profile .chca-mobile-nav{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+html:has(#dokan-profile.dokan-empty-favorites),body:has(#dokan-profile.dokan-empty-favorites){overflow:hidden!important}
+#dokan-profile.dokan-empty-favorites{height:100dvh!important;min-height:0!important;overflow:hidden!important;display:flex!important;flex-direction:column!important}
+#dokan-profile.dokan-empty-favorites :is(.chca-shell,.chca-layout,.chca-content,.chca-favorites-page){flex:1!important;min-height:0!important;display:flex!important;flex-direction:column!important;padding-block:0!important;margin-block:0!important;overflow:hidden!important}
+#dokan-profile.dokan-empty-favorites .chca-favorites-empty{flex:1!important; min-height:0!important;display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:center!important;text-align:center!important;padding:12px 12px 70px!important}
+
+#dokan-store .chsf-header{direction:rtl!important;grid-template-columns:1fr auto 1fr!important}
+#dokan-store .chsf-header-side{min-width:0!important;gap:4px!important;display:flex!important}
+#dokan-store .chsf-header-left{justify-content:flex-end!important}
+#dokan-store .chsf-header-right{justify-content:flex-start!important}

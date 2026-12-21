@@ -41,7 +41,7 @@ export default function StorefrontAccount(){
     if(!customerSignedIn())return;
     const controller=new AbortController();
     customerRequest<CustomerAccount>('',{signal:controller.signal})
-      .then(profile=>{setAccount(profile);if(!profile.birthdate)setStep('birthdate')})
+      .then(profile=>{if(controller.signal.aborted)return;setAccount(profile);if(!profile.birthdate)setStep('birthdate');else returnAfterLogin()})
       .catch(reason=>{
         if(controller.signal.aborted)return;
         if(reason instanceof CustomerApiError && reason.status===401)clearCustomerSession();
@@ -107,7 +107,7 @@ export default function StorefrontAccount(){
   if(checking)return <DokanLoader/>;
   if(account?.birthdate)return <StorefrontCustomerArea account={account} onAccountChange={saveAccount} onLogout={logout} theme={theme} onToggleTheme={toggleTheme}/>;
 
-  return <main className={'chsf-page chacc-page'+(theme==='dark'?' chacc-dark':'')} dir="rtl">
+  return <main id="dokan-login" className={'chsf-page chacc-page'+(theme==='dark'?' chacc-dark':'')} dir="rtl">
     <section className="chacc-showcase" aria-hidden="true">
       {[0,1,2].map(column=><div className="chacc-column" key={column}><div className="chacc-track">
         {photos.filter((_,index)=>index%3===column).map(id=><article className="chacc-product" key={id}>
@@ -121,7 +121,7 @@ export default function StorefrontAccount(){
           {step==='code'&&<button className="chacc-change-phone" type="button" disabled={busy} aria-label="بازگشت به مرحله قبل" onClick={()=>{setStep('phone');setError('')}}><ArrowRight size={18}/></button>}
           <button className="chacc-theme" type="button" aria-label={theme==='dark'?'حالت روشن':'حالت تاریک'} onClick={toggleTheme}>{theme==='dark'?<Sun size={18}/>:<Moon size={18}/>}</button>
         </div>
-        <a className="chacc-brand" href="/" aria-label="دکان، صفحه اصلی"><img src={theme==='dark'?'/account-night.svg':'/account-light.svg'} alt="دکان"/></a>
+        <span className="chacc-brand"><img src={theme==='dark'?'/account-night.svg':'/account-light.svg'} alt="دکان"/></span>
       </div>
       <div className="chacc-login-copy"><h4 className="chacc-tagline" dir="ltr">One ecosystem to help your life grow.</h4></div>
       {error&&<p className="chacc-notice" role="alert">{error}</p>}

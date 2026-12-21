@@ -1,5 +1,5 @@
 import {useState, type ReactNode} from 'react';
-import {Moon,Sun,ShoppingBag,X,UserRound,ArrowLeft} from 'lucide-react';
+import {Moon,Sun,ShoppingBag,X,UserRound,ArrowLeft,Headset,House} from 'lucide-react';
 import './storefront.css';
 import {openCustomerProfileMenu} from './CustomerProfileMenu';
 
@@ -7,13 +7,14 @@ function ShopIconButton({children,label,onClick}:{children:ReactNode;label:strin
  return <button className="chsf-icon" aria-label={label} title={label} type="button" onClick={onClick}>{children}</button>;
 }
 /** One header used by the storefront and the cart; identical DOM and CSS. */
-export default function ShopHeader({theme,onToggleTheme,onAction,onCart,showCheckoutCart=false,action='cart',showBack=true}:{theme:'light'|'dark';onToggleTheme:()=>void;onAction?:()=>void;onCart?:()=>void;showCheckoutCart?:boolean;showBack?:boolean;action?:'cart'|'close'}){
+export default function ShopHeader({theme,onToggleTheme,onAction,onCart,showCheckoutCart=false,action='cart',showBack=true,onSupport,supportOpen=false,onHome}:{theme:'light'|'dark';onToggleTheme:()=>void;onAction?:()=>void;onCart?:()=>void;showCheckoutCart?:boolean;showBack?:boolean;onSupport?:()=>void;supportOpen?:boolean;onHome?:()=>void;action?:'cart'|'close'}){
  const [menuOpen,setMenuOpen]=useState(false);
  return <header className="chsf-header">
   {action==='close'?<>
-   <div className="chsf-header-side chsf-header-right chsf-cart-profile"><ShopIconButton label="پروفایل" onClick={openCustomerProfileMenu}><UserRound/></ShopIconButton>{showCheckoutCart&&<ShopIconButton label="سبد خرید" onClick={onCart}><ShoppingBag/></ShopIconButton>}</div>
+   <div className="chsf-header-side chsf-header-right chsf-cart-profile">{onSupport?<button id="chsf-support-button" className="chsf-icon dokan-support-trigger" type="button" aria-label="پشتیبانی" aria-expanded={supportOpen} aria-controls="chsf-support-panel" onClick={onSupport}>{supportOpen?<X/>:<Headset/>}</button>:onHome?<ShopIconButton label="بازگشت به فروشگاه" onClick={onHome}><House/></ShopIconButton>:<ShopIconButton label="پروفایل" onClick={openCustomerProfileMenu}><UserRound/></ShopIconButton>}{showCheckoutCart&&<ShopIconButton label="سبد خرید" onClick={onCart}><ShoppingBag/></ShopIconButton>}</div>
    <div className="chsf-brand chsf-seller-brand"><img src={theme==='light'?'/light.svg':'/night.svg'} alt="دکان" className="chsf-platform-logo"/></div>
    <div className="chsf-header-side chsf-header-left chsf-cart-header-left">
+    {onSupport&&<ShopIconButton label="پروفایل" onClick={openCustomerProfileMenu}><UserRound/></ShopIconButton>}
     <ShopIconButton label={theme==='light'?'حالت تاریک':'حالت روشن'} onClick={onToggleTheme}>{theme==='light'?<Moon/>:<Sun/>}</ShopIconButton>
     {showBack&&<ShopIconButton label="بازگشت" onClick={onAction}><ArrowLeft/></ShopIconButton>}
    </div>
