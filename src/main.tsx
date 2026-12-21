@@ -8,6 +8,7 @@ import './index.css';
 import './site-typography.css';
 import './dokan-loader.css';
 import './storefront/dokan-final.css';
+import './seller/seller-final.css';
 import {customerRequest,customerSignedIn,clearCustomerSession,CustomerApiError,type CustomerAccount} from './storefront/customer-session';
 
 type State = {error: Error | null};

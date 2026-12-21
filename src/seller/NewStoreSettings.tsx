@@ -31,12 +31,12 @@ export default function NewStoreSettings({api,reload}:Props){
   };
   return <section className="pageSection storeSettingsPage" dir="rtl">
     <article className="storeProfileCard">
-      <div className="storeSectionTitle"><Store size={18}/><div><b>فروشگاه</b><span>مشخصات فروشگاه جدید را وارد کنید.</span></div></div>
-      {error&&<div className="alert" role="alert">{error}</div>}
+      <div className="storeSectionTitle"><Store size={18}/><div><b>فروشگاه</b></div></div>
+      {error&&<button type="button" className="alert sellerToast" onClick={()=>setError('')} role="status">{error}</button>}
       <form className="sellerCreateForm" onSubmit={e=>{e.preventDefault();void submit('create')}}>
         <label>نام فروشگاه<input required minLength={2} maxLength={120} value={name} onChange={e=>setName(e.target.value)}/></label>
         <label>آدرس فروشگاه<input dir="ltr" required minLength={3} maxLength={64} pattern="[a-z0-9_-]+" value={slug} onChange={e=>setSlug(e.target.value.toLowerCase().replace(/[^a-z0-9_-]/g,''))}/></label>
-        <small dir="ltr" className="muted">dokan.one/s/{slug||'your-store'}</small>
+        <small dir="ltr" className="muted">dokan.one/store/{slug||'your-store'}</small>
         <label>معرفی کوتاه <small>اختیاری</small><textarea maxLength={2000} value={description} onChange={e=>setDescription(e.target.value)}/></label>
         <button type="submit" className="primary" disabled={busy||name.trim().length<2||slug.length<3}>{busy?'در حال انجام…':'ساخت فروشگاه'}</button>
       </form>
