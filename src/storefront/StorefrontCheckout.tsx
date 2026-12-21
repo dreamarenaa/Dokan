@@ -152,7 +152,7 @@ export default function StorefrontCheckout({storeName='فروشگاه نمونه
     const hex=Array.from(bytes,byte=>byte.toString(16).padStart(2,'0')).join('');
     requestKey.current=hex.replace(/^(........)(....)(....)(....)(............)$/,'$1-$2-$3-$4-$5');
    }
-   const result=await onContinue({...form,requestKey:requestKey.current,expectedTotal:total,mobile:normalize(form.mobile).replace(/\D/g,''),postalCode:normalize(form.postalCode).replace(/\D/g,''),address:formatCustomerAddress(form),shippingMethodId:selectedShipping.id,giftWrap:giftWrapEnabled&&gift,paymentMethod:payment,receipt,discountCode:couponApplied?coupon.trim():undefined});
+   const result=await onContinue({...form,requestKey:requestKey.current,expectedTotal:total,mobile:normalize(form.mobile).replace(/\D/g,''),postalCode:postalRequired||/^\d{10}$/.test(normalize(form.postalCode))?normalize(form.postalCode).replace(/\D/g,''):'',address:formatCustomerAddress(form),shippingMethodId:selectedShipping.id,giftWrap:giftWrapEnabled&&gift,paymentMethod:payment,receipt,discountCode:couponApplied?coupon.trim():undefined});
    setOrderId(result.id);setCelebrationKey(v=>v+1);setCheckoutStep(3);
   }catch(error){setNotice(error instanceof Error?error.message:'ثبت سفارش انجام نشد.')}
   finally{submitting.current=false;setSavingOrder(false)}

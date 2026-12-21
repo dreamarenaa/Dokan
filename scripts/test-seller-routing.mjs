@@ -21,3 +21,13 @@ test('new demo uses a distinct segment while retaining read-only demo guards',()
  for(const path of ['/demo/new','/demo/new/','/demo/new/settings']){assert.equal(isNewDemoPath(path),true);assert.equal(isDemoPath(path),true)}
  for(const path of ['/demo','/demo/settings','/demo/newer','/store/dokan'])assert.equal(isNewDemoPath(path),false);
 });
+
+import {normalizeShippingPostalCode,validShippingPostalCode} from '../src/core/shipping-postal.ts';
+test('shipping postal code requirement matches seller selection and accepts Persian digits',()=>{
+ assert.equal(validShippingPostalCode('',true),false);
+ assert.equal(validShippingPostalCode('',false),true);
+ assert.equal(validShippingPostalCode('۱۲۳۴۵۶۷۸۹۰',true),true);
+ assert.equal(normalizeShippingPostalCode('١٢٣٤٥٦٧٨٩٠'),'1234567890');
+ assert.equal(validShippingPostalCode('12345',false),false);
+ assert.equal(validShippingPostalCode('123456789a',true),false);
+});
