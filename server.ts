@@ -51,8 +51,8 @@ app.use(express.json({ limit: '25mb' }));
 // Database migrations and bot runtimes are bootstrapped after routes are registered.
 
 // Telegram Bot Configuration (SellerBot & OrderBot)
-const SELLER_TOKEN = process.env.TELEGRAM_BOT_TOKEN || "";
-const ORDER_TOKEN = process.env.TELEGRAM_ORDER_BOT_TOKEN || "";
+const SELLER_TOKEN = (process.env.TELEGRAM_BOT_TOKEN || "").trim();
+const ORDER_TOKEN = (process.env.TELEGRAM_ORDER_BOT_TOKEN || "").trim();
 
 const SELLER_BOT_USERNAME_ENV = process.env.TELEGRAM_BOT_USERNAME || process.env.BOT_USERNAME || "@SocialCommercerobot";
 const sellerBotHandle = SELLER_BOT_USERNAME_ENV.startsWith('@') ? SELLER_BOT_USERNAME_ENV.substring(1) : SELLER_BOT_USERNAME_ENV;
@@ -1594,6 +1594,11 @@ async function createStoreInDb(telegramId: string, username: string, firstName: 
 
 async function initSellerBot() {
   try {
+    if (!SELLER_TOKEN) {
+      isSellerPolling = false;
+      addLog("system", "SellerBot skipped: TELEGRAM_BOT_TOKEN is not configured.");
+      return;
+    }
     if (sellerBot) {
       try {
         await sellerBot.stopPolling({ cancel: true });
@@ -7188,8 +7193,7 @@ async function initOrderBot() {
 }
 
 async function initBots() {
-  await initSellerBot();
-  await initOrderBot();
+  await Promise.allSettled([initSellerBot(), initOrderBot()]);
 }
 
 // API Routes
@@ -7326,8 +7330,17 @@ app.get('/api/demo/growth', (_req, res) => res.json({
   metrics:{products:8,orders:128,sales_toman:28400000},
   products:growthDemoCatalog
 }));
-app.get("/api/health", (req, res) => {
-  res.json({ status: "ok" });
+let databaseReady = false;
+app.get("/api/health", async (_req, res) => {
+  res.set("Cache-Control", "no-store");
+  if (!databaseReady) return res.status(503).json({ status: "unavailable", database: "not_ready" });
+  try {
+    await pool.query("SELECT 1");
+    res.json({ status: "ok", database: "ok" });
+  } catch (error: any) {
+    console.error("Health database check failed:", error?.code || error?.name);
+    res.status(503).json({ status: "unavailable", database: "unreachable" });
+  }
 });
 
 app.use('/api/bot',(req,res,next)=>{
@@ -7647,15 +7660,12 @@ app.all("/api/*all", (req, res) => {
 async function bootstrapRuntime() {
   try {
     await runMigrations();
-    await initBots();
-    await syncCustomBotRuntimes();
-    const customBotSyncTimer = setInterval(() => syncCustomBotRuntimes().catch(err => console.error('Custom bot sync failed:', err)), 30_000);
-    (customBotSyncTimer as any).unref?.();
+    databaseReady = true;
   } catch (err: any) {
-    console.error('Runtime bootstrap failed:', err?.message || err);
+    console.error("Database bootstrap failed:", err?.message || err);
   }
 }
-// Complete migrations and runtime initialization before accepting traffic.
+// Only the database is required for the web panel. Optional bots never block HTTP startup.
 await bootstrapRuntime();
 const useHttps = process.env.HTTPS === "true";
 let server: http.Server | https.Server;
@@ -7681,6 +7691,12 @@ server.headersTimeout = 66000;
 server.requestTimeout = 300000;
 server.listen(PORT, "0.0.0.0", () => {
   console.log(`Server running on ${useHttps ? "https" : "http"}://0.0.0.0:${PORT}`);
+  if (databaseReady) {
+    void initBots().catch(err => console.error("Optional bots failed:", err?.message || err));
+    void syncCustomBotRuntimes().catch(err => console.error("Custom bot sync failed:", err?.message || err));
+    const customBotSyncTimer = setInterval(() => syncCustomBotRuntimes().catch(err => console.error("Custom bot sync failed:", err?.message || err)), 30_000);
+    (customBotSyncTimer as any).unref?.();
+  }
 });
 
 let shuttingDown = false;
