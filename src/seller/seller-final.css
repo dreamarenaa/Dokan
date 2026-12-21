@@ -1,0 +1,67 @@
+/* Live seller panel only. Legacy demo keeps its design and customer CSS is untouched. */
+.sellerApp.sellerApp:not(.sellerDemoMode) {
+ --bg:#fff;--surface:#fff;--ink:#151515;--soft:#f1f1f1;--line:#f1f1f182;--muted:#777;--shadow:none;
+ --chsf-bg:var(--bg);--chsf-surface:var(--surface);--chsf-ink:var(--ink);--chsf-line:var(--line);--topbar-h:50px;
+ background:var(--bg)!important;color:var(--ink)!important;font-size:11px!important;min-height:100dvh;
+}
+html[data-theme="dark"] .sellerApp.sellerApp:not(.sellerDemoMode) {
+ --bg:#151515;--surface:#151515;--ink:#fff;--soft:#1f1f1f;--line:#1f1f1fb8;--muted:#aaa;
+}
+html:has(.sellerApp.sellerApp:not(.sellerDemoMode)),body:has(.sellerApp.sellerApp:not(.sellerDemoMode)){background:#fff!important}
+html[data-theme="dark"]:has(.sellerApp.sellerApp:not(.sellerDemoMode)),html[data-theme="dark"] body:has(.sellerApp.sellerApp:not(.sellerDemoMode)){background:#151515!important}
+.sellerApp.sellerApp:not(.sellerDemoMode) :is(h1,h2,h3,h4,p,b,strong,span,small,em,label,button,input,textarea,select,summary,a,li,th,td,del){font-size:11px!important}
+.sellerApp.sellerApp:not(.sellerDemoMode) :where(*){border-color:var(--line)!important}
+.sellerApp.sellerApp:not(.sellerDemoMode) :is(.sellerMain,.pageSection,.menuPanel,.modalBox,.notificationPanel,.storeProfileCard,.growthCard,.orderRow,.reviewCard,.qaCard,.customersV2Card,.customersV2Panel,.customersV2Profile,.dashboardBlock,.dashboardKpis article,.dashboardAttentionCompact,.formCard,.discountForm,.discountSlimCard,.paymentSlimForm,.paymentMethodSlim,.shippingCard2,.productCard2,.productsRefinedRow,.empty,.integrationCard,.reviewSummary article,.orderDetailPage,.storeFloatingSave,.storeSaveBar,.orderV6Card){background:var(--surface)!important;color:var(--ink)!important;box-shadow:none!important;border-color:var(--line)!important}
+.sellerApp.sellerApp:not(.sellerDemoMode) :is(input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),textarea,select,.choiceSelect,.choiceButton,.ordersSearch,.reviewSearch,.customersV2Search,.readonlyField,.emptyIcon,.customersV2Avatar,.reviewProductImage,.qaAnswer,.sellerReply,.customersV2Metrics,.customerFactGrid>div){background:var(--soft)!important;color:var(--ink)!important;border-color:var(--line)!important;box-shadow:none!important}
+.sellerApp.sellerApp:not(.sellerDemoMode) :is(input,textarea,select):is(:focus,:active,:focus-visible),.sellerApp.sellerApp:not(.sellerDemoMode) :is(button,a):is(:focus,:active){border-color:transparent!important;box-shadow:none!important;outline:none!important}
+.sellerApp.sellerApp:not(.sellerDemoMode) :is(input,textarea,select,button,a):focus-visible{outline:2px solid var(--ink)!important;outline-offset:2px}
+.sellerApp.sellerApp:not(.sellerDemoMode) :is(.primary,.supportServiceButton,.settingsSave){background:var(--ink)!important;color:var(--surface)!important;border:0!important;box-shadow:none!important}
+.sellerApp.sellerApp:not(.sellerDemoMode) :is(.secondary,.orderRowOpen,.customersV3Open,.iconAction){background:var(--soft)!important;color:var(--ink)!important;box-shadow:none!important}
+.sellerApp.sellerApp:not(.sellerDemoMode) .sellerSharedHeader{height:50px!important;min-height:50px!important;position:sticky;top:0;z-index:41;background:var(--surface)!important;border:0!important;border-bottom:1px solid var(--line)!important;box-shadow:none!important}
+.sellerApp.sellerApp:not(.sellerDemoMode) .sellerSharedHeader .chsf-icon{background:transparent!important;color:var(--ink)!important;border:0!important;position:relative}
+.sellerApp.sellerApp:not(.sellerDemoMode) .sellerSharedHeader .chsf-platform-logo{width:32px!important;height:32px!important;object-fit:contain}
+.sellerApp.sellerApp:not(.sellerDemoMode) .menuPanel nav button,.sellerApp.sellerApp:not(.sellerDemoMode) .menuLogout{border-radius:7px!important;min-height:38px!important;padding:8px 10px!important}
+.sellerApp.sellerApp:not(.sellerDemoMode) .menuPanel nav button.active{background:var(--soft)!important;color:var(--ink)!important;border-color:transparent!important}
+.sellerApp.sellerApp:not(.sellerDemoMode) .menuPanel nav button>svg{width:17px;height:17px}
+.sellerApp.sellerApp:not(.sellerDemoMode) :is(.futureNavBadge,.storeNameBadge,.planBadge,.discountStatus,.verifiedBadge,.reviewReportBadge,.orderStatusTag,.customersV2Badge,.growthBadge,.growthFeatureBadge,.qaState,.notificationButton i){font-size:9px!important;line-height:1.45!important;min-height:0!important;height:auto!important;padding:3px 6px!important;border-radius:7px!important}
+.sellerApp.sellerApp:not(.sellerDemoMode) .futureNavBadge{background:var(--soft)!important;color:var(--ink)!important}
+.sellerApp.sellerApp:not(.sellerDemoMode) .futureNavBadge svg{display:none!important}
+.sellerApp.sellerApp:not(.sellerDemoMode) .menuStore svg{width:12px;height:12px}
+.sellerApp.sellerApp:not(.sellerDemoMode) .sellerToast{position:fixed!important;z-index:9999;inset:auto auto 24px 50%!important;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 32px);border:0!important;border-radius:999px!important;background:var(--ink)!important;color:var(--surface)!important;text-align:center;padding:11px 20px!important;box-shadow:none!important;line-height:1.7;cursor:pointer;margin:0!important}
+.sellerApp.sellerApp:not(.sellerDemoMode) .sellerToast svg{display:none}
+.sellerApp.sellerApp:not(.sellerDemoMode) :is(.storePhysicalCard,.workingHoursCard,.storeSocialCard,.suggestionCard,.growthPromoWrap){display:none!important}
+.sellerApp.sellerApp:not(.sellerDemoMode) .storeProfileCard .socialFields{margin-top:12px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.sellerApp.sellerApp:not(.sellerDemoMode) .discountForm input{background:var(--surface)!important;min-height:44px}
+.sellerApp.sellerApp:not(.sellerDemoMode) .discountList .empty{border:0!important}
+.sellerApp.sellerApp:not(.sellerDemoMode) .integrationCard{padding:0!important;overflow:hidden;border:0!important;border-bottom:1px solid var(--line)!important;border-radius:0!important}
+.sellerApp.sellerApp:not(.sellerDemoMode) .integrationToggleRow{width:100%;margin:0!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+.sellerApp.sellerApp:not(.sellerDemoMode) .ordersResults:empty{display:none}
+.sellerApp.sellerApp:not(.sellerDemoMode) :is(.orderRow,.reviewCard,.qaCard,.customersV2Card){border:0!important;border-bottom:1px solid var(--line)!important;border-radius:7px!important;padding:12px!important}
+.sellerApp.sellerApp:not(.sellerDemoMode) :is(.orderRows,.reviewList,.qaList,.customersV2List){display:grid;gap:8px}
+.sellerApp.sellerApp:not(.sellerDemoMode) :is(.orderRowMain,.reviewProduct,.qaCardHead,.customersV2Top){padding-bottom:10px;border-bottom:1px solid var(--line)!important}
+.sellerApp.sellerApp:not(.sellerDemoMode) :is(.orderRowFoot,.reviewActions,.qaCardActions,.customersV2Foot){padding-top:10px;border-top:1px solid var(--line)!important;gap:8px}
+.sellerApp.sellerApp:not(.sellerDemoMode) :is(.reviewFilters,.orderFilters,.customersV3Filters) button{background:var(--soft)!important;color:var(--ink)!important;border:0!important;border-radius:7px!important}
+.sellerApp.sellerApp:not(.sellerDemoMode) :is(.reviewFilters,.orderFilters,.customersV3Filters) button.active{background:var(--ink)!important;color:var(--surface)!important}
+.sellerApp.sellerApp:not(.sellerDemoMode) .customerRefinedStats{display:none}
+.sellerApp.sellerApp:not(.sellerDemoMode) .customersV2Card .customersV2Metrics{padding:10px;border-radius:7px;gap:6px}
+.sellerApp.sellerApp:not(.sellerDemoMode) .growthRedesign{gap:12px!important;padding:12px!important}
+.sellerApp.sellerApp:not(.sellerDemoMode) .growthTop,.sellerApp.sellerApp:not(.sellerDemoMode) .growthOfferPreview{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--soft)!important;color:var(--ink)!important;border:0!important;border-radius:7px!important;padding:12px;cursor:pointer;text-align:right}
+.sellerApp.sellerApp:not(.sellerDemoMode) .growthOfferPreview>div{display:grid;gap:5px}
+.sellerApp.sellerApp:not(.sellerDemoMode) :is(.growthTop,.growthOfferPreview)[aria-pressed="true"]{outline:1px solid var(--ink);outline-offset:2px}
+.sellerApp.sellerApp:not(.sellerDemoMode) .growthOfferPreview:disabled{opacity:.55;cursor:not-allowed}
+.sellerApp.sellerApp:not(.sellerDemoMode) .smsLikePayment{display:grid!important;gap:10px!important;background:var(--surface)!important;color:var(--ink)!important;padding:12px!important}
+.sellerApp.sellerApp:not(.sellerDemoMode) .smsLikePayment[hidden]{display:none!important}
+.sellerApp.sellerApp:not(.sellerDemoMode) .smsLikePayment button{width:100%!important}
+.sellerApp.sellerApp:not(.sellerDemoMode) .growthReceipt{display:grid;gap:10px}
+.sellerApp.sellerApp:not(.sellerDemoMode) .growthReceipt .full{margin:0!important}
+.sellerApp.sellerApp:not(.sellerDemoMode) .supportServiceCard{border-radius:7px!important;background:var(--surface)!important}
+.sellerApp.sellerApp:not(.sellerDemoMode) .sellerCreateForm{display:grid;gap:12px}
+@media(max-width:420px){.sellerApp.sellerApp:not(.sellerDemoMode) .storeProfileCard .socialFields{grid-template-columns:1fr}}
+
+.sellerApp.sellerApp:not(.sellerDemoMode) :is(.chcm-entry-top,.chca-order-heading){background:var(--surface)!important;color:var(--ink)!important}
+.sellerApp.sellerApp:not(.sellerDemoMode) .chca-order-heading{width:100%;display:flex;align-items:center;text-align:right;gap:8px;padding:8px 0!important;min-height:44px!important}
+.sellerApp.sellerApp:not(.sellerDemoMode) .chca-order-id{flex:1;display:grid;gap:5px}
+.sellerApp.sellerApp:not(.sellerDemoMode) .chcm-stars{display:inline-flex;align-items:center;gap:2px}
+.sellerApp.sellerApp:not(.sellerDemoMode) .chcm-reply-card{background:var(--soft)!important;border-radius:7px!important;padding:10px!important}
+.sellerApp.sellerApp:not(.sellerDemoMode) .reviewLead .eyebrow,.sellerApp.sellerApp:not(.sellerDemoMode) .reviewLead p{display:none}
+.sellerApp.sellerApp:not(.sellerDemoMode) .integrationToggleRow .futureNavBadge{position:static!important;display:inline-flex!important;align-items:center;flex:0 0 auto!important;margin:0!important;transform:none!important}
