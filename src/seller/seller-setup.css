@@ -1,0 +1,8 @@
+/* First-time seller setup uses the existing store settings cards. */
+.sellerCreateForm{display:grid;gap:12px}
+.sellerCreateForm label{display:grid;gap:6px;min-width:0}
+.sellerCreateForm :is(input,textarea){width:100%;min-width:0;box-sizing:border-box}
+.sellerCreateForm button{width:100%}
+.sellerLinkPrevious{margin-top:12px}
+.sellerLinkPrevious summary{cursor:pointer;font-weight:600}
+.sellerLinkPrevious[open] summary{margin-bottom:12px}

@@ -202,7 +202,7 @@ export default function StorefrontLanding({data,onProduct,onCart,productOpen}:Pr
       </section>
       <div className="chsf-store-badges" aria-label="نام و امتیاز فروشگاه">
         <span className="chsf-cover-name" title={store.name}><Store size={16}/><span className="dokan-store-name-text">{store.name}</span></span>
-        <span className="chsf-cover-rating"><Star size={16}/>{storeRating>0?storeRating.toLocaleString('fa-IR',{maximumFractionDigits:1}):'هنوز امتیازی ثبت نشده'}</span>
+        <span className="chsf-cover-rating"><Star size={16}/>{storeRating>0?storeRating.toLocaleString('fa-IR',{maximumFractionDigits:1}):'بدون امتیاز'}</span>
       </div>
       <div className="chsf-accordions">
         {<AccordItem icon={Store} title="درباره فروشگاه" expanded={true} toggle={()=>{}} disabled={false} content={<div className="chsf-about-content">

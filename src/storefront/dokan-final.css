@@ -6,7 +6,7 @@
 #dokan-store .dokan-support-trigger[aria-expanded="true"] svg{color:#fff!important;stroke:#fff!important}
 #dokan-store>.chsf-layout{padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))!important}
 #dokan-store>.chsf-support{position:static!important}
-#dokan-store #chsf-support-panel{position:fixed!important;inset:50px 0 auto 0!important;width:100%!important;max-width:100%!important;max-height:calc(100dvh - 50px)!important;overflow:auto!important;z-index:120!important}
+#dokan-store #chsf-support-panel{position:fixed!important;inset:58px 12px auto 12px!important;width:calc(100% - 24px)!important;max-width:calc(100% - 24px)!important;max-height:calc(100dvh - 70px)!important;overflow:auto!important;z-index:120!important}
 #dokan-login .chacc-notice{border-radius:13px!important;background:#151515!important;color:#fff!important}
 #dokan-login.chacc-dark .chacc-notice{background:#fff!important;color:#151515!important}
 
@@ -124,20 +124,27 @@ html:has(#dokan-profile.dokan-empty-favorites),body:has(#dokan-profile.dokan-emp
 html[data-theme="dark"] #dokan-store>.chsf-header{border-bottom:1px solid #1f1f1fb8!important}
 .dokan-cart:not(.cart-dark) .chsf-header,.chco:not(.chco-dark) .chsf-header{border-bottom:1px solid #f1f1f182!important}
 .dokan-cart.cart-dark .chsf-header,.chco.chco-dark .chsf-header{border-bottom:1px solid #1f1f1fb8!important}
-#dokan-store .chsf-store-badges{box-sizing:border-box!important;justify-content:flex-start!important;direction:rtl!important;width:100vw!important;max-width:100vw!important;margin-inline:calc((100% - 100vw)/2)!important;padding-inline:14px!important;gap:8px!important}
+#dokan-store .chsf-store-badges{box-sizing:border-box!important;justify-content:space-between!important;direction:rtl!important;width:100vw!important;max-width:100vw!important;margin-inline:calc((100% - 100vw)/2)!important;padding-inline:14px!important;gap:8px!important}
 #dokan-store .chsf-store-badges>.chsf-cover-name{margin:0!important;background:#151515!important;color:#fff!important;max-width:calc((100% - 8px)*.6)!important;padding:5px 9px!important;white-space:nowrap!important}
 #dokan-store .chsf-cover-name .dokan-store-name-text{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#dokan-store #chsf-support-panel{box-sizing:border-box!important;display:grid!important;gap:0!important;padding:0!important;border-radius:0!important;overflow-x:hidden!important}
+#dokan-store .chsf-store-badges>.chsf-cover-rating{margin:0!important;margin-inline-start:auto!important;flex:0 0 auto!important;max-width:calc((100% - 8px)*.4)!important;min-height:0!important;padding:5px 9px!important;border-radius:999px!important;background:#f1f1f1!important;color:#151515!important;white-space:nowrap!important;font-size:10px!important}
+#dokan-store .chsf-cover-rating svg{color:#d79537!important;fill:#ffd99b!important}
+html[data-theme="dark"] #dokan-store .chsf-store-badges>.chsf-cover-rating{background:#242424!important;color:#fff!important}
+#dokan-store #chsf-support-panel{box-sizing:border-box!important;display:grid!important;gap:0!important;padding:0!important;border-radius:16px!important;overflow-x:hidden!important;border:1px solid #f1f1f182!important;background:#fff!important;box-shadow:0 8px 26px #15151518!important}
+html[data-theme="dark"] #dokan-store #chsf-support-panel{background:#151515!important;border-color:#1f1f1fb8!important;box-shadow:0 8px 26px #0005!important}
 #dokan-store #chsf-support-panel>.chsf-support-heading{
- display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;min-width:0!important;padding:12px 14px!important;border-bottom:1px solid #1f1f1fb8!important;
+ display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;min-width:0!important;padding:12px 14px!important;border-bottom:1px solid #f1f1f182!important;
 }
-html[data-theme="dark"] #dokan-store #chsf-support-panel>.chsf-support-heading{border-bottom:1px solid #f1f1f182!important}
+html[data-theme="dark"] #dokan-store #chsf-support-panel>.chsf-support-heading{border-bottom:1px solid #1f1f1fb8!important}
 #dokan-store .chsf-support-heading .dokan-support-title{display:flex!important;align-items:center!important;gap:8px!important;flex:0 0 auto!important;min-width:0!important}
 #dokan-store .chsf-support-heading .dokan-support-title svg{flex:none!important}
 #dokan-store .chsf-support-heading h2{margin:0!important;font-size:12px!important;white-space:nowrap!important;color:inherit!important}
 #dokan-store .chsf-support-heading .dokan-support-store{flex:1 1 0%!important;min-width:0!important;max-width:100%!important;margin:0!important;text-align:left!important;font-size:11px!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;color:inherit!important}
 #dokan-store #chsf-support-panel>.chsf-support-links,#dokan-store #chsf-support-panel>.chsf-support-empty{padding:12px 14px!important;margin:0!important}
 #dokan-store #chsf-support-panel>.chsf-support-empty{font-size:11px!important;line-height:1.75!important}
+#dokan-store #chsf-support-panel>.chsf-support-links{display:grid!important;gap:6px!important}
+#dokan-store #chsf-support-panel .chsf-support-links>a{border-radius:10px!important;border:1px solid #f1f1f182!important;padding:9px 10px!important;background:#f7f7f7!important}
+html[data-theme="dark"] #dokan-store #chsf-support-panel .chsf-support-links>a{background:#1f1f1f!important;border-color:#38383860!important}
 
 /* Expanded order invoice: the store name is a capsule in its own row. */
 #dokan-profile .chca-order-invoice :is(.chca-invoice-product>a,.chca-invoice-product>span,.chca-order-invoice-line>span,.chca-order-invoice-total>strong:first-child),

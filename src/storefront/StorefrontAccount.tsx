@@ -15,7 +15,7 @@ const toEnglishDigits=(value:string)=>value.replace(/[۰-۹٠-٩]/g,char=>{
   return String(p>=0?p:arabic.indexOf(char));
 });
 
-export default function StorefrontAccount(){
+export default function StorefrontAccount({onSellerLogin}:{onSellerLogin?:(token:string)=>void}={}){
   const [theme,setTheme]=useState<'light'|'dark'>(()=>localStorage.getItem('sc_theme')==='dark'?'dark':'light');
   const [photos]=useState(()=>{const shuffled=[...showcasePhotoBank];for(let i=shuffled.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[shuffled[i],shuffled[j]]=[shuffled[j],shuffled[i]];}return shuffled.slice(0,12);});
   const [step,setStep]=useState<'phone'|'code'|'birthdate'>('phone');
@@ -41,7 +41,7 @@ export default function StorefrontAccount(){
     if(!customerSignedIn())return;
     const controller=new AbortController();
     customerRequest<CustomerAccount>('',{signal:controller.signal})
-      .then(profile=>{if(controller.signal.aborted)return;setAccount(profile);if(!profile.birthdate)setStep('birthdate');else returnAfterLogin()})
+      .then(profile=>{if(controller.signal.aborted)return;setAccount(profile);if(onSellerLogin){const current=localStorage.getItem('dokan_customer_token');if(current)onSellerLogin(current);return;}if(!profile.birthdate)setStep('birthdate');else returnAfterLogin()})
       .catch(reason=>{
         if(controller.signal.aborted)return;
         if(reason instanceof CustomerApiError && reason.status===401)clearCustomerSession();
@@ -74,6 +74,7 @@ export default function StorefrontAccount(){
     try {
       const result=await customerRequest<{token:string;account:CustomerAccount}>('/verify',{method:'POST',body:JSON.stringify({phone,code:value})});
       saveCustomerSession(result.token);setAccount(result.account);
+      if(onSellerLogin){onSellerLogin(result.token);return;}
       if(result.account.birthdate)returnAfterLogin();
       else setStep('birthdate');
     } catch (reason) {setError(reason.message)}
@@ -105,6 +106,7 @@ export default function StorefrontAccount(){
   };
 
   if(checking)return <DokanLoader/>;
+  if(onSellerLogin&&account)return <DokanLoader/>;
   if(account?.birthdate)return <StorefrontCustomerArea account={account} onAccountChange={saveAccount} onLogout={logout} theme={theme} onToggleTheme={toggleTheme}/>;
 
   return <main id="dokan-login" className={'chsf-page chacc-page'+(theme==='dark'?' chacc-dark':'')} dir="rtl">

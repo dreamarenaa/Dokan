@@ -3,6 +3,7 @@ import {createRoot} from 'react-dom/client';
 import {useEffect,useRef,useState} from 'react';
 import DokanLoader from './DokanLoader';
 import App from './App.tsx';
+import {isSellerHost,isDemoPath,isOldSellerPath} from './seller/seller-routing';
 import './index.css';
 import './site-typography.css';
 import './dokan-loader.css';
@@ -51,13 +52,13 @@ window.fetch=(input,init)=>{
   const token=localStorage.getItem('dokan_customer_token');
   if(token)headers.set('Authorization','Bearer '+token);
   return originalFetch(input,{...init,headers}).then(response=>{
-    if(response.status===401&&!location.pathname.startsWith('/account')){
+    if(response.status===401&&!location.pathname.startsWith('/account')&&!isSellerHost()&&!isDemoPath()){
       clearCustomerSession();sessionStorage.setItem('dokan_login_return_to',location.pathname+location.search+location.hash);location.replace('/account');
     }
     return response;
   });
 };
-const ownLoginPage=()=>/^\/(?:account|my-account|seller|admin|affiliate)(?:\/|$)/.test(location.pathname);
+const ownLoginPage=()=>isSellerHost()||isDemoPath()||isOldSellerPath()||/^\/(?:account|my-account|admin|affiliate)(?:\/|$)/.test(location.pathname);
 function CustomerGate({children}:React.PropsWithChildren){
   const [ready,setReady]=useState(ownLoginPage);
   const [failed,setFailed]=useState(false);
