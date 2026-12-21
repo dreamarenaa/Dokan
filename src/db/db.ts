@@ -1446,6 +1446,12 @@ export async function runMigrations() {
         await client.query('CREATE INDEX IF NOT EXISTS idx_orders_store_recipient_mobile ON orders(store_id,recipient_mobile)');
         await client.query('INSERT INTO schema_migrations(version) VALUES(48)');
       }
+      // Preserve the formatted postal_address for bot/seller clients; web checkout stores its fields separately.
+      if (!(await client.query('SELECT 1 FROM schema_migrations WHERE version=49')).rowCount) {
+        await client.query(`ALTER TABLE customer_addresses ADD COLUMN IF NOT EXISTS address_line TEXT,
+          ADD COLUMN IF NOT EXISTS building_number TEXT, ADD COLUMN IF NOT EXISTS unit TEXT`);
+        await client.query('INSERT INTO schema_migrations(version) VALUES(49)');
+      }
       await client.query('COMMIT');
     } catch (err: any) {
       await client.query('ROLLBACK');

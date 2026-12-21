@@ -201,7 +201,7 @@ export default function StorefrontLanding({data,onProduct,onCart,productOpen}:Pr
         </div>
       </section>
       <div className="chsf-store-badges" aria-label="نام و امتیاز فروشگاه">
-        <span className="chsf-cover-name"><Store size={16}/>{store.name}</span>
+        <span className="chsf-cover-name" title={store.name}><Store size={16}/><span className="dokan-store-name-text">{store.name}</span></span>
         <span className="chsf-cover-rating"><Star size={16}/>{storeRating>0?storeRating.toLocaleString('fa-IR',{maximumFractionDigits:1}):'هنوز امتیازی ثبت نشده'}</span>
       </div>
       <div className="chsf-accordions">
@@ -217,7 +217,7 @@ export default function StorefrontLanding({data,onProduct,onCart,productOpen}:Pr
     </main>
     <div className="chsf-support" onKeyDown={event=>{if(event.key==='Escape'&&supportOpen){setSupportOpen(false);document.getElementById('chsf-support-button')?.focus();}}}>
         {supportOpen && <section className="chsf-support-panel" id="chsf-support-panel" aria-label="راه‌های ارتباط با پشتیبانی فروشگاه">
-          <header className="chsf-support-heading"><span><Headset size={20}/></span><div><h2>پشتیبانی فروشگاه</h2><p>{store.name}</p></div></header>
+          <header className="chsf-support-heading"><span className="dokan-support-title"><Headset size={20}/><h2>پشتیبانی فروشگاه</h2></span><p className="dokan-support-store" title={store.name}>{store.name}</p></header>
           {contactLinks.length?<nav className="chsf-support-links" aria-label="راه‌های ارتباطی">
             {contactLinks.map(({key,label,href,icon,external})=><a key={key} href={href} target={external?'_blank':undefined} rel={external?'noopener noreferrer':undefined}><span>{icon}{label}</span><ArrowLeft size={15}/></a>)}
           </nav>:<p className="chsf-support-empty">فروشگاه هنوز راه ارتباطی ثبت نکرده است.</p>}

@@ -3,6 +3,7 @@ import { createHash, createHmac, randomBytes, randomInt } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { pool } from '../db/db.js';
+import { splitCustomerAddress, formatCustomerAddress } from '../core/customer-address.js';
 import { persianBirthday } from '../core/persian-birthday.js';
 
 const hash = (value:string) => createHash('sha256').update(value).digest('hex');
@@ -248,23 +249,26 @@ export function createCustomerAccountRouter() {
 
   router.get('/addresses',async (_req,res,next) => {
     try {
-      const result = await pool.query(`SELECT id::text,title,recipient_name recipient,mobile phone,postal_address address,postal_code postal,province,city
+      const result = await pool.query(`SELECT id::text,title,recipient_name recipient,mobile phone,postal_address address,address_line,building_number,unit,postal_code postal,province,city
         FROM customer_addresses WHERE user_id=$1 ORDER BY is_default DESC,id DESC`,[res.locals.userId]);
-      res.json(result.rows);
+      res.json(result.rows.map(({address,address_line,building_number,unit,...row})=>({...row,...splitCustomerAddress(address_line??address,building_number,unit)})));
     } catch (error) { next(error); }
   });
   router.put('/addresses',async (req,res,next) => {
-    const {id,title,recipient,phone,address,postal,province,city} = req.body ?? {};
+    const {id,title,recipient,phone,address,postal,province,city,buildingNumber,unit} = req.body ?? {};
     if (![title,recipient,address,province,city].every(x=>typeof x==='string' && x.trim() && x.length<=600)
       || !/^09\d{9}$/.test(digits(phone)) || !/^\d{10}$/.test(digits(postal))
+      || [buildingNumber,unit].some(part=>part!==undefined&&(typeof part!=='string'||part.length>60||/[,،\r\n]/.test(part)))
       || (id && !/^\d+$/.test(digits(id)))) return res.status(400).json({error:'اطلاعات نشانی را کامل و درست وارد کنید.'});
     try {
-      const params = [res.locals.userId,title.trim(),recipient.trim(),phone,address.trim(),postal,province.trim(),city.trim()];
+      const parts=splitCustomerAddress(address,buildingNumber,unit);
+      if(!parts.address)return res.status(400).json({error:'نشانی کامل را وارد کنید.'});
+      const params = [res.locals.userId,title.trim(),recipient.trim(),phone,formatCustomerAddress(parts),postal,province.trim(),city.trim(),parts.address,parts.buildingNumber,parts.unit];
       const result = id
-        ? await pool.query(`UPDATE customer_addresses SET title=$2,recipient_name=$3,mobile=$4,postal_address=$5,postal_code=$6,province=$7,city=$8,updated_at=NOW()
-          WHERE user_id=$1 AND id=$9 RETURNING id`,[...params,id])
-        : await pool.query(`INSERT INTO customer_addresses(user_id,title,recipient_name,mobile,postal_address,postal_code,province,city)
-          VALUES($1,$2,$3,$4,$5,$6,$7,$8) RETURNING id`,params);
+        ? await pool.query(`UPDATE customer_addresses SET title=$2,recipient_name=$3,mobile=$4,postal_address=$5,postal_code=$6,province=$7,city=$8,address_line=$9,building_number=$10,unit=$11,updated_at=NOW()
+          WHERE user_id=$1 AND id=$12 RETURNING id`,[...params,id])
+        : await pool.query(`INSERT INTO customer_addresses(user_id,title,recipient_name,mobile,postal_address,postal_code,province,city,address_line,building_number,unit)
+          VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11) RETURNING id`,params);
       if (!result.rowCount) return res.status(404).json({error:'نشانی پیدا نشد.'});
       res.sendStatus(204);
     } catch (error) { next(error); }

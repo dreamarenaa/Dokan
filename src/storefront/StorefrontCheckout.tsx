@@ -1,5 +1,6 @@
 import {useState, useEffect, useRef, type CSSProperties, type FormEvent, type ChangeEvent} from 'react';
 import {Copy, NotebookPen, ReceiptText, ShoppingCart, BadgeCheck, ChevronDown, Check, Gift, Store, Star, Upload, Trash2, CreditCard, Percent, X, Truck, Wallet, PartyPopper, House, Building2, MapPin, Lightbulb, AlertTriangle, Sparkles, Heart, Smile, Beer} from 'lucide-react';
+import {splitCustomerAddress,formatCustomerAddress} from '../core/customer-address';
 import {rememberStorefrontOrigin} from './CustomerProfileMenu';
 import ShopHeader from './ShopHeader';
 import {customerRequest,customerSignedIn,type CustomerAccount} from './customer-session';
@@ -27,9 +28,10 @@ export default function StorefrontCheckout({storeName='فروشگاه نمونه
  useEffect(()=>{const sync=()=>setDark(readTheme());window.addEventListener('pageshow',sync);window.addEventListener('storage',sync);window.addEventListener('popstate',sync);window.addEventListener('dokan-theme-change',sync);return()=>{window.removeEventListener('pageshow',sync);window.removeEventListener('storage',sync);window.removeEventListener('popstate',sync);window.removeEventListener('dokan-theme-change',sync)}},[]);
  const [couponChecking,setCouponChecking]=useState(false);const [couponError,setCouponError]=useState('');const [quote,setQuote]=useState<{code:string;discount:number;tax:number;serviceFee:number}|null>(null);const couponApplied=!!quote&&quote.code===coupon.trim();const [form,setForm]=useState({recipientName:'',mobile:'',province:'',city:'',address:'',buildingNumber:'',unit:'',postalCode:''});const normalizedMobile=()=>normalizeCheckoutDigits(form.mobile).replace(/\D/g,'');const validMobile=()=>/^09\d{9}$/.test(normalizedMobile());
  const [birth,setBirth]=useState<{day:string;month:string;year:string}>({day:'',month:'',year:''});const [ship,setShip]=useState<number|null>(null);const [gift,setGift]=useState(false);const [club,setClub]=useState(false);
- type ProfileAddress={id:string;title:string;recipient:string;phone:string;address:string;postal:string;province:string;city:string};
+ type ProfileAddress={id:string;title:string;recipient:string;phone:string;address:string;postal:string;province:string;city:string;buildingNumber?:string|null;unit?:string|null};
  type SavedAddress={id:string;title:string;recipientName:string;mobile:string;province:string;city:string;address:string;buildingNumber:string;unit:string;postalCode:string};
  const [savedAddresses,setSavedAddresses]=useState<SavedAddress[]>([]);
+ const mapSavedAddress=(row:ProfileAddress):SavedAddress=>({id:String(row.id),title:row.title,recipientName:row.recipient,mobile:row.phone,province:row.province,city:row.city,...splitCustomerAddress(row.address,row.buildingNumber,row.unit),postalCode:row.postal});
  const [hasBirthday,setHasBirthday]=useState(false);
  const [addressModal,setAddressModal]=useState<'choose'|'save'|null>(null);
  const [addressTitle,setAddressTitle]=useState('خانه');
@@ -51,7 +53,7 @@ export default function StorefrontCheckout({storeName='فروشگاه نمونه
   let alive=true;
   customerRequest<ProfileAddress[]>('/addresses').then(rows=>{
    if(!alive)return;
-   const mapped=rows.map(row=>({id:String(row.id),title:row.title,recipientName:row.recipient,mobile:row.phone,province:row.province,city:row.city,address:row.address,buildingNumber:'',unit:'',postalCode:row.postal}));
+   const mapped=rows.map(mapSavedAddress);
    setSavedAddresses(mapped);
    if(mapped.length)setAddressModal('choose');
   }).catch(reason=>{if(alive)setNotice(reason.message||'نشانی‌های پروفایل دریافت نشدند.')});
@@ -70,11 +72,11 @@ export default function StorefrontCheckout({storeName='فروشگاه نمونه
    setNotice('برای ذخیره نشانی در پروفایل، کد پستی ۱۰ رقمی را وارد کنید.');
    return;
   }
-  const address=[form.address,form.buildingNumber&&'پلاک '+form.buildingNumber,form.unit&&'واحد '+form.unit].filter(Boolean).join('، ');
+  const parts=splitCustomerAddress(form.address,form.buildingNumber,form.unit);
   try{
-   await customerRequest('/addresses',{method:'PUT',body:JSON.stringify({title,recipient:form.recipientName,phone:normalizeCheckoutDigits(form.mobile).replace(/\D/g,''),address,postal:normalizeCheckoutDigits(form.postalCode),province:form.province,city:form.city})});
+   await customerRequest('/addresses',{method:'PUT',body:JSON.stringify({title,recipient:form.recipientName,phone:normalizeCheckoutDigits(form.mobile).replace(/\D/g,''),...parts,postal:normalizeCheckoutDigits(form.postalCode),province:form.province,city:form.city})});
    const rows=await customerRequest<ProfileAddress[]>('/addresses');
-   setSavedAddresses(rows.map(row=>({id:String(row.id),title:row.title,recipientName:row.recipient,mobile:row.phone,province:row.province,city:row.city,address:row.address,buildingNumber:'',unit:'',postalCode:row.postal})));
+   setSavedAddresses(rows.map(mapSavedAddress));
    setAddressModal(null);advance();
   }catch(reason){setNotice(reason.message||'ذخیره نشانی در پروفایل انجام نشد.')}
  };
@@ -84,7 +86,7 @@ export default function StorefrontCheckout({storeName='فروشگاه نمونه
  };
  const addressIcon=(title:string)=>title==='خانه'?<House size={20}/>:title==='محل کار'?<Building2 size={20}/>:<MapPin size={20}/>;
  const selectAddress=(a:SavedAddress)=>{setForm({recipientName:a.recipientName,mobile:a.mobile,province:a.province,city:a.city,address:a.address,buildingNumber:a.buildingNumber,unit:a.unit,postalCode:a.postalCode||''});setAddressModal(null);setNotice('')};
- const completeAddress=()=>{const fullAddress=[form.address,form.buildingNumber&&'پلاک '+form.buildingNumber,form.unit&&'واحد '+form.unit].filter(Boolean).join('، ');if(savedAddresses.some(a=>a.recipientName===form.recipientName&&a.mobile===form.mobile&&a.province===form.province&&a.city===form.city&&a.address===fullAddress&&a.postalCode===normalizeCheckoutDigits(form.postalCode))){advance();return}if(!postalRequired&&!normalizeCheckoutDigits(form.postalCode)){advance();return}setAddressModal('save')};
+ const completeAddress=()=>{const parts=splitCustomerAddress(form.address,form.buildingNumber,form.unit);if(savedAddresses.some(a=>a.recipientName===form.recipientName&&a.mobile===form.mobile&&a.province===form.province&&a.city===form.city&&a.address===parts.address&&a.buildingNumber===parts.buildingNumber&&a.unit===parts.unit&&a.postalCode===normalizeCheckoutDigits(form.postalCode))){advance();return}if(!postalRequired&&!normalizeCheckoutDigits(form.postalCode)){advance();return}setAddressModal('save')};
  const update=(key:keyof typeof form,value:string|boolean)=>setForm(f=>({...f,[key]:value}));
  useEffect(()=>{setShip(current=>shipping.length&&(current===null||!shipping.some(option=>option.id===current))?shipping[0].id:current)},[shipping]);
  const selectedShipping=shipping.find(s=>s.id===ship);
@@ -98,8 +100,7 @@ export default function StorefrontCheckout({storeName='فروشگاه نمونه
  const submitting=useRef(false);
  const requestKey=useRef<string|null>(null);
  const [orderId,setOrderId]=useState<string|null>(null);
- const [orderPublicId,setOrderPublicId]=useState('');
- const [savingOrder,setSavingOrder]=useState(false);
+  const [savingOrder,setSavingOrder]=useState(false);
  const selectedReceipt=useRef<string|null>(null);
  const receiptSelection=useRef(0);
  const [receiptReading,setReceiptReading]=useState(false);
@@ -140,14 +141,14 @@ export default function StorefrontCheckout({storeName='فروشگاه نمونه
     const hex=Array.from(bytes,byte=>byte.toString(16).padStart(2,'0')).join('');
     requestKey.current=hex.replace(/^(........)(....)(....)(....)(............)$/,'$1-$2-$3-$4-$5');
    }
-   const result=await onContinue({...form,requestKey:requestKey.current,expectedTotal:total,mobile:normalize(form.mobile).replace(/\D/g,''),postalCode:normalize(form.postalCode).replace(/\D/g,''),address:[form.address,form.buildingNumber&&'پلاک '+form.buildingNumber,form.unit&&'واحد '+form.unit].filter(Boolean).join('، '),shippingMethodId:selectedShipping.id,giftWrap:giftWrapEnabled&&gift,paymentMethod:payment,receipt,discountCode:couponApplied?coupon.trim():undefined});
-   setOrderId(result.id);setOrderPublicId(result.publicId||result.id);setCelebrationKey(v=>v+1);setCheckoutStep(3);
+   const result=await onContinue({...form,requestKey:requestKey.current,expectedTotal:total,mobile:normalize(form.mobile).replace(/\D/g,''),postalCode:normalize(form.postalCode).replace(/\D/g,''),address:formatCustomerAddress(form),shippingMethodId:selectedShipping.id,giftWrap:giftWrapEnabled&&gift,paymentMethod:payment,receipt,discountCode:couponApplied?coupon.trim():undefined});
+   setOrderId(result.id);setCelebrationKey(v=>v+1);setCheckoutStep(3);
   }catch(error){setNotice(error instanceof Error?error.message:'ثبت سفارش انجام نشد.')}
   finally{submitting.current=false;setSavingOrder(false)}
  };
  const methodList:CheckoutPaymentMethod[]=['card','cod'];const enabled=methodList.filter(m=>paymentMethods.includes(m));const methodLabel={card:'کارت به کارت',cod:'پرداخت هنگام تحویل',online:'درگاه پرداخت آنلاین',installments:'پرداخت اقساطی'};
  const renderCartHeader=(onAction:()=>void)=><ShopHeader theme={dark?'dark':'light'} action="close" showCheckoutCart onCart={onOpenCart||onBack||(()=>window.history.back())} onAction={onAction} onToggleTheme={()=>{const v=!dark;setDark(v);localStorage.setItem('sc_theme',v?'dark':'light');document.documentElement.dataset.theme=v?'dark':'light';window.dispatchEvent(new Event('dokan-theme-change'))}}/>;
- return <main id="dokan-checkout" className={'chco chsf-page '+(dark?'chco-dark':'')} dir="rtl">
+ return <main id="dokan-checkout" className={'chco chsf-page '+(dark?'chco-dark':'')+(step===3?' dokan-checkout-complete':'')} dir="rtl">
   {renderCartHeader(backCheckout)}
   {step===1&&<button type="button" className="chco-addresses-pill chco-addresses-full" onClick={()=>setAddressModal('choose')}><MapPin size={14}/> لیست آدرس‌های ذخیره‌شده</button>}
   
@@ -161,7 +162,7 @@ export default function StorefrontCheckout({storeName='فروشگاه نمونه
     <h4 className="chco-success-title">سفارش شما با موفقیت ثبت شد!</h4>
     <p className="chco-success-description">سفارش شما در انتظار بررسی و پردازش است.</p>
    </div>
-   <div className="chco-success-bottom"><div className="chco-success-thanks"><Beer aria-hidden="true"/><span>با تشکر از اعتماد و همراهی شما</span></div><footer className="chco-footer"><button type="button" onClick={()=>{rememberStorefrontOrigin();window.location.assign('/account?view=orders&order='+encodeURIComponent(orderId||''))}}>مشاهده و بررسی سفارش <b dir="ltr">DOK-{orderPublicId}</b></button></footer></div>
+   <div className="chco-success-bottom"><div className="chco-success-thanks"><Beer aria-hidden="true"/><span>با تشکر از اعتماد و همراهی شما</span></div><footer className="chco-footer"><button type="button" onClick={()=>{rememberStorefrontOrigin();window.location.assign('/account?view=orders&order='+encodeURIComponent(orderId||''))}}>مشاهده و بررسی سفارش</button></footer></div>
   </section>:step===1?<form className="chco-form" noValidate onSubmit={submit}>
    <div className="chco-two chco-contact-row">
     <label><span className="chco-recipient-title">نام و نام خانوادگی</span><input required autoComplete="name" value={form.recipientName} onChange={e=>update('recipientName',e.target.value)}/></label>
@@ -197,7 +198,7 @@ export default function StorefrontCheckout({storeName='فروشگاه نمونه
    {enabled.length?<div className="chco-payment-grid">{enabled.map(method=><button type="button" key={method} className={'chco-payment-choice '+(payment===method?'selected':'')} onClick={()=>setPayment(method)}><span className="chco-radio">{payment===method&&<Check size={14}/>}</span><span>{methodLabel[method]}</span><CreditCard size={18}/></button>)}</div>:<p className="chco-note">روش پرداخت فعالی برای این فروشگاه وجود ندارد.</p>}
    {payment==='online'&&enabled.includes('online')&&<><button className="chco-select" onClick={()=>setGatewayOpen(v=>!v)} type="button">انتخاب درگاه پرداخت <ChevronDown size={18}/></button>{gatewayOpen&&<p className="chco-note">درگاه‌های فعال فروشگاه پس از اتصال به تنظیمات فروشنده نمایش داده می‌شوند.</p>}</>}
    {payment==='installments'&&enabled.includes('installments')&&<><button className="chco-select" onClick={()=>setInstallmentOpen(v=>!v)} type="button">انتخاب طرح اقساط <ChevronDown size={18}/></button>{installmentOpen&&<p className="chco-note">طرح‌های اقساط فعال فروشگاه پس از اتصال نمایش داده می‌شوند.</p>}</>}
-   <div className={"chco-coupon-card "+(couponApplied?"chco-coupon-valid":"")}><div className="chco-coupon-field"><input value={coupon} onChange={e=>setCoupon(e.target.value)} aria-label="کد تخفیف" placeholder="کد تخفیف خود را وارد نمایید!"/><span className="chco-coupon-status" aria-live="polite">{couponApplied?<Check size={19} aria-label="کد معتبر"/>:couponChecking?<span className="chco-coupon-spinner" aria-label="در حال بررسی"/>:null}</span></div>{couponError&&<small className="chco-coupon-note" role="status">{couponError}</small>}</div>
+   <div className={"chco-coupon-card "+(couponApplied?"chco-coupon-valid":"")+(couponError?" dokan-coupon-error":"")}><div className="chco-coupon-field"><input value={coupon} onChange={e=>setCoupon(e.target.value)} aria-label="کد تخفیف" aria-invalid={!!couponError} aria-describedby={couponError?"dokan-coupon-error":undefined} placeholder="کد تخفیف خود را وارد نمایید!"/><span className="chco-coupon-status" aria-live="polite">{couponApplied?<Check size={19} aria-label="کد معتبر"/>:couponChecking?<span className="chco-coupon-spinner" aria-label="در حال بررسی"/>:null}</span></div>{couponError&&<small id="dokan-coupon-error" className="chco-coupon-note" role="alert">{couponError}</small>}</div>
    {payment==='card'&&enabled.includes('card')&&<>
     <div className="chco-bank-accounts">{(paymentCards.length?paymentCards.filter(account=>account.is_active!==false):cardNumber?[{card_holder:cardHolder,card_number:cardNumber}]:[]).map((account,i)=><div className="chco-bank-card" key={account.id??i}>
        <button type="button" className="chco-bank-holder" title="کپی نام دارنده حساب" onClick={()=>copyText(account.card_holder)}>{account.card_holder}</button>
@@ -209,7 +210,7 @@ export default function StorefrontCheckout({storeName='فروشگاه نمونه
    {receiptZoom&&receipt&&<div className="chco-lightbox" role="dialog" aria-modal="true" aria-label="نمایش رسید"><button type="button" onClick={()=>setReceiptZoom(false)} aria-label="بستن"><X size={25}/></button><img src={receipt} alt="رسید پرداخت"/></div>}
   </section>}
   {addressModal&&step===1&&<div className="chco-address-overlay" role="presentation"><section className={`chco-address-dialog ${addressModal==='choose'?'chco-address-dialog-choose':'chco-address-dialog-save'}`} role="dialog" aria-modal="true" aria-label={addressModal==='choose'?'انتخاب نشانی':'ذخیره نشانی'}>
-   {addressModal==='choose'?<>{renderCartHeader(returnToStore)}<div className="chco-address-list">{savedAddresses.map(a=><article className="chco-address-item" key={a.id}><button className="chco-address-pick" type="button" onClick={()=>selectAddress(a)}><span className="chco-address-item-icon">{addressIcon(a.title)}</span><span className="chco-address-item-content"><strong>{a.title}</strong><span>{a.province}، {a.city}، {a.address}</span></span></button><button className="chco-address-delete" type="button" aria-label={`حذف نشانی ${a.title}`} title="حذف نشانی" onClick={()=>setPendingDelete(a)}><Trash2 size={19}/></button></article>)}</div><div className="chco-address-bottom"><p className="chco-address-heading-hint"><Lightbulb size={17}/>نشانی موردنظرتان را انتخاب کنید یا نشانی تازه‌ای اضافه کنید.</p><button type="button" className="chco-address-primary" onClick={()=>{setForm({recipientName:'',mobile:'',province:'',city:'',address:'',buildingNumber:'',unit:'',postalCode:''});setAddressModal(null)}}>افزودن نشانی جدید</button></div></>:<>{renderCartHeader(()=>{setAddressModal(null);setNotice('')})}<div className="chco-address-presets">{['خانه','محل کار','سایر'].map(t=><button type="button" className={addressTitle===t?'active':''} key={t} onClick={()=>setAddressTitle(t)}><span>{t}</span></button>)}</div><input aria-label="عنوان نشانی" value={addressTitle} onChange={e=>setAddressTitle(e.target.value)}/><div className="chco-address-save-footer"><div className="chco-address-save-note"><p className="chco-address-heading-hint"><Lightbulb size={17}/>این نشانی با چه عنوانی ذخیره شود؟</p><button type="button" className="chco-address-skip" onClick={()=>{setAddressModal(null);advance()}}><span>رد کردن</span></button></div><div className="chco-address-save-actions"><button type="button" className="chco-address-primary" onClick={saveAddress}>ذخیره نشانی</button></div></div></>}
+   {addressModal==='choose'?<>{renderCartHeader(returnToStore)}<div className="chco-address-list">{savedAddresses.map(a=><article className="chco-address-item" key={a.id}><button className="chco-address-pick" type="button" onClick={()=>selectAddress(a)}><span className="chco-address-item-icon">{addressIcon(a.title)}</span><span className="chco-address-item-content"><strong>{a.title}</strong><span>{a.province}، {a.city}، {formatCustomerAddress(a)}</span></span></button><button className="chco-address-delete" type="button" aria-label={`حذف نشانی ${a.title}`} title="حذف نشانی" onClick={()=>setPendingDelete(a)}><Trash2 size={19}/></button></article>)}</div><div className="chco-address-bottom"><p className="chco-address-heading-hint"><Lightbulb size={17}/>نشانی موردنظرتان را انتخاب کنید یا نشانی تازه‌ای اضافه کنید.</p><button type="button" className="chco-address-primary" onClick={()=>{setForm({recipientName:'',mobile:'',province:'',city:'',address:'',buildingNumber:'',unit:'',postalCode:''});setAddressModal(null)}}>افزودن نشانی جدید</button></div></>:<>{renderCartHeader(()=>{setAddressModal(null);setNotice('')})}<div className="chco-address-presets">{['خانه','محل کار','سایر'].map(t=><button type="button" className={addressTitle===t?'active':''} key={t} onClick={()=>setAddressTitle(t)}><span>{t}</span></button>)}</div><input aria-label="عنوان نشانی" value={addressTitle} onChange={e=>setAddressTitle(e.target.value)}/><div className="chco-address-save-footer"><div className="chco-address-save-note"><p className="chco-address-heading-hint"><Lightbulb size={17}/>این نشانی با چه عنوانی ذخیره شود؟</p><button type="button" className="chco-address-skip" onClick={()=>{setAddressModal(null);advance()}}><span>رد کردن</span></button></div><div className="chco-address-save-actions"><button type="button" className="chco-address-primary" onClick={saveAddress}>ذخیره نشانی</button></div></div></>}
   </section></div>}
   {exitConfirm&&<div className="chco-confirm-overlay" role="presentation"><section className="chco-confirm-box" role="alertdialog" aria-modal="true" aria-labelledby="chco-exit-title" aria-describedby="chco-exit-description"><span className="chco-confirm-icon"><AlertTriangle size={23}/></span><h2 id="chco-exit-title">بازگشت به فروشگاه</h2><p id="chco-exit-description">می‌خواهید از صفحه تأیید سفارش خارج شوید و به فروشگاه برگردید؟</p><div className="chco-confirm-actions"><button type="button" onClick={()=>setExitConfirm(false)}>ماندن در این صفحه</button><button type="button" className="chco-confirm-danger" onClick={returnToStore}>بازگشت به فروشگاه</button></div></section></div>}
   {pendingDelete&&<div className="chco-confirm-overlay" role="presentation"><section className="chco-confirm-box" role="alertdialog" aria-modal="true" aria-labelledby="chco-confirm-title" aria-describedby="chco-confirm-description"><span className="chco-confirm-icon"><AlertTriangle size={23}/></span><h2 id="chco-confirm-title">حذف نشانی</h2><p id="chco-confirm-description">نشانی «{pendingDelete.title}» کاملاً حذف شود؟ این کار قابل بازگشت نیست.</p><div className="chco-confirm-actions"><button type="button" onClick={()=>setPendingDelete(null)}>انصراف</button><button type="button" className="chco-confirm-danger" onClick={()=>deleteAddress(pendingDelete.id)}>حذف نشانی</button></div></section></div>}
