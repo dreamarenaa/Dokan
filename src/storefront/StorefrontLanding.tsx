@@ -27,6 +27,7 @@ type StoreInfo = {
   description?: string | null;
   tagline?: string | null;
   has_logo?: boolean;
+  demo_logo_url?:string;
   has_cover?: boolean;
   phone_landline_1?: string | null;
   phone_landline_2?: string | null;
@@ -55,6 +56,7 @@ type StoreItem = {
   avg_rating?: number | null;
   review_count?: number;
   image_count?: number;
+  demo_image_url?:string;
   tag?: string | null;
   category?: string | null;
   discount_percent?: number | null;
@@ -67,6 +69,7 @@ type StoreItem = {
 type Rule = {id: number;title: string;description: string};
 type Faq = {id: number;question: string;answer: string};
 type Props = {
+  demoMode?:boolean;
   productOpen?:boolean;
   data: {store: StoreInfo;products: StoreItem[];rules?: Rule[];faqs?: Faq[]};
   onProduct: (item: StoreItem) => void;
@@ -123,7 +126,7 @@ function ProductImage({item,onRatio,onOpen,onShare,isFavorite,onFavorite}: {item
   const unavailable = item.stock !== undefined && Number(item.stock) <= 0;
   return <div className={"chsf-product-image"+(unavailable?" chsf-out-of-stock":"")}>
     <button type="button" className="chsf-product-image-link" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd} onClick={()=>{if(swiped.current){swiped.current=false;return}onOpen()}} aria-label={`مشاهده ${item.name}`}>
-      {count>0 && !imageFailed ? <img onLoad={e=>{const img=e.currentTarget;if(img.naturalWidth&&img.naturalHeight)onRatio(Math.round(img.naturalWidth/img.naturalHeight*1000)/1000)}} onError={()=>setImageFailed(true)} src={`/api/public/products/${item.id}/image${index?`?index=${index}`:''}`} loading="lazy" decoding="async" alt={`${item.name}، تصویر ${persian(index+1)}`}/> :
+      {count>0 && !imageFailed ? <img onLoad={e=>{const img=e.currentTarget;if(img.naturalWidth&&img.naturalHeight)onRatio(Math.round(img.naturalWidth/img.naturalHeight*1000)/1000)}} onError={()=>setImageFailed(true)} src={item.demo_image_url||`/api/public/products/${item.id}/image${index?`?index=${index}`:''}`} loading="lazy" decoding="async" alt={`${item.name}، تصویر ${persian(index+1)}`}/> :
         <span className="chsf-no-image"><ImageIcon size={22}/> تصویر محصول ثبت نشده</span>}
     </button>
     {unavailable && <span className="chsf-stock-badge"><PackageX size={15}/> ناموجود</span>}
@@ -138,7 +141,7 @@ function ProductImage({item,onRatio,onOpen,onShare,isFavorite,onFavorite}: {item
   </div>;
 }
 
-export default function StorefrontLanding({data,onProduct,onCart,productOpen}:Props) {
+export default function StorefrontLanding({data,onProduct,onCart,productOpen,demoMode=false}:Props) {
   const {store,products} = data;
   const ratedProducts=products.filter(item=>Number(item.review_count)>0&&Number(item.avg_rating)>0);
   const storeRatingCount=ratedProducts.reduce((sum,item)=>sum+Number(item.review_count),0);
@@ -196,8 +199,8 @@ export default function StorefrontLanding({data,onProduct,onCart,productOpen}:Pr
           : <div className="chsf-cover-empty" aria-hidden="true"><ImageIcon size={25}/></div>}
       </div>
       <section className={'chsf-identity'+(!hasCover?' chsf-no-cover':'')} id="chsf-profile" aria-label="هویت فروشگاه">
-        <div className={'chsf-avatar'+(!store.has_logo?' chsf-avatar-empty':'')}>
-          {store.has_logo ? <img src={`/api/storefront/stores/${store.id}/logo`} alt={`لوگوی ${store.name}`}/> : <Store size={28}/>}
+        <div className={'chsf-avatar'+(!store.has_logo&&!store.demo_logo_url?' chsf-avatar-empty':'')}>
+          {store.has_logo||store.demo_logo_url ? <img src={store.demo_logo_url||`/api/storefront/stores/${store.id}/logo`} alt={`لوگوی ${store.name}`}/> : <Store size={28}/>}
         </div>
       </section>
       <div className="chsf-store-badges" aria-label="نام و امتیاز فروشگاه">
@@ -213,7 +216,7 @@ export default function StorefrontLanding({data,onProduct,onCart,productOpen}:Pr
         {!!rules.length && <AccordItem icon={Scale} title="قوانین فروشگاه" expanded={section==='rules'} toggle={()=>setSection(x=>x==='rules'?null:'rules')} disabled={!rules.length} content={<TextEntries icon={Scale} entries={rules.map(r=>({id:r.id,title:r.title,body:r.description}))}/>}/>}
         {!!faqs.length && <AccordItem title="سؤالات متداول" expanded={section==='faqs'} toggle={()=>setSection(x=>x==='faqs'?null:'faqs')} disabled={!faqs.length} content={<TextEntries entries={faqs.map(f=>({id:f.id,title:f.question,body:f.answer}))}/>}/>}
       </div>
-      <StorefrontShowcase products={products} onProduct={onProduct}/>
+      <StorefrontShowcase products={products} onProduct={onProduct} demoMode={demoMode}/>
     </main>
     <div className="chsf-support" onKeyDown={event=>{if(event.key==='Escape'&&supportOpen){setSupportOpen(false);document.getElementById('chsf-support-button')?.focus();}}}>
         {supportOpen && <section className="chsf-support-panel" id="chsf-support-panel" aria-label="راه‌های ارتباط با پشتیبانی فروشگاه">
@@ -228,7 +231,7 @@ export default function StorefrontLanding({data,onProduct,onCart,productOpen}:Pr
   </div>;
 }
 
-export function StorefrontShowcase({products,onProduct,heading='محصولات فروشگاه',searchPlaceholder='جست‌وجو در محصولات',showStoreFilter=false,searchAtTop=false,onlyAvailableByDefault=false,stateStorageKey}:{
+export function StorefrontShowcase({products,onProduct,heading='محصولات فروشگاه',searchPlaceholder='جست‌وجو در محصولات',showStoreFilter=false,searchAtTop=false,onlyAvailableByDefault=false,stateStorageKey,demoMode=false}:{
   products:StoreItem[];
   onProduct:Props['onProduct'];
   heading?:string;
@@ -237,6 +240,7 @@ export function StorefrontShowcase({products,onProduct,heading='محصولات �
   searchAtTop?:boolean;
   onlyAvailableByDefault?:boolean;
   stateStorageKey?:string;
+  demoMode?:boolean;
 }){
   const restoredState=useMemo(()=>{
     if(!stateStorageKey)return null;
@@ -261,8 +265,8 @@ export function StorefrontShowcase({products,onProduct,heading='محصولات �
   };
   const [imageRatios,setImageRatios] = useState<Record<number,number>>({});
   const [openSelect,setOpenSelect] = useState<'sort'|'store'|null>(null);
-  const [favorites,setFavorites] = useState<number[]>(readFavoriteProductIds);
-  useEffect(()=>subscribeToFavoriteProducts(()=>setFavorites(readFavoriteProductIds())),[]);
+  const [favorites,setFavorites] = useState<number[]>(()=>demoMode?[]:readFavoriteProductIds());
+  useEffect(()=>{if(!demoMode)return subscribeToFavoriteProducts(()=>setFavorites(readFavoriteProductIds()))},[demoMode]);
   const [notice,setNotice] = useState('');
   const stores = useMemo(()=>Array.from(new Map(products.filter(p=>p.store_slug).map(p=>[String(p.store_slug),{slug:String(p.store_slug),name:String(p.store_name||p.store_slug)}] as const)).values()),[products]);
   const normalizedPrice = (value:string)=>Number(value.replace(/[۰-۹٠-٩]/g,ch=>String('۰۱۲۳۴۵۶۷۸۹'.indexOf(ch)>=0?'۰۱۲۳۴۵۶۷۸۹'.indexOf(ch):'٠١٢٣٤٥٦٧٨٩'.indexOf(ch))).replace(/[^0-9]/g,''));
@@ -320,7 +324,7 @@ export function StorefrontShowcase({products,onProduct,heading='محصولات �
           <button type="button" className="chsf-clear-filters" onClick={()=>{setSort('default');setMinPrice('');setMaxPrice('');setStoreFilter('all');setOnlyAvailable(false);setQuery('');setOpenSelect(null)}}>پاکسازی فیلترها</button>
         </div>}
         <div className="chsf-grid chsf-masonry-columns">{[0,1].map(column=><div className="chsf-grid-column" key={column}>{filtered.filter((item,index)=>{const heights=[0,0];for(let i=0;i<=index;i++){const ratio=imageRatios[filtered[i].id]||1;const target=heights[0]<=heights[1]?0:1; if(i===index)return target===column;heights[target]+=1/Math.max(.15,ratio)+.03;}return false;}).map(item=><article className="chsf-product" key={item.id}>
-          <ProductImage item={item} onRatio={ratio=>setImageRatios(old=>old[item.id]===ratio?old:{...old,[item.id]:ratio})} onOpen={()=>openShowcaseProduct(item)} onShare={()=>void copyOrShare(item)} isFavorite={favorites.includes(item.id)} onFavorite={()=>{const next=toggleFavoriteProductId(item.id);setFavorites(next);setNotice(next.includes(item.id)?'با موفقیت ذخیره شد.':'با موفقیت حذف شد.')}}/>
+          <ProductImage item={item} onRatio={ratio=>setImageRatios(old=>old[item.id]===ratio?old:{...old,[item.id]:ratio})} onOpen={()=>openShowcaseProduct(item)} onShare={()=>void copyOrShare(item)} isFavorite={favorites.includes(item.id)} onFavorite={()=>{const next=demoMode?(favorites.includes(item.id)?favorites.filter(id=>id!==item.id):[...favorites,item.id]):toggleFavoriteProductId(item.id);setFavorites(next);setNotice(next.includes(item.id)?'با موفقیت ذخیره شد.':'با موفقیت حذف شد.')}}/>
           
         </article>)}</div>)}</div>
         {!filtered.length&&<div className="chsf-empty"><Search size={20} aria-hidden="true"/><span>نتیجه‌ای پیدا نشد</span></div>}

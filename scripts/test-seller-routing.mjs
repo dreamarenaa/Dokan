@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {isSellerHost,isDemoPath,isOldSellerPath,publicStoreOrigin} from '../src/seller/seller-routing.ts';
+import {isSellerHost,isDemoPath,isNewDemoPath,isOldSellerPath,publicStoreOrigin} from '../src/seller/seller-routing.ts';
 
 test('seller host is exact and public shop links stay on Dokan',()=>{
   assert.equal(isSellerHost('store.dokan.one'),true);
@@ -15,4 +15,9 @@ test('demo and legacy routes match only their own path segments',()=>{
   for(const path of ['/','/demo-other','/demonstration','/seller'])assert.equal(isDemoPath(path),false);
   for(const path of ['/seller','/seller/','/seller/settings'])assert.equal(isOldSellerPath(path),true);
   for(const path of ['/seller-other','/s/seller','/demo'])assert.equal(isOldSellerPath(path),false);
+});
+
+test('new demo uses a distinct segment while retaining read-only demo guards',()=>{
+ for(const path of ['/demo/new','/demo/new/','/demo/new/settings']){assert.equal(isNewDemoPath(path),true);assert.equal(isDemoPath(path),true)}
+ for(const path of ['/demo','/demo/settings','/demo/newer','/store/dokan'])assert.equal(isNewDemoPath(path),false);
 });

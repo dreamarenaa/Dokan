@@ -9,7 +9,7 @@ import TextEntries from './TextEntries';
 import StorefrontCommunity from './StorefrontCommunity';
 import {readFavoriteProductIds,subscribeToFavoriteProducts,toggleFavoriteProductId} from './favorite-products';
 
-type Props={data:any;store:any;storeRules?:any[];storeFaqs?:any[];imageCount?:number;variant:any;onVariant:(v:any)=>void;qty:number;onQty:(n:number)=>void;onBuy:()=>void;onClose:()=>void;onStoreClick:()=>void;onCart?:()=>void;reviews:ReactNode;questions:ReactNode};
+type Props={demoMode?:boolean;data:any;store:any;storeRules?:any[];storeFaqs?:any[];imageCount?:number;variant:any;onVariant:(v:any)=>void;qty:number;onQty:(n:number)=>void;onBuy:()=>void;onClose:()=>void;onStoreClick:()=>void;onCart?:()=>void;reviews:ReactNode;questions:ReactNode};
 const money=(n:any)=>`${Number(n||0).toLocaleString('fa-IR')} تومان`;
 function CartQuantity({qty,max,onQty}:{qty:number;max:number;onQty:(n:number)=>void}){
  const [draft,setDraft]=useState<string|null>(null);
@@ -34,7 +34,7 @@ function CartQuantity({qty,max,onQty}:{qty:number;max:number;onQty:(n:number)=>v
   <button type="button" aria-label="زیاد کردن تعداد" disabled={number>=max} onPointerDown={e=>e.preventDefault()} onClick={()=>commit(1)}><Plus size={16}/></button>
  </div>;
 }
-export default function StorefrontProductDetail({data,store,storeRules=[],storeFaqs=[],imageCount:listingImageCount,variant,onVariant,qty,onQty,onBuy,onClose,onStoreClick,onCart}:Props){
+export default function StorefrontProductDetail({demoMode=false,data,store,storeRules=[],storeFaqs=[],imageCount:listingImageCount,variant,onVariant,qty,onQty,onBuy,onClose,onStoreClick,onCart}:Props){
  const product=data.product;
  const storeSlug=String(store?.slug||product?.store_slug||'').trim();
  const storeHref=storeSlug?`/store/${encodeURIComponent(storeSlug)}`:null;
@@ -113,9 +113,9 @@ export default function StorefrontProductDetail({data,store,storeRules=[],storeF
  const choosePhoto=(i:number)=>{setPhoto(i);updateZoom(1);updatePan({x:0,y:0})};
  const touchDistance=(touches:ArrayLike<{clientX:number;clientY:number}>)=>Math.hypot(touches[0].clientX-touches[1].clientX,touches[0].clientY-touches[1].clientY);
 
- const [liked,setLiked]=useState(()=>readFavoriteProductIds().includes(Number(product.id)));
- useEffect(()=>subscribeToFavoriteProducts(()=>setLiked(readFavoriteProductIds().includes(Number(product.id)))),[product.id]);
- const toggleLiked=()=>{const id=Number(product.id);const ids=toggleFavoriteProductId(id);setLiked(ids.includes(id))};
+ const [liked,setLiked]=useState(()=>!demoMode&&readFavoriteProductIds().includes(Number(product.id)));
+ useEffect(()=>{if(!demoMode)return subscribeToFavoriteProducts(()=>setLiked(readFavoriteProductIds().includes(Number(product.id))))},[product.id,demoMode]);
+ const toggleLiked=()=>{if(demoMode){setLiked(v=>!v);return;}const id=Number(product.id);const ids=toggleFavoriteProductId(id);setLiked(ids.includes(id))};
  const [notice,setNotice]=useState('');
 
  const copyProductLink=async()=>{const url=new URL(window.location.href);url.searchParams.delete('from');url.searchParams.set('product',String(product.public_id));try{if(navigator.clipboard&&window.isSecureContext)await navigator.clipboard.writeText(url.href);else{const el=document.createElement('textarea');el.value=url.href;el.style.position='fixed';el.style.opacity='0';document.body.appendChild(el);el.select();const ok=document.execCommand('copy');el.remove();if(!ok)throw new Error('copy failed')}setNotice('لینک محصول کپی شد.')}catch{setNotice('کپی لینک در این مرورگر امکان‌پذیر نیست.')}};
@@ -150,7 +150,7 @@ export default function StorefrontProductDetail({data,store,storeRules=[],storeF
  const toggleInfo=(key:'rules'|'faqs')=>setInfoExpanded(v=>({...v,[key]:!v[key]}));
  const imageCount=Math.max(1,Math.min(10,Number(listingImageCount||product.image_count||1)));
  const onSwipeEnd=(x:number)=>{if(touchStart.current===null)return;const delta=x-touchStart.current;touchStart.current=null;if(Math.abs(delta)>45)setPhoto(i=>Math.min(imageCount-1,Math.max(0,i+(delta>0?1:-1))));};
- const photoUrl=(i:number)=>i===0?`/api/public/products/${product.id}/image`:`/api/public/products/${product.id}/image?index=${i}`;
+ const photoUrl=(i:number)=>product.demo_image_url|| (i===0?`/api/public/products/${product.id}/image`:`/api/public/products/${product.id}/image?index=${i}`);
 
  const tomanIcon=<svg className="chpd-price-unit" viewBox="0 0 67.66 125.53" width="10" height="19" fill="currentColor" aria-hidden="true">
   <rect x="28.83" y="86.99" width="9.66" height="9.67"/>

@@ -65,3 +65,5 @@ html[data-theme="dark"]:has(.sellerApp.sellerApp:not(.sellerDemoMode)),html[data
 .sellerApp.sellerApp:not(.sellerDemoMode) .chcm-reply-card{background:var(--soft)!important;border-radius:7px!important;padding:10px!important}
 .sellerApp.sellerApp:not(.sellerDemoMode) .reviewLead .eyebrow,.sellerApp.sellerApp:not(.sellerDemoMode) .reviewLead p{display:none}
 .sellerApp.sellerApp:not(.sellerDemoMode) .integrationToggleRow .futureNavBadge{position:static!important;display:inline-flex!important;align-items:center;flex:0 0 auto!important;margin:0!important;transform:none!important}
+
+.sellerNewDemo .sellerNewDemoNotice{padding:9px 12px;margin:0 0 12px;border-radius:7px;background:var(--soft);color:var(--ink);font-size:11px;text-align:center}
