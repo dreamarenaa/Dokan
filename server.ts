@@ -29,8 +29,12 @@ app.use((_req,res,next)=>{
   next();
 });
 if(process.env.NODE_ENV==='production'){
-  app.use(/^\/(?:demo(?:\/|$)|(?:reviews|questions|checkout|cart)-preview(?:\/|$))/,(_req,res)=>res.sendStatus(404));
+  app.use(/^\/(?:reviews|questions|checkout|cart)-preview(?:\/|$)/,(_req,res)=>res.sendStatus(404));
 }
+app.get(/^\/seller(?:\/.*)?$/,(req,res,next)=>{
+  if(['store.dokan.one','store.localhost'].includes(req.hostname))return next();
+  return res.redirect(302,'/demo');
+});
 app.get("/chooneh.svg", (_req, res) => res.redirect(301, "/dokan.svg"));
 const PORT = Number(process.env.PORT || 3000);
 const PRODUCT_IMAGE_DIR=mediaDirectory('product-images');
@@ -7258,7 +7262,6 @@ const growthDemoCatalog = Object.freeze([
   {id:8,name:'کوله شهری',sale_price:1120000,stock:22}
 ]);
 app.use('/api/demo', (req, res, next) => {
-  if(process.env.NODE_ENV==='production')return res.sendStatus(404);
   res.setHeader('Cache-Control', 'no-store');
   if (req.method !== 'GET' && req.method !== 'HEAD') return res.status(405).json({error:'حساب دمو فقط‌خواندنی است.'});
   next();

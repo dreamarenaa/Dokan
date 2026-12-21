@@ -1,0 +1,18 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {isSellerHost,isDemoPath,isOldSellerPath,publicStoreOrigin} from '../src/seller/seller-routing.ts';
+
+test('seller host is exact and public shop links stay on Dokan',()=>{
+  assert.equal(isSellerHost('store.dokan.one'),true);
+  assert.equal(isSellerHost('store.dokan.one.example.com'),false);
+  assert.equal(isSellerHost('dokan.one'),false);
+  assert.equal(isSellerHost('store.localhost'),true);
+  assert.equal(publicStoreOrigin(new URL('https://store.dokan.one/')),'https://dokan.one');
+  assert.equal(publicStoreOrigin(new URL('http://store.localhost:3002/')),'http://localhost:3002');
+});
+test('demo and legacy routes match only their own path segments',()=>{
+  for(const path of ['/demo','/demo/','/demo/settings'])assert.equal(isDemoPath(path),true);
+  for(const path of ['/','/demo-other','/demonstration','/seller'])assert.equal(isDemoPath(path),false);
+  for(const path of ['/seller','/seller/','/seller/settings'])assert.equal(isOldSellerPath(path),true);
+  for(const path of ['/seller-other','/s/seller','/demo'])assert.equal(isOldSellerPath(path),false);
+});

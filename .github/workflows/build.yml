@@ -20,4 +20,5 @@ jobs:
       - run: npm ci
       - run: npm run lint
       - run: node scripts/test-mosaic-layout.mjs
+      - run: node --test scripts/test-seller-routing.mjs
       - run: npm run build

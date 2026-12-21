@@ -1,11 +1,116 @@
+import { customerUser } from './customer-account.js';
 import { orderReceiptMime } from '../core/order-receipt.js';
 import { mediaDirectory } from '../core/media-directory.js';
-import { Router } from 'express';import crypto from 'node:crypto';import multer from 'multer';import path from 'node:path';import fs from 'node:fs/promises';import {pool} from '../db/db.js';import {encryptSecret,hashPassword,hashToken,randomToken,verifyPassword} from '../core/security.js';import {disconnectBotIntegration,listBotIntegrations,upsertBotIntegration} from '../core/bot-integrations.js';import * as catalog from '../core/catalog.js';import * as orders from '../core/orders.js';import {syncCustomBotRuntimes} from '../channels-runtime.js';
+import { Router } from 'express';import crypto from 'node:crypto';import multer from 'multer';import path from 'node:path';import fs from 'node:fs/promises';import {pool} from '../db/db.js';import {encryptSecret,hashToken,randomToken,verifyPassword} from '../core/security.js';import {disconnectBotIntegration,listBotIntegrations,upsertBotIntegration} from '../core/bot-integrations.js';import * as catalog from '../core/catalog.js';import * as orders from '../core/orders.js';import {syncCustomBotRuntimes} from '../channels-runtime.js';
 export function createSellerRouter(sendCode:(telegramId:string,code:string)=>Promise<void>){const r=Router();
-r.post('/auth/register',async(req,res,next)=>{const c=await pool.connect();try{const b=req.body;const username=String(b.username||'').trim().toLowerCase();const password=String(b.password||'');const name=String(b.storeName||'').trim();const slug=String(b.slug||'').trim().toLowerCase().replace(/[^a-z0-9_-]/g,'');if(name.length<2||slug.length<3||username.length<3||password.length<8)return res.status(400).json({error:'اطلاعات فروشگاه یا حساب ورود کامل نیست.'});await c.query('BEGIN');const u=await c.query(`INSERT INTO users(telegram_id,username,first_name,seller_username,seller_password_hash) VALUES($1,$2,$3,$4,$5) RETURNING id`,['web:'+crypto.randomUUID(),username,name,username,hashPassword(password)]);const st=await c.query(`INSERT INTO stores(owner_id,name,slug,description,payment_card_number,payment_card_holder,cod_enabled) VALUES($1,$2,$3,$4,$5,$6,$7) RETURNING *`,[u.rows[0].id,name,slug,String(b.description||'')||null,String(b.cardNumber||'')||null,String(b.cardHolder||'')||null,!!b.codEnabled]);const promo=String(b.promoCode||'').trim().toUpperCase();if(promo){const promoter=await c.query(`SELECT m.id,c.discount_percent,c.id campaign_code_id FROM platform_marketer_codes c JOIN platform_marketers m ON m.id=c.marketer_id WHERE c.code=$1 AND c.enabled=true AND m.enabled=true AND (c.expires_at IS NULL OR c.expires_at>NOW()) UNION ALL SELECT id,discount_percent,NULL::bigint FROM platform_marketers WHERE referral_code=$1 AND enabled=true AND (code_expires_at IS NULL OR code_expires_at>NOW()) LIMIT 1`,[promo]);if(!promoter.rowCount){const sc=(await c.query(`SELECT id,store_id,discount_percent FROM platform_seller_codes WHERE code=$1 AND enabled=true AND (expires_at IS NULL OR expires_at>NOW())`,[promo])).rows[0];if(!sc||Number(sc.store_id)===Number(st.rows[0].id))throw new Error('PROMO_INVALID');await c.query(`INSERT INTO platform_affiliate_referrals(referred_store_id,referrer_store_id,campaign_code_id,discount_percent) VALUES($1,$2,$3,$4)`,[st.rows[0].id,sc.store_id,sc.id,sc.discount_percent]);}else await c.query(`INSERT INTO platform_marketer_referrals(referred_store_id,marketer_id,discount_percent,campaign_code_id) VALUES($1,$2,$3,$4)`,[st.rows[0].id,promoter.rows[0].id,promoter.rows[0].discount_percent,promoter.rows[0].campaign_code_id])}const referrer=promo?0:Number(b.referrerStoreId);if(Number.isSafeInteger(referrer)&&referrer>0&&referrer!==st.rows[0].id){const ref=await c.query(`SELECT id FROM stores WHERE id=$1`,[referrer]);if(ref.rowCount)await c.query(`INSERT INTO platform_affiliate_referrals(referred_store_id,referrer_store_id) VALUES($1,$2) ON CONFLICT DO NOTHING`,[st.rows[0].id,referrer])}if(b.cardNumber)await c.query(`INSERT INTO store_payment_cards(store_id,card_number,card_holder,sort_order) VALUES($1,$2,$3,0)`,[st.rows[0].id,String(b.cardNumber).replace(/\D/g,''),String(b.cardHolder||'')]);if(b.shippingName)await c.query(`INSERT INTO shipping_methods(store_id,name,price,delivery_time) VALUES($1,$2,$3,$4)`,[st.rows[0].id,String(b.shippingName),Math.max(0,Number(b.shippingPrice)||0),String(b.shippingTime||'')||'طبق هماهنگی']);await c.query(`INSERT INTO subscriptions(store_id,plan,status,amount_toman) VALUES($1,'NOVPA','ACTIVE',0)`,[st.rows[0].id]);const token=randomToken();await c.query(`INSERT INTO web_sessions(user_id,token_hash,expires_at) VALUES($1,$2,NOW()+INTERVAL '30 days')`,[u.rows[0].id,hashToken(token)]);await c.query('COMMIT');res.status(201).json({token,store:st.rows[0]})}catch(e:any){await c.query('ROLLBACK');if(e?.message==='PROMO_INVALID')return res.status(400).json({error:'کد معرفی معتبر نیست یا اعتبار آن تمام شده است.'});if(e?.code==='23505')return res.status(409).json({error:'نام کاربری یا آدرس فروشگاه قبلاً استفاده شده است.'});next(e)}finally{c.release()}});
+// New sellers must first verify their phone in the shared account flow.
+r.post('/auth/register',(_req,res)=>res.status(410).json({error:'برای ساخت فروشگاه ابتدا با شماره تماس وارد شوید.'}));
 r.post('/auth/login',async(req,res,next)=>{try{const username=String(req.body.username||'').trim().toLowerCase();const password=String(req.body.password||'');if(!username||!password)return res.status(400).json({error:'نام کاربری و رمز عبور را وارد کنید.'});const u=await pool.query(`SELECT id,seller_password_hash FROM users WHERE LOWER(seller_username)=$1 LIMIT 1`,[username]);if(!u.rowCount||!u.rows[0].seller_password_hash||!verifyPassword(password,u.rows[0].seller_password_hash))return res.status(401).json({error:'نام کاربری یا رمز عبور نادرست است.'});const token=randomToken();await pool.query(`INSERT INTO web_sessions(user_id,token_hash,expires_at) VALUES($1,$2,NOW()+INTERVAL '30 days')`,[u.rows[0].id,hashToken(token)]);res.json({token});}catch(e){next(e)}});
 r.post('/auth/logout',async(req,res,next)=>{try{const token=(req.headers.authorization||'').replace(/^Bearer /,'');if(token)await pool.query(`UPDATE web_sessions SET revoked_at=NOW() WHERE token_hash=$1`,[hashToken(token)]);res.json({ok:true})}catch(e){next(e)}});
-r.use(async(req:any,res,next)=>{try{const token=(req.headers.authorization||'').replace(/^Bearer /,'');if(!token)return res.status(401).json({error:'AUTH_REQUIRED'});const s=await pool.query(`SELECT ws.user_id FROM web_sessions ws WHERE token_hash=$1 AND revoked_at IS NULL AND expires_at>NOW()`,[hashToken(token)]);if(!s.rowCount)return res.status(401).json({error:'SESSION_EXPIRED'});req.userId=s.rows[0].user_id;next();}catch(e){next(e)}});
+// A phone-authenticated customer can manage only their own store (or a legacy
+// account explicitly linked with proof of its existing seller session).
+r.use(async(req:any,res,next)=>{
+  try{
+    res.set('Cache-Control','private, no-store');
+    const customerId=await customerUser(req);
+    if(customerId){
+      const linked=await pool.query('SELECT seller_user_id FROM seller_account_links WHERE customer_user_id=$1',[customerId]);
+      req.customerUserId=customerId;
+      req.userId=linked.rows[0]?.seller_user_id??customerId;
+      if(req.path!=='/me'&&req.path!=='/store/create'&&req.path!=='/store/link'){
+        const owned=await pool.query('SELECT 1 FROM stores WHERE owner_id=$1 LIMIT 1',[req.userId]);
+        if(!owned.rowCount)return res.status(403).json({error:'ابتدا فروشگاه خود را ایجاد کنید.'});
+      }
+      return next();
+    }
+    const token=(req.headers.authorization||'').replace(/^Bearer /,'');
+    if(!token)return res.status(401).json({error:'AUTH_REQUIRED'});
+    const session=await pool.query('SELECT user_id FROM web_sessions WHERE token_hash=$1 AND revoked_at IS NULL AND expires_at>NOW()',[hashToken(token)]);
+    if(!session.rowCount)return res.status(401).json({error:'SESSION_EXPIRED'});
+    req.userId=session.rows[0].user_id;
+    next();
+  }catch(e){next(e)}
+});
+r.post('/store/create',async(req:any,res,next)=>{
+  if(!req.customerUserId)return res.status(401).json({error:'ابتدا شماره تماس خود را تأیید کنید.'});
+  const b=req.body||{};
+  const name=typeof b.name==='string'?b.name.trim():'';
+  const slug=typeof b.slug==='string'?b.slug.trim().toLowerCase():'';
+  const description=typeof b.description==='string'?b.description.trim():'';
+  if(name.length<2||name.length>120||!/^[-_a-z0-9]{3,64}$/.test(slug)||description.length>2000)
+    return res.status(400).json({error:'نام و آدرس معتبر فروشگاه را وارد کنید.'});
+  const c=await pool.connect().catch(error=>{next(error);return null});
+  if(!c)return;
+  try{
+    await c.query('BEGIN');
+    // Serialize store creation/linking for this verified user.
+    await c.query('SELECT id FROM users WHERE id=$1 FOR UPDATE',[req.customerUserId]);
+    const identity=await c.query('SELECT phone FROM customer_login_accounts WHERE user_id=$1',[req.customerUserId]);
+    const existing=await c.query('SELECT 1 FROM stores WHERE owner_id=$1 UNION ALL SELECT 1 FROM seller_account_links WHERE customer_user_id=$1',[req.customerUserId]);
+    if(!identity.rowCount||existing.rowCount){
+      await c.query('ROLLBACK');
+      return res.status(409).json({error:'این حساب از قبل فروشگاه دارد.'});
+    }
+    const st=await c.query('INSERT INTO stores(owner_id,name,slug,description,seller_mobile) VALUES($1,$2,$3,$4,$5) RETURNING id',[req.customerUserId,name,slug,description||null,identity.rows[0].phone]);
+    const storeId=st.rows[0].id;
+    const promo=String(b.promoCode||'').trim().toUpperCase();
+    if(promo){
+      const promoter=await c.query(`SELECT m.id,c.discount_percent,c.id campaign_code_id FROM platform_marketer_codes c JOIN platform_marketers m ON m.id=c.marketer_id WHERE c.code=$1 AND c.enabled=true AND m.enabled=true AND (c.expires_at IS NULL OR c.expires_at>NOW()) UNION ALL SELECT id,discount_percent,NULL::bigint FROM platform_marketers WHERE referral_code=$1 AND enabled=true AND (code_expires_at IS NULL OR code_expires_at>NOW()) LIMIT 1`,[promo]);
+      if(promoter.rowCount){
+        const m=promoter.rows[0];
+        await c.query('INSERT INTO platform_marketer_referrals(referred_store_id,marketer_id,discount_percent,campaign_code_id) VALUES($1,$2,$3,$4)',[storeId,m.id,m.discount_percent,m.campaign_code_id]);
+      }else{
+        const sc=(await c.query('SELECT id,store_id,discount_percent FROM platform_seller_codes WHERE code=$1 AND enabled=true AND (expires_at IS NULL OR expires_at>NOW())',[promo])).rows[0];
+        if(!sc)throw new Error('PROMO_INVALID');
+        await c.query('INSERT INTO platform_affiliate_referrals(referred_store_id,referrer_store_id,campaign_code_id,discount_percent) VALUES($1,$2,$3,$4)',[storeId,sc.store_id,sc.id,sc.discount_percent]);
+      }
+    }else{
+      const ref=Number(b.referrerStoreId);
+      if(Number.isSafeInteger(ref)&&ref>0&&Number(storeId)!==ref){
+        await c.query('INSERT INTO platform_affiliate_referrals(referred_store_id,referrer_store_id) SELECT $1,id FROM stores WHERE id=$2 ON CONFLICT DO NOTHING',[storeId,ref]);
+      }
+    }
+    await c.query("INSERT INTO subscriptions(store_id,plan,status,amount_toman) VALUES($1,'NOVPA','ACTIVE',0)",[storeId]);
+    await c.query('COMMIT');
+    res.status(201).json({id:storeId});
+  }catch(e:any){
+    await c.query('ROLLBACK');
+    if(e?.message==='PROMO_INVALID')return res.status(400).json({error:'کد معرفی معتبر نیست یا اعتبار آن تمام شده است.'});
+    if(e?.code==='23505')return res.status(409).json({error:'این آدرس فروشگاه قبلاً استفاده شده است.'});
+    next(e);
+  }finally{c.release()}
+});
+r.post('/store/link',async(req:any,res,next)=>{
+  if(!req.customerUserId)return res.status(401).json({error:'ابتدا شماره تماس خود را تأیید کنید.'});
+  const proof=typeof req.body?.sellerToken==='string'?req.body.sellerToken:'';
+  if(!/^[a-f0-9]{64}$/.test(proof))return res.status(400).json({error:'ورود حساب قبلی معتبر نیست.'});
+  const c=await pool.connect().catch(error=>{next(error);return null});
+  if(!c)return;
+  try{
+    await c.query('BEGIN');
+    await c.query('SELECT id FROM users WHERE id=$1 FOR UPDATE',[req.customerUserId]);
+    const existing=await c.query('SELECT 1 FROM stores WHERE owner_id=$1 UNION ALL SELECT 1 FROM seller_account_links WHERE customer_user_id=$1',[req.customerUserId]);
+    if(existing.rowCount){await c.query('ROLLBACK');return res.status(409).json({error:'این حساب از قبل فروشگاه دارد.'})}
+    // A mobile number stored in a store profile is not proof of ownership.
+    const seller=await c.query(`SELECT ws.user_id FROM web_sessions ws
+      JOIN users u ON u.id=ws.user_id
+      WHERE ws.token_hash=$1 AND ws.revoked_at IS NULL AND ws.expires_at>NOW()
+      AND ws.created_at>NOW()-INTERVAL '5 minutes'
+      AND u.seller_password_hash IS NOT NULL
+      AND EXISTS(SELECT 1 FROM stores WHERE owner_id=u.id)
+      AND NOT EXISTS(SELECT 1 FROM customer_login_accounts WHERE user_id=u.id)
+      FOR UPDATE OF ws`,[hashToken(proof)]);
+    if(!seller.rowCount){await c.query('ROLLBACK');return res.status(401).json({error:'ورود حساب قبلی معتبر نیست.'})}
+    await c.query('INSERT INTO seller_account_links(customer_user_id,seller_user_id) VALUES($1,$2)',[req.customerUserId,seller.rows[0].user_id]);
+    await c.query('UPDATE web_sessions SET revoked_at=NOW() WHERE token_hash=$1',[hashToken(proof)]);
+    await c.query('COMMIT');
+    res.json({ok:true});
+  }catch(e:any){
+    await c.query('ROLLBACK');
+    if(e?.code==='23505')return res.status(409).json({error:'این فروشگاه قبلاً به حساب دیگری متصل شده است.'});
+    next(e);
+  }finally{c.release()}
+});
 r.get('/me',async(req:any,res,next)=>{try{const owned=await pool.query(`SELECT id FROM stores WHERE owner_id=$1 ORDER BY id LIMIT 1`,[req.userId]);if(owned.rowCount)await pool.query(`UPDATE subscriptions SET status='EXPIRED' WHERE store_id=$1 AND status='ACTIVE' AND plan='ROSHD' AND ends_at<=NOW()`,[owned.rows[0].id]);const s=await pool.query(`SELECT s.*,COALESCE((SELECT plan FROM subscriptions x WHERE x.store_id=s.id AND x.status='ACTIVE' AND (x.ends_at IS NULL OR x.ends_at>NOW()) ORDER BY id DESC LIMIT 1),'NOVPA') plan,(SELECT ends_at FROM subscriptions x WHERE x.store_id=s.id AND x.status='ACTIVE' AND x.plan='ROSHD' AND x.ends_at>NOW() ORDER BY id DESC LIMIT 1) plan_ends_at FROM stores s WHERE owner_id=$1 ORDER BY id LIMIT 1`,[req.userId]);res.json({store:s.rows[0]||null});}catch(e){next(e)}});
 const ownStore=async(storeId:number,userId:number)=>{const q=await pool.query(`SELECT 1 FROM stores WHERE id=$1 AND owner_id=$2`,[storeId,userId]);return !!q.rowCount};
 

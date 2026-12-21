@@ -1452,6 +1452,17 @@ export async function runMigrations() {
           ADD COLUMN IF NOT EXISTS building_number TEXT, ADD COLUMN IF NOT EXISTS unit TEXT`);
         await client.query('INSERT INTO schema_migrations(version) VALUES(49)');
       }
+      // Verified phone accounts can link to one legacy seller without moving data.
+      if (!(await client.query('SELECT 1 FROM schema_migrations WHERE version=50')).rowCount) {
+        await client.query(`CREATE TABLE IF NOT EXISTS seller_account_links (
+          customer_user_id INT PRIMARY KEY REFERENCES customer_login_accounts(user_id) ON DELETE CASCADE,
+          seller_user_id INT NOT NULL UNIQUE REFERENCES users(id) ON DELETE CASCADE,
+          created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+          CHECK(customer_user_id<>seller_user_id)
+        )`);
+        await client.query('INSERT INTO schema_migrations(version) VALUES(50)');
+      }
+
       await client.query('COMMIT');
     } catch (err: any) {
       await client.query('ROLLBACK');
