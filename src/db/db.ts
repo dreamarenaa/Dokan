@@ -1464,6 +1464,8 @@ export async function runMigrations() {
       // Existing monthly purchases remain one month; holiday offer is explicitly recorded.
       await client.query(`ALTER TABLE subscription_purchase_requests ADD COLUMN IF NOT EXISTS duration_months INTEGER NOT NULL DEFAULT 1 CHECK (duration_months IN (1,3))`);
       await client.query('INSERT INTO schema_migrations(version) VALUES(51) ON CONFLICT(version) DO NOTHING');
+      await client.query(`ALTER TABLE shipping_methods ADD COLUMN IF NOT EXISTS requires_postal_code BOOLEAN NOT NULL DEFAULT true`);
+      await client.query('INSERT INTO schema_migrations(version) VALUES(52) ON CONFLICT(version) DO NOTHING');
 
 
       await client.query('COMMIT');

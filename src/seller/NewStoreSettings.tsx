@@ -2,8 +2,8 @@ import {useState} from 'react';
 import {Store} from 'lucide-react';
 import './seller-setup.css';
 
-type Props = {api:(path:string,opts?:RequestInit)=>Promise<any>; reload:()=>Promise<void>};
-export default function NewStoreSettings({api,reload}:Props){
+type Props = {api:(path:string,opts?:RequestInit)=>Promise<any>; reload:()=>Promise<void>;linkOnly?:boolean};
+export default function NewStoreSettings({api,reload,linkOnly=false}:Props){
   const [name,setName]=useState('');
   const [slug,setSlug]=useState('');
   const [description,setDescription]=useState('');
@@ -30,9 +30,9 @@ export default function NewStoreSettings({api,reload}:Props){
     finally{setBusy(false)}
   };
   return <section className="pageSection storeSettingsPage" dir="rtl">
-    <article className="storeProfileCard">
+    {!linkOnly&&<article className="storeProfileCard">
       <div className="storeSectionTitle"><Store size={18}/><div><b>فروشگاه</b></div></div>
-      {error&&<button type="button" className="alert sellerToast" onClick={()=>setError('')} role="status">{error}</button>}
+      
       <form className="sellerCreateForm" onSubmit={e=>{e.preventDefault();void submit('create')}}>
         <label>نام فروشگاه<input required minLength={2} maxLength={120} value={name} onChange={e=>setName(e.target.value)}/></label>
         <label>آدرس فروشگاه<input dir="ltr" required minLength={3} maxLength={64} pattern="[a-z0-9_-]+" value={slug} onChange={e=>setSlug(e.target.value.toLowerCase().replace(/[^a-z0-9_-]/g,''))}/></label>
@@ -40,7 +40,8 @@ export default function NewStoreSettings({api,reload}:Props){
         <label>معرفی کوتاه <small>اختیاری</small><textarea maxLength={2000} value={description} onChange={e=>setDescription(e.target.value)}/></label>
         <button type="submit" className="primary" disabled={busy||name.trim().length<2||slug.length<3}>{busy?'در حال انجام…':'ساخت فروشگاه'}</button>
       </form>
-    </article>
+    </article>}
+    {error&&<button type="button" className="alert sellerToast" onClick={()=>setError('')} role="status">{error}</button>}
     <details className="storeProfileCard sellerLinkPrevious">
       <summary>فروشگاه قبلی دارم</summary>
       <form className="sellerCreateForm" onSubmit={e=>{e.preventDefault();void submit('link')}}>
