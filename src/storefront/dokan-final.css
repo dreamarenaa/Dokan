@@ -76,8 +76,6 @@ html:has(#dokan-profile)::-webkit-scrollbar,body:has(#dokan-profile)::-webkit-sc
 #dokan-profile .chca-order-heading[aria-expanded="true"]{border-bottom:1px solid #f1f1f182!important}
 html[data-theme="dark"] #dokan-profile .chca-order-heading[aria-expanded="true"]{border-bottom:1px solid #1f1f1fb8!important}
 #dokan-profile .chca-order-heading .chca-order-id{min-width:0!important;flex:1 1 0%!important}
-#dokan-profile .chca-order-store{background:#151515!important;color:#fff!important;border-radius:999px!important;padding:3px 9px!important;max-width:100%!important;box-sizing:border-box!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;display:block!important;width:fit-content!important}
-html[data-theme="dark"] #dokan-profile .chca-order-store{background:#fff!important;color:#151515!important}
 #dokan-profile .chca-order-status,#dokan-profile .chca-payment-status{color:#151515!important}
 html[data-theme="dark"] #dokan-profile .chca-order-status,html[data-theme="dark"] #dokan-profile .chca-payment-status{color:#fff!important}
 #dokan-profile .dokan-public-order-id{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -147,7 +145,12 @@ html[data-theme="dark"] #dokan-store #chsf-support-panel>.chsf-support-heading{b
 html[data-theme="dark"] #dokan-profile .chca-order-invoice :is(.chca-invoice-product>a,.chca-invoice-product>span,.chca-order-invoice-line>span,.chca-order-invoice-total>strong:first-child),
 html[data-theme="dark"] #dokan-profile .chca-order-meta-card .chca-order-invoice-line>span{color:#fff!important}
 #dokan-profile .dokan-order-store-line{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important}
-#dokan-profile .dokan-order-store-line>.chca-order-store{flex:0 1 auto!important;min-width:0!important;max-width:70%!important;margin:0!important}
+#dokan-profile .dokan-order-store-line>.dokan-order-store-name{flex:0 1 auto!important;min-width:0!important;max-width:70%!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;color:#151515!important}
+html[data-theme="dark"] #dokan-profile .dokan-order-store-line>.dokan-order-store-name{color:#fff!important}
+#dokan-profile .chca-order-address{border-top:1px solid #f1f1f182!important}
+html[data-theme="dark"] #dokan-profile .chca-order-address{border-top:1px solid #1f1f1fb8!important}
+#dokan-profile .chca-order-address>b{color:#151515!important}
+html[data-theme="dark"] #dokan-profile .chca-order-address>b{color:#fff!important}
 
 /* Confirmation fits one viewport, including the edge-to-edge action and safe area. */
 html:has(#dokan-checkout.dokan-checkout-complete),body:has(#dokan-checkout.dokan-checkout-complete){height:100%!important;overflow:hidden!important;overscroll-behavior:none!important}

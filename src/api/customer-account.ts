@@ -1,9 +1,9 @@
-import { Router, type Request } from 'express';
+import { Router, type Request, type ErrorRequestHandler } from 'express';
 import { createHash, createHmac, randomBytes, randomInt } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { pool } from '../db/db.js';
-import { splitCustomerAddress, formatCustomerAddress } from '../core/customer-address.js';
+import { splitCustomerAddress, formatCustomerAddress, withAddressSchemaFallback } from '../core/customer-address.js';
 import { persianBirthday } from '../core/persian-birthday.js';
 
 const hash = (value:string) => createHash('sha256').update(value).digest('hex');
@@ -249,8 +249,10 @@ export function createCustomerAccountRouter() {
 
   router.get('/addresses',async (_req,res,next) => {
     try {
-      const result = await pool.query(`SELECT id::text,title,recipient_name recipient,mobile phone,postal_address address,address_line,building_number,unit,postal_code postal,province,city
-        FROM customer_addresses WHERE user_id=$1 ORDER BY is_default DESC,id DESC`,[res.locals.userId]);
+      const result = await pool.query(`SELECT a.id::text,a.title,a.recipient_name recipient,a.mobile phone,a.postal_address address,
+        to_jsonb(a)->>'address_line' AS address_line,to_jsonb(a)->>'building_number' AS building_number,to_jsonb(a)->>'unit' AS unit,
+        a.postal_code postal,a.province,a.city
+        FROM customer_addresses a WHERE a.user_id=$1 ORDER BY a.is_default DESC,a.id DESC`,[res.locals.userId]);
       res.json(result.rows.map(({address,address_line,building_number,unit,...row})=>({...row,...splitCustomerAddress(address_line??address,building_number,unit)})));
     } catch (error) { next(error); }
   });
@@ -264,13 +266,21 @@ export function createCustomerAccountRouter() {
       const parts=splitCustomerAddress(address,buildingNumber,unit);
       if(!parts.address)return res.status(400).json({error:'نشانی کامل را وارد کنید.'});
       const params = [res.locals.userId,title.trim(),recipient.trim(),phone,formatCustomerAddress(parts),postal,province.trim(),city.trim(),parts.address,parts.buildingNumber,parts.unit];
-      const result = id
-        ? await pool.query(`UPDATE customer_addresses SET title=$2,recipient_name=$3,mobile=$4,postal_address=$5,postal_code=$6,province=$7,city=$8,address_line=$9,building_number=$10,unit=$11,updated_at=NOW()
-          WHERE user_id=$1 AND id=$12 RETURNING id`,[...params,id])
-        : await pool.query(`INSERT INTO customer_addresses(user_id,title,recipient_name,mobile,postal_address,postal_code,province,city,address_line,building_number,unit)
-          VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11) RETURNING id`,params);
+      // Keep the new fields when available, but never block checkout on a pending schema migration.
+      const result=await withAddressSchemaFallback(
+        ()=>id
+          ? pool.query(`UPDATE customer_addresses SET title=$2,recipient_name=$3,mobile=$4,postal_address=$5,postal_code=$6,province=$7,city=$8,address_line=$9,building_number=$10,unit=$11,updated_at=NOW()
+            WHERE user_id=$1 AND id=$12 RETURNING id`,[...params,id])
+          : pool.query(`INSERT INTO customer_addresses(user_id,title,recipient_name,mobile,postal_address,postal_code,province,city,address_line,building_number,unit)
+            VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11) RETURNING id`,params),
+        ()=>id
+          ? pool.query(`UPDATE customer_addresses SET title=$2,recipient_name=$3,mobile=$4,postal_address=$5,postal_code=$6,province=$7,city=$8,updated_at=NOW()
+            WHERE user_id=$1 AND id=$9 RETURNING id`,[...params.slice(0,8),id])
+          : pool.query(`INSERT INTO customer_addresses(user_id,title,recipient_name,mobile,postal_address,postal_code,province,city)
+            VALUES($1,$2,$3,$4,$5,$6,$7,$8) RETURNING id`,params.slice(0,8))
+      );
       if (!result.rowCount) return res.status(404).json({error:'نشانی پیدا نشد.'});
-      res.sendStatus(204);
+      res.status(id?200:201).json({id:String(result.rows[0].id),title:title.trim(),recipient:recipient.trim(),phone,postal,province:province.trim(),city:city.trim(),...parts});
     } catch (error) { next(error); }
   });
   router.delete('/addresses/:id',async (req,res,next) => {
@@ -297,5 +307,12 @@ export function createCustomerAccountRouter() {
     } catch (error) { next(error); }
   });
 
+  const accountError:ErrorRequestHandler=(error,req,res,next)=>{
+    if(res.headersSent){next(error);return;}
+    const code=typeof error?.code==='string'?error.code:'unknown';
+    console.error('[customer-account] request failed',{method:req.method,route:req.route?.path??'account',code});
+    res.status(503).json({error:req.path.startsWith('/addresses')?'ذخیره یا دریافت نشانی موقتاً در دسترس نیست؛ دوباره تلاش کنید.':'ارتباط با حساب دکان موقتاً برقرار نشد؛ دوباره تلاش کنید.'});
+  };
+  router.use(accountError);
   return router;
 }

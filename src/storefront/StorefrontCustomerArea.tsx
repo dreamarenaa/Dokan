@@ -136,7 +136,7 @@ export default function StorefrontCustomerArea({account,onAccountChange,onLogout
           <div className="chca-order-invoice-line"><span>روش پرداخت</span><strong>{paymentLabels[order.payment_method]||'—'}</strong></div>
           <div className="chca-order-invoice-line"><span>وضعیت پرداخت</span><strong className="chca-payment-status">{paid?'پرداخت‌شده':order.payment_status==='RECEIPT_SUBMITTED'?'در انتظار بررسی رسید':'پرداخت‌نشده'}</strong></div>
           <div className="chca-order-invoice-line"><span>روش ارسال</span><strong>{order.shipping_method_name||'—'}</strong></div>
-          <div className="chca-order-invoice-line dokan-order-store-line"><span>فروشگاه</span><strong className="chca-order-store" title={order.store}>{order.store}</strong></div>
+          <div className="chca-order-invoice-line dokan-order-store-line"><span>فروشگاه</span><strong className="dokan-order-store-name" title={order.store}>{order.store}</strong></div>
          </section>
          <section className="chca-order-address"><b>نشانی تحویل</b><p>{order.postal_address||'—'}</p></section>
          {received&&reviewItem?.publicId?<button className="chca-order-review-button" type="button" onClick={()=>window.location.assign(orderReviewHref(order,reviewItem.publicId!))}>ثبت نظر</button>:order.status==='SHIPPED'?<button className="chca-order-received-button" type="button" disabled={mutationPending} onClick={()=>void confirmOrderReceived(order.id)}>سفارش را تحویل گرفته‌ام</button>:null}

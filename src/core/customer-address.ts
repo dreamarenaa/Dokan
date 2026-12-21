@@ -18,3 +18,12 @@ export function formatCustomerAddress(parts:AddressParts):string{
   const {address,buildingNumber,unit}=splitCustomerAddress(parts.address,parts.buildingNumber,parts.unit);
   return [address,buildingNumber&&'پلاک '+buildingNumber,unit&&'واحد '+unit].filter(Boolean).join('، ');
 }
+
+/** Old production databases may not yet have the three optional address columns. */
+export async function withAddressSchemaFallback<T>(structured:()=>Promise<T>,legacy:()=>Promise<T>):Promise<T>{
+  try{return await structured()}
+  catch(error){
+    if((error as {code?:string}|null)?.code!=='42703')throw error;
+    return legacy();
+  }
+}
