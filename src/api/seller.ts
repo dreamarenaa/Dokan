@@ -1,4 +1,5 @@
 import { customerUser } from './customer-account.js';
+import { isSellerDashboardSlug } from '../seller/seller-routing.js';
 import { orderReceiptMime } from '../core/order-receipt.js';
 import { mediaDirectory } from '../core/media-directory.js';
 import { Router } from 'express';import crypto from 'node:crypto';import multer from 'multer';import path from 'node:path';import fs from 'node:fs/promises';import {pool} from '../db/db.js';import {encryptSecret,hashToken,randomToken,verifyPassword} from '../core/security.js';import {disconnectBotIntegration,listBotIntegrations,upsertBotIntegration} from '../core/bot-integrations.js';import * as catalog from '../core/catalog.js';import * as orders from '../core/orders.js';import {syncCustomBotRuntimes} from '../channels-runtime.js';
@@ -37,7 +38,7 @@ r.post('/store/create',async(req:any,res,next)=>{
   const name=typeof b.name==='string'?b.name.trim():'';
   const slug=typeof b.slug==='string'?b.slug.trim().toLowerCase():'';
   const description=typeof b.description==='string'?b.description.trim():'';
-  if(name.length<2||name.length>120||!/^[-_a-z0-9]{3,64}$/.test(slug)||description.length>2000)
+  if(name.length<2||name.length>120||!isSellerDashboardSlug(slug)||description.length>2000)
     return res.status(400).json({error:'نام و آدرس معتبر فروشگاه را وارد کنید.'});
   const c=await pool.connect().catch(error=>{next(error);return null});
   if(!c)return;

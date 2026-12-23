@@ -1,5 +1,6 @@
 import pkg from 'pg';
 import { readFileSync } from 'node:fs';
+import { seedDokanSellerSample } from './seed-dokan-seller-sample.js';
 const { Pool } = pkg;
 
 const connectionString = process.env.DATABASE_URL;
@@ -1466,6 +1467,11 @@ export async function runMigrations() {
       await client.query('INSERT INTO schema_migrations(version) VALUES(51) ON CONFLICT(version) DO NOTHING');
       await client.query(`ALTER TABLE shipping_methods ADD COLUMN IF NOT EXISTS requires_postal_code BOOLEAN NOT NULL DEFAULT true`);
       await client.query('INSERT INTO schema_migrations(version) VALUES(52) ON CONFLICT(version) DO NOTHING');
+      // One-time sample in the existing Dokan showcase seller only.
+      if (!(await client.query('SELECT 1 FROM schema_migrations WHERE version=53')).rowCount) {
+        await seedDokanSellerSample(client);
+        await client.query('INSERT INTO schema_migrations(version) VALUES(53)');
+      }
 
 
       await client.query('COMMIT');
