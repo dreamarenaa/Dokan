@@ -276,3 +276,12 @@ html[data-theme=dark] .sellerApp.sellerApp .productModal :is(.productWizard,.wiz
  .sellerApp.sellerApp .productModal .productWizard .priceGrid{grid-template-columns:minmax(0,1fr)!important}
  .sellerApp.sellerApp .productModal .productWizard .priceGrid>label{grid-column:1!important;grid-row:auto!important}
 }
+
+/* Keep the cover label and the remove button legible over any photo. */
+.sellerApp.sellerApp:not(.sellerDemoMode) .productModal .productWizard .imageTile>span{
+ background:var(--ink)!important;color:var(--surface)!important;
+ -webkit-text-fill-color:currentColor!important;opacity:1!important
+}
+.sellerApp.sellerApp:not(.sellerDemoMode) .productModal .productWizard .imageTile>button{
+ background:var(--surface)!important;color:var(--ink)!important
+}

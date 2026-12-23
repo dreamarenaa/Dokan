@@ -589,14 +589,6 @@ export async function runMigrations() {
           created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP, updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
         )`);
         await client.query(`CREATE INDEX IF NOT EXISTS idx_orders_store_created ON orders(store_id, created_at DESC)`);
-        await client.query(`CREATE TABLE IF NOT EXISTS order_activity_events (
-          id BIGSERIAL PRIMARY KEY, order_id BIGINT NOT NULL REFERENCES orders(id) ON DELETE CASCADE,
-          store_id INTEGER NOT NULL REFERENCES stores(id) ON DELETE CASCADE,
-          event_type TEXT NOT NULL, actor_type TEXT NOT NULL DEFAULT 'SYSTEM',
-          actor_user_id INTEGER NULL, details JSONB NOT NULL DEFAULT '{}'::jsonb,
-          created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
-        )`);
-        await client.query(`CREATE INDEX IF NOT EXISTS idx_order_activity_events_order ON order_activity_events(order_id,created_at DESC)`);
         await client.query(`CREATE TABLE IF NOT EXISTS order_items (
           id BIGSERIAL PRIMARY KEY, order_id BIGINT NOT NULL REFERENCES orders(id) ON DELETE CASCADE,
           product_id INTEGER REFERENCES products(id), variant_id BIGINT REFERENCES product_variants(id), product_name TEXT NOT NULL,
@@ -1467,6 +1459,16 @@ export async function runMigrations() {
       await client.query('INSERT INTO schema_migrations(version) VALUES(51) ON CONFLICT(version) DO NOTHING');
       await client.query(`ALTER TABLE shipping_methods ADD COLUMN IF NOT EXISTS requires_postal_code BOOLEAN NOT NULL DEFAULT true`);
       await client.query('INSERT INTO schema_migrations(version) VALUES(52) ON CONFLICT(version) DO NOTHING');
+      // Older installations recorded migration 11 before order activity was added.
+      // Ensure the table and index exist even when the sample migration is skipped.
+      await client.query(`CREATE TABLE IF NOT EXISTS order_activity_events (
+        id BIGSERIAL PRIMARY KEY, order_id BIGINT NOT NULL REFERENCES orders(id) ON DELETE CASCADE,
+        store_id INTEGER NOT NULL REFERENCES stores(id) ON DELETE CASCADE,
+        event_type TEXT NOT NULL, actor_type TEXT NOT NULL DEFAULT 'SYSTEM',
+        actor_user_id INTEGER NULL, details JSONB NOT NULL DEFAULT '{}'::jsonb,
+        created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+      )`);
+      await client.query(`CREATE INDEX IF NOT EXISTS idx_order_activity_events_order ON order_activity_events(order_id,created_at DESC)`);
       // One-time sample in the existing Dokan showcase seller only.
       if (!(await client.query('SELECT 1 FROM schema_migrations WHERE version=53')).rowCount) {
         await seedDokanSellerSample(client);
