@@ -8,7 +8,7 @@ import {SellerChoiceSelect} from '../shared/controls/SellerChoiceSelect';
 import './storefront-checkout.css';
 import './storefront-controls.css';
 export type CheckoutShipping={id:number;name:string;price:number;delivery_time?:string;requires_postal_code?:boolean};
-export type CheckoutSubmission={requestKey:string;expectedTotal:number;recipientName:string;mobile:string;province:string;city:string;address:string;postalCode:string;shippingMethodId:number;giftWrap:boolean;paymentMethod:CheckoutPaymentMethod;receipt?:string;discountCode?:string};
+export type CheckoutSubmission={requestKey:string;expectedTotal:number;recipientName:string;mobile:string;province:string;city:string;address:string;postalCode?:string;shippingMethodId:number;giftWrap:boolean;paymentMethod:CheckoutPaymentMethod;receipt?:string;discountCode?:string};
 export type CheckoutLine={id:string;name:string;quantity:number;price:number};
 export type CheckoutPaymentMethod='card'|'cod'|'online'|'installments';
 export default function StorefrontCheckout({storeName='فروشگاه نمونه دکان',rating=4.8,shipping=[],giftWrapEnabled=false,giftWrapPrice=0,onBack,onOpenCart,onContinue,items=[{id:'demo1',name:'پیراهن طرح خرس',quantity:1,price:250000}],paymentMethods=['card'],paymentCards=[],cardHolder='نام دارنده حساب',cardNumber='',serviceFee=0,tax=0,discount=0,validateCoupon}:{storeName?:string;rating?:number;shipping?:CheckoutShipping[];giftWrapEnabled?:boolean;giftWrapPrice?:number;onBack?:()=>void;onOpenCart?:()=>void;onContinue?:(data:CheckoutSubmission)=>Promise<{id:string;publicId?:string}>;items?:CheckoutLine[];paymentMethods?:CheckoutPaymentMethod[];paymentCards?:{id?:number;card_number:string;card_holder:string;is_active?:boolean}[];cardHolder?:string;cardNumber?:string;serviceFee?:number;tax?:number;discount?:number;validateCoupon?:(code:string)=>Promise<{valid:boolean;discount:number;tax:number;serviceFee:number}>}){
@@ -152,7 +152,8 @@ export default function StorefrontCheckout({storeName='فروشگاه نمونه
     const hex=Array.from(bytes,byte=>byte.toString(16).padStart(2,'0')).join('');
     requestKey.current=hex.replace(/^(........)(....)(....)(....)(............)$/,'$1-$2-$3-$4-$5');
    }
-   const result=await onContinue({...form,requestKey:requestKey.current,expectedTotal:total,mobile:normalize(form.mobile).replace(/\D/g,''),postalCode:postalRequired||/^\d{10}$/.test(normalize(form.postalCode))?normalize(form.postalCode).replace(/\D/g,''):'',address:formatCustomerAddress(form),shippingMethodId:selectedShipping.id,giftWrap:giftWrapEnabled&&gift,paymentMethod:payment,receipt,discountCode:couponApplied?coupon.trim():undefined});
+   const {postalCode,...delivery}=form;
+   const result=await onContinue({...delivery,requestKey:requestKey.current,expectedTotal:total,mobile:normalize(form.mobile).replace(/\D/g,''),...(postalRequired||/^\d{10}$/.test(normalize(postalCode))?{postalCode:normalize(postalCode).replace(/\D/g,'')}:{}),address:formatCustomerAddress(form),shippingMethodId:selectedShipping.id,giftWrap:giftWrapEnabled&&gift,paymentMethod:payment,receipt,discountCode:couponApplied?coupon.trim():undefined});
    setOrderId(result.id);setCelebrationKey(v=>v+1);setCheckoutStep(3);
   }catch(error){setNotice(error instanceof Error?error.message:'ثبت سفارش انجام نشد.')}
   finally{submitting.current=false;setSavingOrder(false)}

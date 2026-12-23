@@ -118,3 +118,112 @@ html[data-theme="dark"]:has(.sellerApp.sellerApp:not(.sellerDemoMode)),html[data
  .sellerApp.sellerApp:not(.sellerDemoMode) .menuPanel nav button:has(> .futureNavBadge)>span{grid-column:2;grid-row:1;font-size:10px!important}
  .sellerApp.sellerApp:not(.sellerDemoMode) .menuPanel nav button>.futureNavBadge{grid-column:2;grid-row:2;justify-self:start;height:15px!important;font-size:8px!important;padding:1px 5px!important}
 }
+
+/* Live seller surfaces share the shipping empty state and theme tokens. */
+.sellerApp.sellerApp:not(.sellerDemoMode) {
+ --line:var(--soft);
+ --muted:var(--ink);
+}
+.sellerApp.sellerApp:not(.sellerDemoMode) :is(.empty,.dashboardEmpty,.reviewEmpty,.notificationEmpty,.productsNoResults){
+ border:1px dashed var(--soft)!important;border-radius:10px!important;
+ background:var(--surface)!important;color:var(--ink)!important;box-shadow:none!important;
+ grid-column:1/-1;box-sizing:border-box;width:100%;padding:28px 14px!important;
+}
+.sellerApp .menuOverlay,.sellerApp .menuPanel,.sellerApp .menuPanel nav{scrollbar-width:none}
+.sellerApp :is(.menuOverlay,.menuPanel,.menuPanel nav)::-webkit-scrollbar{display:none}
+.sellerApp.sellerApp:not(.sellerDemoMode) .menuPanel nav button:has(>.futureNavBadge){
+ display:grid!important;grid-template-columns:17px minmax(0,1fr);grid-template-rows:auto auto;
+ gap:3px 8px!important;align-content:center;justify-items:start;text-align:start!important;min-height:50px!important
+}
+.sellerApp .menuPanel nav button:has(>.futureNavBadge)>svg{grid-area:1/1/3/2;align-self:center}
+.sellerApp.sellerApp:not(.sellerDemoMode) .menuPanel nav button:has(>.futureNavBadge)>span{
+ grid-area:1/2;white-space:normal!important;line-height:1.55!important
+}
+.sellerApp.sellerApp:not(.sellerDemoMode) .menuPanel nav button>.futureNavBadge{
+ grid-area:2/2;justify-self:start;border:none!important;border-radius:5px!important;
+ font-size:9px!important;line-height:16px!important;height:auto!important;padding:0 6px!important;white-space:nowrap
+}
+.sellerApp.sellerApp:not(.sellerDemoMode) :is([role=switch],.shippingActiveToggle,.discountActiveToggle,.shippingMiniSwitch,.discountMiniSwitch,.unifiedMiniSwitch,.unifiedMiniSwitchVisual,.miniToggle,.clubSubToggle,.clubSwitch,.productsToggle,.smsEventToggle,.toggleRow,.dayClosed,.feeRowHead):is(.on,:not(.on)),
+.sellerApp.sellerApp:not(.sellerDemoMode) :is([role=switch],.shippingActiveToggle,.discountActiveToggle,.shippingMiniSwitch,.discountMiniSwitch,.unifiedMiniSwitch,.miniToggle,.clubSubToggle,.clubSwitch,.productsToggle,.smsEventToggle,.toggleRow,.feeRowHead) > i{
+ border:0!important;box-shadow:none!important
+}
+.sellerApp.sellerApp:not(.sellerDemoMode) .sellerMain .sellerSearch{
+ display:flex!important;align-items:center;gap:8px;min-width:0;height:40px!important;
+ padding:0 12px!important;background:var(--soft)!important;color:var(--ink)!important;border:0!important;border-radius:10px!important
+}
+.sellerApp.sellerApp:not(.sellerDemoMode) .sellerMain .sellerSearch input[type=search]{
+ min-width:0;flex:1;height:100%!important;padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important;color:inherit!important
+}
+.sellerSearch input::-webkit-search-cancel-button{display:none}
+.sellerApp .sellerSearch>button{display:grid;place-items:center;flex:none;width:30px;height:32px;border:0;background:transparent;color:inherit}
+.sellerApp .sellerSearch>svg{flex:none;position:static!important;transform:none!important}
+.sellerApp .sellerSearch:focus-within{outline:1px solid var(--ink);outline-offset:1px}
+
+.sellerApp.sellerApp:not(.sellerDemoMode) .storeSettingsPage .storeSettingsGrid{
+ display:flex!important;flex-direction:column;gap:0!important;margin:0!important
+}
+.sellerApp.sellerApp:not(.sellerDemoMode) .storeSettingsGrid>.storeProfileCard{
+ display:grid!important;grid-template-columns:minmax(0,1fr);gap:12px!important;
+ margin:0!important;padding:18px 14px!important;border:0!important;border-bottom:1px solid var(--soft)!important;
+ border-radius:0!important;background:var(--surface)!important;box-shadow:none!important
+}
+.sellerApp .storeSettingsGrid .storeSectionTitle{display:flex;align-items:center;gap:8px;margin:0!important}
+.sellerApp .storeSettingsGrid .storeSectionTitle svg{width:16px;height:16px;color:var(--ink)!important}
+.sellerApp .storeSettingsGrid .storeLinkCard{order:-1}
+.sellerApp .storeSettingsGrid label{min-width:0;display:grid;gap:6px;grid-template-columns:minmax(0,1fr)}
+.sellerApp .storeSettingsGrid textarea{resize:vertical;min-height:78px}
+.sellerApp .storeSettingsGrid .twoCol{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr));gap:10px}
+.sellerApp .storeSettingsGrid .socialFields{margin:0!important}
+
+.sellerApp.sellerApp:not(.sellerDemoMode) :is(.reviewsPage,.qaPage,.ordersPage,.orderDetailPage,.storeSettingsPage,.productWizard) :is(h1,h2,h3,b,p,small,span,strong,label,em,svg,time){
+ color:inherit!important
+}
+.sellerApp.sellerApp:not(.sellerDemoMode) :is(.reviewList,.qaList,.orderRows){display:grid;grid-template-columns:minmax(0,1fr);gap:0!important}
+.sellerApp.sellerApp:not(.sellerDemoMode) :is(.reviewCard.chcm-entry,.qaCard.chcm-entry,.orderRow,.orderV6Card,.reviewSummary article,.ordersControls,.qaTools,.reviewToolbar){
+ color:var(--ink)!important;background:var(--surface)!important;box-shadow:none!important;
+ border:0!important;border-bottom:1px solid var(--soft)!important;border-radius:0!important;padding:14px 12px!important;margin:0!important
+}
+.sellerApp .chcm-entry :is(p,h3,.qaProduct){overflow-wrap:anywhere;white-space:pre-wrap;line-height:2}
+.sellerApp.sellerApp:not(.sellerDemoMode) :is(.chcm-entry .chcm-reply-card,.qaState,.verifiedBadge,.reviewReportBadge,.orderStatusTag,.orderV6Total,.reviewReplyComposer){
+ background:var(--soft)!important;color:var(--ink)!important;border:none!important;border-radius:8px!important;padding:6px 10px!important
+}
+.sellerApp .chcm-entry :is(.reviewActions,.qaCardActions,.reviewActions>div){display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.sellerApp.sellerApp:not(.sellerDemoMode) :is(.reviewFilters,.orderFilters){display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;min-width:0;max-width:100%}
+.sellerApp.sellerApp:not(.sellerDemoMode) :is(.reviewFilters button,.qaMiniAction,.orderDetailBack,:is(.qaPage,.reviewsPage,.ordersPage,.productWizard) .secondary,.productTypeChoice button){
+ background:var(--soft)!important;color:var(--ink)!important;border-color:var(--soft)!important;white-space:nowrap
+}
+.sellerApp.sellerApp:not(.sellerDemoMode) :is(.reviewFilters button.active,:is(.qaPage,.reviewsPage,.ordersPage,.storeSettingsPage,.productModal) .primary,.productTypeChoice button.selected){
+ background:var(--ink)!important;color:var(--surface)!important;border-color:var(--ink)!important
+}
+
+/* Edge-to-edge product form. Only the body scrolls. */
+.sellerApp.sellerApp .modal.productModal,.sellerApp.sellerApp .productModal .modalBox.productWizard{
+ width:100%!important;max-width:none!important;height:100dvh!important;max-height:none!important;
+ padding:0!important;margin:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;
+ background:var(--surface)!important;color:var(--ink)!important;overflow:hidden!important
+}
+.sellerApp.sellerApp .productModal .productWizard{display:flex!important;flex-direction:column;gap:0!important}
+.sellerApp.sellerApp .productModal .productWizard .wizardBody{flex:1 1 0;min-height:0!important;overflow-y:auto!important}
+.sellerApp.sellerApp .productModal .productWizard :is(.wizardBody,.wizardSection,.simpleProductFields,.variantStack,.variantCard,.addons,.priceGrid,.productTypeChoice,.addonRow,.uploadBox,.imageGrid,.productTypeChoice button,.stickyActions){
+ width:100%!important;min-width:0;max-width:none!important;box-sizing:border-box;
+ margin:0!important;gap:0!important;border:0!important;border-radius:0!important;box-shadow:none!important
+}
+.sellerApp.sellerApp .productModal .productWizard :is(.wizardBody,.wizardSection,.simpleProductFields,.variantStack,.variantCard,.addons,.priceGrid,.productTypeChoice,.addonRow,.imageGrid){
+ background:var(--surface)!important;color:var(--ink)!important;padding:0!important
+}
+.sellerApp.sellerApp .productModal .productWizard :is(.wizardSection>label,.mediaCounter,.variantCardHead,.priceGrid>label,.addonRow>label,.addonActions,.toggleRow,.newVariant,.uploadBox){
+ min-width:0;box-sizing:border-box;padding:14px!important;border-radius:0!important;background:var(--surface)!important;color:var(--ink)!important;
+ border:0!important;border-bottom:1px solid var(--soft)!important
+}
+.sellerApp.sellerApp .productModal .productWizard :is(.suffix,.stockInput,input,textarea,.imageTile,.newVariant,.addInline){border-radius:0!important;box-shadow:none!important}
+.sellerApp.sellerApp .productModal .productWizard .stickyActions{
+ position:static!important;flex:none;gap:10px!important;padding:12px 14px calc(12px + env(safe-area-inset-bottom))!important;
+ border-top:1px solid var(--soft)!important;background:var(--surface)!important
+}
+.sellerApp.sellerApp .productModal .productWizard :is(input,textarea,.stockInput,.suffix),.sellerApp.sellerApp .productModal .productInfoDialog{
+ background:var(--surface)!important;color:var(--ink)!important;border-color:var(--soft)!important
+}
+.sellerApp.sellerApp .productModal :is(.productWizard,.productWizard *,.productInfoDialog *){-webkit-text-fill-color:currentColor!important}
+html[data-theme=dark] .sellerApp.sellerApp .productModal :is(.productWizard,.wizardBody,.wizardSection,input,textarea){color-scheme:dark!important}
+.sellerApp.sellerApp .productModal .productInfoDialog p{color:inherit!important}
+.sellerApp.sellerApp .productModal .productWizard .toggleRow.stockToggle{border:0!important}
