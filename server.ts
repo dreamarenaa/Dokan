@@ -7205,7 +7205,12 @@ app.use('/api', (req,res,next)=>{
  const blocked=/(^|\/)(sms|loyalty|club|installments?|platform-affiliate|affiliate|marketer)(\/|$)/.test(path) ||
   /(^|\/)(payment-providers|store\/online-payments)(\/|$)/.test(path) ||
   /(^|\/)(product-image-watermark|watermark)(\/|$)/.test(path);
- const body=JSON.stringify(req.body||{});
+ // Product names and descriptions are free text. Inspect field names at all
+ // depths without treating the contents of text fields as feature switches.
+ const productWrite=/^\/seller\/products(?:\/\d+)?\/?$/.test(path);
+ const body=productWrite
+   ? JSON.stringify(req.body||{}, (_key,value)=>typeof value==='string'?'':value)
+   : JSON.stringify(req.body||{});
  const forbiddenWrite=req.method!=='GET'&&req.method!=='HEAD'&&(/watermark(enabled|_enabled)?/i.test(body)||/onlinePaymentsEnabled|online_payments_enabled|smsEnabled/i.test(body));
  if(blocked||forbiddenWrite)return res.status(403).json({error:'FEATURE_COMING_SOON',message:FUTURE_MESSAGE});
  next();
