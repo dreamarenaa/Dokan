@@ -1,4 +1,3 @@
-import { displayOrderNumber } from '../core/order-display';
 import {useState, useEffect, useRef, type CSSProperties, type FormEvent, type ChangeEvent} from 'react';
 import {Copy, NotebookPen, ReceiptText, ShoppingCart, BadgeCheck, ChevronDown, Check, Gift, Store, Star, Upload, Trash2, CreditCard, Percent, X, Truck, Wallet, PartyPopper, House, Building2, MapPin, Lightbulb, AlertTriangle, Sparkles, Heart, Smile, Beer} from 'lucide-react';
 import {splitCustomerAddress,formatCustomerAddress} from '../core/customer-address';
@@ -105,14 +104,13 @@ export default function StorefrontCheckout({storeName='فروشگاه نمونه
  const postalRequired=selectedShipping?.requires_postal_code!==false;
  const submit=(e:FormEvent)=>{e.preventDefault();const labels:{[key:string]:string}={recipientName:'نام و نام خانوادگی',mobile:'شماره موبایل',province:'استان',city:'شهر',address:'نشانی پستی'};for(const [key,label] of Object.entries(labels)){if(!form[key as keyof typeof form].trim()){setNotice(`لطفاً ${label} را وارد کنید.`);return}}if(!validMobile()){setNotice('شماره موبایل باید ۱۱ رقم باشد و با ۰۹ شروع شود.');return}if(postalRequired&&!/^[0-9۰-۹٠-٩]{10}$/.test(form.postalCode)){setNotice('لطفا کد پستی ۱۰ رقمی را وارد کنید.');return}if(ship===null){setNotice('لطفاً روش ارسال را انتخاب کنید.');return}setNotice('');completeAddress();};
  const validBirth=()=>{const d=Number(birth.day),m=Number(birth.month),y=Number(birth.year);if(!/^\d{4}$/.test(birth.year)||y<1200||y>1600||m<1||m>12||d<1||d>(m<=6?31:m<=11?30:30))return false;if(m===12&&d===30){const a=y-474,b=474+(a%2820+2820)%2820;return ((b+38)*682)%2816<682}return true};
- const copyText=async(value:string)=>{const text=String(value||'').trim();if(!text){setNotice('اطلاعاتی برای کپی وجود ندارد.');return}try{if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(text)}else{throw new Error('clipboard unavailable')}setNotice('با موفقیت ذخیره شد.')}catch{try{const area=document.createElement('textarea');area.value=text;area.setAttribute('readonly','');area.style.position='fixed';area.style.opacity='0';document.body.appendChild(area);area.select();const copied=document.execCommand('copy');area.remove();setNotice(copied?'با موفقیت ذخیره شد.':'کپی انجام نشد.')}catch{setNotice('کپی انجام نشد.')}}};
+ const copyText=async(value:string)=>{const text=String(value||'').trim();if(!text){setNotice('اطلاعاتی برای کپی وجود ندارد.');return}try{if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(text)}else{throw new Error('clipboard unavailable')}setNotice('کپی شد.')}catch{try{const area=document.createElement('textarea');area.value=text;area.setAttribute('readonly','');area.style.position='fixed';area.style.opacity='0';document.body.appendChild(area);area.select();const copied=document.execCommand('copy');area.remove();setNotice(copied?'کپی شد.':'کپی انجام نشد.')}catch{setNotice('کپی انجام نشد.')}}};
  const money=(n:number)=>n.toLocaleString('fa-IR')+' تومان';
  const subtotal=items.reduce((sum,item)=>sum+item.price*item.quantity,0);const shippingPrice=shipping.find(s=>s.id===ship)?.price||0;const giftPrice=giftWrapEnabled&&gift?giftWrapPrice:0;const appliedDiscount=couponApplied?quote!.discount:0;const appliedTax=couponApplied?quote!.tax:tax;const appliedServiceFee=couponApplied?quote!.serviceFee:serviceFee;const total=Math.max(0,subtotal+shippingPrice+giftPrice+appliedServiceFee+appliedTax-appliedDiscount);
  useEffect(()=>{const code=coupon.trim();setQuote(null);setCouponError('');setCouponChecking(!!code&&!!validateCoupon);if(!code||!validateCoupon)return;let cancelled=false;const timer=window.setTimeout(()=>{void validateCoupon(code).then(result=>{if(cancelled)return;if(result.valid&&[result.discount,result.tax,result.serviceFee].every(n=>Number.isFinite(n)&&n>=0))setQuote({code,discount:result.discount,tax:result.tax,serviceFee:result.serviceFee});else setCouponError('کد تخفیف معتبر نیست.')}).catch(error=>{if(!cancelled)setCouponError(error.message||'بررسی کد تخفیف انجام نشد.')}).finally(()=>{if(!cancelled)setCouponChecking(false)})},650);return()=>{cancelled=true;window.clearTimeout(timer)}},[coupon,validateCoupon]);
  const submitting=useRef(false);
  const requestKey=useRef<string|null>(null);
  const [orderId,setOrderId]=useState<string|null>(null);
- const [orderNumber,setOrderNumber]=useState<string|null>(null);
   const [savingOrder,setSavingOrder]=useState(false);
  const selectedReceipt=useRef<string|null>(null);
  const receiptSelection=useRef(0);
@@ -156,7 +154,7 @@ export default function StorefrontCheckout({storeName='فروشگاه نمونه
    }
    const {postalCode,...delivery}=form;
    const result=await onContinue({...delivery,requestKey:requestKey.current,expectedTotal:total,mobile:normalize(form.mobile).replace(/\D/g,''),...(postalRequired?{postalCode:normalize(postalCode).replace(/\D/g,'')}:{}),address:formatCustomerAddress(form),shippingMethodId:selectedShipping.id,giftWrap:giftWrapEnabled&&gift,paymentMethod:payment,receipt,discountCode:couponApplied?coupon.trim():undefined});
-   setOrderId(result.id);setOrderNumber(displayOrderNumber(result.id,result.publicId));setCelebrationKey(v=>v+1);setCheckoutStep(3);
+   setOrderId(result.id);setCelebrationKey(v=>v+1);setCheckoutStep(3);
   }catch(error){setNotice(error instanceof Error?error.message:'ثبت سفارش انجام نشد.')}
   finally{submitting.current=false;setSavingOrder(false)}
  };
@@ -174,7 +172,7 @@ export default function StorefrontCheckout({storeName='فروشگاه نمونه
      <div className="chco-success-seal" aria-hidden="true"><BadgeCheck className="chco-success-cloud"/></div>
     </div>
     <h4 className="chco-success-title">سفارش شما با موفقیت ثبت شد!</h4>
-    {orderNumber&&<p dir="ltr" className="chco-success-description">{orderNumber}</p>}<p className="chco-success-description">سفارش شما در انتظار بررسی و پردازش است.</p>
+    <p className="chco-success-description">سفارش شما در انتظار بررسی و پردازش است.</p>
    </div>
    <div className="chco-success-bottom"><div className="chco-success-thanks"><Beer aria-hidden="true"/><span>با تشکر از اعتماد و همراهی شما</span></div><footer className="chco-footer"><button type="button" onClick={()=>{rememberStorefrontOrigin();window.location.assign('/account?view=orders&order='+encodeURIComponent(orderId||''))}}>مشاهده و بررسی سفارش</button></footer></div>
   </section>:step===1?<form className="chco-form" noValidate onSubmit={submit}>
@@ -186,7 +184,7 @@ export default function StorefrontCheckout({storeName='فروشگاه نمونه
    <label>نشانی کامل پستی<textarea required rows={3} autoComplete="street-address" value={form.address} onChange={e=>update('address',e.target.value)}/></label>
    <div className="chco-two"><label>پلاک<input required inputMode="numeric" value={form.buildingNumber} onChange={e=>update('buildingNumber',e.target.value)}/></label><label>واحد<input required inputMode="numeric" value={form.unit} onChange={e=>update('unit',e.target.value)}/></label></div>
    {postalRequired&&<label>کد پستی<input required inputMode="numeric" pattern="[0-9۰-۹٠-٩]{10}" maxLength={10} value={form.postalCode} onChange={e=>update('postalCode',e.target.value)}/></label>}
-   <section className="chco-shipping-section" aria-label="روش‌های ارسال"><div className="chco-shipping-heading"><Truck size={17} aria-hidden="true"/><strong>روش‌های ارسال</strong></div><div className="chco-seller-shipping"><SellerChoiceSelect value={ship===null?'':String(ship)} placeholder="انتخاب روش ارسال" options={shipping.map(s=>({value:String(s.id),label:`${s.name} . ${money(s.price)}${s.delivery_time?' . '+s.delivery_time:''}`}))} onChange={value=>setShip(Number(value))}/>{!shipping.length&&<p className="chco-shipping-empty">روش ارسالی برای این فروشگاه دریافت نشده است.</p>}</div></section>
+   <section className="chco-shipping-section" aria-label="روش‌های ارسال"><div className="chco-shipping-heading"><Truck size={17} aria-hidden="true"/><strong>روش‌های ارسال</strong></div><div className="chco-seller-shipping"><SellerChoiceSelect value={ship===null?'':String(ship)} placeholder="انتخاب روش ارسال" options={shipping.map(s=>({value:String(s.id),label:`${s.name}${s.delivery_time?' . '+s.delivery_time:''}`}))} onChange={value=>setShip(Number(value))}/>{!shipping.length&&<p className="chco-shipping-empty">روش ارسالی برای این فروشگاه دریافت نشده است.</p>}</div></section>
    <footer className="chco-footer"><button type="submit">ادامه و مشاهده پیش‌فاکتور</button></footer>
   </form>:<section className="chco-invoice">
    <h3 className="chco-section-title"><ShoppingCart size={17}/>صورت حساب</h3>

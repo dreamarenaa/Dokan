@@ -502,3 +502,38 @@ html[data-theme=dark] .sellerApp.sellerApp:not(.sellerDemoMode) :is(.ordersPage,
 .sellerApp .sellerCommunityComposer>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .sellerApp .sellerCommunityComposer>div>button{min-width:0;min-height:40px;white-space:normal}
 .sellerApp .qaAnswer.isHidden{border-style:dashed!important}
+
+/* Final launch cleanup: hide unfinished sections and keep live controls quiet. */
+.sellerApp.sellerApp:not(.sellerDemoMode) .menuPanel nav button.futureNav,
+.sellerApp.sellerApp:not(.sellerDemoMode) .integrationToggleRow,
+.sellerApp.sellerApp:not(.sellerDemoMode) .futurePayment[aria-disabled=true]{display:none!important}
+.sellerApp.sellerApp:not(.sellerDemoMode) .onlinePaymentsBlock{display:none!important}
+.sellerApp.sellerApp:not(.sellerDemoMode) .sellerMain .alert,
+.sellerApp.sellerApp:not(.sellerDemoMode) .sellerToast{background:#151515!important;color:#fff!important;border-color:#151515!important}
+.sellerApp.sellerApp:not(.sellerDemoMode) .menuStore .storeNameBadge,
+.sellerApp.sellerApp:not(.sellerDemoMode) .menuStore .planBadge{border:0!important;background:transparent!important}
+.sellerApp.sellerApp:not(.sellerDemoMode) :is(.shippingCard2,.discountSlimCard) :is(.shippingActiveToggle,.discountStatus,.activeBadge,.statusBadge){display:none!important}
+.sellerApp.sellerApp:not(.sellerDemoMode) :is(.shippingCard2,.discountSlimCard) :is(h3,.shippingCardTitle,.discountCardTitle,.cardTitle){text-align:center!important;justify-content:center!important}
+.sellerApp.sellerApp:not(.sellerDemoMode) :is(.shippingPage,.discountsPage) :is(.unifiedStatus,.discountStatus,.activeBadge,.statusBadge){display:none!important}
+.sellerApp.sellerApp:not(.sellerDemoMode) :is(.shippingCard2,.sellerCampaignRow) :is(.shippingCardName,.shippingTitle,.sellerCampaignTitle,.sellerCampaignTitle>b){text-align:center!important;justify-content:center!important}
+.sellerApp.sellerApp:not(.sellerDemoMode) .productsRefined .catalogControls{padding:0!important}
+.sellerApp.sellerApp:not(.sellerDemoMode) .productsRefined .catalogFilters{margin:0!important;padding:4px!important}
+.sellerApp.sellerApp:not(.sellerDemoMode) .sellerMain .ordersPage .sellerSearch,
+.sellerApp.sellerApp:not(.sellerDemoMode) .sellerMain .customersPage .sellerSearch{border:1px solid var(--soft)!important;background:var(--surface)!important}
+.sellerApp.sellerApp:not(.sellerDemoMode) .sellerMain .ordersPage .sellerSearch:focus-within,
+.sellerApp.sellerApp:not(.sellerDemoMode) .sellerMain .customersPage .sellerSearch:focus-within{border-color:var(--ink)!important}
+.sellerApp.sellerApp:not(.sellerDemoMode) .customerRefinedControls .sellerSearch input{border:0!important;background:transparent!important;box-shadow:none!important}
+.sellerApp.sellerApp:not(.sellerDemoMode) .customerRefined .customersV2Metrics{border-inline:1px solid var(--soft)!important;border-block:1px solid var(--soft)!important}
+.sellerApp.sellerApp:not(.sellerDemoMode) .futureCustomerClub{display:none!important}
+.sellerApp.sellerApp:not(.sellerDemoMode) .customerProfileGrid .customersV2Panel{border:1px solid var(--soft)!important}
+.sellerApp.sellerApp:not(.sellerDemoMode) .customerProfileGrid .customersV2Panel:nth-last-child(2){order:20}
+.sellerApp.sellerApp:not(.sellerDemoMode) .customerNotesActions [role=status]{display:none!important}
+.sellerApp.sellerApp:not(.sellerDemoMode) .chcm-stars svg,
+.sellerApp.sellerApp:not(.sellerDemoMode) .productsSocialStats svg{fill:none!important;color:var(--ink)!important}
+.sellerApp.sellerApp:not(.sellerDemoMode) .menuQuickActions{display:flex;align-items:center;gap:4px;order:2}
+.sellerApp.sellerApp:not(.sellerDemoMode) .menuQuickAction{position:relative;display:grid;place-items:center;width:32px;height:32px;padding:0;border:0!important;background:transparent!important;color:var(--ink)!important}
+.sellerApp.sellerApp:not(.sellerDemoMode) .menuQuickAction i{position:absolute;top:3px;right:3px;width:5px;height:5px;border-radius:50%;background:#151515}
+.sellerApp.sellerApp:not(.sellerDemoMode) .menuHead .topIcon{order:1}
+html[data-theme=dark] .sellerApp.sellerApp:not(.sellerDemoMode) .menuQuickAction i{background:#fff}
+.sellerApp.sellerApp:not(.sellerDemoMode) .notificationPanel{position:fixed!important;top:54px!important;inset-inline-end:12px!important;z-index:80!important;max-height:calc(100dvh - 66px);overflow:auto}
+@media(max-width:760px){.sellerApp.sellerApp:not(.sellerDemoMode) .notificationPanel{top:50px!important;inset-inline:8px!important;max-width:none!important}}

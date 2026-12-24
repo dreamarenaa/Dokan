@@ -3462,6 +3462,13 @@ html:not([data-theme="dark"]) .chsf-page .chsf-store-badges>span:is(.chsf-cover-
 html[data-theme="dark"] .chsf-page .chsf-store-badges>span:is(.chsf-cover-name,.chsf-cover-rating){
  background:#fff!important;color:#151515!important;border-color:#fff!important
 }
+/* Final storefront launch polish. */
+.chsf-page #chsf-top > .chsf-cover{height:calc(var(--chsf-cover-height,clamp(155px,24vw,260px))*1.1)!important}
+.chsf-page .chsf-product-image-link img{aspect-ratio:1/1!important;height:auto!important;object-fit:contain!important;background:var(--chsf-soft)!important}
+.chsf-page .chsf-cover-rating svg{color:inherit!important;stroke:currentColor!important;fill:none!important}
+.chsf-page .chsf-support-heading{display:none!important}
+.chsf-page .dokan-support-trigger:is(:focus,:active,[aria-expanded=true]){background:transparent!important;border:0!important;box-shadow:none!important}
+.chsf-page .chsf-product-actions .chsf-icon{background:transparent!important;border:0!important;color:var(--chsf-ink)!important}
 html .chsf-page .chsf-store-badges>span:is(.chsf-cover-name,.chsf-cover-rating) :is(span,svg){color:inherit!important;stroke:currentColor}
 .chsf-page .chsf-store-badges>.chsf-cover-rating{min-width:0!important;max-width:48%!important;white-space:normal!important;overflow-wrap:anywhere;line-height:1.5}
 html:not([data-theme="dark"]) .chsf-page .dokan-support-trigger:is(:focus,:active,[aria-expanded=true]){background:transparent!important;box-shadow:none!important}
