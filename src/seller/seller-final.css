@@ -240,11 +240,12 @@ html[data-theme=dark] .sellerApp.sellerApp .productModal :is(.productWizard,.wiz
  display:flex!important;width:100%!important;max-width:none!important;margin:0!important;
  justify-content:center;align-items:baseline;gap:5px;border-bottom:1px solid var(--soft)!important
 }
-.sellerApp.sellerApp .productModal .productWizard .productTypeChoice{
- display:grid!important;grid-template-columns:minmax(0,1fr)!important;
+.sellerApp.sellerApp .productModal .productWizard .productCommerce > .productTypeChoice{
+ display:flex!important;flex-flow:column nowrap!important;align-items:stretch!important;
  gap:8px!important;padding:12px!important
 }
-.sellerApp.sellerApp .productModal .productWizard .productTypeItem{
+.sellerApp.sellerApp .productModal .productWizard .productTypeChoice > .productTypeItem{
+ width:100%;box-sizing:border-box;flex:none;
  display:grid;grid-template-columns:minmax(0,1fr) 34px;align-items:stretch;
  min-width:0;background:var(--soft);color:var(--ink);border-radius:9px
 }
