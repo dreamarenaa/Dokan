@@ -7662,12 +7662,39 @@ app.all("/api/*all", (req, res) => {
 });
 
 
-async function bootstrapRuntime() {
+let shuttingDown = false;
+let bootstrapRetry: ReturnType<typeof setTimeout> | undefined;
+let botsStarted = false;
+let httpListening = false;
+function startOptionalBots() {
+  if (botsStarted || shuttingDown) return;
+  botsStarted = true;
+  void initBots().catch(err => console.error("Optional bots failed:", err?.message || err));
+  void syncCustomBotRuntimes().catch(err => console.error("Custom bot sync failed:", err?.message || err));
+  const customBotSyncTimer = setInterval(() => syncCustomBotRuntimes().catch(err => console.error("Custom bot sync failed:", err?.message || err)), 30_000);
+  (customBotSyncTimer as any).unref?.();
+}
+
+// Keep /api/health at 503 until the full migration transaction succeeds.
+// Retry only transient connection failures, never schema or credential errors.
+async function bootstrapRuntime(delayMs = 1000): Promise<void> {
+  if (shuttingDown || databaseReady) return;
   try {
     await runMigrations();
+    if (shuttingDown) return;
     databaseReady = true;
+    if (httpListening) startOptionalBots();
   } catch (err: any) {
     console.error("Database bootstrap failed:", err?.message || err);
+    const transient = ["57P01", "57P02", "57P03", "53300", "08000", "08001", "08003", "08006",
+      "ECONNREFUSED", "ECONNRESET", "ETIMEDOUT", "EHOSTUNREACH", "EAI_AGAIN", "EPIPE"].includes(err?.code)
+      || /^Connection terminated unexpectedly$/i.test(err?.message || "");
+    if (shuttingDown || !transient) return;
+    console.warn("Retrying PostgreSQL startup in", delayMs, "ms");
+    bootstrapRetry = setTimeout(() => {
+      bootstrapRetry = undefined;
+      void bootstrapRuntime(Math.min(delayMs * 2, 15000));
+    }, delayMs);
   }
 }
 // Only the database is required for the web panel. Optional bots never block HTTP startup.
@@ -7696,18 +7723,14 @@ server.headersTimeout = 66000;
 server.requestTimeout = 300000;
 server.listen(PORT, "0.0.0.0", () => {
   console.log(`Server running on ${useHttps ? "https" : "http"}://0.0.0.0:${PORT}`);
-  if (databaseReady) {
-    void initBots().catch(err => console.error("Optional bots failed:", err?.message || err));
-    void syncCustomBotRuntimes().catch(err => console.error("Custom bot sync failed:", err?.message || err));
-    const customBotSyncTimer = setInterval(() => syncCustomBotRuntimes().catch(err => console.error("Custom bot sync failed:", err?.message || err)), 30_000);
-    (customBotSyncTimer as any).unref?.();
-  }
+  httpListening = true;
+  if (databaseReady) startOptionalBots();
 });
 
-let shuttingDown = false;
 async function shutdown() {
   if (shuttingDown) return;
   shuttingDown = true;
+  clearTimeout(bootstrapRetry);
 
   const deadline = setTimeout(() => {
     console.error("Dokan shutdown timed out");
