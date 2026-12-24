@@ -37,7 +37,7 @@ export default function NewStoreSettings({api,reload,linkOnly=false}:Props){
         <label>نام فروشگاه<input required minLength={2} maxLength={120} value={name} onChange={e=>setName(e.target.value)}/></label>
         <label>آدرس فروشگاه<input dir="ltr" required minLength={3} maxLength={64} pattern="[a-z0-9_-]+" value={slug} onChange={e=>setSlug(e.target.value.toLowerCase().replace(/[^a-z0-9_-]/g,''))}/></label>
         <small dir="ltr" className="muted">dokan.one/store/{slug||'your-store'}</small>
-        <label>معرفی کوتاه <small>اختیاری</small><textarea maxLength={2000} value={description} onChange={e=>setDescription(e.target.value)}/></label>
+        <label>درباره فروشگاه <small>اختیاری</small><textarea maxLength={2000} value={description} onChange={e=>setDescription(e.target.value)}/></label>
         <button type="submit" className="primary" disabled={busy||name.trim().length<2||slug.length<3}>{busy?'در حال انجام…':'ساخت فروشگاه'}</button>
       </form>
     </article>}
