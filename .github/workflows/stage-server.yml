@@ -61,6 +61,11 @@ jobs:
             echo 'Release staged. Server activation setup is pending.'
             exit 0
           fi
+          # Without explicit passwordless restart permission, stage only. The root operator activates manually.
+          if ! sudo -n -l /usr/bin/systemctl restart dokan.service >/dev/null 2>&1; then
+            echo 'Release staged. Manual activation by root is required.'
+            exit 0
+          fi
           app="$HOME/dokan"
           release="$app/releases/$GITHUB_SHA"
           previous="$(readlink -f "$app/current")"

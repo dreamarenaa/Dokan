@@ -32,7 +32,7 @@ html[data-theme="dark"]:has(.sellerApp.sellerApp:not(.sellerDemoMode)),html[data
 .sellerApp.sellerApp:not(.sellerDemoMode) :is(.storePhysicalCard,.workingHoursCard,.storeSocialCard,.suggestionCard,.growthPromoWrap){display:none!important}
 .sellerApp.sellerApp:not(.sellerDemoMode) .storeProfileCard .socialFields{margin-top:12px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .sellerApp.sellerApp:not(.sellerDemoMode) .discountForm input{background:var(--surface)!important;min-height:44px}
-.sellerApp.sellerApp:not(.sellerDemoMode) .discountList .empty{border:0!important}
+.sellerApp.sellerApp:not(.sellerDemoMode) .discountList .empty{border:1px dashed var(--soft)!important}
 .sellerApp.sellerApp:not(.sellerDemoMode) .integrationCard{padding:0!important;overflow:hidden;border:0!important;border-bottom:1px solid var(--line)!important;border-radius:0!important}
 .sellerApp.sellerApp:not(.sellerDemoMode) .integrationToggleRow{width:100%;margin:0!important;border:0!important;border-radius:0!important;box-shadow:none!important}
 .sellerApp.sellerApp:not(.sellerDemoMode) .ordersResults:empty{display:none}
@@ -159,7 +159,7 @@ html[data-theme="dark"]:has(.sellerApp.sellerApp:not(.sellerDemoMode)),html[data
 .sellerSearch input::-webkit-search-cancel-button{display:none}
 .sellerApp .sellerSearch>button{display:grid;place-items:center;flex:none;width:30px;height:32px;border:0;background:transparent;color:inherit}
 .sellerApp .sellerSearch>svg{flex:none;position:static!important;transform:none!important}
-.sellerApp .sellerSearch:focus-within{outline:1px solid var(--ink);outline-offset:1px}
+.sellerApp .sellerSearch:focus-within{outline:none;outline-offset:0}
 
 .sellerApp.sellerApp:not(.sellerDemoMode) .storeSettingsPage .storeSettingsGrid{
  display:flex!important;flex-direction:column;gap:0!important;margin:0!important
@@ -374,3 +374,37 @@ html[data-theme=dark] .sellerApp.sellerApp .productModal :is(.productWizard,.wiz
  min-height:var(--receipt-height)!important;border-bottom:0!important;padding-block:0!important
 }
 .sellerApp.sellerApp:not(.sellerDemoMode) .ordersPage .orderDetailV6 .orderInvoiceCard{border-bottom:0!important}
+
+/* Targeted release corrections. Keep the existing page width and gutters intact. */
+.sellerApp.sellerApp:not(.sellerDemoMode) :is(.discountForm,.shippingPolishForm) label .suffix>input[inputmode],
+.sellerApp.sellerApp:not(.sellerDemoMode) :is(.discountForm,.shippingPolishForm) label .suffix>input[inputmode]:is(:focus,:active,:focus-visible){
+ border:0!important;outline:0!important;box-shadow:none!important;background:transparent!important;min-width:0!important
+}
+.sellerApp.sellerApp:not(.sellerDemoMode) :is(.shippingGrid,.discountList,.rulesFaqList,.paymentSlimList)>.empty{
+ border:1px dashed var(--soft)!important;border-radius:10px!important;
+ background:var(--surface)!important;color:var(--ink)!important;
+ box-sizing:border-box!important;max-width:100%!important
+}
+.sellerApp.sellerApp:not(.sellerDemoMode) .menuPanel nav button.futureNav:disabled{
+ filter:blur(1.7px);opacity:.55;cursor:not-allowed
+}
+.sellerApp.sellerApp:not(.sellerDemoMode) .futurePayment[aria-disabled=true]{
+ filter:blur(1.7px);opacity:.55;user-select:none;pointer-events:none
+}
+.sellerApp.sellerApp:not(.sellerDemoMode) .menuStore a.storeNameBadge,
+.sellerApp.sellerApp:not(.sellerDemoMode) .menuStore a.storeNameBadge:is(:hover,:focus,:active,:visited){text-decoration:none!important}
+.sellerApp.sellerApp:not(.sellerDemoMode) .sellerMain .pageSection .sellerSearch:focus-within{
+ outline:0!important;box-shadow:none!important;border-color:var(--ink)!important
+}
+.sellerApp.sellerApp:not(.sellerDemoMode) .sellerMain .pageSection .sellerSearch input[type=search]:is(:focus,:active,:focus-visible){
+ border:0!important;outline:0!important;box-shadow:none!important
+}
+.sellerApp.sellerApp:not(.sellerDemoMode) .productsRefined .productsSocialStats svg{
+ color:var(--ink)!important;fill:none!important;stroke:currentColor!important
+}
+html[data-theme=dark] .sellerApp.sellerApp:not(.sellerDemoMode) .ordersPage :is(.orderStatusTag,.orderPaymentPill,.orderV6Receipt .orderV6Title>span,.orderStageHeading>span),
+html[data-theme=dark] .sellerApp.sellerApp:not(.sellerDemoMode) :is(.ordersPage,.customersPage) .orderReturn{
+ background:#fff!important;color:#151515!important;-webkit-text-fill-color:#151515!important
+}
+.sellerApp.sellerApp:not(.sellerDemoMode) :is(.shippingGrid .shippingCard2,.orderDeliveryCard){border-bottom:0!important}
+.sellerApp .demoCommunityNotice{margin:8px 0;padding:10px;color:var(--ink);background:var(--soft);border-radius:8px}
