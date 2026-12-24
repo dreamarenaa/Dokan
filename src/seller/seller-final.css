@@ -376,8 +376,8 @@ html[data-theme=dark] .sellerApp.sellerApp .productModal :is(.productWizard,.wiz
 .sellerApp.sellerApp:not(.sellerDemoMode) .ordersPage .orderDetailV6 .orderInvoiceCard{border-bottom:0!important}
 
 /* Targeted release corrections. Keep the existing page width and gutters intact. */
-.sellerApp.sellerApp:not(.sellerDemoMode) :is(.discountForm,.shippingPolishForm) label .suffix>input[inputmode],
-.sellerApp.sellerApp:not(.sellerDemoMode) :is(.discountForm,.shippingPolishForm) label .suffix>input[inputmode]:is(:focus,:active,:focus-visible){
+.sellerApp.sellerApp:not(.sellerDemoMode) :is(.discountForm,.shippingPolishForm,.feesPage) label .suffix>input[inputmode],
+.sellerApp.sellerApp:not(.sellerDemoMode) :is(.discountForm,.shippingPolishForm,.feesPage) label .suffix>input[inputmode]:is(:focus,:active,:focus-visible){
  border:0!important;outline:0!important;box-shadow:none!important;background:transparent!important;min-width:0!important
 }
 .sellerApp.sellerApp:not(.sellerDemoMode) :is(.shippingGrid,.discountList,.rulesFaqList,.paymentSlimList)>.empty{
@@ -406,7 +406,7 @@ html[data-theme=dark] .sellerApp.sellerApp:not(.sellerDemoMode) .ordersPage :is(
 html[data-theme=dark] .sellerApp.sellerApp:not(.sellerDemoMode) :is(.ordersPage,.customersPage) .orderReturn{
  background:#fff!important;color:#151515!important;-webkit-text-fill-color:#151515!important
 }
-.sellerApp.sellerApp:not(.sellerDemoMode) :is(.shippingGrid .shippingCard2,.orderDeliveryCard){border-bottom:0!important}
+.sellerApp.sellerApp:not(.sellerDemoMode) .orderDeliveryCard{border-bottom:0!important}
 .sellerApp .demoCommunityNotice{margin:8px 0;padding:10px;color:var(--ink);background:var(--soft);border-radius:8px}
 
 /* Release polish: shared controls, strictly inside the existing seller page gutters. */
@@ -509,15 +509,34 @@ html[data-theme=dark] .sellerApp.sellerApp:not(.sellerDemoMode) :is(.ordersPage,
 .sellerApp.sellerApp:not(.sellerDemoMode) .futurePayment[aria-disabled=true]{display:none!important}
 .sellerApp.sellerApp:not(.sellerDemoMode) .onlinePaymentsBlock{display:none!important}
 
-/* Final compact cards: keep titles centered, remove redundant labels and nested borders. */
-.sellerApp .discountSlimCard .discountTitleRow{justify-content:center!important;text-align:center!important}
-.sellerApp .discountSlimCard .discountStatus,
-.sellerApp .shippingCard2 .discountStatus{display:none!important}
-.sellerApp .shippingCard2{border:1px solid var(--line)!important;border-inline:1px solid var(--line)!important;border-block:1px solid var(--line)!important}
-.sellerApp .shippingCard2 .shippingTitleRow{justify-content:center!important;text-align:center!important}
-.sellerApp .shippingCard2 .grow>p{display:none!important}
+/* Center titles independently of the action group, including narrow phones. */
+.sellerApp .pageSection :is(.shippingGrid,.discountList){
+  container-type:inline-size;
+  grid-template-columns:minmax(0,1fr)!important;
+}
+.sellerApp .pageSection :is(.shippingGrid>.shippingCard2,.discountList>.discountSlimCard){
+  box-sizing:border-box!important; min-width:0; margin:0!important;
+  border:1px solid var(--line)!important;
+  grid-template-columns:minmax(0,1fr)!important;
+  align-items:center!important; justify-items:center; gap:8px!important;
+}
+.sellerApp .pageSection :is(.shippingTitleRow,.discountTitleRow){
+  justify-content:center!important; text-align:center!important; margin:0!important;
+}
+.sellerApp .pageSection :is(.shippingTitleRow h3,.discountTitleRow b){
+  white-space:normal!important;overflow-wrap:anywhere; margin:0!important;min-width:0;
+}
+.sellerApp .pageSection :is(.shippingCard2>.cardActions,.discountSlimCard>.discountCardActions){
+  justify-self:center!important; align-self:center!important;align-items:center!important;
+}
+@container (min-width: 460px){
+  .sellerApp .pageSection :is(.shippingGrid>.shippingCard2,.discountList>.discountSlimCard){
+    grid-template-columns:1fr minmax(0,1fr) 1fr!important;
+  }
+  .sellerApp .pageSection :is(.shippingCard2>.grow,.discountSlimCard>.discountIdentity){grid-column:2}
+  .sellerApp .pageSection :is(.shippingCard2>.cardActions,.discountSlimCard>.discountCardActions){justify-self:end!important}
+}
 .sellerApp .feesPage .suffix{border:1px solid var(--line)!important;box-shadow:none!important}
-.sellerApp .feesPage .suffix input{border:0!important;box-shadow:none!important;outline:0!important}
 .sellerApp.sellerApp:not(.sellerDemoMode) .sellerMain .alert,
 .sellerApp.sellerApp:not(.sellerDemoMode) .sellerToast{background:#151515!important;color:#fff!important;border-color:#151515!important}
 .sellerApp.sellerApp:not(.sellerDemoMode) .menuStore .storeNameBadge,

@@ -178,7 +178,7 @@ export default function StorefrontProductDetail({demoMode=false,data,store,store
    <section ref={galleryRef} className="chpd-gallery chpd-masonry-gallery" aria-label="گالری تصاویر محصول">
     <HorizontalPinterestGallery key={product.id} count={imageCount} url={photoUrl} name={product.name} onOpen={i=>{choosePhoto(i);setTrayVisible(true);openSpotlight()}}/>
     <div className="chpd-cover-badges">
-     <StoreNameBadge name={store?.name||product.store_name||'فروشگاه'} href={storeHref} onClick={onStoreClick}/><span className="chsf-cover-rating"><Star size={16}/>{Number(data.social?.avg_rating||data.social?.rating||0)>0?Number(data.social?.avg_rating||data.social?.rating).toLocaleString('fa-IR',{maximumFractionDigits:1}):'هنوز امتیازی ثبت نشده'}</span>
+     <StoreNameBadge name={store?.name||product.store_name||'فروشگاه'} href={storeHref} onClick={onStoreClick}/><span className="chsf-cover-rating"><Star size={16}/>{Number(data.social?.avg_rating||data.social?.rating||0)>0?Number(data.social?.avg_rating||data.social?.rating).toLocaleString('fa-IR',{maximumFractionDigits:1}):'امتیازی ثبت نشده است.'}</span>
     </div>
    </section>
     <div className="chpd-product-summary">
@@ -226,7 +226,7 @@ export default function StorefrontProductDetail({demoMode=false,data,store,store
       </div>
     </section>
     <section ref={feedbackRef} className="chpd-inline-feedback" aria-label="نظرات و پرسش‌های محصول">
-      <StorefrontCommunity embedded productTheme={theme} initialKind={feedbackKind} storeName={store?.name} onKindChange={setFeedbackKind}/>
+      <StorefrontCommunity key={product.public_id} productData={demoMode?undefined:data} showExamples={storeSlug==='dokan' && /^\/store\/dokan\/?$/.test(location.pathname)} embedded productTheme={theme} initialKind={feedbackKind} storeName={store?.name} onKindChange={setFeedbackKind}/>
     </section>
    <div className="chpd-purchase-clearance" aria-hidden="true"><div/></div>
   </main>
