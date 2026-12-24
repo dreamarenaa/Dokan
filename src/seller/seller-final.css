@@ -233,7 +233,7 @@ html[data-theme=dark] .sellerApp.sellerApp .productModal :is(.productWizard,.wiz
 
 .sellerApp.sellerApp .productModal .productWizard .stickyActions>button{
  display:flex!important;align-items:center;justify-content:center;gap:6px!important;
- width:90%!important;min-width:0!important;justify-self:center;margin:0!important;padding:0 6px!important;
+ width:95%!important;min-width:0!important;justify-self:center;margin:0!important;padding:0 6px!important;
  height:44px!important;white-space:nowrap;box-sizing:border-box
 }
 .sellerApp.sellerApp .productModal .productWizard .productMediaStep .mediaCounter{
