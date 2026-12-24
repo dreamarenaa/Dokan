@@ -7287,10 +7287,12 @@ const demoReviews = [
  {id:101,product_id:1,product_name:'ساعت کلاسیک',customer_name:'خریدار نمونه',rating:5,body:'بسته‌بندی مرتب بود و محصول مطابق توضیحات رسید.',created_at:'2026-09-21T12:00:00Z',is_verified_purchase:true,is_visible:true,helpful_count:8,open_reports:0,reply_body:'از اعتمادتان به فروشگاه سپاسگزاریم.'},
  {id:102,product_id:2,product_name:'کیف چرمی',customer_name:'مشتری آزمایشی',rating:4,body:'کیفیت دوخت خوب بود.',created_at:'2026-09-23T12:00:00Z',is_verified_purchase:true,is_visible:true,helpful_count:3,open_reports:0,reply_body:null},
  {id:103,product_id:3,product_name:'عینک آفتابی',customer_name:'خریدار نمونه',rating:5,body:'از خرید راضی بودم.',created_at:'2026-09-25T12:00:00Z',is_verified_purchase:true,is_visible:true,helpful_count:5,open_reports:1,reply_body:null},
+ {id:104,product_id:1,product_name:'ساعت کلاسیک',customer_name:'کاربر تست (نمایشی)',rating:4,body:'نظر آزمایشی برای بررسی نمایش نظر و پاسخ فروشگاه.',created_at:'2026-12-24T09:00:00Z',is_verified_purchase:false,is_visible:true,helpful_count:0,open_reports:0,reply_body:null},
 ];
 const demoQuestions = [
  {id:201,product_name:'ساعت کلاسیک',question:'آیا بند ساعت قابل تنظیم است؟',customer_name:'مشتری نمونه',created_at:'2026-09-22T12:00:00Z',is_visible:true,seller_answer_count:1,answer_count:1,report_count:0,answers:[{id:301,isVisible:true,isSeller:true,verifiedBuyer:false,helpful:4,answer:'بله، بند این مدل قابل تنظیم است.'}]},
  {id:202,product_name:'کیف چرمی',question:'ابعاد کیف چقدر است؟',customer_name:'خریدار آزمایشی',created_at:'2026-09-24T12:00:00Z',is_visible:true,seller_answer_count:0,answer_count:0,report_count:0,answers:[]},
+ {id:203,product_name:'ساعت کلاسیک',question:'پرسش آزمایشی: آیا امکان تغییر رنگ محصول هست؟',customer_name:'کاربر تست (نمایشی)',created_at:'2026-12-24T09:00:00Z',is_visible:true,seller_answer_count:0,answer_count:0,report_count:0,answers:[]},
 ];
 const demoDiscounts = [
  {id:401,code:'WELCOME10',discount_type:'PERCENT',value:10,scope:'ALL',is_active:true,duration_days:7,created_at:'2026-09-25T12:00:00Z',expires_at:'2099-12-31T00:00:00Z'},
