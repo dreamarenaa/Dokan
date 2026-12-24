@@ -1476,6 +1476,19 @@ export async function runMigrations() {
       }
 
 
+      // A deleted delivery method must never delete its historical orders.
+      if (!(await client.query('SELECT 1 FROM schema_migrations WHERE version=54')).rowCount) {
+        await client.query(`UPDATE orders o SET
+          shipping_method_name=COALESCE(o.shipping_method_name,m.name),
+          shipping_delivery_time=COALESCE(o.shipping_delivery_time,m.delivery_time)
+          FROM shipping_methods m WHERE o.shipping_method_id=m.id
+          AND (o.shipping_method_name IS NULL OR o.shipping_delivery_time IS NULL)`);
+        await client.query(`ALTER TABLE orders DROP CONSTRAINT IF EXISTS orders_shipping_method_id_fkey,
+          ADD CONSTRAINT orders_shipping_method_id_fkey FOREIGN KEY(shipping_method_id)
+          REFERENCES shipping_methods(id) ON DELETE SET NULL`);
+        await client.query('INSERT INTO schema_migrations(version) VALUES(54)');
+      }
+
       await client.query('COMMIT');
     } catch (err: any) {
       await client.query('ROLLBACK');

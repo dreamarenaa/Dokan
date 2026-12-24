@@ -403,3 +403,21 @@ html[data-theme=dark] .sellerApp.sellerApp:not(.sellerDemoMode) .ordersPage .ord
 .sellerApp.sellerApp:not(.sellerDemoMode) .sellerMain .pageSection :is(.ordersControls,.customerRefinedControls) .sellerSearch input[type=search]{border:0!important;outline:0!important;box-shadow:none!important;background:transparent!important;flex:1;min-width:0;padding:0!important;height:100%!important}
 .sellerApp.sellerApp:not(.sellerDemoMode) .customersPage .sellerSearch{border-radius:0!important}
 .sellerApp.sellerApp:not(.sellerDemoMode) .sellerMain:has(.customersPage .customerDetailBack){padding-top:0!important}
+
+/* Launch: one outline per compound field; keep all empty states consistent. */
+.sellerApp.sellerApp:not(.sellerDemoMode) :is(.discountForm,.shippingPolishForm) label .suffix > input[inputmode] {
+  border:0!important;box-shadow:none!important;background:transparent!important;
+  min-width:0!important;width:0!important;flex:1 1 auto!important;outline:0!important;
+}
+.sellerApp.sellerApp:not(.sellerDemoMode) :is(.discountList,.shippingGrid,.paymentSlimList,.rulesFaqList)>.empty{
+  border:1px dashed var(--soft)!important;border-radius:10px!important;
+  background:var(--surface)!important;color:var(--ink)!important;
+  grid-column:1/-1;width:100%;box-sizing:border-box;padding:28px 14px!important;
+}
+.sellerApp.sellerApp:not(.sellerDemoMode) .menuPanel nav button.futureNav{
+  filter:blur(1.7px);opacity:.55;cursor:not-allowed;pointer-events:none;
+}
+.sellerApp.sellerApp:not(.sellerDemoMode) .futurePayment[aria-disabled=true]{
+  filter:blur(1.7px);opacity:.55;pointer-events:none;user-select:none;
+}
+.sellerApp .demoCommunityNotice{margin:8px 0;padding:10px;color:var(--ink);background:var(--soft);border-radius:8px}

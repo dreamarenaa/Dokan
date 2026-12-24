@@ -1,3 +1,4 @@
+import { displayOrderNumber, paymentStatusLabel } from '../core/order-display';
 import {useEffect,useMemo,useState,type FormEvent} from 'react';
 import {ArrowLeft,ArrowUpLeft,BookOpen,Check,ChevronDown,ChevronLeft,ChevronUp,Heart,Leaf,LogOut,MapPin,Package,Plus,ShieldCheck,ShoppingBag,Store,Trash2,UserRound,Wallet} from 'lucide-react';
 import {returnToStorefrontOrigin} from './CustomerProfileMenu';
@@ -122,7 +123,7 @@ export default function StorefrontCustomerArea({account,onAccountChange,onLogout
         const [status,tone]=statusLabels[order.status]||(paid?['در انتظار آماده‌سازی','awaiting']:order.payment_status==='RECEIPT_SUBMITTED'?['در انتظار بررسی رسید','review']:order.payment_method==='COD'?['در انتظار آماده‌سازی','awaiting']:['در انتظار پرداخت','pending']);
         const reviewItem=order.items.find(item=>item.publicId);
         const feeRows=[{label:'هزینهٔ ارسال',amount:order.shipping_total},{label:'بسته‌بندی هدیه',amount:order.gift_wrap_total},{label:'مالیات',amount:order.tax_total},{label:'هزینهٔ خدمات',amount:order.service_fee_total}].filter(fee=>Number(fee.amount)>0);return <article className="chca-order-card" key={order.id} data-order-id={order.id}>
-        <button className="chca-order-heading" type="button" aria-expanded={expanded} aria-controls={'chca-order-details-'+order.id} onClick={()=>toggleOrder(order.id)}><span className="chca-order-id"><b className="dokan-public-order-id" dir="ltr">DOK-{order.public_id}</b><small>{orderDate.format(new Date(order.created_at))}</small></span><span className={'chca-order-status tone-'+tone}>{status}</span>{expanded?<ChevronUp size={18}/>:<ChevronDown size={18}/>}</button>
+        <button className="chca-order-heading" type="button" aria-expanded={expanded} aria-controls={'chca-order-details-'+order.id} onClick={()=>toggleOrder(order.id)}><span className="chca-order-id"><b className="dokan-public-order-id" dir="ltr">{displayOrderNumber(order.id,order.public_id)}</b><small>{orderDate.format(new Date(order.created_at))}</small></span><span className={'chca-order-status tone-'+tone}>{status}</span>{expanded?<ChevronUp size={18}/>:<ChevronDown size={18}/>}</button>
         {expanded&&<div className="chca-order-expanded" id={'chca-order-details-'+order.id}>
          <section className="chca-order-invoice" aria-label="صورت‌حساب">
           <div className="chca-order-items-card" aria-label="محصولات و هزینه‌ها">
@@ -134,7 +135,7 @@ export default function StorefrontCustomerArea({account,onAccountChange,onLogout
          </section>
          <section className="chca-order-meta-card" aria-label="روش پرداخت و ارسال">
           <div className="chca-order-invoice-line"><span>روش پرداخت</span><strong>{paymentLabels[order.payment_method]||'—'}</strong></div>
-          <div className="chca-order-invoice-line"><span>وضعیت پرداخت</span><strong className="chca-payment-status">{paid?'پرداخت‌شده':order.payment_status==='RECEIPT_SUBMITTED'?'در انتظار بررسی رسید':'پرداخت‌نشده'}</strong></div>
+          <div className="chca-order-invoice-line"><span>وضعیت پرداخت</span><strong className="chca-payment-status">{paymentStatusLabel(order.payment_status)}</strong></div>
           <div className="chca-order-invoice-line"><span>روش ارسال</span><strong>{order.shipping_method_name||'—'}</strong></div>
           <div className="chca-order-invoice-line dokan-order-store-line"><span>فروشگاه</span><strong className="dokan-order-store-name" title={order.store}>{order.store}</strong></div>
          </section>

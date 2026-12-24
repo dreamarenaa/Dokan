@@ -1,3 +1,4 @@
+import { displayOrderNumber } from '../core/order-display';
 import {useState, useEffect, useRef, type CSSProperties, type FormEvent, type ChangeEvent} from 'react';
 import {Copy, NotebookPen, ReceiptText, ShoppingCart, BadgeCheck, ChevronDown, Check, Gift, Store, Star, Upload, Trash2, CreditCard, Percent, X, Truck, Wallet, PartyPopper, House, Building2, MapPin, Lightbulb, AlertTriangle, Sparkles, Heart, Smile, Beer} from 'lucide-react';
 import {splitCustomerAddress,formatCustomerAddress} from '../core/customer-address';
@@ -111,6 +112,7 @@ export default function StorefrontCheckout({storeName='فروشگاه نمونه
  const submitting=useRef(false);
  const requestKey=useRef<string|null>(null);
  const [orderId,setOrderId]=useState<string|null>(null);
+ const [orderNumber,setOrderNumber]=useState<string|null>(null);
   const [savingOrder,setSavingOrder]=useState(false);
  const selectedReceipt=useRef<string|null>(null);
  const receiptSelection=useRef(0);
@@ -153,8 +155,8 @@ export default function StorefrontCheckout({storeName='فروشگاه نمونه
     requestKey.current=hex.replace(/^(........)(....)(....)(....)(............)$/,'$1-$2-$3-$4-$5');
    }
    const {postalCode,...delivery}=form;
-   const result=await onContinue({...delivery,requestKey:requestKey.current,expectedTotal:total,mobile:normalize(form.mobile).replace(/\D/g,''),...(postalRequired||/^\d{10}$/.test(normalize(postalCode))?{postalCode:normalize(postalCode).replace(/\D/g,'')}:{}),address:formatCustomerAddress(form),shippingMethodId:selectedShipping.id,giftWrap:giftWrapEnabled&&gift,paymentMethod:payment,receipt,discountCode:couponApplied?coupon.trim():undefined});
-   setOrderId(result.id);setCelebrationKey(v=>v+1);setCheckoutStep(3);
+   const result=await onContinue({...delivery,requestKey:requestKey.current,expectedTotal:total,mobile:normalize(form.mobile).replace(/\D/g,''),...(postalRequired?{postalCode:normalize(postalCode).replace(/\D/g,'')}:{}),address:formatCustomerAddress(form),shippingMethodId:selectedShipping.id,giftWrap:giftWrapEnabled&&gift,paymentMethod:payment,receipt,discountCode:couponApplied?coupon.trim():undefined});
+   setOrderId(result.id);setOrderNumber(displayOrderNumber(result.id,result.publicId));setCelebrationKey(v=>v+1);setCheckoutStep(3);
   }catch(error){setNotice(error instanceof Error?error.message:'ثبت سفارش انجام نشد.')}
   finally{submitting.current=false;setSavingOrder(false)}
  };
@@ -172,7 +174,7 @@ export default function StorefrontCheckout({storeName='فروشگاه نمونه
      <div className="chco-success-seal" aria-hidden="true"><BadgeCheck className="chco-success-cloud"/></div>
     </div>
     <h4 className="chco-success-title">سفارش شما با موفقیت ثبت شد!</h4>
-    <p className="chco-success-description">سفارش شما در انتظار بررسی و پردازش است.</p>
+    {orderNumber&&<p dir="ltr" className="chco-success-description">{orderNumber}</p>}<p className="chco-success-description">سفارش شما در انتظار بررسی و پردازش است.</p>
    </div>
    <div className="chco-success-bottom"><div className="chco-success-thanks"><Beer aria-hidden="true"/><span>با تشکر از اعتماد و همراهی شما</span></div><footer className="chco-footer"><button type="button" onClick={()=>{rememberStorefrontOrigin();window.location.assign('/account?view=orders&order='+encodeURIComponent(orderId||''))}}>مشاهده و بررسی سفارش</button></footer></div>
   </section>:step===1?<form className="chco-form" noValidate onSubmit={submit}>
