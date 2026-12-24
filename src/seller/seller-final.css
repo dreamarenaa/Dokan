@@ -374,3 +374,21 @@ html[data-theme=dark] .sellerApp.sellerApp .productModal :is(.productWizard,.wiz
  min-height:var(--receipt-height)!important;border-bottom:0!important;padding-block:0!important
 }
 .sellerApp.sellerApp:not(.sellerDemoMode) .ordersPage .orderDetailV6 .orderInvoiceCard{border-bottom:0!important}
+
+/* Full-width seller orders, consistent status and receipt sizing. */
+.sellerApp.sellerApp:not(.sellerDemoMode) .sellerMain:has(.ordersPage),
+.sellerApp.sellerApp:not(.sellerDemoMode) .ordersPage :is(.ordersWorkspace,.ordersControls,.orderRows,.orderDetailV6,.orderV6Grid,.orderV6Card,.orderRow,.sellerSearch),
+.sellerApp.sellerApp:not(.sellerDemoMode) .ordersPage {
+ width:100%!important;max-width:none!important;min-width:0!important;box-sizing:border-box;margin-inline:0!important;
+}
+.sellerApp.sellerApp:not(.sellerDemoMode) :is(.sellerMain:has(.ordersPage),.ordersPage,.ordersWorkspace,.orderV6Grid,.orderDetailV6){padding-inline:0!important}
+.sellerApp.sellerApp:not(.sellerDemoMode) .ordersPage .orderV6Grid{grid-template-columns:minmax(0,1fr)!important;gap:0!important}
+.sellerApp.sellerApp:not(.sellerDemoMode) .ordersPage :is(.orderRow,.orderV6Card,.ordersControls,.sellerSearch){border-radius:0!important}
+.sellerApp.sellerApp:not(.sellerDemoMode) .ordersPage .orderDetailV6 :is(.orderV6Total,.orderReceiptView){height:48px!important;min-height:48px!important;max-height:48px!important;box-sizing:border-box!important;padding-block:0!important}
+.sellerApp.sellerApp:not(.sellerDemoMode) .ordersPage :is(.orderStatusTag,.orderPaymentPill,.orderV6Receipt .orderV6Title>span,.orderStageHeading>span){background:var(--ink)!important;color:var(--surface)!important;font-size:9px!important;height:22px!important;min-height:22px!important;box-sizing:border-box!important;padding:0 8px!important}
+.sellerApp.sellerApp:not(.sellerDemoMode) .ordersPage .orderRow .orderStatusTag{font-size:9px!important;padding:0 8px!important}
+.sellerApp.sellerApp:not(.sellerDemoMode) .ordersPage .orderDetailBack{margin:0!important;padding:0!important;position:static!important}
+.sellerApp.sellerApp:not(.sellerDemoMode) .ordersPage .orderDetailBack .orderReturn{background:#151515!important;color:#fff!important;margin:0!important;border:0!important;border-radius:0!important}
+html[data-theme=dark] .sellerApp.sellerApp:not(.sellerDemoMode) .ordersPage .orderStageTimeline>span:not(.current){background:#151515!important;color:#fff!important;opacity:.65}
+html[data-theme=dark] .sellerApp.sellerApp:not(.sellerDemoMode) .ordersPage .orderStageTimeline>span:not(.current)::before{background:#151515!important;border-color:#fff!important}
+.sellerApp .ordersPage .orderBuyerMessage{display:none!important}
