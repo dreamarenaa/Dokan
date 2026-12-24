@@ -508,6 +508,16 @@ html[data-theme=dark] .sellerApp.sellerApp:not(.sellerDemoMode) :is(.ordersPage,
 .sellerApp.sellerApp:not(.sellerDemoMode) .integrationToggleRow,
 .sellerApp.sellerApp:not(.sellerDemoMode) .futurePayment[aria-disabled=true]{display:none!important}
 .sellerApp.sellerApp:not(.sellerDemoMode) .onlinePaymentsBlock{display:none!important}
+
+/* Final compact cards: keep titles centered, remove redundant labels and nested borders. */
+.sellerApp .discountSlimCard .discountTitleRow{justify-content:center!important;text-align:center!important}
+.sellerApp .discountSlimCard .discountStatus,
+.sellerApp .shippingCard2 .discountStatus{display:none!important}
+.sellerApp .shippingCard2{border:1px solid var(--line)!important;border-inline:1px solid var(--line)!important;border-block:1px solid var(--line)!important}
+.sellerApp .shippingCard2 .shippingTitleRow{justify-content:center!important;text-align:center!important}
+.sellerApp .shippingCard2 .grow>p{display:none!important}
+.sellerApp .feesPage .suffix{border:1px solid var(--line)!important;box-shadow:none!important}
+.sellerApp .feesPage .suffix input{border:0!important;box-shadow:none!important;outline:0!important}
 .sellerApp.sellerApp:not(.sellerDemoMode) .sellerMain .alert,
 .sellerApp.sellerApp:not(.sellerDemoMode) .sellerToast{background:#151515!important;color:#fff!important;border-color:#151515!important}
 .sellerApp.sellerApp:not(.sellerDemoMode) .menuStore .storeNameBadge,
