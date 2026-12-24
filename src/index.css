@@ -2666,4 +2666,3 @@ body{background:#fff!important;color:#111!important;font-family:Tahoma,Arial,san
 .storeCoverEditor>.mediaDelete,.storeLogoEditor>.mediaDelete{z-index:5!important}
 .chco-bank-card{background:var(--surface,#fff)!important;border-color:var(--line,#f1f1f182)!important;color:var(--ink,#151515)!important}
 html[data-theme="dark"] .chco-bank-card{background:#151515!important;border-color:#1f1f1fb8!important;color:#fff!important}
-.storeProductModal .storeReviews,.storeProductModal .storeQa{display:none!important}
