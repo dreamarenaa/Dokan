@@ -18,6 +18,10 @@ export class PaymentLedger {
         hash TEXT PRIMARY KEY, invoice_id TEXT UNIQUE NOT NULL, amount INTEGER NOT NULL, lt TEXT NOT NULL
       );
       CREATE TABLE IF NOT EXISTS unmatched (hash TEXT PRIMARY KEY, lt TEXT NOT NULL, amount TEXT NOT NULL);
+      CREATE TABLE IF NOT EXISTS withdrawal_requests (
+        user_id TEXT NOT NULL, request_id TEXT NOT NULL, withdrawal_id TEXT NOT NULL,
+        destination TEXT NOT NULL, gross INTEGER NOT NULL, PRIMARY KEY(user_id,request_id)
+      );
       CREATE TABLE IF NOT EXISTS withdrawals (
         id TEXT PRIMARY KEY, user_id TEXT NOT NULL, destination TEXT NOT NULL,
         gross INTEGER NOT NULL, fee INTEGER NOT NULL, net INTEGER NOT NULL,
@@ -66,17 +70,26 @@ export class PaymentLedger {
     });
   }
   // Internal only. The caller must authenticate the user and authorize the destination.
-  queueWithdrawal(userId: string, destination: string, gross: number): string {
+  queueWithdrawal(userId: string, destination: string, gross: number, requestId: string): string {
+    if (!userId || !/^[a-zA-Z0-9_-]{16,80}$/.test(requestId)) throw new Error('Invalid request ID');
     const address = Address.parse(destination).toRawString();
     const fee = 100_000_000;
     if (!Number.isSafeInteger(gross) || gross <= fee) throw new Error('Invalid amount');
     return this.atomic(() => {
+      const previous = this.db.prepare('SELECT * FROM withdrawal_requests WHERE user_id=? AND request_id=?')
+        .get(userId, requestId) as any;
+      if (previous) {
+        if (previous.destination !== address || previous.gross !== gross) throw new Error('Request ID conflict');
+        return previous.withdrawal_id as string;
+      }
       const account = this.db.prepare('SELECT balance FROM accounts WHERE id=?').get(userId) as any;
       if (!account || account.balance < gross) throw new Error('Insufficient balance');
       const id = 'wd_' + randomBytes(16).toString('hex');
       this.db.prepare('UPDATE accounts SET balance=balance-? WHERE id=?').run(gross, userId);
       this.db.prepare('INSERT INTO withdrawals VALUES (?,?,?,?,?,?,?,?)')
         .run(id, userId, address, gross, fee, gross-fee, 'queued', Date.now());
+      this.db.prepare('INSERT INTO withdrawal_requests VALUES (?,?,?,?,?)')
+        .run(userId, requestId, id, address, gross);
       return id;
     });
   }

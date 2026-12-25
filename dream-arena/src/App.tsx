@@ -1,4 +1,5 @@
 import React from 'react';
+import ArenaTestnetPage from './components/ArenaTestnetPage';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { TonConnectUIProvider } from '@tonconnect/ui-react';
 import { Toaster } from 'sonner';
@@ -68,7 +69,7 @@ export default function App() {
   return (
     <ErrorBoundary>
       <TonConnectUIProvider manifestUrl={manifestUrl} analytics={{ mode: 'off' }}>
-        <ChristmasDemoProvider>
+        {import.meta.env.VITE_ARENA_TESTNET === 'true' ? <ArenaTestnetPage /> : <ChristmasDemoProvider>
           <BrowserRouter basename={import.meta.env.BASE_URL.replace(/\/$/, '') || '/'}>
             <Routes>
               <Route element={<TournamentLayout />}>
@@ -98,7 +99,7 @@ export default function App() {
               }}
             />
           </BrowserRouter>
-        </ChristmasDemoProvider>
+        </ChristmasDemoProvider>}
       </TonConnectUIProvider>
     </ErrorBoundary>
   );
