@@ -22,3 +22,9 @@ jobs:
       - run: node scripts/test-mosaic-layout.mjs
       - run: node --test scripts/test-seller-routing.mjs
       - run: npm run build
+      - name: Validate Dream Arena independently
+        run: |
+          npm ci --prefix dream-arena --no-audit --no-fund
+          npm run lint --prefix dream-arena
+          npm run test --prefix dream-arena -- --run
+          (cd dream-arena && ARENA_BASE_PATH=/dream-arena/ VITE_ARENA_STATIC_DEMO=true npm run build)
