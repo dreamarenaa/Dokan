@@ -1,0 +1,93 @@
+import { DatabaseSync } from 'node:sqlite';
+import { randomBytes } from 'node:crypto';
+import { Address } from '@ton/core';
+
+export class PaymentLedger {
+  private db: DatabaseSync;
+  constructor(file: string) {
+    this.db = new DatabaseSync(file);
+    this.db.exec(`
+      PRAGMA journal_mode=WAL;
+      PRAGMA busy_timeout=5000;
+      CREATE TABLE IF NOT EXISTS meta (key TEXT PRIMARY KEY, value TEXT NOT NULL);
+      CREATE TABLE IF NOT EXISTS accounts (id TEXT PRIMARY KEY, balance INTEGER NOT NULL CHECK(balance >= 0));
+      CREATE TABLE IF NOT EXISTS invoices (
+        id TEXT PRIMARY KEY, user_id TEXT NOT NULL, amount INTEGER NOT NULL, credited INTEGER NOT NULL DEFAULT 0
+      );
+      CREATE TABLE IF NOT EXISTS deposits (
+        hash TEXT PRIMARY KEY, invoice_id TEXT UNIQUE NOT NULL, amount INTEGER NOT NULL, lt TEXT NOT NULL
+      );
+      CREATE TABLE IF NOT EXISTS unmatched (hash TEXT PRIMARY KEY, lt TEXT NOT NULL, amount TEXT NOT NULL);
+      CREATE TABLE IF NOT EXISTS withdrawals (
+        id TEXT PRIMARY KEY, user_id TEXT NOT NULL, destination TEXT NOT NULL,
+        gross INTEGER NOT NULL, fee INTEGER NOT NULL, net INTEGER NOT NULL,
+        status TEXT NOT NULL, created_at INTEGER NOT NULL
+      );
+    `);
+  }
+  close() { this.db.close(); }
+  private atomic<T>(fn: () => T): T {
+    this.db.exec('BEGIN IMMEDIATE');
+    try { const result = fn(); this.db.exec('COMMIT'); return result; }
+    catch (e) { this.db.exec('ROLLBACK'); throw e; }
+  }
+  cursor(): string | null {
+    return (this.db.prepare("SELECT value FROM meta WHERE key='ton_cursor'").get() as any)?.value || null;
+  }
+  setInitialCursor(cursor: string) {
+    this.db.prepare("INSERT OR IGNORE INTO meta(key,value) VALUES ('ton_cursor',?)").run(cursor);
+  }
+  createInvoice(userId: string, amount: number): string {
+    if (!userId || !Number.isSafeInteger(amount) || amount <= 0 || !this.cursor()) throw new Error('Invalid invoice or scanner not initialized');
+    const id = 'DA:' + randomBytes(24).toString('hex');
+    this.db.prepare('INSERT INTO invoices(id,user_id,amount) VALUES (?,?,?)').run(id, userId, amount);
+    return id;
+  }
+  // Apply the entire scanned batch and cursor in the same transaction.
+  applyBatch(expectedCursor: string, nextCursor: string, rows: { hash: string; lt: string; amount: number; invoice: string }[]) {
+    this.atomic(() => {
+      if (this.cursor() !== expectedCursor) throw new Error('Cursor changed');
+      for (const row of rows) {
+        if (!Number.isSafeInteger(row.amount) || row.amount <= 0) continue;
+        if (this.db.prepare('SELECT hash FROM deposits WHERE hash=?').get(row.hash)) continue;
+        const inv = this.db.prepare('SELECT * FROM invoices WHERE id=?').get(row.invoice) as any;
+        if (!inv || inv.credited || inv.amount !== row.amount) {
+          this.db.prepare('INSERT OR IGNORE INTO unmatched VALUES (?,?,?)').run(row.hash, row.lt, String(row.amount));
+          continue;
+        }
+        const balance = (this.db.prepare('SELECT balance FROM accounts WHERE id=?').get(inv.user_id) as any)?.balance || 0;
+        if (!Number.isSafeInteger(balance + row.amount)) throw new Error('Balance overflow');
+        this.db.prepare('INSERT INTO deposits VALUES (?,?,?,?)').run(row.hash, row.invoice, row.amount, row.lt);
+        this.db.prepare('UPDATE invoices SET credited=1 WHERE id=?').run(row.invoice);
+        this.db.prepare('INSERT INTO accounts(id,balance) VALUES (?,?) ON CONFLICT(id) DO UPDATE SET balance=excluded.balance')
+          .run(inv.user_id, balance + row.amount);
+      }
+      this.db.prepare("UPDATE meta SET value=? WHERE key='ton_cursor'").run(nextCursor);
+    });
+  }
+  // Internal only. The caller must authenticate the user and authorize the destination.
+  queueWithdrawal(userId: string, destination: string, gross: number): string {
+    const address = Address.parse(destination).toRawString();
+    const fee = 100_000_000;
+    if (!Number.isSafeInteger(gross) || gross <= fee) throw new Error('Invalid amount');
+    return this.atomic(() => {
+      const account = this.db.prepare('SELECT balance FROM accounts WHERE id=?').get(userId) as any;
+      if (!account || account.balance < gross) throw new Error('Insufficient balance');
+      const id = 'wd_' + randomBytes(16).toString('hex');
+      this.db.prepare('UPDATE accounts SET balance=balance-? WHERE id=?').run(gross, userId);
+      this.db.prepare('INSERT INTO withdrawals VALUES (?,?,?,?,?,?,?,?)')
+        .run(id, userId, address, gross, fee, gross-fee, 'queued', Date.now());
+      return id;
+    });
+  }
+  pending() {
+    return this.db.prepare("SELECT * FROM withdrawals WHERE status IN ('queued','submitted','processing') ORDER BY created_at LIMIT 100").all() as any[];
+  }
+  // Compare-and-swap prevents two workers claiming a queued payment.
+  claim(id: string) {
+    return Number(this.db.prepare("UPDATE withdrawals SET status='submitted' WHERE id=? AND status='queued'").run(id).changes) === 1;
+  }
+  mark(id: string, status: 'processing' | 'paid' | 'review') {
+    this.db.prepare("UPDATE withdrawals SET status=? WHERE id=? AND status IN ('submitted','processing')").run(status, id);
+  }
+}

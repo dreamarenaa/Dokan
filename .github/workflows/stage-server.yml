@@ -33,6 +33,12 @@ jobs:
           npm ci --no-audit --no-fund
           node scripts/test-launch-order-display.mjs
           npm run build
+          npm ci --prefix dream-arena --no-audit --no-fund
+          (cd dream-arena && ARENA_BASE_PATH=/dream-arena/ VITE_ARENA_STATIC_DEMO=true npm run build)
+          mkdir -p dist/dream-arena
+          cp -a dream-arena/dist/. dist/dream-arena/
+          rm -f dist/dream-arena/server.cjs dist/dream-arena/server.cjs.map
+          test -f dist/dream-arena/index.html
           npm prune --omit=dev --no-audit --no-fund
           test -f dist/server.js
 
