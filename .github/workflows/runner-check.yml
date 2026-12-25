@@ -1,18 +1,27 @@
-name: Check Dokan Ubuntu runner
+name: Check Dokan and Dream Arena runners
 on:
   workflow_dispatch:
 
 permissions: {}
 
 jobs:
-  check:
+  dokan:
     if: github.ref == 'refs/heads/main'
-    runs-on: [self-hosted, linux]
+    runs-on: [self-hosted, linux, Dokan-runner]
     timeout-minutes: 3
     steps:
-      - name: Verify runner identity
+      - name: Verify Dokan runner
         shell: bash
         run: |
-          test "$RUNNER_NAME" = dokan-ubuntu
-          test "$(id -un)" = dokan-runner
-          echo 'Dokan Ubuntu runner is connected.'
+          test "${RUNNER_NAME,,}" = dokan-runner
+          echo "Dokan runner connected."
+
+  dreamarena:
+    if: github.ref == 'refs/heads/main'
+    runs-on: [self-hosted, linux, Dreamarena]
+    timeout-minutes: 3
+    steps:
+      - name: Verify Dream Arena runner
+        shell: bash
+        run: |
+          echo "Dream Arena runner connected: $RUNNER_NAME"

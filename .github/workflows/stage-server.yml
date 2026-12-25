@@ -10,7 +10,7 @@ permissions:
 jobs:
   deploy:
     if: github.ref == 'refs/heads/main'
-    runs-on: [self-hosted, linux]
+    runs-on: [self-hosted, linux, Dokan-runner]
     timeout-minutes: 30
     concurrency:
       group: dokan-server-prepare
@@ -25,7 +25,7 @@ jobs:
           cache: npm
       - name: Verify Ubuntu runner
         run: |
-          test "$RUNNER_NAME" = dokan-runner
+          test "${RUNNER_NAME,,}" = dokan-runner
           test "$(id -un)" = dokan-runner
       - name: Build and stage release
         shell: bash
