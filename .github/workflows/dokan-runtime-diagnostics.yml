@@ -1,0 +1,43 @@
+name: Diagnose Dokan runtime
+on:
+  push:
+    branches: [codex/dokan-runtime-diagnostics]
+    paths: [.github/workflows/dokan-runtime-diagnostics.yml]
+permissions:
+  contents: read
+jobs:
+  diagnose:
+    runs-on: [self-hosted, linux]
+    timeout-minutes: 5
+    steps:
+      - name: Inspect service without changes
+        shell: bash
+        run: |
+          set +e
+          echo "Runner: $RUNNER_NAME user: $(id -un)"
+          test "$(id -un)" = dokan-runner || exit 1
+          echo "== service state =="
+          systemctl show dokan.service -p ActiveState -p SubState -p Result -p MainPID -p ExecMainStatus -p WorkingDirectory -p FragmentPath --no-pager
+          echo "== release pointers =="
+          ls -ld "$HOME/dokan/current" "$HOME/dokan/releases" 2>&1
+          readlink -f "$HOME/dokan/current"
+          echo "== listening ports =="
+          ss -ltn | grep -E ':(80|443|3000|3002|4000)\\b' || true
+          echo "== local health =="
+          for port in 3002 3000; do
+            curl --noproxy '*' -sS --max-time 5 -o /dev/null -w "port=$port status=%{http_code}\\n" "http://127.0.0.1:$port/api/health"
+          done
+          echo "== public path =="
+          curl -sS --max-time 12 -o /dev/null -w 'status=%{http_code} redirect=%{redirect_url}\\n' https://dokan.one/dream-arena/
+          echo "== restart permission =="
+          sudo -n -l /usr/bin/systemctl restart dokan.service >/dev/null 2>&1
+          echo "restart_permission=$?"
+          echo "== recent service errors =="
+          journalctl -u dokan.service -n 80 --no-pager -o cat 2>&1 | python3 -c 'import sys,re
+          for line in sys.stdin:
+            if re.search(r"error|failed|exception|EADDRINUSE|MODULE_NOT_FOUND|ENOENT|missing|fatal|permission|listen|running",line,re.I):
+              line=re.sub(r"(?i)(postgres(?:ql)?://|https?://)\\S+","[url redacted]",line)
+              line=re.sub(r"[0-9]{8,12}:[A-Za-z0-9_-]{20,}","[token redacted]",line)
+              line=re.sub(r"(?i)(password|token|secret|api.?key)([=: ]+)\\S+",r"\\1\\2[redacted]",line)
+              print(line[:350].rstrip())' | tail -35
+          exit 0
