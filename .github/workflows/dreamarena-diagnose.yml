@@ -1,0 +1,43 @@
+name: Diagnose Dream Arena HTTPS
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/dreamarena-diagnose.yml'
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  diagnose:
+    runs-on: [self-hosted, linux, Dreamarena]
+    timeout-minutes: 5
+    steps:
+      - name: Check local and public HTTPS
+        shell: bash
+        run: |
+          set +e
+          tmp="$(mktemp -d)"
+          trap 'rm -rf -- "$tmp"' EXIT
+          url=https://dreamarena.one:8443
+          local_args=(--noproxy '*' --resolve dreamarena.one:8443:127.0.0.1 --max-time 15)
+          echo "Local HTTPS with domain TLS"
+          curl "${local_args[@]}" -sS -o "$tmp/index.html" -w 'HTTP %{http_code} type %{content_type}\n' "$url/"
+          echo "Public HTTPS"
+          curl --max-time 20 -sS -o /dev/null -w 'HTTP %{http_code} type %{content_type}\n' "$url/"
+          echo "Published index"
+          ls -l /var/www/dreamarena/current/public/index.html
+          echo "Local asset responses"
+          if [ -f "$tmp/index.html" ]; then
+            python3 - "$tmp/index.html" <<'PY' > "$tmp/assets"
+          import re, sys
+          html = open(sys.argv[1], encoding='utf-8').read()
+          for path in re.findall(r'(?:src|href)=["\'](/assets/[^"\']+)["\']', html):
+              print(path)
+          PY
+            while IFS= read -r asset; do
+              [ -n "$asset" ] || continue
+              printf '%s ' "$asset"
+              curl "${local_args[@]}" -sS -o /dev/null -w '%{http_code} %{content_type}\n' "$url$asset"
+            done < "$tmp/assets"
+          fi
