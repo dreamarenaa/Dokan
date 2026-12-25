@@ -7764,10 +7764,13 @@ process.on("SIGINT", shutdown);
 // Dream Arena is a standalone static demo built under its own base path.
 if (process.env.NODE_ENV === 'production') {
   const arenaDir = path.join(process.cwd(), 'dist', 'dream-arena');
-  app.use('/dream-arena', express.static(arenaDir, { index: false }));
-  app.get('/dream-arena', (_req, res) => res.redirect(301, '/dream-arena/'));
+  app.use((req, res, next) => {
+    if (req.path === '/dream-arena') return res.redirect(301, '/dream-arena/');
+    return next();
+  });
+  app.use('/dream-arena', express.static(arenaDir, { index: false, redirect: false }));
   app.use('/dream-arena', (req, res) => {
-    if (req.method !== 'GET' || path.extname(req.path)) return res.sendStatus(404);
+    if (!['GET', 'HEAD'].includes(req.method) || path.extname(req.path)) return res.sendStatus(404);
     res.set('Cache-Control', 'no-store');
     return res.sendFile(path.join(arenaDir, 'index.html'));
   });
