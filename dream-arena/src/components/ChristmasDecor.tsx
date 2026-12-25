@@ -15,43 +15,34 @@ export function DreamCrownLogo({ className = 'w-7 h-9' }: { className?: string }
 }
 
 /** Delicate pastel snowfall backdrop using compositor-only transforms (lightweight for low-end phones). */
-const SNOWFLAKES = [
-  { left: '10%', size: 5, duration: '16s', delay: '-2s', drift: '12px', color: '#FFFFFF' },
-  { left: '28%', size: 6, duration: '20s', delay: '-7s', drift: '-12px', color: '#FFC9DE' },
-  { left: '50%', size: 5, duration: '15s', delay: '-4s', drift: '14px', color: '#C5E5FF' },
-  { left: '72%', size: 6, duration: '19s', delay: '-9s', drift: '-14px', color: '#DCD1FF' },
-  { left: '90%', size: 5, duration: '17s', delay: '-12s', drift: '-10px', color: '#FFF4DC' },
-  ...Array.from({ length: 19 }, (_, i) => ({
+const SNOWFLAKES = Array.from({ length: 38 }, (_, i) => {
+  const duration = 12 + (i % 9);
+  return {
     left: `${(i * 37 + 4) % 100}%`,
-    size: 2 + (i % 4),
-    duration: `${13 + (i % 9)}s`,
-    delay: `-${(i * 7) % 19}s`,
-    drift: `${(i % 2 ? -1 : 1) * (12 + i)}px`,
-    color: ['#FFFFFF', '#BEEAFF', '#E2D6FF'][i % 3]
-  })),
-];
+    top: `${(i * 29 + 7) % 96}%`,
+    size: 3 + (i % 6),
+    duration: `${duration}s`,
+    delay: `-${((i * 7) % duration) + 0.5}s`,
+    drift: `${(i % 2 ? -1 : 1) * (18 + i)}px`,
+  };
+});
 
 export function PastelSnowfall() {
   return (
-    <div
-      className="fixed inset-0 pointer-events-none overflow-hidden z-0"
-      aria-hidden="true"
-    >
+    <div className="snowfall-layer" aria-hidden="true">
       {SNOWFLAKES.map((flake, idx) => (
         <span
           key={idx}
-          className="snow-flake absolute -top-4 rounded-full"
-          style={
-            {
-              left: flake.left,
-              width: flake.size,
-              height: flake.size,
-              backgroundColor: flake.color,
-              ['--duration' as string]: flake.duration,
-              ['--delay' as string]: flake.delay,
-              ['--drift' as string]: flake.drift,
-            } as React.CSSProperties
-          }
+          className="snow-flake"
+          style={{
+            left: flake.left,
+            width: flake.size,
+            height: flake.size,
+            '--duration': flake.duration,
+            '--delay': flake.delay,
+            '--drift': flake.drift,
+            '--still-top': flake.top,
+          } as React.CSSProperties}
         />
       ))}
     </div>

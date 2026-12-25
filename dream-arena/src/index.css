@@ -495,3 +495,37 @@ select:focus-visible {
 :root[data-theme="dark"] .game-stage :is(.clay-btn-secondary) { color: #2b2438; background: #fff; }
 #root, :root[data-theme="dark"] #root { background-color: transparent; }
 .snow-flake { box-shadow: 0 0 5px #bde8ff88; }
+
+
+/* Keep snowfall visible over cards in both color modes without intercepting input. */
+.snowfall-layer {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 25;
+}
+.snowfall-layer .snow-flake {
+  position: absolute;
+  top: -12px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff 15%, #b4e3ff 55%, #81b9df 100%);
+  border: 1px solid rgba(89, 160, 209, 0.45);
+  box-shadow: 0 0 5px rgba(107, 184, 235, 0.65);
+}
+:root[data-theme="dark"] .snowfall-layer .snow-flake {
+  border-color: rgba(215, 241, 255, 0.6);
+  box-shadow: 0 0 6px rgba(194, 231, 255, 0.7);
+}
+@media (prefers-reduced-motion: reduce) {
+  .snowfall-layer .snow-flake {
+    display: block;
+    animation: none !important;
+    top: var(--still-top);
+    opacity: 0.45 !important;
+    will-change: auto;
+  }
+}
+:root[data-snow="off"] .snowfall-layer {
+  display: none;
+}
