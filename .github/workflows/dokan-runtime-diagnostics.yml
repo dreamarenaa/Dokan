@@ -32,6 +32,17 @@ jobs:
           echo "== restart permission =="
           sudo -n -l /usr/bin/systemctl restart dokan.service >/dev/null 2>&1
           echo "restart_permission=$?"
+          echo "== origin routing =="
+          for path in / /dream-arena/ /api/health; do
+            curl --noproxy '*' -sS --max-time 5 -H 'Host: dokan.one' -o /dev/null -w "app $path status=%{http_code} redirect=%{redirect_url}\\n" "http://127.0.0.1:3002$path"
+            curl --noproxy '*' -sS --max-time 5 -H 'Host: dokan.one' -H 'X-Forwarded-Proto: https' -o /dev/null -w "forwarded $path status=%{http_code} redirect=%{redirect_url}\\n" "http://127.0.0.1:3002$path"
+            curl --noproxy '*' -sS --max-time 5 -H 'Host: dokan.one' -o /dev/null -w "nginx-http $path status=%{http_code} redirect=%{redirect_url}\\n" "http://127.0.0.1$path"
+            curl --noproxy '*' -ksS --max-time 5 --resolve dokan.one:443:127.0.0.1 -o /dev/null -w "nginx-https $path status=%{http_code} redirect=%{redirect_url}\\n" "https://dokan.one$path"
+          done
+          echo "== nginx state =="
+          systemctl show nginx.service -p ActiveState -p SubState -p Result --no-pager
+          echo "== nginx routing directives =="
+          grep -RhE '^\\s*(server_name|listen|proxy_pass|return 30[1278]|rewrite|ssl_protocols)\\b' /etc/nginx/sites-enabled /etc/nginx/conf.d 2>/dev/null | head -80
           echo "== recent service errors =="
           journalctl -u dokan.service -n 80 --no-pager -o cat 2>&1 | python3 -c 'import sys,re
           for line in sys.stdin:
