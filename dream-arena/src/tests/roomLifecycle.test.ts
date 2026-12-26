@@ -78,11 +78,11 @@ describe('room lifecycle', () => {
       expect(f.balance('sponsor')).toBe(20_000_000_000);
       for(let i=0;i<100;i++) finish(f.arena,'p'+i,entries[i],2000);
       expect(f.arena.settle(2200)).toBe(0);
-      expect(f.balance('sponsor')).toBe(20_100_000_000);
+      expect(f.balance('sponsor')).toBe(20_120_000_000);
       expect(f.arena.settle(1100+RECORD_WINDOW_MS)).toBe(0);
       f.fund('p100'); f.arena.profile('p100',code); f.arena.enter('p100','standard',2000+RECORD_WINDOW_MS);
       f.arena.settle(2000+RECORD_WINDOW_MS+FILL_WINDOW_MS);
-      expect(f.balance('sponsor')).toBe(20_100_000_000);
+      expect(f.balance('sponsor')).toBe(20_120_000_000);
     } finally {f.close();}
   });
   it('rolls back room creation and debit on insufficient balance', () => {

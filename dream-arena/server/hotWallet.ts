@@ -1,4 +1,5 @@
 import { toncenterAdapter } from './toncenterTransport.js';
+import { assertLegacyTestnetSigner } from './arenaNetwork.js';
 import { TonClient, WalletContractV4, WalletContractV5R1, internal, toNano } from '@ton/ton';
 import { mnemonicToPrivateKey } from '@ton/crypto';
 import { SupabaseClient } from '@supabase/supabase-js';
@@ -134,7 +135,7 @@ export function getHotWalletConfig(): HotWalletConfig {
   const envAutoEnabled =
     fileConfig.hotWalletAutoEnabled !== undefined
       ? Boolean(fileConfig.hotWalletAutoEnabled)
-      : process.env.AUTO_WITHDRAW_ENABLED !== 'false' && !!mnemonic;
+      : process.env.AUTO_WITHDRAW_ENABLED === 'true' && !!mnemonic;
   const envMaxLimit =
     fileConfig.hotWalletMaxAutoLimit !== undefined
       ? Number(fileConfig.hotWalletMaxAutoLimit)
@@ -264,6 +265,7 @@ export async function executeHotWalletTransfer(
 ): Promise<{ ok: boolean; txHash?: string; message?: string }> {
   const currentTask = transferQueuePromise.then(async () => {
     const config = getHotWalletConfig();
+    assertLegacyTestnetSigner(process.env, config.rpcUrl);
     if (config.emergencyPaused) {
       throw new Error('Emergency kill switch is active. Automatic payouts are paused.');
     }

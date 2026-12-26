@@ -194,7 +194,7 @@ export class ArenaCompetition {
         ranked.slice(0,10).forEach((entry,index) => this.move(entry.owner,tiers[room.tier].prizes[index]*1e9,'prize',entry.id));
         for (const entry of entries) {
           const sponsor = this.db.prepare('SELECT sponsor FROM arena_profiles WHERE owner=?').get(entry.owner) as {sponsor:string|null}|undefined;
-          if (sponsor?.sponsor) this.move(sponsor.sponsor,room.tier === 'standard' ? 100_000_000 : 500_000_000,'referral',entry.id);
+          if (sponsor?.sponsor) this.move(sponsor.sponsor,Math.floor(tiers[room.tier].fee / 10),'referral',entry.id);
         }
         this.db.prepare("UPDATE arena_rooms SET status='settled' WHERE id=?").run(room.id);
         settled++;

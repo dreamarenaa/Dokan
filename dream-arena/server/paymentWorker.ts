@@ -27,14 +27,45 @@ export function decodeDeposit(raw: any, treasury: Address) {
   return { hash, lt: tx.lt.toString(), amount, invoice };
 }
 
-export async function scanDeposits(ledger: PaymentLedger, treasury: Address, base: string) {
+function hashBytes(value: unknown): Buffer | null {
+  if (typeof value !== 'string') return null;
+  if (/^[0-9a-f]{64}$/i.test(value)) return Buffer.from(value, 'hex');
+  if (!/^[A-Za-z0-9+/]{43}=$/.test(value)) return null;
+  const bytes = Buffer.from(value, 'base64');
+  return bytes.length === 32 ? bytes : null;
+}
+
+// Trust the configured TON Center indexer only when it reports a masterchain
+// inclusion for the same non-emulated account transaction. Fail closed on lag.
+export function hasMasterchainInclusion(row: any, treasury: Address, hash: string, lt: string) {
+  try {
+    const expected = hashBytes(hash), actual = hashBytes(row?.hash);
+    return Boolean(expected && actual && expected.equals(actual) &&
+      row.lt === lt && Address.parse(row.account).equals(treasury) &&
+      row.emulated === false && Number.isSafeInteger(row.mc_block_seqno) && row.mc_block_seqno > 0);
+  } catch { return false; }
+}
+
+async function verifyInclusion(treasury: Address, base: string, hash: string, lt: string, read: typeof toncenterRead) {
+  const url = new URL(base.replace(/\/api\/v2$/, '/api/v3/transactions'));
+  if (!url.pathname.endsWith('/api/v3/transactions')) throw new Error('Unsupported indexer endpoint');
+  url.searchParams.set('account', treasury.toRawString());
+  url.searchParams.set('hash', hashBytes(hash)!.toString('hex'));
+  url.searchParams.set('lt', lt);
+  const result = await read(url.toString());
+  if (!Array.isArray(result?.transactions) ||
+      !result.transactions.some((row: unknown) => hasMasterchainInclusion(row, treasury, hash, lt)))
+    throw new Error('Masterchain inclusion not yet verified');
+}
+
+export async function scanDeposits(ledger: PaymentLedger, treasury: Address, base: string, read: typeof toncenterRead = toncenterRead) {
   const page = async (cursor?: Cursor) => {
     const url = new URL(base + '/getTransactions');
     url.searchParams.set('address', treasury.toRawString());
     url.searchParams.set('limit', '100');
     url.searchParams.set('archival', 'true');
     if (cursor) { url.searchParams.set('lt', cursor.lt); url.searchParams.set('hash', cursor.hash); }
-    const result = await toncenterRead(url.toString());
+    const result = await read(url.toString());
     if (!result?.ok || !Array.isArray(result.result)) throw new Error('Invalid TON Center response');
     return result.result as any[];
   };
@@ -44,7 +75,12 @@ export async function scanDeposits(ledger: PaymentLedger, treasury: Address, bas
     return { lt: x.lt, hash: x.hash };
   };
   const first = await page();
-  if (!first.length) return;
+  if (!first.length) {
+    // An empty new treasury is a valid baseline. Invoices remain blocked until
+    // this baseline is recorded, and its first incoming payment is not skipped.
+    if (!ledger.cursor()) ledger.setInitialCursor('empty');
+    return;
+  }
   const newest = JSON.stringify(id(first[0]));
   const saved = ledger.cursor();
   // First run establishes a baseline. No invoices can exist before initialization.
@@ -61,6 +97,7 @@ export async function scanDeposits(ledger: PaymentLedger, treasury: Address, bas
         collected.push(row);
     }
     if (found) break;
+    if (saved === 'empty' && current.length < 100) { found = true; break; }
     if (!current.length) break;
     const end = id(current[current.length - 1]);
     const endKey = JSON.stringify(end);
@@ -70,6 +107,7 @@ export async function scanDeposits(ledger: PaymentLedger, treasury: Address, bas
   }
   if (!found) throw new Error('Scanner gap detected. Cursor retained for reconciliation.');
   const deposits = collected.reverse().map(r => decodeDeposit(r, treasury)).filter((r): r is NonNullable<typeof r> => r !== null);
+  for (const deposit of deposits) await verifyInclusion(treasury, base, deposit.hash, deposit.lt, read);
   ledger.applyBatch(saved, newest, deposits);
 }
 

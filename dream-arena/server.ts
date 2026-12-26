@@ -12,6 +12,10 @@ import { createArenaGateway } from './server/arenaGateway.js';
 import { registerChristmasRoutes } from './server/tournamentEngine.js';
 
 dotenv.config();
+// The legacy runtime must never be started on mainnet.
+if (process.env.TON_NETWORK === 'mainnet') {
+  throw new Error('Legacy server is disabled on mainnet');
+}
 
 const CONFIG_PATH = path.join(process.cwd(), 'system_config.json');
 

@@ -13,6 +13,7 @@ type State = { balanceNano:number; entries:LiveEntry[]; profile:{code:string;rol
 export type Card = { tier:string; gameName:string; entryFeeNano:number; prizePoolNano:number };
 type Live = {
   state:State|null; cards:Card[]; session:string; busy:boolean; error:string;
+  network:'testnet'|'mainnet'|null; paymentsEnabled:boolean; withdrawalsEnabled:boolean;
   connect:()=>Promise<void>; refresh:()=>Promise<void>;
   enter:(tier:string)=>Promise<string|null>;
   invoice:(amountNano:number)=>Promise<{invoice:string;treasury:string;amountNano:number}>;
@@ -38,10 +39,15 @@ export function ArenaLiveProvider({children}:{children:React.ReactNode}) {
   const [state,setState] = useState<State|null>(null);
   const [cards,setCards] = useState<Card[]>([]);
   const [busy,setBusy] = useState(false);
+  const [readiness,setReadiness] = useState<{network:'testnet'|'mainnet';paymentsEnabled:boolean;withdrawalsEnabled?:boolean}|null>(null);
   const [error,setError] = useState('');
   const busyRef = useRef(false);
   useEffect(() => {
     void api('/tournaments').then(r=>setCards(r.tournaments)).catch(()=>setError('Tournament service is unavailable.'));
+    const check = () => { void api('/readiness').then(setReadiness).catch(()=>setReadiness(null)); };
+    check();
+    const timer = window.setInterval(check, 30000);
+    return () => window.clearInterval(timer);
   },[]);
   useEffect(() => {
     const unsubscribe = wallet.onStatusChange(async connected => {
@@ -57,6 +63,7 @@ export function ArenaLiveProvider({children}:{children:React.ReactNode}) {
     return unsubscribe;
   },[wallet]);
   const connect = async () => {
+    if (!readiness?.paymentsEnabled) {setError('Payments are currently disabled.');return;}
     try {
       if (wallet.connected) await wallet.disconnect();
       wallet.setConnectRequestParameters({state:'loading'});
@@ -89,6 +96,8 @@ export function ArenaLiveProvider({children}:{children:React.ReactNode}) {
     finally {busyRef.current=false;setBusy(false);}
   };
   return <Context.Provider value={{state,cards,session,busy,error,connect,refresh,enter,
+    network:readiness?.network ?? null,paymentsEnabled:readiness?.paymentsEnabled === true,
+    withdrawalsEnabled:readiness?.withdrawalsEnabled === true,
     invoice:(amountNano)=>api('/invoice',session,{amountNano}),
     withdraw:(amountNano,requestId)=>api('/withdraw',session,{amountNano,requestId}),
     start:(id)=>api('/start',session,{entry:id}),

@@ -2,13 +2,16 @@ import express from 'express';
 import { Address } from '@ton/core';
 import path from 'node:path';
 import { createArenaGateway } from './arenaGateway.js';
+import { networkOrigin } from './arenaNetwork.js';
 import { PaymentLedger } from './paymentLedger.js';
 import { BicycleClient, processWithdrawals, scanDeposits } from './paymentWorker.js';
 
 // This server cannot run on mainnet. Production money flows need independent review.
 if (process.env.TON_NETWORK !== 'testnet' || process.env.PAYMENT_WORKER_ENABLED !== 'true')
   throw new Error('Explicit testnet and payment worker configuration required');
-const origin = process.env.ARENA_ORIGIN || '';
+const origin = networkOrigin('testnet', {
+  TESTNET_ARENA_ORIGIN: process.env.TESTNET_ARENA_ORIGIN || process.env.ARENA_ORIGIN
+});
 const treasuryText = process.env.PAYMENT_TREASURY_ADDRESS || '';
 const treasury = Address.parseFriendly(treasuryText);
 const file = process.env.PAYMENT_LEDGER_PATH || '';
@@ -22,8 +25,22 @@ const bicycle = withdrawalEnabled
 const app = express();
 app.disable('x-powered-by');
 app.set('trust proxy', 'loopback');
-app.use('/api/arena-v1', gateway.router);
-app.get('/api/health', (_req, res) => res.json({ ok: true, network: 'testnet' }));
+let scannerHealthy = false;
+app.get('/api/arena-v1/readiness', (_req, res) => res.json({
+  network: 'testnet', paymentsEnabled: scannerHealthy, withdrawalsEnabled: scannerHealthy && withdrawalEnabled
+}));
+app.use('/api/arena-v1', (req, res, next) => {
+  if (!scannerHealthy && req.method === 'POST' && ['/invoice','/enter','/withdraw'].includes(req.path))
+    return res.status(503).json({ error: 'Payment scanner is unavailable' });
+  next();
+}, gateway.router);
+app.get('/api/health', (_req, res) => {
+  try {
+    const database = Boolean(ledger.cursor());
+    return res.status(database && scannerHealthy ? 200 : 503)
+      .json({ ok: database && scannerHealthy, network: 'testnet', database, scannerHealthy });
+  } catch { return res.status(503).json({ ok: false, network: 'testnet' }); }
+});
 app.get('/tonconnect-manifest.json', (_req, res) => res.json({
   url: origin, name: 'Dream Arena Testnet',
   iconUrl: new URL('/assets/aistudio/file_000000000184821091404c3fe2b319b0_22d148e4.png', origin).toString()
@@ -37,8 +54,9 @@ async function cycle() {
   running = true;
   try {
     await scanDeposits(ledger, treasury.address, 'https://testnet.toncenter.com/api/v2');
+    scannerHealthy = Boolean(ledger.cursor());
     if (bicycle) await processWithdrawals(ledger, bicycle);
-  } catch { console.error('[Arena testnet] Payment cycle requires attention'); }
+  } catch { scannerHealthy = false; console.error('[Arena testnet] Payment cycle requires attention'); }
   finally { running = false; }
 }
 const server = app.listen(Number(process.env.PORT || 3101), '127.0.0.1', () => {
