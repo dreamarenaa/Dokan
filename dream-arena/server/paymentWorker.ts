@@ -59,6 +59,7 @@ async function verifyInclusion(treasury: Address, base: string, hash: string, lt
 }
 
 export async function scanDeposits(ledger: PaymentLedger, treasury: Address, base: string, read: typeof toncenterRead = toncenterRead) {
+  if (process.env.DEPOSIT_SCANNER_ENABLED==='true') throw new Error('Legacy deposit scanner disabled');
   const page = async (cursor?: Cursor) => {
     const url = new URL(base + '/getTransactions');
     url.searchParams.set('address', treasury.toRawString());
@@ -165,7 +166,7 @@ async function main() {
   try {
     while (!stopping) {
       try {
-        await scanDeposits(ledger, treasury, base);
+        if (process.env.DEPOSIT_SCANNER_ENABLED!=='true') await scanDeposits(ledger, treasury, base);
         if (bicycle && process.env.BICYCLE_WITHDRAWALS_ENABLED === 'true') await processWithdrawals(ledger, bicycle);
       } catch (e) { console.error('[Payments] Worker cycle failed:', e instanceof Error ? e.message : 'unknown error'); }
       await new Promise(resolve => setTimeout(resolve, 15000));

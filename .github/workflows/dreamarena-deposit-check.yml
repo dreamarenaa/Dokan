@@ -1,0 +1,58 @@
+name: Dream Arena deposit verification
+on:
+  push:
+    branches: [dream-arena-rooms]
+    paths:
+      - 'dream-arena/server/**'
+      - 'dream-arena/src/tests/depositScanner.test.ts'
+      - 'dream-arena/scripts/**'
+      - 'dream-arena/package*.json'
+      - '.github/workflows/dreamarena-deposit-check.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: dreamarena-deposit-check
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    runs-on: [self-hosted, linux, Dreamarena]
+    timeout-minutes: 30
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: disposable-test-only
+        ports:
+          - 5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+      redis:
+        image: redis:7
+        ports:
+          - 6379
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    defaults:
+      run:
+        working-directory: dream-arena
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+      - run: npm ci --no-audit --no-fund
+      - run: npm run lint
+      - run: npm test -- --run
+      - name: Run offline integration load tests
+        env:
+          DEPOSIT_DATABASE_URL: postgres://postgres:disposable-test-only@127.0.0.1:${{ job.services.postgres.ports[5432] }}/postgres
+          TONCENTER_REDIS_URL: redis://127.0.0.1:${{ job.services.redis.ports[6379] }}
+        run: npm run deposits:load-test

@@ -4,6 +4,7 @@ import path from 'node:path';
 import { createArenaGateway } from './arenaGateway.js';
 import { networkOrigin } from './arenaNetwork.js';
 import { PaymentLedger } from './paymentLedger.js';
+import { DepositStore } from './depositStore.js';
 import { BicycleClient, processWithdrawals, scanDeposits } from './paymentWorker.js';
 
 // This server cannot run on mainnet. Production money flows need independent review.
@@ -19,6 +20,10 @@ if (!treasury.isTestOnly || !path.isAbsolute(file) || !process.env.TONCENTER_API
   throw new Error('Test-only treasury, absolute ledger path and TON Center key required');
 const gateway = createArenaGateway({ file, origin, treasury: treasuryText });
 const ledger = new PaymentLedger(file);
+const batchEnabled=process.env.DEPOSIT_SCANNER_ENABLED==='true';
+const depositStore=batchEnabled ? new DepositStore(process.env.DEPOSIT_DATABASE_URL || '') : null;
+const depositScope={network:'testnet' as const,treasury:treasury.address.toRawString()};
+if (batchEnabled) ledger.bindDepositScope('testnet',depositScope.treasury);
 const withdrawalEnabled = process.env.BICYCLE_WITHDRAWALS_ENABLED === 'true';
 const bicycle = withdrawalEnabled
   ? new BicycleClient(process.env.BICYCLE_URL || '', process.env.BICYCLE_API_TOKEN || '') : null;
@@ -36,7 +41,7 @@ app.use('/api/arena-v1', (req, res, next) => {
 }, gateway.router);
 app.get('/api/health', (_req, res) => {
   try {
-    const database = Boolean(ledger.cursor());
+    const database = batchEnabled ? scannerHealthy : Boolean(ledger.cursor());
     return res.status(database && scannerHealthy ? 200 : 503)
       .json({ ok: database && scannerHealthy, network: 'testnet', database, scannerHealthy });
   } catch { return res.status(503).json({ ok: false, network: 'testnet' }); }
@@ -53,8 +58,11 @@ async function cycle() {
   if (running) return;
   running = true;
   try {
-    await scanDeposits(ledger, treasury.address, 'https://testnet.toncenter.com/api/v2');
-    scannerHealthy = Boolean(ledger.cursor());
+    if (depositStore) scannerHealthy=await depositStore.healthy(depositScope);
+    else {
+      await scanDeposits(ledger, treasury.address, 'https://testnet.toncenter.com/api/v2');
+      scannerHealthy = Boolean(ledger.cursor());
+    }
     if (bicycle) await processWithdrawals(ledger, bicycle);
   } catch { scannerHealthy = false; console.error('[Arena testnet] Payment cycle requires attention'); }
   finally { running = false; }
@@ -69,7 +77,7 @@ function stop() {
   server.close(() => {
     const finish = () => {
       if (running) { setTimeout(finish, 100); return; }
-      gateway.close(); ledger.close();
+      gateway.close(); ledger.close(); if (depositStore) void depositStore.close();
     };
     finish();
   });
