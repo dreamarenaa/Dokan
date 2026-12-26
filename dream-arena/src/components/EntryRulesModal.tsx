@@ -11,6 +11,8 @@ import type { TournamentRoom } from '../contexts/ChristmasDemoContext';
 
 interface EntryRulesModalProps {
   tournament: TournamentRoom | null;
+  fullPage?: boolean;
+  busy?: boolean;
   walletBalanceNano: number;
   walletConnected: boolean;
   isOfflineSimulated: boolean;
@@ -21,6 +23,8 @@ interface EntryRulesModalProps {
 
 export default function EntryRulesModal({
   tournament,
+  fullPage = false,
+  busy = false,
   walletBalanceNano,
   walletConnected,
   isOfflineSimulated,
@@ -46,10 +50,10 @@ export default function EntryRulesModal({
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.18 }}
-          className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-[#2B2438]/40 backdrop-blur-sm p-0 sm:p-4"
-          onClick={handleClose}
-          role="dialog"
-          aria-modal="true"
+          className={fullPage ? "w-full" : "fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-[#2B2438]/40 backdrop-blur-sm p-0 sm:p-4"}
+          onClick={fullPage ? undefined : handleClose}
+          role={fullPage ? "region" : "dialog"}
+          aria-modal={fullPage ? undefined : true}
           aria-labelledby="entry-modal-title"
         >
           <motion.div
@@ -58,7 +62,7 @@ export default function EntryRulesModal({
             exit={{ opacity: 0, y: 24, scale: 0.98 }}
             transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
             onClick={(e) => e.stopPropagation()}
-            className="w-full sm:max-w-lg max-h-[88dvh] overflow-y-auto bg-[#FFFCF8] rounded-t-[28px] sm:rounded-[28px] p-5 sm:p-6 shadow-2xl border border-[#2B2438]/10 text-[#2B2438]"
+            className={fullPage ? "arena-rules-page w-full max-w-3xl mx-auto p-5 sm:p-8 rounded-3xl" : "w-full sm:max-w-lg max-h-[88dvh] overflow-y-auto bg-[#FFFCF8] rounded-t-[28px] sm:rounded-[28px] p-5 sm:p-6 shadow-2xl border border-[#2B2438]/10 text-[#2B2438]"}
           >
             {/* Mobile Drag Handle */}
             <div className="w-10 h-1.5 bg-[#DCD1FF] rounded-full mx-auto mb-4 sm:hidden" />
@@ -86,7 +90,7 @@ export default function EntryRulesModal({
             <div className="rounded-2xl bg-[#FFF4DC] border border-[#E7C98B]/55 p-3.5 text-xs text-[#6B4B16] mb-4 flex gap-2.5">
               <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
               <p className="leading-relaxed">
-                <strong>Demo Preview:</strong> No real payment or on-chain {CURRENCY_CONFIG.symbol} transfer occurs. Entry deducts from your simulated internal balance only.
+                Entry is deducted from your verified internal {CURRENCY_CONFIG.symbol} balance after confirmation.
               </p>
             </div>
 
@@ -138,7 +142,7 @@ export default function EntryRulesModal({
             {/* Mandatory Terms Summary */}
             <div className="rounded-2xl bg-[#F6F2FF] border border-[#DCD1FF] p-4 mb-4 space-y-2 text-xs text-[#3C334D] leading-relaxed">
               <p>
-                <strong>40-Day Window &amp; Refunds:</strong> Rooms have up to {TOURNAMENT_POLICY.launchWindowDays} days to reach {TOURNAMENT_POLICY.capacity} players. Under normal conditions, refunds are <strong>not</strong> issued before this window closes. Any room still unfilled after 40 days is cancelled and <strong>100% of entry fees</strong> are refunded to internal balance.
+                <strong>Room Deadline &amp; Refunds:</strong> Rooms have up to {TOURNAMENT_POLICY.launchWindowDays} days to reach {TOURNAMENT_POLICY.capacity} players. Under normal conditions, refunds are <strong>not</strong> issued before this window closes. Any room still unfilled after 40 days is cancelled and <strong>100% of entry fees</strong> are refunded to internal balance.
               </p>
               <p>
                 <strong>One Official Attempt:</strong> Each entry grants exactly <strong>1 official {tier.gameName} attempt</strong>. You cannot pick the best score from multiple tries.
@@ -164,7 +168,7 @@ export default function EntryRulesModal({
                 className="w-5 h-5 mt-0.5 accent-[#D95D91] rounded shrink-0 cursor-pointer"
               />
               <span className="text-xs text-[#2B2438] leading-snug">
-                I understand the 40-day refund policy, the single official attempt rule, and confirm this is a <strong>Demo Preview</strong> (Terms {TOURNAMENT_POLICY.termsVersion}).
+                I understand the refund policy and the single official attempt rule (Terms {TOURNAMENT_POLICY.termsVersion}).
               </span>
             </label>
 
@@ -180,12 +184,12 @@ export default function EntryRulesModal({
                 onClick={onConnectWallet}
                 className="w-full min-h-[48px] rounded-2xl clay-btn-lavender font-bold text-sm cursor-pointer"
               >
-                Connect Demo Wallet to Enter
+                Connect Wallet to Enter
               </button>
             ) : !hasEnough ? (
               <div className="space-y-2">
                 <p className="text-xs font-semibold text-[#9E2A5C] text-center">
-                  Balance ({formatCurrency(walletBalanceNano)}) is lower than {formatCurrency(tier.entryFeeNano)}. Use Demo Deposit in Wallet.
+                  Balance ({formatCurrency(walletBalanceNano)}) is lower than {formatCurrency(tier.entryFeeNano)}. Use Wallet to add funds.
                 </p>
                 <button
                   type="button"
@@ -198,7 +202,7 @@ export default function EntryRulesModal({
             ) : (
               <button
                 type="button"
-                disabled={!accepted || isOfflineSimulated}
+                disabled={!accepted || isOfflineSimulated || busy}
                 onClick={() => {
                   onConfirmEnter(tournament.id, accepted);
                   setAccepted(false);
@@ -206,7 +210,7 @@ export default function EntryRulesModal({
                 className="w-full min-h-[48px] rounded-2xl clay-btn-primary font-bold text-sm flex items-center justify-center gap-2 cursor-pointer"
               >
                 <CheckCircle2 className="w-4 h-4" aria-hidden="true" />
-                <span>Confirm Demo Entry · {formatCurrency(tier.entryFeeNano)}</span>
+                <span>Confirm Entry · {formatCurrency(tier.entryFeeNano)}</span>
               </button>
             )}
           </motion.div>

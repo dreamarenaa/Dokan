@@ -1,7 +1,7 @@
 import React from 'react';
 import { ArenaAppearance } from './ArenaAppearance';
-import { NavLink, Outlet, useLocation } from 'react-router-dom';
-import { History, Trophy, Wallet, Wifi, WifiOff } from 'lucide-react';
+import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
+import { ArrowLeft, History, Trophy, Wallet, Wifi, WifiOff } from 'lucide-react';
 import { DreamCrownLogo, PastelSnowfall } from './ChristmasDecor';
 import { useChristmasDemo } from '../contexts/ChristmasDemoContext';
 
@@ -13,6 +13,8 @@ const PRIMARY_TABS = [
 
 export default function TournamentLayout() {
   const location = useLocation();
+  const navigate = useNavigate();
+  const isRules = location.pathname.startsWith("/rules/");
   const { isOfflineSimulated, setOfflineSimulated } = useChristmasDemo();
 
   const isGameScreen = location.pathname.endsWith('/play');
@@ -38,6 +40,7 @@ export default function TournamentLayout() {
       {/* Compact Sticky Top Bar — Single row, clean typography */}
       <header className="arena-header sticky top-0 z-30 backdrop-blur-md bg-[#FFFCF8]/85 border-b border-[#2B2438]/[0.07] pt-safe">
         <div className="w-full max-w-6xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-4">
+          {isRules && <button type="button" aria-label="Back" onClick={()=>navigate("/")} className="p-2 rounded-xl"><ArrowLeft size={20}/></button>}
           <NavLink
             to="/"
             className="flex items-center gap-2.5 shrink-0 whitespace-nowrap group"
@@ -53,7 +56,7 @@ export default function TournamentLayout() {
 
           <div className="flex items-center gap-2 sm:gap-3 shrink-0">
             <span className="hidden sm:inline text-xs font-semibold text-[#5E5470] whitespace-nowrap">
-              Christmas Arena · Demo
+              Christmas Arena
             </span>
             <ArenaAppearance />
             <button
@@ -87,7 +90,7 @@ export default function TournamentLayout() {
       </main>
 
       {/* Strictly 3-Tab Fixed Bottom Navigation Bar (hidden only during active PEEKABOO gameplay) */}
-      {!isGameScreen && (
+      {!isGameScreen && !isRules && (
         <nav
           data-arena-nav="true"
           aria-label="Primary navigation"

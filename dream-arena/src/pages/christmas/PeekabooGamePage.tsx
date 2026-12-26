@@ -1,3 +1,5 @@
+import type { Challenge, Answer } from '../../components/ArenaLiveContext';
+import type { TournamentRoom } from '../../contexts/ChristmasDemoContext';
 import { arenaFetch } from '../../lib/arenaFetch';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
@@ -73,13 +75,20 @@ function playSoftTone(freq: number, durationMs: number, enabled: boolean) {
   }
 }
 
-export default function PeekabooGamePage() {
+export type LiveGame = {
+  room: TournamentRoom; challenge: Challenge;
+  answer: (round:number,cup:number)=>Promise<Answer>;
+  finished: ()=>void;
+};
+export default function PeekabooGamePage({live}: {live?:LiveGame}) {
+  const challengeRef = useRef<Challenge|null>(live?.challenge ?? null);
+  const liveFinished = useRef(false);
   const { id } = useParams();
   const navigate = useNavigate();
   const tonAddress = useTonAddress();
   const { tournaments, isOfflineSimulated, recordOfficialAttempt } = useChristmasDemo();
 
-  const room = tournaments.find((t) => t.id === id);
+  const room = live?.room ?? tournaments.find((t) => t.id === id);
 
   const [soundOn, setSoundOn] = useState(true);
   const [practiceUnlocked, setPracticeUnlocked] = useState(false);
@@ -242,6 +251,10 @@ export default function PeekabooGamePage() {
   const submitOfficialResult = useCallback(
     async (finalScore: number, avgReactionMs: number) => {
       if (!room) return;
+      if (live) {
+        setSubmissionOutcome({status:"submitted",message:"Official record saved."});
+        setFinished(true); live.finished(); return;
+      }
       const clampedScore = Math.max(0, Math.min(500, Math.round(finalScore)));
       const clampedReaction = Math.max(100, Math.min(60000, Math.round(avgReactionMs)));
 
@@ -285,17 +298,18 @@ export default function PeekabooGamePage() {
         toast.success('Official attempt recorded!');
       }
     },
-    [isOfflineSimulated, recordOfficialAttempt, room, tonAddress]
+    [isOfflineSimulated, recordOfficialAttempt, room, tonAddress, live]
   );
 
   const beginRound = useCallback(() => {
     const e = engineRef.current;
     cleanBoard();
+    if (live && challengeRef.current && e.score === 0) e.score = challengeRef.current.round - 1;
     e.stage = e.score + 1;
     applyTheme(e.stage);
     syncStats();
     e.order = [0, 1, 2];
-    e.target = pick(3);
+    e.target = live && challengeRef.current ? challengeRef.current.initialCup : pick(3);
     applyLayout();
     setCupRaised(e.target, true);
     setBallVisible(true);
@@ -305,7 +319,7 @@ export default function PeekabooGamePage() {
     setCanPause(true);
     setCanStart(false);
     playSoftTone(587, 130, e.soundOn);
-  }, [applyLayout, applyTheme, cleanBoard, setBallVisible, setCupRaised, setPhase, syncStats]);
+  }, [applyLayout, applyTheme, cleanBoard, setBallVisible, setCupRaised, setPhase, syncStats, live]);
 
   const coverBall = useCallback(() => {
     const e = engineRef.current;
@@ -324,30 +338,45 @@ export default function PeekabooGamePage() {
       setPhase('answer', CONFIG.answerMs);
       return;
     }
-    const a = pick(3);
-    let b = pick(2);
-    if (b >= a) b++;
+    const challenge = live ? challengeRef.current : null;
+    const pair = challenge?.swaps[challenge.swaps.length - e.swapsLeft];
+    const a = pair ? pair[0] : pick(3);
+    let b = pair ? pair[1] : pick(2);
+    if (!pair && b >= a) b++;
     e.swap = { a, b, first: e.order[a], second: e.order[b] };
     e.swapsLeft -= 1;
     const ms = Math.max(CONFIG.minSwapMs, CONFIG.baseSwapMs * Math.pow(0.94, e.stage - 1));
     setPhase('shuffle', ms);
     playSoftTone(330 + (e.swapsLeft % 3) * 45, 55, e.soundOn);
-  }, [applyLayout, setPhase]);
+  }, [applyLayout, setPhase, live]);
 
   const startShuffle = useCallback(() => {
     const e = engineRef.current;
     setBallVisible(false);
-    e.swapsLeft = Math.min(CONFIG.maxSwaps, CONFIG.baseSwaps + Math.floor((e.stage - 1) / 2));
+    e.swapsLeft = live && challengeRef.current ? challengeRef.current.swaps.length : Math.min(CONFIG.maxSwaps, CONFIG.baseSwaps + Math.floor((e.stage - 1) / 2));
     setInstruction('Follow the cups!');
     setSubText('');
     newSwap();
-  }, [newSwap, setBallVisible]);
+  }, [newSwap, setBallVisible, live]);
 
   const chooseCup = useCallback(
-    (cupIdx: number | null) => {
+    async (cupIdx: number | null) => {
       const e = engineRef.current;
       if (e.phase !== 'answer' || e.paused) return;
 
+      if (live && challengeRef.current) {
+        const round = challengeRef.current.round;
+        const slot = cupIdx === null ? -1 : e.order.indexOf(cupIdx);
+        setPhase('idle');
+        try {
+          const result = await live.answer(round, slot);
+          liveFinished.current = result.finished;
+          if (result.next) challengeRef.current = result.next;
+        } catch {
+          toast.error('Unable to verify the answer. Return to History and resume.');
+          navigate('/history'); return;
+        }
+      }
       const rt = Math.max(120, Math.min(CONFIG.answerMs, Math.round(e.clock - e.answerStartedAt)));
       e.reactionTimes.push(rt);
 
@@ -391,7 +420,7 @@ export default function PeekabooGamePage() {
 
       setPhase('result', CONFIG.resultMs);
     },
-    [setBallVisible, setCupRaised, setCupStroke, setPhase, syncStats]
+    [setBallVisible, setCupRaised, setCupStroke, setPhase, syncStats, live, navigate]
   );
 
   const startRest = useCallback(() => {
@@ -429,7 +458,7 @@ export default function PeekabooGamePage() {
         chooseCup(null);
         break;
       case 'result': {
-        if (e.isOfficialMode && !e.lastPickCorrect) {
+        if (e.isOfficialMode && (!e.lastPickCorrect || liveFinished.current)) {
           e.phase = 'finished';
           e.duration = 0;
           setCanPause(false);

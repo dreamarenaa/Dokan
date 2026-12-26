@@ -529,3 +529,17 @@ select:focus-visible {
 :root[data-snow="off"] .snowfall-layer {
   display: none;
 }
+
+.arena-home-heading { display:grid; gap:4px; padding: 8px 0; }
+.arena-home-heading p { color:var(--text-dim); font-size:12px; font-weight:700; }
+.arena-home-heading h1 { font-family:var(--font-display); font-weight:700; font-size:clamp(24px, 4vw, 36px); }
+.arena-rules-page { background:var(--card); color:var(--text); border:1px solid var(--clay-border); }
+[data-theme="dark"] .arena-rules-page :is(h1,h2,h3,p,span) { color:var(--text); }
+[data-theme="dark"] .arena-rules-page :is(.bg-white) { background:#252937 !important; }
+.arena-header { box-shadow:none; }
+.arena-header > div { gap:12px; }
+@media (max-width: 420px) {
+  .arena-header > div { padding-inline:12px; gap:6px; }
+  .arena-header .appearance-trigger { width:34px; height:34px; }
+  .arena-header button { padding-inline:8px; }
+}

@@ -1,7 +1,7 @@
 export const UNIT = 1_000_000_000;
 export const WITHDRAWAL_FEE_NANO = 100_000_000;
 export const ROOM_CAPACITY = 100;
-export const FILL_WINDOW_MS = 40 * 24 * 60 * 60 * 1000;
+export const FILL_WINDOW_MS = 72 * 60 * 60 * 1000;
 export const RECORD_WINDOW_MS = 24 * 60 * 60 * 1000;
 
 export function withdrawalQuote(grossNano: number) {

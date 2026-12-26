@@ -9,9 +9,10 @@ describe('payment ledger', () => {
       const invoice = ledger.createInvoice('user-1', 1_200_000_000);
       ledger.applyBatch('start', 'next', [{ hash: 'tx1', lt: '10', amount: 1_200_000_000, invoice }]);
       ledger.applyBatch('next', 'end', [{ hash: 'tx1', lt: '10', amount: 1_200_000_000, invoice }]);
-      const id = ledger.queueWithdrawal('user-1', 'EQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAM9c', 1_200_000_000);
+      const id = ledger.queueWithdrawal('user-1', 'EQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAM9c', 1_200_000_000, 'request_1234567890');
+      expect(ledger.queueWithdrawal('user-1', 'EQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAM9c', 1_200_000_000, 'request_1234567890')).toBe(id);
       expect(ledger.pending()[0]).toMatchObject({ id, fee: 100_000_000, net: 1_100_000_000 });
-      expect(() => ledger.queueWithdrawal('user-1', 'EQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAM9c', 200_000_000)).toThrow();
+      expect(() => ledger.queueWithdrawal('user-1', 'EQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAM9c', 200_000_000, 'request_abcdefghij')).toThrow();
       expect(ledger.claim(id)).toBe(true);
       expect(ledger.claim(id)).toBe(false);
     } finally { ledger.close(); }
