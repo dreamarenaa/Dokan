@@ -1,4 +1,4 @@
-name: Stage Dream Arena Dapp release
+name: Stage Dream Arena reviewed builds
 on:
   push:
     branches: [dream-arena-rooms]
@@ -26,6 +26,7 @@ jobs:
           npx vitest run
           ARENA_BASE_PATH=/ VITE_ARENA_STATIC_DEMO=false ./node_modules/.bin/vite build
           ./node_modules/.bin/esbuild server/arenaTestnetServer.ts --bundle --platform=node --format=cjs --packages=external --outfile=dist/arena-server.cjs
+          ./node_modules/.bin/esbuild server/arenaMainnetServer.ts --bundle --platform=node --format=cjs --packages=external --outfile=dist/arena-mainnet-preview.cjs
       - name: Stage without activating
         working-directory: dream-arena
         shell: bash
@@ -39,6 +40,7 @@ jobs:
           trap 'rm -rf -- "$stage"' EXIT
           cp -a dist "$stage/public"
           mv "$stage/public/arena-server.cjs" "$stage/arena-server.cjs"
+          mv "$stage/public/arena-mainnet-preview.cjs" "$stage/arena-mainnet-preview.cjs"
           cp package.json package-lock.json "$stage/"
           cp "$(command -v node)" "$stage/node"
           chmod 755 "$stage/node"
