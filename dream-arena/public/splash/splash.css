@@ -1,0 +1,73 @@
+#arena-boot-splash {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  overflow: hidden;
+  background: #fff;
+  color: #000;
+  opacity: 1;
+  transition: opacity 240ms ease;
+}
+html[data-theme="dark"] #arena-boot-splash {
+  background: #000;
+  color: #fff;
+}
+#arena-boot-splash[data-leaving="true"] {
+  opacity: 0;
+  pointer-events: none;
+}
+.arena-boot-mark, .arena-boot-credit {
+  background-image: url("./brand-transparent.svg");
+  background-repeat: no-repeat;
+  filter: brightness(0);
+}
+html[data-theme="dark"] :is(.arena-boot-mark, .arena-boot-credit) {
+  filter: brightness(0) invert(1);
+}
+.arena-boot-mark {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(76vw, 390px);
+  aspect-ratio: 680 / 380;
+  transform: translate(-50%, -50%);
+  background-size: 111.715% auto;
+  background-position: 50.21% 50.95%;
+  animation: arena-brand-in 420ms ease both;
+}
+.arena-boot-footer {
+  position: absolute;
+  bottom: max(22px, env(safe-area-inset-bottom, 0px));
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+.arena-boot-credit {
+  width: 122px;
+  aspect-ratio: 326 / 40;
+  background-size: 233.025% auto;
+  background-position: 48.21% 97.99%;
+}
+.arena-boot-snow {
+  width: 19px;
+  height: 19px;
+  animation: arena-snow-turn 3.2s linear infinite, arena-brand-in 420ms ease both;
+}
+@keyframes arena-brand-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes arena-snow-turn {
+  to { transform: rotate(360deg); }
+}
+@media (max-height: 420px) {
+  .arena-boot-mark { width: min(55vw, 260px); }
+  .arena-boot-footer { bottom: max(10px, env(safe-area-inset-bottom, 0px)); gap: 5px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #arena-boot-splash { transition: none; }
+  .arena-boot-mark, .arena-boot-snow { animation: none; }
+}
