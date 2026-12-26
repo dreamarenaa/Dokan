@@ -1,0 +1,28 @@
+name: Dream Arena testnet preflight
+on:
+  push:
+    branches: [dream-arena-rooms]
+    paths: ['.github/workflows/dreamarena-testnet-preflight.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  preflight:
+    runs-on: [self-hosted, linux, Dreamarena]
+    timeout-minutes: 5
+    steps:
+      - name: Check host prerequisites without reading secrets
+        shell: bash
+        run: |
+          set -u
+          echo "runner_user=$(id -un)"
+          for service in nginx dreamarena-dapp postgresql redis-server; do
+            echo "$service: $(systemctl is-active "$service" 2>/dev/null || true)"
+          done
+          for command in node nginx psql redis-cli; do
+            if command -v "$command" >/dev/null 2>&1; then echo "$command: available"; else echo "$command: missing"; fi
+          done
+          for file in /root/dreamarena-testnet-wallet/wallet-secret.json /etc/dreamarena/dapp.env /etc/dreamarena/testnet.env; do
+            if test -r "$file"; then echo "$file: readable"; elif sudo -n test -r "$file" 2>/dev/null; then echo "$file: sudo-readable"; else echo "$file: unavailable"; fi
+          done
+          if sudo -n true 2>/dev/null; then echo "noninteractive_sudo: available"; else echo "noninteractive_sudo: unavailable"; fi
