@@ -1,4 +1,4 @@
-name: Stage Dream Arena API release
+name: Stage Dream Arena Dapp release
 on:
   push:
     branches: [dream-arena-rooms]
@@ -40,6 +40,11 @@ jobs:
           cp -a dist "$stage/public"
           mv "$stage/public/arena-server.cjs" "$stage/arena-server.cjs"
           cp package.json package-lock.json "$stage/"
+          cp "$(command -v node)" "$stage/node"
+          chmod 755 "$stage/node"
+          "$stage/node" --version
+          cp ops/dreamarena-dapp.service ops/dapp.dreamarena.one.nginx.conf "$stage/"
+          sed -i 's|/usr/bin/node|/var/www/dreamarena/dapp-current/node|' "$stage/dreamarena-dapp.service"
           npm ci --omit=dev --no-audit --no-fund --prefix "$stage"
           test -f "$stage/public/index.html"
           test -f "$stage/arena-server.cjs"
