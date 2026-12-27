@@ -50,3 +50,15 @@ jobs:
           curl --noproxy '*' -k -sS --max-time 8 --resolve dreamarena.one:8443:127.0.0.1 -o /dev/null -w "origin API 8443: %{http_code}\\n" https://dreamarena.one:8443/api/health || true
           ss -ltn '( sport = :80 or sport = :443 or sport = :8443 )' 2>/dev/null || true
           grep -RhE '^[[:space:]]*(return|proxy_pass|listen)[[:space:]]' /etc/nginx/sites-enabled 2>/dev/null || true
+          echo "=== Port 443 owner and content ==="
+          ss -ltnp '( sport = :443 or sport = :8443 )' 2>/dev/null || true
+          ps -eo user,comm | grep -E 'nginx|caddy|apache|traefik|haproxy|docker|cloudflared|node' | head -40 || true
+          ls -l /etc/nginx/sites-enabled || true
+          sha256sum /var/www/dreamarena/current/public/index.html
+          for port in 443 8443; do
+            curl --noproxy '*' -k -sS --max-time 8 --resolve "dreamarena.one:$port:127.0.0.1" "https://dreamarena.one:$port/" -o "/tmp/dreamarena-origin-$port.html" || true
+            sha256sum "/tmp/dreamarena-origin-$port.html" 2>/dev/null || true
+            curl --noproxy '*' -k -sS --max-time 8 --resolve "dreamarena.one:$port:127.0.0.1" -D - -o /dev/null "https://dreamarena.one:$port/" | grep -iE '^(HTTP/|server:|location:|content-type:)' || true
+          done
+          echo "=== Domain site routing files ==="
+          grep -Rl 'server_name dreamarena.one' /etc/nginx/sites-enabled 2>/dev/null || true
