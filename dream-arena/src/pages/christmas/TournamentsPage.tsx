@@ -1,4 +1,5 @@
 import { MiniPineIcon } from '../../components/ChristmasDecor';
+import SnowOnBorder from '../../components/SnowOnBorder';
 import React from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { ArrowLeft, Play } from 'lucide-react';
@@ -67,8 +68,9 @@ export default function TournamentsPage() {
       {live.cards.map(card=>{
         const tierId=tierMap[card.tier]; if (!tierId) return null;
         const tier=TOURNAMENT_TIERS[tierId];
-        return <article key={card.tier} className="arena-room-card clay-card overflow-hidden">
-          <div className="aspect-[16/9] overflow-hidden"><img src={tier.artworkSrc} alt={tier.artworkAlt} className="w-full h-full object-cover"/></div>
+        return <article key={card.tier} className="arena-room-card clay-card relative">
+          <SnowOnBorder />
+          <div className="aspect-[16/9] overflow-hidden rounded-t-[24px]"><img src={tier.artworkSrc} alt={tier.artworkAlt} className="w-full h-full object-cover"/></div>
           <div className="p-5 space-y-4">
             <h2 className="font-display font-bold text-xl">{card.gameName}</h2>
             <div className="grid grid-cols-2 gap-3">

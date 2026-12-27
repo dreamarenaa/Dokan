@@ -2,7 +2,7 @@ name: Publish Dream Arena read-only preview
 on:
   push:
     branches: [dream-arena-rooms]
-    paths: ['.github/workflows/dreamarena-preview-publish.yml']
+    paths: ['.github/workflows/dreamarena-preview-publish.yml', 'dream-arena/src/components/SnowOnBorder.*', 'dream-arena/src/pages/christmas/TournamentsPage.tsx']
   workflow_dispatch:
 permissions:
   contents: read
@@ -25,6 +25,8 @@ jobs:
         with:
           node-version: '24'
       - run: npm ci --no-audit --no-fund
+      - name: Type check
+        run: npm run lint
       - name: Build read-only preview
         run: |
           set -euo pipefail
