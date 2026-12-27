@@ -1,0 +1,92 @@
+name: Publish Dream Arena read-only preview
+on:
+  push:
+    branches: [dream-arena-rooms]
+    paths: ['.github/workflows/dreamarena-preview-publish.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: dreamarena-preview-publish
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: [self-hosted, linux, Dreamarena]
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash
+        working-directory: dream-arena
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+      - run: npm ci --no-audit --no-fund
+      - name: Build read-only preview
+        run: |
+          set -euo pipefail
+          ARENA_BASE_PATH=/ VITE_ARENA_STATIC_DEMO=false npx vite build --outDir preview-public
+          test -s preview-public/index.html
+          npx esbuild server/arenaMainnetServer.ts --bundle --platform=node --target=node18 --format=cjs --outfile=preview-server.cjs
+      - name: Smoke test preview
+        run: |
+          set -euo pipefail
+          TON_NETWORK=mainnet MAINNET_ARENA_ORIGIN=https://dreamarena.one ARENA_DIST_DIR="$PWD/preview-public" PORT=43103 node preview-server.cjs >/tmp/dreamarena-preview-smoke.log 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          for i in {1..20}; do
+            if curl -fsS http://127.0.0.1:43103/api/health >/dev/null; then break; fi
+            sleep 1
+          done
+          curl -fsS http://127.0.0.1:43103/api/health | node -e "let s='';process.stdin.on('data',d=>s+=d).on('end',()=>{let x=JSON.parse(s);if(!x.ok||x.paymentsEnabled!==false)process.exit(1)})"
+          curl -fsS http://127.0.0.1:43103/ >/dev/null
+      - name: Publish static release to configured Nginx root
+        run: |
+          set -euo pipefail
+          umask 022
+          root=/var/www/dreamarena
+          release="$root/releases/preview-$GITHUB_SHA"
+          if test -e "$root/current" && ! test -L "$root/current"; then
+            echo "Current is a directory; refusing to replace it"
+            exit 1
+          fi
+          mkdir -p "$release/public"
+          cp -a preview-public/. "$release/public/"
+          install -m 644 preview-server.cjs "$release/preview-server.cjs"
+          cat > "$release/dreamarena-preview.service" <<'UNIT'
+          [Unit]
+          Description=Dream Arena read-only preview
+          After=network.target
+          [Service]
+          Type=simple
+          User=github-runner
+          WorkingDirectory=/var/www/dreamarena/current
+          Environment=TON_NETWORK=mainnet
+          Environment=MAINNET_ARENA_ORIGIN=https://dreamarena.one
+          Environment=ARENA_DIST_DIR=/var/www/dreamarena/current/public
+          Environment=PORT=3103
+          ExecStart=/usr/bin/env node /var/www/dreamarena/current/preview-server.cjs
+          Restart=on-failure
+          NoNewPrivileges=true
+          PrivateTmp=true
+          [Install]
+          WantedBy=multi-user.target
+          UNIT
+          cat > "$release/nginx-preview-locations.conf" <<'NGINX'
+          location /api/ {
+              proxy_pass http://127.0.0.1:3103;
+              proxy_set_header Host $host;
+              proxy_set_header X-Forwarded-Proto $scheme;
+          }
+          NGINX
+          if test -L "$root/current"; then echo "Previous release: $(readlink "$root/current")"; fi
+          ln -sfn "$release" "$root/.current-$GITHUB_SHA"
+          mv -Tf "$root/.current-$GITHUB_SHA" "$root/current"
+          test -s "$root/current/public/index.html"
+          echo "Published static preview: $release"
+      - name: Check public domain
+        run: |
+          curl -sS -L --max-time 20 -o /dev/null -w 'dreamarena.one HTTP %{http_code}\n' https://dreamarena.one/ || true
