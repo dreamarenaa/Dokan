@@ -44,3 +44,9 @@ jobs:
           namei -l /var/www/dreamarena/current/public/index.html || true
           echo "=== Nginx site directives ==="
           grep -RhE '^[[:space:]]*(listen|server_name|root|location|try_files|proxy_pass)[[:space:]]' /etc/nginx/sites-enabled 2>/dev/null || true
+          echo "=== TLS origin and routing ==="
+          curl --noproxy '*' -k -sS --max-time 8 --resolve dreamarena.one:8443:127.0.0.1 -o /dev/null -w "origin 8443: %{http_code} bytes=%{size_download}\\n" https://dreamarena.one:8443/ || true
+          curl --noproxy '*' -sS --max-time 8 -H 'Host: dreamarena.one' -o /dev/null -w "origin 80: %{http_code} bytes=%{size_download}\\n" http://127.0.0.1/ || true
+          curl --noproxy '*' -k -sS --max-time 8 --resolve dreamarena.one:8443:127.0.0.1 -o /dev/null -w "origin API 8443: %{http_code}\\n" https://dreamarena.one:8443/api/health || true
+          ss -ltn '( sport = :80 or sport = :443 or sport = :8443 )' 2>/dev/null || true
+          grep -RhE '^[[:space:]]*(return|proxy_pass|listen)[[:space:]]' /etc/nginx/sites-enabled 2>/dev/null || true
