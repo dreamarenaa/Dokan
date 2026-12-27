@@ -35,3 +35,12 @@ jobs:
             curl -sS --max-time 10 -o /dev/null -w "$host: %{http_code}\\n" "https://$host/" || true
           done
           if sudo -n true 2>/dev/null; then echo "sudo: available"; else echo "sudo: unavailable"; fi
+          echo "=== Origin checks ==="
+          for url in http://dreamarena.one/ https://dreamarena.one/; do
+            curl --noproxy '*' -k -sS --max-time 8 --resolve dreamarena.one:80:127.0.0.1 --resolve dreamarena.one:443:127.0.0.1 -o /dev/null -w "origin $url: %{http_code} bytes=%{size_download}\\n" "$url" || true
+          done
+          curl --noproxy '*' -sS --max-time 12 -o /dev/null -w "public direct: %{http_code} bytes=%{size_download}\\n" https://dreamarena.one/ || true
+          echo "=== Published permissions ==="
+          namei -l /var/www/dreamarena/current/public/index.html || true
+          echo "=== Nginx site directives ==="
+          grep -RhE '^[[:space:]]*(listen|server_name|root|location|try_files|proxy_pass)[[:space:]]' /etc/nginx/sites-enabled 2>/dev/null || true
