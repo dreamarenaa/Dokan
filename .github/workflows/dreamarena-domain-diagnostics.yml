@@ -1,0 +1,37 @@
+name: Dream Arena domain diagnostics
+on:
+  push:
+    branches: [dream-arena-rooms]
+    paths: ['.github/workflows/dreamarena-domain-diagnostics.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  diagnose:
+    runs-on: [self-hosted, linux, Dreamarena]
+    timeout-minutes: 5
+    steps:
+      - name: Inspect web routing and release permissions
+        shell: bash
+        run: |
+          set -u
+          echo "runner=$(id -un)"
+          for service in nginx dreamarena-dapp postgresql redis-server; do
+            echo "$service: $(systemctl is-active "$service" 2>/dev/null || true)"
+          done
+          for dir in /var/www/dreamarena /var/www/dreamarena/releases /var/www/dreamarena/dapp-current /etc/nginx/sites-enabled; do
+            if test -d "$dir"; then
+              stat -c '%n %U %a' "$dir"
+              if test -w "$dir"; then echo "writable: $dir"; fi
+            else echo "missing: $dir"; fi
+          done
+          echo "=== Enabled routes ==="
+          grep -RhE '^[[:space:]]*(server_name|root|proxy_pass)[[:space:]]' /etc/nginx/sites-enabled 2>/dev/null || true
+          echo "=== Local health ==="
+          for port in 3101 3102 3103; do
+            curl -sS --max-time 2 -o /dev/null -w "port $port: %{http_code}\\n" "http://127.0.0.1:$port/api/health" 2>/dev/null || true
+          done
+          for host in dreamarena.one dapp.dreamarena.one; do
+            curl -sS --max-time 10 -o /dev/null -w "$host: %{http_code}\\n" "https://$host/" || true
+          done
+          if sudo -n true 2>/dev/null; then echo "sudo: available"; else echo "sudo: unavailable"; fi
