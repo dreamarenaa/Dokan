@@ -21,7 +21,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          echo '80f1d1d4499a24177d65f5e42c6d7aa2c1b496d0128e111cba613e6bd6483ae9  deploy-artifacts/dream-upload-public.tar.gz' | sha256sum -c -
+          echo '05bc8ba99f2c1c171ab64e21c28fdfce1d4bcd4b7595d7c02b45469b544779b8  deploy-artifacts/dream-upload-public.tar.gz' | sha256sum -c -
           root=/var/www/dreamarena
           release="$root/releases/upload-$GITHUB_SHA"
           test -L "$root/current" || { echo "Current release is not a symlink"; exit 1; }
