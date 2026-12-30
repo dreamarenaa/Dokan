@@ -11,9 +11,17 @@ concurrency:
 jobs:
   verify:
     if: github.ref == 'refs/heads/dreamarena-production-phase01-02'
-    runs-on: [self-hosted, linux, dreamarena-production]
+    runs-on: dreamarena-production
     timeout-minutes: 35
     steps:
+      - name: Assert dedicated runner identity before checkout
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$RUNNER_NAME" = dreamarena-new
+          test "$RUNNER_OS" = Linux
+          test "$(id -un)" = dreamarena-runner
+          printf 'Verified runner: %s (%s)\n' "$RUNNER_NAME" "$RUNNER_OS"
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
