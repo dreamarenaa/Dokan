@@ -11,7 +11,7 @@ concurrency:
 jobs:
   verify:
     if: github.ref == 'refs/heads/dreamarena-production-phase01-02'
-    runs-on: [self-hosted, linux, Dreamarena]
+    runs-on: [self-hosted, linux, dreamarena-production]
     timeout-minutes: 35
     steps:
       - uses: actions/checkout@v6
