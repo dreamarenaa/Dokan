@@ -1,0 +1,7 @@
+[Unit]
+Description=Daily Dream Arena private database backup
+[Timer]
+OnCalendar=daily
+Persistent=true
+[Install]
+WantedBy=timers.target

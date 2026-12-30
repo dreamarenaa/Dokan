@@ -1,3 +1,4 @@
+async function fetchAdminData(url:string):Promise<any>{ const r=await fetch(url); if(!r.ok) throw new Error('Admin data unavailable');return r.json(); }
 import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { ShieldAlert, TrendingUp, DollarSign, Wallet, ArrowUpRight, ArrowDownLeft, Calendar, Users, RefreshCw, Activity, ChevronLeft, ArrowLeft, ShieldCheck, Search, UserMinus, UserPlus, Heart, Smile, BarChart3, Star, Gift, Key, Send, Trophy } from 'lucide-react';
@@ -6,7 +7,6 @@ import { DREAM_TREE_ICON_PATH } from '../lib/christmasIcons';
 import TournamentManagementTab from '../components/TournamentManagementTab';
 import { Link, Navigate, useNavigate } from 'react-router-dom';
 import { useSupabase, getTelegramAuthHeaders } from '../contexts/SupabaseContext';
-import { supabase } from '../lib/supabaseClient';
 import { triggerHaptic } from '../lib/haptic';
 import { formatDecimalNumber } from '../lib/gameLogic';
 
@@ -527,7 +527,8 @@ export default function Dashboard() {
   };
 
   // Authorized Wallet constraint check - Supporting both Admin wallets
-  const isAuthorized = address === "UQBGQwtjWI4bn0pAM3jIbkQn-gIyhJFzJ-LBcmT8pMORNAKb" || address === "UQAkzpf6z-979xQ_ec6uQlgEucJHAxPai8rDGnU9-oK1C6T6";
+  const [isAuthorized,setIsAuthorized] = useState(false);
+  useEffect(()=>{fetch("/api/admin/status").then(r=>setIsAuthorized(r.ok)).catch(()=>setIsAuthorized(false));},[]);
 
   const fetchAllUsersList = async (isSilent = false) => {
     if (!address || !isAuthorized) return;
@@ -698,11 +699,7 @@ export default function Dashboard() {
         setXpAdjustInput('');
         
         // Refresh states
-        const { data: updatedUserData } = await supabase
-          .from('users')
-          .select('uid, display_name, photo_url, points, balance')
-          .eq('uid', targetUid)
-          .maybeSingle();
+        const { data: updatedUserData } = await fetchAdminData('/api/admin/user?uid='+encodeURIComponent(targetUid));
 
         if (updatedUserData) {
           let is_banned = false;
@@ -790,10 +787,7 @@ export default function Dashboard() {
 
   const fetchBannedUsers = async () => {
     try {
-      const { data } = await supabase
-        .from('users')
-        .select('uid, display_name, photo_url, points, balance')
-        .like('photo_url', '%"is_banned":true%');
+      const { data } = await fetchAdminData('/api/admin/users/banned');
       
       if (data) {
         const processed = data.map(u => {
@@ -820,11 +814,7 @@ export default function Dashboard() {
     setSearching(true);
     setSearchedUser(null);
     try {
-      const { data } = await supabase
-        .from('users')
-        .select('uid, display_name, photo_url, points, balance')
-        .eq('uid', searchAddress.trim())
-        .maybeSingle();
+      const { data } = await fetchAdminData('/api/admin/user?uid='+encodeURIComponent(searchAddress.trim()));
 
       if (data) {
         let is_banned = false;
@@ -919,19 +909,14 @@ export default function Dashboard() {
       if (!isSilent) setLoadingStats(true);
       try {
         // Fetch total users from public.users
-        const { count: usersCount, error: usersErr } = await supabase
-          .from('users')
-          .select('*', { count: 'exact', head: true });
+        const { count: usersCount, error: usersErr } = await fetchAdminData('/api/admin/count/users');
         
         if (usersCount) {
           setTotalUsersCount(usersCount);
         }
 
         // Fetch pending withdrawals count
-        const { count: wdCount } = await supabase
-          .from('withdrawals')
-          .select('*', { count: 'exact', head: true })
-          .eq('status', 'pending');
+        const { count: wdCount } = await fetchAdminData('/api/admin/count/withdrawals');
         
         if (wdCount !== null) {
           setPendingWithdrawalsCount(wdCount);
@@ -1188,7 +1173,7 @@ export default function Dashboard() {
               Admin Wallet Credit
             </span>
             <span className="text-xs font-black text-white font-mono">
-              {Number(profile?.balance ?? 0).toFixed(2)} GRAM
+              {profile?.balance === undefined ? "—" : Number(profile.balance).toFixed(2)} GRAM
             </span>
           </div>
           <button
@@ -2324,11 +2309,7 @@ export default function Dashboard() {
                       setSearching(true);
                       setSearchedUser(null);
                       try {
-                        const { data } = await supabase
-                           .from('users')
-                           .select('uid, display_name, photo_url, points, balance')
-                           .eq('uid', user.uid)
-                           .maybeSingle();
+                        const { data } = await fetchAdminData('/api/admin/user?uid='+encodeURIComponent(user.uid));
 
                         if (data) {
                           let is_banned = false;

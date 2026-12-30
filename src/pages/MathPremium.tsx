@@ -1094,7 +1094,7 @@ export default function MathPremium() {
                 <div className="flex items-center gap-1.5 bg-white/[0.04] px-2.5 py-1 rounded-xl border border-white/5 wallet-balance-text">
                   <Wallet className="w-3.5 h-3.5 text-white" />
                   <span className="text-[10px] font-black text-white/90 font-mono">
-                    {(profile?.balance || 0).toFixed(2)} <span className="text-white">GRAM</span>
+                    {profile?.balance === undefined ? "—" : profile.balance.toFixed(2)} <span className="text-white">GRAM</span>
                   </span>
                 </div>
               </div>

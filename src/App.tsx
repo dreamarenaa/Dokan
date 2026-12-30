@@ -56,9 +56,8 @@ function TonConnectThemeSyncer() {
 
 // Simplified Admin Check
 const AdminRoute = ({ children }: { children: React.ReactNode }) => {
-  const { address } = useSupabase();
-  const isAdmin = address === "UQAkzpf6z-979xQ_ec6uQlgEucJHAxPai8rDGnU9-oK1C6T6" || address === "UQBGQwtjWI4bn0pAM3jIbkQn-gIyhJFzJ-LBcmT8pMORNAKb";
-  
+  const [isAdmin,setIsAdmin]=React.useState(false);
+  React.useEffect(()=>{fetch('/api/admin/status').then(r=>setIsAdmin(r.ok)).catch(()=>setIsAdmin(false));},[]);
   if (!isAdmin) {
     return <div className="p-10 text-white text-center font-bold">Unauthorized</div>;
   }
@@ -79,7 +78,6 @@ function AppContent() {
 
   // Preview Mode for Suspended page design testing
   const isPreviewBan = typeof window !== 'undefined' && (
-    window.location.search.includes('preview_ban=true') || 
     window.location.pathname === '/suspended'
   );
 
@@ -94,7 +92,6 @@ function AppContent() {
   return (
     <BrowserRouter>
       <Routes>
-        <Route path="/christmas-icons-preview" element={<ChristmasIconsPreview />} />
         <Route path="/" element={<Layout />}>
           <Route index element={<Homepage />} />
           <Route path="dashboard" element={<AdminRoute><Dashboard /></AdminRoute>} />
@@ -172,7 +169,7 @@ class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundaryState> {
 }
 
 export default function App() {
-  const manifestUrl = "https://dreamarenaa.github.io/TON-SDK/tonconnect-manifest.json";
+  const manifestUrl = window.location.origin + "/tonconnect-manifest.json";
   
   const [currentTheme, setCurrentTheme] = React.useState<THEME>(() => {
     if (typeof window !== 'undefined' && document.documentElement.classList.contains('light')) {

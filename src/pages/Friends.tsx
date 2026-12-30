@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react';
 import { useSupabase, getTelegramAuthHeaders, normalizeAddress } from '../contexts/SupabaseContext';
-import { supabase } from '../lib/supabaseClient';
 import { triggerHaptic, triggerHapticNotification, triggerHapticSelection } from '../lib/haptic';
 import { LoadingDots } from '../components/SplashScreen';
 import { toast } from 'sonner';
@@ -91,54 +90,12 @@ export default function Friends() {
     return {};
   };
 
-  const saveMetadata = async (metadata: ReferralMetadata) => {
-    if (!address) return;
-    const jsonStr = JSON.stringify(metadata);
-    const { error } = await supabase
-      .from('users')
-      .update({ photo_url: jsonStr })
-      .eq('uid', address);
-    
-    if (error) {
-      console.error("Failed to update user metadata:", error);
-      toast.error("Failed to save referral data.");
-    }
+  const fetchRecruits = async (silent=false) => {
+    if(!profile?.uid) {setLoading(false);return;}
+    try {if(!silent)setLoading(true);const response=await fetch('/api/me/referrals');
+      if(!response.ok){setRecruits([]);return;}const data=await response.json();setRecruits(data.recruits);
+    } catch {setRecruits([]);} finally {if(!silent)setLoading(false);}
   };
-
-  // Fetch real recruits from Supabase
-  const fetchRecruits = async (silent = false) => {
-    if (!profile?.uid) {
-      if (!silent) setLoading(false);
-      return;
-    }
-    try {
-      if (!silent) setLoading(true);
-      const { data, error } = await supabase
-        .from('users')
-        .select('*')
-        .eq('referred_by', profile.uid)
-        .order('created_at', { ascending: false });
-
-      if (error) {
-        const isNetworkError =
-          /failed to fetch|networkerror|fetch failed|load failed/i.test(
-            `${error.message || ''} ${error.details || ''}`
-          );
-        if (isNetworkError) {
-          console.warn("Supabase unreachable; unable to refresh recruits list.");
-        } else {
-          console.warn("Error fetching recruits:", error.message || error);
-        }
-      } else if (data) {
-        setRecruits(data);
-      }
-    } catch (err) {
-      console.warn("Unexpected error fetching recruits:", err);
-    } finally {
-      if (!silent) setLoading(false);
-    }
-  };
-
   const fetchTournamentReferrals = async () => {
     if (!address) {
       setTourneyRefSummary(null);
@@ -172,22 +129,8 @@ export default function Friends() {
     if (profile?.uid) {
       fetchRecruits();
       
-      // Real-time updates for recruits
-      const channel = supabase
-        .channel(`recruits_${profile.uid}`)
-        .on('postgres_changes', {
-          event: '*',
-          schema: 'public',
-          table: 'users',
-          filter: `referred_by=eq.${profile.uid}`
-        }, () => {
-          fetchRecruits(true);
-        })
-        .subscribe();
-
-      return () => {
-        supabase.removeChannel(channel);
-      };
+      const timer=setInterval(()=>void fetchRecruits(true),15000);
+      return ()=>clearInterval(timer);
     }
   }, [profile?.uid]);
 

@@ -1,9 +1,4 @@
-# Phase 01/02 infrastructure gate
-
-This isolated branch is not a Dokan merge target. The previous branch and its commit are the unchanged historical backup. The original ZIP stays private. The new workflow uses only the dedicated Dreamarena runner, with read-only repository permissions. A push runs validation, not an unreviewed public release.
-
-The source had a hardcoded Telegram bot token. Revoke/rotate it via BotFather before further use. Also rotate any TON API keys or wallet credentials previously stored in API responses, runtime JSON, Git history, or browser logs; do not send credentials in chat or GitHub. Historical copies are not rewritten. The staged application has no privileged credentials, no payment API, no WebSocket, no Telegram bot, no financial transaction, and no database migration. It is a protected read-only UI review, not the production tournament backend. Existing tournament, game and snow engines remain unchanged.
-
-Root provisioning is a separate gate. Review current services and routing, backups, permissions, free space, SSL validity/hostname/chain/private-key match before running bootstrap-stage.sh as root. Stage config is root-only; supply **existing isolated staging** Supabase URL and **public anon/publishable** key, with restrictive RLS. Do not use a production project or a service-role key. Stage health checks actual database HTTP readiness for users, blockchain_transactions and withdrawals; it is not a substitute for a complete RLS or accounting audit. No fake health success.
-
-After root provisioning, owner can authorize a stage-only deploy by creating a root-owned 0644 /etc/dreamarena-stage/deploy-approved marker. On verified workflow rerun, the deploy script builds immutable SHA-named release, switches symlink atomically, checks runtime readiness and rolls back on failure. Root must enable the unit only after readiness and successful initial start. Keep previous releases and existing backups; no automatic release pruning. Verify Nginx with nginx -t, use the provided configuration only after taking a backup and removing conflicts under explicit owner authorization. Create a strong htpasswd using interactive input, root-owned readable only by Nginx worker group. Ensure unauthenticated requests return 401, HTTPS chain verifies, HTTP redirects, authenticated health returns 200, then enable the systemd unit and test reboot recovery. Do not make the site public without authentication.
+# Deployment
+Use [PRIVATE-STAGE.md](PRIVATE-STAGE.md) only. Legacy phase 01/02 runner scripts
+are disabled in this branch; no GitHub Actions deployment. Do not replace
+existing Nginx/systemd configuration without owner review and backup.

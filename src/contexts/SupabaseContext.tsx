@@ -1,6 +1,5 @@
 import { isFinancialOperationAvailable } from '../lib/releasePolicy';
 import React, { createContext, useContext, useEffect, useState } from 'react';
-import { supabase } from '../lib/supabaseClient';
 import { useTonAddress, useTonConnectUI } from '@tonconnect/ui-react';
 import { toast } from 'sonner';
 import { calculateNewGroup } from '../lib/gameLogic';
@@ -12,12 +11,7 @@ export const TREASURY_ADDRESS = '';
 
 // Cryptographic Proof of WebApp user authenticity headers
 export const getTelegramAuthHeaders = () => {
-  const telegram = (window as any).Telegram;
-  const initData = telegram?.WebApp?.initData || '';
-  return {
-    'Content-Type': 'application/json',
-    'Authorization': `Bearer ${initData}`
-  };
+  return { 'Content-Type': 'application/json' };
 };
 
 // Helper to normalize TON addresses for comparison by extracting the account ID
@@ -145,9 +139,48 @@ export function SupabaseProvider({ children }: { children: React.ReactNode }) {
     setRefreshTrigger(prev => prev + 1);
   };
 
+  // Telegram initData is exchanged once for an HttpOnly, expiring server session.
   useEffect(() => {
-    setIsAuthReady(true);
+    let active = true;
+    const run = async () => {
+      try {
+        let response = await fetch('/api/auth/session');
+        if (!response.ok) {
+          const initData = (window as any).Telegram?.WebApp?.initData;
+          if (!initData) return;
+          response = await fetch('/api/auth/telegram', {method:'POST', headers:getTelegramAuthHeaders(), body:JSON.stringify({initData})});
+        }
+        if (!response.ok) return;
+        if (active) setIsAuthReady(true);
+      } finally { if (active) setLoading(false); }
+    };
+    void run().catch(() => { if (active) setLoading(false); });
+    return () => {active=false;};
   }, []);
+
+  useEffect(() => {
+    if (!isAuthReady) return;
+    let active = true;
+    tonConnectUI.setConnectRequestParameters({state:'loading'});
+    const request = async () => {
+      const r = await fetch('/api/auth/wallet/challenge', {method:'POST',headers:getTelegramAuthHeaders(),body:'{}'});
+      const data = await r.json();
+      if (active && r.ok && data.challenge) tonConnectUI.setConnectRequestParameters({state:'ready',value:{tonProof:data.challenge}});
+    };
+    void request().catch(() => {});
+    const exit = tonConnectUI.onStatusChange(async wallet => {
+      if (!wallet || !('connectItems' in wallet)) return;
+      const item = wallet.connectItems?.tonProof;
+      if (!item || !('proof' in item)) return;
+      try {
+        const r = await fetch('/api/auth/wallet/proof',{method:'POST',headers:getTelegramAuthHeaders(),body:JSON.stringify({
+          address:wallet.account.address,network:wallet.account.chain,stateInit:wallet.account.walletStateInit,proof:item.proof
+        })});
+        if (r.ok && active) refreshProfile();
+      } catch {}
+    });
+    return () => {active=false;exit();};
+  },[isAuthReady,tonConnectUI]);
 
   useEffect(() => {
     const fetchConfig = async () => {
@@ -225,238 +258,25 @@ export function SupabaseProvider({ children }: { children: React.ReactNode }) {
   };
 
   useEffect(() => {
-    if (address && isAuthReady) {
-      if (!profile) {
-        setLoading(true);
-      }
-      
-      const fetchProfile = async () => {
-        try {
-          const { data, error } = await supabase
-            .from('users')
-            .select('*')
-            .eq('uid', address)
-            .maybeSingle();
-
-          if (error) {
-            const isNetworkError =
-              /failed to fetch|networkerror|fetch failed|load failed/i.test(
-                `${error.message || ''} ${error.details || ''}`
-              );
-            if (isNetworkError) {
-              console.warn("Supabase unreachable; using local fallback profile.");
-            } else {
-              console.warn("Profile fetch error; using local fallback profile:", error.message || error);
-            }
-            // Fallback to a local simulated profile to prevent breaking the UI
-            const localKey = `sim_profile_${address}`;
-            const cached = localStorage.getItem(localKey);
-            if (cached) {
-              try {
-                const parsed = JSON.parse(cached);
-                if (parsed.avatarIcon !== CHRISTMAS_STOCKING_ICON_FILE) {
-                  parsed.avatarIcon = CHRISTMAS_STOCKING_ICON_FILE;
-                  localStorage.setItem(localKey, JSON.stringify(parsed));
-                }
-                setProfile(parsed);
-                return;
-              } catch (e) {}
-            }
-            
-            // Generate a fresh beautiful local profile
-            const cleanRefCode = address.length >= 12 
-              ? address.substring(2, 12).toUpperCase() 
-              : address.substring(0, 10).toUpperCase();
-
-            const fallbackProfile: UserProfile = {
-              uid: address,
-              displayName: address.substring(0, 8) + "...",
-              photoURL: '',
-              avatarIcon: CHRISTMAS_STOCKING_ICON_FILE,
-              points: 0,
-              balance: 0,
-              claimablePrize: 0,
-              hasPass: false,
-              referralCode: cleanRefCode,
-              referredBy: null,
-              referrals: 0,
-              battlesWon: 0,
-              groupId: 1,
-              createdAt: new Date().toISOString(),
-              rank: 100,
-              isBanned: false,
-              banReason: ''
-            };
-            localStorage.setItem(localKey, JSON.stringify(fallbackProfile));
-            setProfile(fallbackProfile);
-          } else if (!data) {
-            console.log("Profile not found. Initializing a new user profile securely via server...");
-            try {
-              const response = await fetch('/api/user/init', {
-                method: 'POST',
-                headers: getTelegramAuthHeaders(),
-                body: JSON.stringify({ address })
-              });
-              const resData = await response.json();
-              const profileData = resData.profile || resData.user;
-              if (resData.ok && profileData) {
-                setProfile(mapProfile(profileData));
-              } else {
-                console.error("Failed to initialize user securely:", resData.error);
-                // Fallback local profile
-                const cleanRefCode = address.length >= 12 
-                  ? address.substring(2, 12).toUpperCase() 
-                  : address.substring(0, 10).toUpperCase();
-
-                const localKey = `sim_profile_${address}`;
-                const existingCached = localStorage.getItem(localKey);
-                const fixedAvatar = CHRISTMAS_STOCKING_ICON_FILE;
-
-                const fallbackProfile: UserProfile = {
-                  uid: address,
-                  displayName: address.substring(0, 8) + "...",
-                  photoURL: '',
-                  avatarIcon: fixedAvatar,
-                  points: 0,
-                  balance: 0,
-                  claimablePrize: 0,
-                  hasPass: false,
-                  referralCode: cleanRefCode,
-                  referredBy: null,
-                  referrals: 0,
-                  battlesWon: 0,
-                  groupId: 1,
-                  createdAt: new Date().toISOString(),
-                  rank: 100,
-                  isBanned: false,
-                  banReason: ''
-                };
-                localStorage.setItem(localKey, JSON.stringify(fallbackProfile));
-                setProfile(fallbackProfile);
-              }
-            } catch (initErr) {
-              console.error("Secure init request failed, falling back to clean offline profile:", initErr);
-              const cleanRefCode = address.length >= 12 
-                ? address.substring(2, 12).toUpperCase() 
-                : address.substring(0, 10).toUpperCase();
-
-              const localKey = `sim_profile_${address}`;
-              const existingCached = localStorage.getItem(localKey);
-              const fixedAvatar = CHRISTMAS_STOCKING_ICON_FILE;
-
-              const fallbackProfile: UserProfile = {
-                uid: address,
-                displayName: address.substring(0, 8) + "...",
-                photoURL: '',
-                avatarIcon: fixedAvatar,
-                points: 0,
-                balance: 0,
-                claimablePrize: 0,
-                hasPass: false,
-                referralCode: cleanRefCode,
-                referredBy: null,
-                referrals: 0,
-                battlesWon: 0,
-                groupId: 1,
-                createdAt: new Date().toISOString(),
-                rank: 100,
-                isBanned: false,
-                banReason: ''
-              };
-              localStorage.setItem(localKey, JSON.stringify(fallbackProfile));
-              setProfile(fallbackProfile);
-            }
-          } else {
-            const mapped = mapProfile(data);
-            setProfile(mapped);
-            if (!mapped.avatarIcon) {
-              try {
-                const response = await fetch('/api/user/init', {
-                  method: 'POST',
-                  headers: getTelegramAuthHeaders(),
-                  body: JSON.stringify({ address })
-                });
-                const resData = await response.json();
-                const profileData = resData.profile || resData.user;
-                if (resData.ok && profileData) {
-                  setProfile(mapProfile(profileData));
-                }
-              } catch (e) {
-                console.warn("Could not backfill avatar_icon via server.");
-              }
-            }
-          }
-        } catch (err) {
-          console.warn("Unexpected error in fetchProfile; falling back to local profile:", err);
-          const localKey = `sim_profile_${address}`;
-          const cached = localStorage.getItem(localKey);
-          if (cached) {
-            try {
-              const parsed = JSON.parse(cached);
-              if (parsed.avatarIcon !== CHRISTMAS_STOCKING_ICON_FILE) {
-                parsed.avatarIcon = CHRISTMAS_STOCKING_ICON_FILE;
-                localStorage.setItem(localKey, JSON.stringify(parsed));
-              }
-              setProfile(parsed);
-              return;
-            } catch (e) {}
-          }
-          const cleanRefCode = address.length >= 12
-            ? address.substring(2, 12).toUpperCase()
-            : address.substring(0, 10).toUpperCase();
-          const fallbackProfile: UserProfile = {
-            uid: address,
-            displayName: address.substring(0, 8) + "...",
-            photoURL: '',
-            avatarIcon: CHRISTMAS_STOCKING_ICON_FILE,
-            points: 0,
-            balance: 0,
-            claimablePrize: 0,
-            hasPass: false,
-            referralCode: cleanRefCode,
-            referredBy: null,
-            referrals: 0,
-            battlesWon: 0,
-            groupId: 1,
-            createdAt: new Date().toISOString(),
-            rank: 100,
-            isBanned: false,
-            banReason: ''
-          };
-          localStorage.setItem(localKey, JSON.stringify(fallbackProfile));
-          setProfile(fallbackProfile);
-        } finally {
-          setLoading(false);
+    let active = true;
+    setProfile(null);
+    if (!address || !isAuthReady) {setLoading(false); return;}
+    const fetchProfile = async () => {
+      try {
+        const r=await fetch('/api/me/profile');
+        if(!r.ok) {if(active)setProfile(null);return;}
+        const {profile:p}=await r.json();
+        if (!p || normalizeAddress(p.uid)!==normalizeAddress(address) || p.available_nano===null || p.claimable_nano===null) {
+          if(active)setProfile(null);return;
         }
-      };
-      
-      fetchProfile();
-      
-      // Realtime
-      const channel = supabase
-        .channel(`user_profile_${address}`)
-        .on('postgres_changes', { 
-          event: '*', 
-          schema: 'public', 
-          table: 'users', 
-          filter: `uid=eq.${address}` 
-        }, (payload) => {
-          console.log("Real-time profile update:", payload);
-          if (payload.new) {
-            setProfile(mapProfile(payload.new));
-          }
-        })
-        .subscribe();
-        
-      return () => {
-        supabase.removeChannel(channel);
-      };
-    } else if (isAuthReady) {
-      // If auth is ready but no address, we are not loading anymore
-      setProfile(null);
-      setLoading(false);
-    }
-  }, [address, isAuthReady, refreshTrigger]);
+        // Display compatibility only; financial arithmetic is never performed using these numbers.
+        if(active)setProfile(mapProfile({...p,uid:address,balance:Number(p.available_nano)/1e9,claimable_prize:Number(p.claimable_nano)/1e9}));
+      } catch {if(active)setProfile(null);} finally {if(active)setLoading(false);}
+    };
+    void fetchProfile();
+    const timer=setInterval(fetchProfile,15000);
+    return ()=>{active=false;clearInterval(timer);};
+  },[address,isAuthReady,refreshTrigger]);
 
   // Periodic user activity heartbeat ping to keep session online
   useEffect(() => {
@@ -480,40 +300,6 @@ export function SupabaseProvider({ children }: { children: React.ReactNode }) {
     return () => clearInterval(interval);
   }, [address]);
 
-  const mapStats = (data: any): GlobalStats => ({
-    totalPrizePool: data.total_prize_pool,
-    totalPurchases: data.total_purchases,
-    seasonId: data.season_id,
-    endsAt: data.ends_at,
-    currentGroupId: data.current_group_id,
-    currentGroupCount: data.current_group_count,
-    activePlayers: data.active_players,
-    totalBattles: data.total_battles
-  });
-
-  useEffect(() => {
-    const fetchStats = async () => {
-      const { data, error } = await supabase
-        .from('stats')
-        .select('*')
-        .eq('id', 'current')
-        .single();
-      if (data) setStats(mapStats(data));
-    };
-    fetchStats();
-
-    const channel = supabase
-      .channel('stats')
-      .on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'stats', filter: 'id=eq.current' }, (payload) => {
-        if (payload.new) setStats(mapStats(payload.new));
-      })
-      .subscribe();
-      
-    return () => {
-      supabase.removeChannel(channel);
-    };
-  }, []);
-
   useEffect(() => {
     const urlParams = new URLSearchParams(window.location.search);
     let refCode = urlParams.get('ref') || urlParams.get('tgWebAppStartParam') || urlParams.get('startapp');
@@ -532,79 +318,12 @@ export function SupabaseProvider({ children }: { children: React.ReactNode }) {
     }
   }, [address, profile]);
 
-  const addTransaction = async (type: string, amountStr: string, status: string, isPositive: boolean) => {
-    if (!address || !profile) return;
-    try {
-      let meta: any = {};
-      if (profile.photoURL && profile.photoURL.startsWith('{')) {
-        try {
-          meta = JSON.parse(profile.photoURL);
-        } catch (e) {
-          console.error("Failed to parse metadata", e);
-        }
-      }
-
-      const txId = 'tx_' + Math.random().toString(36).substring(2, 9).toUpperCase();
-      const newTx = {
-        id: txId,
-        type: type,
-        amount: amountStr,
-        date: new Date().toLocaleDateString('en-US', { 
-          month: 'short', 
-          day: '2-digit', 
-          year: 'numeric'
-        }) + ' - ' + new Date().toLocaleTimeString('en-US', { 
-          hour: '2-digit', 
-          minute: '2-digit',
-          hour12: false 
-        }),
-        status: status,
-        is_win: isPositive
-      };
-
-      const existingTxs = meta.transactions || [];
-      const updatedTxs = [newTx, ...existingTxs];
-
-      const updatedMeta = {
-        ...meta,
-        transactions: updatedTxs
-      };
-
-      const { error } = await supabase
-        .from('users')
-        .update({ photo_url: JSON.stringify(updatedMeta) })
-        .eq('uid', address);
-
-      if (error) {
-        console.error("Failed to add transaction:", error);
-      } else {
-        setProfile(prev => prev ? {
-          ...prev,
-          photoURL: JSON.stringify(updatedMeta)
-        } : null);
-      }
-    } catch (err) {
-      console.error("Unexpected error in addTransaction:", err);
-    }
+  // Client-side balance, transaction history and score writes are prohibited.
+  const addTransaction = async (_type:string,_amountStr:string,_status:string,_isPositive:boolean) => {
+    throw new Error('Transaction recording requires a verified server operation.');
   };
-
-  const updatePoints = async (pointsToAdd: number) => {
-    if (!address || !profile) return;
-    console.log(`[Supabase] Updating points: +${pointsToAdd} for ${address}. Current points: ${profile.points}`);
-    try {
-      const { error } = await supabase.from('users').update({
-        points: (profile.points || 0) + pointsToAdd,
-        battles_won: (profile.battlesWon || 0) + 1
-      }).eq('uid', address);
-      
-      if (error) {
-        console.error("[Supabase] Error updating points:", JSON.stringify(error, null, 2));
-      } else {
-        console.log("[Supabase] Points updated successfully.");
-      }
-    } catch (err) {
-      console.error("[Supabase] Unexpected error updating points:", err);
-    }
+  const updatePoints = async (_pointsToAdd:number) => {
+    throw new Error('Score updates require a verified server game session.');
   };
 
   const purchasePass = async (amountNano: string, silent = false) => {

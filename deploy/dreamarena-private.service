@@ -1,0 +1,26 @@
+[Unit]
+Description=Dream Arena isolated private PostgreSQL test stage
+After=network-online.target postgresql.service
+Wants=network-online.target
+[Service]
+Type=simple
+User=dreamarena-private
+Group=dreamarena-private
+WorkingDirectory=/opt/dreamarena-private/current
+EnvironmentFile=/etc/dreamarena-private/app.env
+ExecStart=/usr/bin/node /opt/dreamarena-private/current/dist/backend/server/stageEntry.cjs
+Restart=on-failure
+RestartSec=5
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+CapabilityBoundingSet=
+[Install]
+WantedBy=multi-user.target

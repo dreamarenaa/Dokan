@@ -5,7 +5,6 @@ import { motion, AnimatePresence } from 'motion/react';
 import { useSupabase, getTelegramAuthHeaders } from '../contexts/SupabaseContext';
 import { useTonConnectUI } from '@tonconnect/ui-react';
 import { toast } from 'sonner';
-import { supabase } from '../lib/supabaseClient';
 import { beginCell } from '@ton/core';
 import { triggerHaptic } from '../lib/haptic';
 import { CHRISTMAS_STOCKING_ICON_PATH } from '../lib/christmasIcons';
@@ -55,19 +54,11 @@ export default function Profile() {
   useEffect(() => {
     if (!profile?.groupId || !address) return;
     const fetchRank = async () => {
-      const { data, error } = await supabase
-        .from('users')
-        .select('uid')
-        .eq('group_id', profile.groupId)
-        .order('points', { ascending: false });
-      if (data) {
-        const index = data.findIndex(p => p.uid === address);
-        setRealRank(index !== -1 ? index + 1 : null);
-      }
+      try {const response=await fetch('/api/me/rank');if(!response.ok){setRealRank(null);return;}const data=await response.json();setRealRank(data.rank);}catch{setRealRank(null);}
     };
-    fetchRank();
-    const channel = supabase.channel('users').on('postgres_changes', { event: '*', schema: 'public', table: 'users', filter: `group_id=eq.${profile.groupId}` }, fetchRank).subscribe();
-    return () => { supabase.removeChannel(channel); };
+    void fetchRank();
+    const timer=setInterval(fetchRank,15000);
+    return ()=>clearInterval(timer);
   }, [address, profile?.groupId]);
 
   const handleWithdrawAction = async () => {
@@ -495,7 +486,7 @@ export default function Profile() {
                 )}
               </div>
               <div className="text-3xl font-black tracking-tighter text-white mt-1" style={{ lineHeight: '1.1' }}>
-                {profile?.balance !== undefined ? formatBalance(profile.balance) : "0.00"} <span className="text-xs font-bold text-white/40">GRAM</span>
+                {profile?.balance !== undefined ? formatBalance(profile.balance) : "—"} <span className="text-xs font-bold text-white/40">GRAM</span>
               </div>
             </div>
             <div className="bg-white/[0.04] border border-white/10 p-2.5 rounded-2xl text-white/80">

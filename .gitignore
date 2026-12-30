@@ -21,3 +21,7 @@ telegram_subscribers.json
 *.tar.gz
 *.zip
 *.bak
+*.dump
+*.dump.sha256
+*.pgpass
+legacy-exports/
