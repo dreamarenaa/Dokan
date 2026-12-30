@@ -1,0 +1,17 @@
+name: Dream Arena runner smoke test
+on:
+  push:
+    branches: [dreamarena-production-phase01-02]
+    paths: ['.github/workflows/dreamarena-runner-smoke.yml']
+permissions:
+  contents: read
+jobs:
+  runner-smoke:
+    runs-on: [self-hosted, linux, dreamarena-production]
+    timeout-minutes: 5
+    steps:
+      - name: Verify runner identity
+        run: |
+          hostname
+          id -un
+          test "$(id -un)" = dreamarena-runner
