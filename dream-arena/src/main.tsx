@@ -1,4 +1,4 @@
-import {StrictMode} from 'react';
+import {StrictMode, useEffect} from 'react';
 import {createRoot} from 'react-dom/client';
 import { Buffer } from 'buffer';
 
@@ -12,10 +12,18 @@ if (typeof globalThis !== 'undefined') {
 
 import App from './App.tsx';
 import './index.css';
+import { finishSplash } from './lib/finishSplash';
+
+function AppReady() {
+  useEffect(() => {
+    finishSplash();
+  }, []);
+  return <App />;
+}
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <App />
+    <AppReady />
   </StrictMode>,
 );
 

@@ -21,9 +21,9 @@ export const CURRENCY_CONFIG = {
 
 export const TOURNAMENT_POLICY = {
   capacity: 100,
-  launchWindowDays: 40,
+  launchWindowDays: 3,
   // Fixed ISO reference date for the 40-day Christmas opening window preview
-  launchWindowEndsAt: new Date(Date.now() + 40 * 24 * 60 * 60 * 1000).toISOString(),
+  launchWindowEndsAt: new Date(Date.now() + 72 * 60 * 60 * 1000).toISOString(),
   refundBeforeDeadline: false,
   refundAfterUnfilledDeadlinePercent: 100,
   officialAttemptsPerEntry: 1,

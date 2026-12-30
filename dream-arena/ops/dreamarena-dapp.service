@@ -1,0 +1,25 @@
+[Unit]
+Description=Dream Arena Dapp testnet API
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=dreamarena
+Group=dreamarena
+EnvironmentFile=/etc/dreamarena/dapp.env
+Environment=NODE_ENV=production
+Environment=PORT=3102
+Environment=ARENA_DIST_DIR=/var/www/dreamarena/dapp-current/public
+WorkingDirectory=/var/lib/dreamarena
+ExecStart=/usr/bin/node /var/www/dreamarena/dapp-current/arena-server.cjs
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/dreamarena
+
+[Install]
+WantedBy=multi-user.target

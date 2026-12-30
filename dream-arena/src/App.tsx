@@ -4,9 +4,11 @@ import { TonConnectUIProvider } from '@tonconnect/ui-react';
 import { Toaster } from 'sonner';
 import { ChristmasDemoProvider } from './contexts/ChristmasDemoContext';
 import TournamentLayout from './components/TournamentLayout';
-import TournamentsPage from './pages/christmas/TournamentsPage';
+import TournamentsPage, { RulesPage } from './pages/christmas/TournamentsPage';
+import { ArenaLiveProvider } from './components/ArenaLiveContext';
+import LiveGameRoute from './components/LiveGameRoute';
 import HistoryPage from './pages/christmas/HistoryPage';
-import WalletPage from './pages/christmas/WalletPage';
+import WalletPage from './components/ArenaWalletPage';
 import LeaderboardPage from './pages/christmas/LeaderboardPage';
 import PeekabooGamePage from './pages/christmas/PeekabooGamePage';
 import ReferralPage from './pages/christmas/ReferralPage';
@@ -69,13 +71,15 @@ export default function App() {
     <ErrorBoundary>
       <TonConnectUIProvider manifestUrl={manifestUrl} analytics={{ mode: 'off' }}>
         <ChristmasDemoProvider>
+          <ArenaLiveProvider>
           <BrowserRouter basename={import.meta.env.BASE_URL.replace(/\/$/, '') || '/'}>
             <Routes>
               <Route element={<TournamentLayout />}>
                 <Route index element={<TournamentsPage />} />
                 <Route path="tournaments" element={<Navigate to="/" replace />} />
                 <Route path="tournaments/:id/leaderboard" element={<LeaderboardPage />} />
-                <Route path="tournaments/:id/play" element={<PeekabooGamePage />} />
+                <Route path="tournaments/:id/play" element={<LiveGameRoute />} />
+                <Route path="rules/:tier" element={<RulesPage />} />
                 <Route path="history" element={<HistoryPage />} />
                 <Route path="wallet" element={<WalletPage />} />
                 <Route path="referral" element={<ReferralPage />} />
@@ -98,6 +102,7 @@ export default function App() {
               }}
             />
           </BrowserRouter>
+          </ArenaLiveProvider>
         </ChristmasDemoProvider>
       </TonConnectUIProvider>
     </ErrorBoundary>

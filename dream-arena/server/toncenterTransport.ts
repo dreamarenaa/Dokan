@@ -1,12 +1,15 @@
+import { distributedRequired, requireTonSlot, deferSharedTonSlot } from './toncenterDistributed.js';
 import axios, { AxiosAdapter, AxiosHeaders } from 'axios';
 
 type QueueState = { tail: Promise<unknown>; nextAt: number; blockedUntil: number; failures: number; keyIndex: number };
 export function createToncenterTransport(options: {
-  keys: () => string[];
+  keys: (url?: URL) => string[];
   requestsPerSecond: number;
   now?: () => number;
   sleep?: (ms: number) => Promise<void>;
   send?: AxiosAdapter;
+  beforeSend?: () => Promise<void>;
+  onBackoff?: (ms: number) => Promise<void>;
 }) {
   const now = options.now || Date.now;
   const sleep = options.sleep || (ms => new Promise(resolve => setTimeout(resolve, ms)));
@@ -17,15 +20,19 @@ export function createToncenterTransport(options: {
     const task = state.tail.then(async () => {
       const url = new URL(config.url || '', config.baseURL);
       // Never forward credentials to a custom RPC endpoint or an unexpected host.
-      if (!['toncenter.com', 'testnet.toncenter.com'].includes(url.hostname) || url.protocol !== 'https:')
+      const fallback = configuredFailover();
+      const approved = ['https://toncenter.com', 'https://testnet.toncenter.com'].includes(url.origin) ||
+        Boolean(fallback && url.origin === fallback.origin && url.pathname === '/api/v3/transactions');
+      if (!approved || url.protocol !== 'https:' || url.username || url.password)
         throw new Error('Unsupported TON Center endpoint.');
       const wait = Math.max(state.nextAt, state.blockedUntil) - now();
       if (wait > 0) await sleep(wait);
-      const keys = [...new Set(options.keys().map(k => k.trim()).filter(Boolean))];
+      const keys = [...new Set(options.keys(url).map(k => k.trim()).filter(Boolean))];
       const key = keys.length ? keys[state.keyIndex++ % keys.length] : '';
       const headers = AxiosHeaders.from(config.headers);
       headers.delete('X-API-Key');
       if (key) headers.set('X-API-Key', key);
+      if (options.beforeSend) await options.beforeSend();
       state.nextAt = now() + spacing;
       try {
         const response = await send({ ...config, headers, maxRedirects: 0 });
@@ -37,7 +44,9 @@ export function createToncenterTransport(options: {
         state.failures = 0;
         return response;
       } catch (error: any) {
-        if (error?.response?.status === 429 || Number(error?.response?.data?.code) === 429) {
+        if (error?.response?.status === 429 || Number(error?.response?.data?.code) === 429 ||
+            (error?.response?.status >= 500 && error?.response?.status <= 599) ||
+            ['ECONNABORTED','ETIMEDOUT','ECONNRESET','EAI_AGAIN'].includes(error?.code)) {
           state.failures++;
           const retryAfter = Number(error.response?.headers?.['retry-after']);
           const backoff = Math.min(60000, Math.max(
@@ -45,6 +54,7 @@ export function createToncenterTransport(options: {
             Number.isFinite(retryAfter) ? retryAfter * 1000 : 0
           ));
           state.blockedUntil = now() + backoff;
+          if (options.onBackoff) await options.onBackoff(backoff);
         }
         throw error;
       }
@@ -56,10 +66,24 @@ export function createToncenterTransport(options: {
 }
 
 // Keys must belong to the same configured network and share its plan quota.
+export function configuredFailover(): URL | null {
+  const value = process.env.TONCENTER_FAILOVER_BASE_URL;
+  if (!value) return null;
+  const url = new URL(value);
+  if (['https://toncenter.com','https://testnet.toncenter.com'].includes(url.origin) || url.protocol !== 'https:' || url.username || url.password || url.search || url.hash ||
+      url.pathname.replace(/\/$/, '') !== '/api/v3' || !process.env.TONCENTER_FAILOVER_API_KEY)
+    throw new Error('Invalid configured TON Center failover');
+  return url;
+}
+
 export const toncenterAdapter = createToncenterTransport({
-  keys: () => [process.env.TONCENTER_API_KEY || process.env.WITHDRAW_TONCENTER_API_KEY || '',
+  keys: (url) => configuredFailover()?.origin === url?.origin
+    ? [process.env.TONCENTER_FAILOVER_API_KEY || '']
+    : [process.env.TONCENTER_API_KEY || process.env.WITHDRAW_TONCENTER_API_KEY || '',
     process.env.TONCENTER_API_KEY_SECONDARY || ''],
-  requestsPerSecond: Number(process.env.TONCENTER_REQUESTS_PER_SECOND || 1)
+  requestsPerSecond: 1,
+  beforeSend: async () => { if (distributedRequired()) await requireTonSlot(); },
+  onBackoff: async ms => { if (distributedRequired()) await deferSharedTonSlot(ms); }
 });
 
 export async function toncenterRead(url: string) {
@@ -69,7 +93,9 @@ export async function toncenterRead(url: string) {
       return (await axios.get(url, { adapter: toncenterAdapter, timeout: 15000 })).data;
     } catch (error: any) {
       const limited = error?.response?.status === 429 || Number(error?.response?.data?.code) === 429;
-      if (!limited || attempt >= 2) throw error;
+      const transient = limited || (error?.response?.status >= 500 && error?.response?.status <= 599) ||
+        ['ECONNABORTED','ETIMEDOUT','ECONNRESET','EAI_AGAIN'].includes(error?.code);
+      if (!transient || attempt >= 3) throw error;
     }
   }
 }

@@ -1,0 +1,25 @@
+name: Inspect Dream Arena web routing
+on:
+  push:
+    branches: [dream-arena-rooms]
+    paths: ['.github/workflows/dreamarena-routing.yml']
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: [self-hosted, linux, Dreamarena]
+    timeout-minutes: 5
+    steps:
+      - name: Inspect public routing without secrets
+        shell: bash
+        run: |
+          set +e
+          echo "Site routing directives"
+          awk '/^[[:space:]]*(listen|server_name|root|location|proxy_pass|return|try_files)[[:space:]]/ {print}' /etc/nginx/sites-enabled/dreamarena.one
+          echo "DNS addresses"
+          getent ahostsv4 dreamarena.one | awk '{print $1}' | sort -u
+          echo "HTTP checks"
+          for url in http://dreamarena.one/ https://dreamarena.one/ https://dreamarena.one:8443/; do
+            printf '%s ' "$url"
+            curl --max-time 12 -sS -o /dev/null -w '%{http_code} remote=%{remote_ip}\\n' "$url" || true
+          done

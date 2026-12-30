@@ -8,9 +8,14 @@ import TelegramBot from 'node-telegram-bot-api';
 import crypto from 'crypto';
 import { WebSocketServer } from 'ws';
 import { processAutomaticWithdrawal, getHotWalletStatus, updateHotWalletRuntimeConfig } from './server/hotWallet.js';
+import { createArenaGateway } from './server/arenaGateway.js';
 import { registerChristmasRoutes } from './server/tournamentEngine.js';
 
 dotenv.config();
+// The legacy runtime must never be started on mainnet.
+if (process.env.TON_NETWORK === 'mainnet') {
+  throw new Error('Legacy server is disabled on mainnet');
+}
 
 const CONFIG_PATH = path.join(process.cwd(), 'system_config.json');
 
@@ -1033,6 +1038,15 @@ async function startServer() {
     }
   });
 
+  // The live arena requires an explicitly configured testnet ledger.
+  if (process.env.ARENA_TESTNET_ENABLED === 'true') {
+    const file = process.env.PAYMENT_LEDGER_PATH || '';
+    if (!path.isAbsolute(file)) throw new Error('Absolute PAYMENT_LEDGER_PATH required');
+    const gateway = createArenaGateway({ file, origin: process.env.ARENA_ORIGIN || '',
+      treasury: process.env.PAYMENT_TREASURY_ADDRESS || '' });
+    app.use('/api/arena-v1', gateway.router);
+  }
+
   // The archived wallet endpoints accept client-supplied addresses and scores.
   // Keep the real-money surface closed until wallet ownership, authoritative
   // gameplay and durable transactional accounting are implemented and reviewed.
@@ -1047,7 +1061,7 @@ async function startServer() {
   // Legacy money routes have a separate accounting system and are not used by
   // the Christmas app. Do not expose them through this build.
   app.use('/api', (req, res, next) => {
-    if (req.path.startsWith('/christmas/') || req.path === '/health-check') return next();
+    if (req.path.startsWith('/christmas/') || req.path.startsWith('/arena-v1/') || req.path === '/health-check') return next();
     return res.status(503).json({ ok: false, error: 'Legacy API is disabled in this build.' });
   });
 

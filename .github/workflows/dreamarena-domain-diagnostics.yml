@@ -1,0 +1,64 @@
+name: Dream Arena domain diagnostics
+on:
+  push:
+    branches: [dream-arena-rooms]
+    paths: ['.github/workflows/dreamarena-domain-diagnostics.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  diagnose:
+    runs-on: [self-hosted, linux, Dreamarena]
+    timeout-minutes: 5
+    steps:
+      - name: Inspect web routing and release permissions
+        shell: bash
+        run: |
+          set -u
+          echo "runner=$(id -un)"
+          for service in nginx dreamarena-dapp postgresql redis-server; do
+            echo "$service: $(systemctl is-active "$service" 2>/dev/null || true)"
+          done
+          for dir in /var/www/dreamarena /var/www/dreamarena/releases /var/www/dreamarena/dapp-current /etc/nginx/sites-enabled; do
+            if test -d "$dir"; then
+              stat -c '%n %U %a' "$dir"
+              if test -w "$dir"; then echo "writable: $dir"; fi
+            else echo "missing: $dir"; fi
+          done
+          echo "=== Enabled routes ==="
+          grep -RhE '^[[:space:]]*(server_name|root|proxy_pass)[[:space:]]' /etc/nginx/sites-enabled 2>/dev/null || true
+          echo "=== Local health ==="
+          for port in 3101 3102 3103; do
+            curl -sS --max-time 2 -o /dev/null -w "port $port: %{http_code}\\n" "http://127.0.0.1:$port/api/health" 2>/dev/null || true
+          done
+          for host in dreamarena.one dapp.dreamarena.one; do
+            curl -sS --max-time 10 -o /dev/null -w "$host: %{http_code}\\n" "https://$host/" || true
+          done
+          if sudo -n true 2>/dev/null; then echo "sudo: available"; else echo "sudo: unavailable"; fi
+          echo "=== Origin checks ==="
+          for url in http://dreamarena.one/ https://dreamarena.one/; do
+            curl --noproxy '*' -k -sS --max-time 8 --resolve dreamarena.one:80:127.0.0.1 --resolve dreamarena.one:443:127.0.0.1 -o /dev/null -w "origin $url: %{http_code} bytes=%{size_download}\\n" "$url" || true
+          done
+          curl --noproxy '*' -sS --max-time 12 -o /dev/null -w "public direct: %{http_code} bytes=%{size_download}\\n" https://dreamarena.one/ || true
+          echo "=== Published permissions ==="
+          namei -l /var/www/dreamarena/current/public/index.html || true
+          echo "=== Nginx site directives ==="
+          grep -RhE '^[[:space:]]*(listen|server_name|root|location|try_files|proxy_pass)[[:space:]]' /etc/nginx/sites-enabled 2>/dev/null || true
+          echo "=== TLS origin and routing ==="
+          curl --noproxy '*' -k -sS --max-time 8 --resolve dreamarena.one:8443:127.0.0.1 -o /dev/null -w "origin 8443: %{http_code} bytes=%{size_download}\\n" https://dreamarena.one:8443/ || true
+          curl --noproxy '*' -sS --max-time 8 -H 'Host: dreamarena.one' -o /dev/null -w "origin 80: %{http_code} bytes=%{size_download}\\n" http://127.0.0.1/ || true
+          curl --noproxy '*' -k -sS --max-time 8 --resolve dreamarena.one:8443:127.0.0.1 -o /dev/null -w "origin API 8443: %{http_code}\\n" https://dreamarena.one:8443/api/health || true
+          ss -ltn '( sport = :80 or sport = :443 or sport = :8443 )' 2>/dev/null || true
+          grep -RhE '^[[:space:]]*(return|proxy_pass|listen)[[:space:]]' /etc/nginx/sites-enabled 2>/dev/null || true
+          echo "=== Port 443 owner and content ==="
+          ss -ltnp '( sport = :443 or sport = :8443 )' 2>/dev/null || true
+          ps -eo user,comm | grep -E 'nginx|caddy|apache|traefik|haproxy|docker|cloudflared|node' | head -40 || true
+          ls -l /etc/nginx/sites-enabled || true
+          sha256sum /var/www/dreamarena/current/public/index.html
+          for port in 443 8443; do
+            curl --noproxy '*' -k -sS --max-time 8 --resolve "dreamarena.one:$port:127.0.0.1" "https://dreamarena.one:$port/" -o "/tmp/dreamarena-origin-$port.html" || true
+            sha256sum "/tmp/dreamarena-origin-$port.html" 2>/dev/null || true
+            curl --noproxy '*' -k -sS --max-time 8 --resolve "dreamarena.one:$port:127.0.0.1" -D - -o /dev/null "https://dreamarena.one:$port/" | grep -iE '^(HTTP/|server:|location:|content-type:)' || true
+          done
+          echo "=== Domain site routing files ==="
+          grep -Rl 'server_name dreamarena.one' /etc/nginx/sites-enabled 2>/dev/null || true
