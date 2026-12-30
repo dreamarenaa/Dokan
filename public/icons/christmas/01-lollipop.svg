@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <!-- Stick -->
+  <rect x="240" y="294" width="32" height="176" rx="16" fill="#e6e9ed"/>
+  <path d="M256 294h0a16 16 0 0 1 16 16v144a16 16 0 0 1-16 16h0V294Z" fill="#ccd1d9"/>
+  <!-- Stick wrapper collar -->
+  <rect x="228" y="296" width="56" height="18" rx="9" fill="#8cc152"/>
+  <path d="M256 296h19a9 9 0 0 1 0 18h-19v-18Z" fill="#689f38"/>
+  <!-- Candy Disc -->
+  <circle cx="256" cy="184" r="134" fill="#ed5564"/>
+  <!-- White Swirl Band -->
+  <path d="M256 80c57.44 0 104 46.56 104 104 0 47.2-31.42 87.05-74.5 99.83-46.8 13.89-96.48-9.23-116.5-53.83-16.4-36.53-3.1-80.02 31.1-101.6 26.86-16.95 62.55-12.56 84.42 10.67 16.4 17.41 18.67 43.82 5.45 63.68-10.17 15.27-29.8 20.99-46.6 13.68-11.58-5.04-17.64-17.92-14.08-29.96 2.38-8.04 9.76-13.5 18.14-13.47" stroke="#f5f7fa" stroke-width="26" stroke-linecap="round" fill="none"/>
+  <!-- Right-side flat vector shading -->
+  <path d="M256 50a134 134 0 0 1 0 268v-28a106 106 0 0 0 0-212V50Z" fill="#da4453" opacity="0.28"/>
+  <!-- Crisp flat highlight arc -->
+  <path d="M168 122c14-22 36-38 62-45" stroke="#f5f7fa" stroke-width="14" stroke-linecap="round" opacity="0.65"/>
+</svg>

@@ -1,2 +1,0 @@
-function ClubCard({icon,title,desc,enabled,onToggle,children}:any){return <article className={'clubCard '+(enabled?'enabled':'')}><button className="clubCardHead" onClick={onToggle}><span className="clubIcon">{icon}</span><span className="clubTitle"><b>{title}</b><small>{desc}</small></span><i className="clubSwitch"><em/></i></button>{enabled&&<div className="clubBody">{children}</div>}</article>}
-function ClubDuration({value,set,days,label}:any){return <l

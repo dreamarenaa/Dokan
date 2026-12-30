@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <!-- Main cookie body -->
+  <circle cx="256" cy="256" r="196" fill="#c2844c"/>
+  <!-- Right half flat shading -->
+  <path d="M256 60a196 196 0 0 1 0 392V60Z" fill="#a06838"/>
+  <!-- Subtle bumpy inner rim -->
+  <circle cx="256" cy="256" r="166" fill="#d9a066"/>
+  <path d="M256 90a166 166 0 0 1 0 332V90Z" fill="#c2844c"/>
+  <!-- Flat chocolate chips -->
+  <circle cx="176" cy="176" r="24" fill="#5d3a27"/>
+  <circle cx="294" cy="154" r="22" fill="#462a1c"/>
+  <circle cx="352" cy="238" r="26" fill="#462a1c"/>
+  <circle cx="236" cy="248" r="28" fill="#5d3a27"/>
+  <circle cx="152" cy="296" r="20" fill="#5d3a27"/>
+  <circle cx="222" cy="356" r="24" fill="#5d3a27"/>
+  <circle cx="318" cy="336" r="22" fill="#462a1c"/>
+  <circle cx="198" cy="206" r="9" fill="#5d3a27" opacity="0.5"/>
+  <circle cx="292" cy="276" r="10" fill="#462a1c" opacity="0.55"/>
+  <!-- Flat baked highlight spots -->
+  <circle cx="144" cy="212" r="10" fill="#f5f7fa" opacity="0.35"/>
+  <circle cx="232" cy="136" r="12" fill="#f5f7fa" opacity="0.35"/>
+  <!-- Bite mark notch (top-right) -->
+  <circle cx="408" cy="128" r="32" fill="#f5f7fa" opacity="0"/>
+  <!-- Little crumbs -->
+  <circle cx="446" cy="368" r="12" fill="#a06838"/>
+  <circle cx="418" cy="404" r="8" fill="#c2844c"/>
+</svg>

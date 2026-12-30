@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <g transform="rotate(-24 256 256)">
+    <!-- Left wrapper tail -->
+    <path d="M138 256 58 190c-12.5-10.3-31-1.4-31 14.8v102.4c0 16.2 18.5 25.1 31 14.8L138 256Z" fill="#ed5564"/>
+    <path d="M138 256 27 256v51.2c0 16.2 18.5 25.1 31 14.8L138 256Z" fill="#da4453"/>
+    <!-- Right wrapper tail -->
+    <path d="M374 256l80-66c12.5-10.3 31-1.4 31 14.8v102.4c0 16.2-18.5 25.1-31 14.8L374 256Z" fill="#ed5564"/>
+    <path d="M374 256h111v51.2c0 16.2-18.5 25.1-31 14.8L374 256Z" fill="#da4453"/>
+    <!-- Wrapper pinch bands -->
+    <rect x="122" y="218" width="24" height="76" rx="12" fill="#f5f7fa"/>
+    <rect x="366" y="218" width="24" height="76" rx="12" fill="#e6e9ed"/>
+    <!-- Main candy body -->
+    <rect x="134" y="164" width="244" height="184" rx="82" fill="#ed5564"/>
+    <!-- Cream diagonal stripes -->
+    <path d="M196 164h46l-48 184h-46l48-184Z" fill="#f5f7fa"/>
+    <path d="M294 164h46l-48 184h-46l48-184Z" fill="#f5f7fa"/>
+    <!-- Green thin center accent stripe -->
+    <path d="M254 164h22l-48 184h-22l48-184Z" fill="#8cc152"/>
+    <!-- Bottom flat shading -->
+    <path d="M134 256h244v10c0 45.29-36.71 82-82 82h-80c-45.29 0-82-36.71-82-82v-10Z" fill="#da4453" opacity="0.22"/>
+    <!-- Highlight pill -->
+    <rect x="176" y="192" width="68" height="16" rx="8" fill="#f5f7fa" opacity="0.7"/>
+  </g>
+</svg>

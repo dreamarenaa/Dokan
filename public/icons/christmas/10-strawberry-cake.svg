@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <!-- Cake sponge side face -->
+  <path d="M74 236h364v178c0 19.88-16.12 36-36 36H110c-19.88 0-36-16.12-36-36V236Z" fill="#f5f7fa"/>
+  <path d="M256 236h182v178c0 19.88-16.12 36-36 36H256V236Z" fill="#e6e9ed"/>
+  <!-- Sponge layers -->
+  <rect x="74" y="294" width="364" height="36" fill="#ffce54"/>
+  <rect x="256" y="294" width="182" height="36" fill="#f6bb42"/>
+  <rect x="74" y="378" width="364" height="36" fill="#ffce54"/>
+  <rect x="256" y="378" width="182" height="36" fill="#f6bb42"/>
+  <!-- Strawberry jam stripe -->
+  <rect x="74" y="330" width="364" height="22" fill="#ed5564"/>
+  <rect x="256" y="330" width="182" height="22" fill="#da4453"/>
+  <!-- Top cream triangle slice -->
+  <path d="M74 236 300 132c14-6.4 30-2.6 39.8 9.2L438 236H74Z" fill="#e6e9ed"/>
+  <path d="M256 236l64-98 118 98H256Z" fill="#ccd1d9"/>
+  <!-- Dripping strawberry glaze across front lip -->
+  <path d="M74 226h364v26c0 14-12 24-24 24s-20-12-34-12-22 22-38 22-24-20-40-20-24 14-42 14-24-16-42-16-24 20-40 20-22-18-38-18-24 12-40 12-26-10-26-24v-28Z" fill="#ed5564"/>
+  <path d="M256 226h182v26c0 14-12 24-24 24s-20-12-34-12-22 22-38 22-24-20-40-20-24 14-46 14v-54Z" fill="#da4453"/>
+  <!-- Whole strawberry topper -->
+  <path d="M256 196c-38 0-58-34-54-68 2-20 22-38 54-38s52 18 54 38c4 34-16 68-54 68Z" fill="#ed5564"/>
+  <path d="M256 90c32 0 52 18 54 38 4 34-16 68-54 68V90Z" fill="#da4453"/>
+  <!-- Berry seeds -->
+  <circle cx="234" cy="134" r="4.5" fill="#ffce54"/>
+  <circle cx="246" cy="162" r="4.5" fill="#ffce54"/>
+  <circle cx="278" cy="134" r="4.5" fill="#f6bb42"/>
+  <circle cx="268" cy="164" r="4.5" fill="#f6bb42"/>
+  <!-- Strawberry leaves -->
+  <path d="M256 98l-38-20 22-14 16 14 16-14 22 14-38 20Z" fill="#8cc152"/>
+  <path d="M256 78l16-14 22 14-38 20V78Z" fill="#689f38"/>
+</svg>

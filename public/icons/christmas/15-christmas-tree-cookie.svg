@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <!-- Trunk cookie -->
+  <rect x="218" y="380" width="76" height="80" rx="16" fill="#a06838"/>
+  <path d="M256 380h22a16 16 0 0 1 16 16v48a16 16 0 0 1-16 16h-22v-80Z" fill="#8c562c"/>
+  <!-- Tree cookie dough silhouette -->
+  <path d="M256 54 146 196h40L106 300h42L72 396c-8.4 10.6-.8 26 12.6 26h342.8c13.4 0 21-15.4 12.6-26l-76-96h42l-80-104h40L256 54Z" fill="#c2844c"/>
+  <path d="M256 54v368h171.4c13.4 0 21-15.4 12.6-26l-76-96h42l-80-104h40L256 54Z" fill="#a06838"/>
+  <!-- Green flat icing tree layer -->
+  <path d="M256 92 174 198h38l-66 86h40l-68 88h276l-68-88h40l-66-86h38L256 92Z" fill="#8cc152"/>
+  <path d="M256 92v280h138l-68-88h40l-66-86h38L256 92Z" fill="#689f38"/>
+  <!-- Garland swags -->
+  <path d="M196 226c34 24 86 24 120 0" stroke="#f5f7fa" stroke-width="14" stroke-linecap="round"/>
+  <path d="M164 316c52 30 132 30 184 0" stroke="#f5f7fa" stroke-width="14" stroke-linecap="round"/>
+  <!-- Ornament sugar dots -->
+  <circle cx="232" cy="184" r="14" fill="#ed5564"/>
+  <circle cx="288" cy="264" r="16" fill="#ffce54"/>
+  <circle cx="206" cy="284" r="14" fill="#4fc1e9"/>
+  <circle cx="318" cy="340" r="14" fill="#ed5564"/>
+  <circle cx="242" cy="344" r="14" fill="#ffce54"/>
+  <!-- Star topper -->
+  <polygon points="256,36 270,70 306,72 278,94 286,128 256,110 226,128 234,94 206,72 242,70" fill="#ffce54"/>
+  <polygon points="256,36 270,70 306,72 278,94 286,128 256,110" fill="#f6bb42"/>
+</svg>

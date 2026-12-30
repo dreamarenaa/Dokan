@@ -6,3 +6,18 @@ coverage/
 *.log
 .env*
 !.env.example
+
+# Private runtime and agent artifacts
+.aistudio/
+system_config.json
+tournament_state.json
+telegram_subscribers.json
+*.sqlite*
+*.db
+*.pem
+*.key
+*.p12
+*.pfx
+*.tar.gz
+*.zip
+*.bak

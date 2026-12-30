@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <!-- Glass dome -->
+  <circle cx="256" cy="224" r="168" fill="#a6def5"/>
+  <path d="M256 56a168 168 0 0 1 0 336V56Z" fill="#7ccce8"/>
+  <!-- Tiny flat pine tree inside -->
+  <path d="M256 138l-44 62h22l-38 56h120l-38-56h22l-44-62Z" fill="#8cc152"/>
+  <path d="M256 138v118h60l-38-56h22l-44-62Z" fill="#689f38"/>
+  <polygon points="256,120 264,136 282,138 268,149 272,166 256,156 240,166 244,149 230,138 248,136" fill="#ffce54"/>
+  <!-- Snow hill mound inside globe -->
+  <path d="M108 308c28-36 86-56 148-56s120 20 148 56c-30 50-85 84-148 84s-118-34-148-84Z" fill="#f5f7fa"/>
+  <path d="M256 252c62 0 120 20 148 56-30 50-85 84-148 84V252Z" fill="#e6e9ed"/>
+  <!-- Floating snowflakes -->
+  <circle cx="176" cy="182" r="9" fill="#f5f7fa"/>
+  <circle cx="212" cy="126" r="7" fill="#f5f7fa"/>
+  <circle cx="338" cy="168" r="10" fill="#f5f7fa"/>
+  <circle cx="318" cy="236" r="7" fill="#f5f7fa"/>
+  <circle cx="152" cy="242" r="8" fill="#f5f7fa"/>
+  <circle cx="358" cy="222" r="6" fill="#f5f7fa"/>
+  <!-- Glass crisp highlight arc -->
+  <path d="M134 176c14-36 42-64 78-76" stroke="#f5f7fa" stroke-width="18" stroke-linecap="round" opacity="0.72"/>
+  <!-- Wooden base pedestal -->
+  <path d="M126 362h260l28 66c6 14-4 30-20 30H118c-16 0-26-16-20-30l28-66Z" fill="#ed5564"/>
+  <path d="M256 362h130l28 66c6 14-4 30-20 30H256v-96Z" fill="#da4453"/>
+  <!-- Gold nameplate & top collar -->
+  <rect x="116" y="346" width="280" height="30" rx="15" fill="#ffce54"/>
+  <path d="M256 346h125a15 15 0 0 1 0 30H256v-30Z" fill="#f6bb42"/>
+  <rect x="196" y="400" width="120" height="28" rx="14" fill="#ffce54"/>
+  <path d="M256 400h46a14 14 0 0 1 0 28h-46v-28Z" fill="#f6bb42"/>
+</svg>

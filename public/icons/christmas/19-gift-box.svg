@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <!-- Ribbon bow loops -->
+  <path d="M256 146c-18-56-82-84-112-56-24 22-8 68 42 74l70 8v-26Z" fill="#ffce54"/>
+  <path d="M256 146c18-56 82-84 112-56 24 22 8 68-42 74l-70 8v-26Z" fill="#f6bb42"/>
+  <path d="M236 142c-16-26-54-40-70-26-12 10-4 28 24 32l46-6Z" fill="#e09f2d"/>
+  <path d="M276 142c16-26 54-40 70-26 12 10 4 28-24 32l-46-6Z" fill="#e09f2d"/>
+  <!-- Box body -->
+  <rect x="86" y="218" width="340" height="236" rx="28" fill="#ed5564"/>
+  <path d="M256 218h142a28 28 0 0 1 28 28v180a28 28 0 0 1-28 28H256V218Z" fill="#da4453"/>
+  <!-- Vertical ribbon on body -->
+  <rect x="220" y="218" width="72" height="236" fill="#ffce54"/>
+  <rect x="256" y="218" width="36" height="236" fill="#f6bb42"/>
+  <!-- Horizontal subtle band shadow under lid -->
+  <rect x="86" y="218" width="340" height="20" fill="#c0394b" opacity="0.28"/>
+  <!-- Box lid -->
+  <rect x="64" y="156" width="384" height="72" rx="22" fill="#ed5564"/>
+  <path d="M256 156h170a22 22 0 0 1 22 22v28a22 22 0 0 1-22 22H256v-72Z" fill="#da4453"/>
+  <!-- Vertical ribbon on lid -->
+  <rect x="220" y="156" width="72" height="72" fill="#ffce54"/>
+  <rect x="256" y="156" width="36" height="72" fill="#f6bb42"/>
+  <!-- Center knot -->
+  <rect x="226" y="132" width="60" height="44" rx="16" fill="#ffce54"/>
+  <path d="M256 132h14a16 16 0 0 1 16 16v12a16 16 0 0 1-16 16h-14v-44Z" fill="#e09f2d"/>
+  <!-- Crisp flat highlight -->
+  <rect x="108" y="264" width="18" height="106" rx="9" fill="#f5f7fa" opacity="0.32"/>
+</svg>

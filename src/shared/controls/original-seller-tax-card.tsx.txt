@@ -1,3 +1,0 @@
-   <ClubCard icon={<Percent size={20}/>} title="مالیات" desc="درصد مالیات سفارش" enabled={data.tax_enabled} onToggle={()=>patch('tax',{taxEnabled:!data.tax_enabled})}>
-    <label>درصد مالیات<div className="suffix"><input inputMode="decimal" value={data.tax_percent??0} onChange={e=>setData({...data,tax_percent:e.target.value})}/><span>درصد</span></div></label>
-    <div className="clubSave"><button className="primary compact" disabled={!!saving} on

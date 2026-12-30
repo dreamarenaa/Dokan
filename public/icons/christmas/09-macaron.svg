@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <!-- Lower shell -->
+  <path d="M88 308c0 54 75.22 98 168 98s168-44 168-98H88Z" fill="#ec87c0"/>
+  <path d="M256 308h168c0 54-75.22 98-168 98v-98Z" fill="#d770ad"/>
+  <!-- Lower ruffled foot -->
+  <rect x="78" y="284" width="356" height="32" rx="16" fill="#d770ad"/>
+  <path d="M256 284h162a16 16 0 0 1 0 32H256v-32Z" fill="#be5c96"/>
+  <!-- Cream filling layer -->
+  <path d="M84 248c0-13.25 10.75-24 24-24h296c13.25 0 24 10.75 24 24v20c0 13.25-10.75 24-24 24H108c-13.25 0-24-10.75-24-24v-20Z" fill="#f5f7fa"/>
+  <path d="M256 224h148c13.25 0 24 10.75 24 24v20c0 13.25-10.75 24-24 24H256v-68Z" fill="#e6e9ed"/>
+  <!-- Upper ruffled foot -->
+  <rect x="78" y="204" width="356" height="32" rx="16" fill="#d770ad"/>
+  <path d="M256 204h162a16 16 0 0 1 0 32H256v-32Z" fill="#be5c96"/>
+  <!-- Upper domed shell -->
+  <path d="M88 212c0-66 75.22-112 168-112s168 46 168 112H88Z" fill="#ec87c0"/>
+  <path d="M256 100c92.78 0 168 46 168 112H256V100Z" fill="#d770ad"/>
+  <!-- Subtle holly garnish dot -->
+  <circle cx="256" cy="146" r="14" fill="#f5f7fa" opacity="0.28"/>
+  <!-- Crisp flat highlight -->
+  <path d="M142 168c16-24 46-40 82-46" stroke="#f5f7fa" stroke-width="14" stroke-linecap="round" opacity="0.55"/>
+</svg>

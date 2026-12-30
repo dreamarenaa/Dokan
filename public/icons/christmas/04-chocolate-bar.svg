@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <g transform="rotate(-12 256 256)">
+    <!-- Chocolate bar slab -->
+    <rect x="116" y="48" width="280" height="416" rx="26" fill="#5d3a27"/>
+    <!-- Right-side flat shadow -->
+    <path d="M256 48h114a26 26 0 0 1 26 26v364a26 26 0 0 1-26 26H256V48Z" fill="#462a1c"/>
+    <!-- Top chocolate squares -->
+    <rect x="138" y="72" width="108" height="84" rx="14" fill="#7b5038"/>
+    <rect x="148" y="82" width="88" height="64" rx="8" fill="#6b432e"/>
+    <rect x="266" y="72" width="108" height="84" rx="14" fill="#6b432e"/>
+    <rect x="276" y="82" width="88" height="64" rx="8" fill="#5d3a27"/>
+    <!-- Second row chocolate squares -->
+    <rect x="138" y="172" width="108" height="84" rx="14" fill="#7b5038"/>
+    <rect x="148" y="182" width="88" height="64" rx="8" fill="#6b432e"/>
+    <rect x="266" y="172" width="108" height="84" rx="14" fill="#6b432e"/>
+    <rect x="276" y="182" width="88" height="64" rx="8" fill="#5d3a27"/>
+    <!-- Gold inner foil band -->
+    <path d="M104 252l304-28v44H104v-16Z" fill="#ffce54"/>
+    <path d="M256 238l152-14v44H256v-30Z" fill="#f6bb42"/>
+    <!-- Red outer paper wrapper -->
+    <path d="M104 268h304v178c0 17.67-14.33 32-32 32H136c-17.67 0-32-14.33-32-32V268Z" fill="#ed5564"/>
+    <path d="M256 268h152v178c0 17.67-14.33 32-32 32H256V268Z" fill="#da4453"/>
+    <!-- Wrapper cream chevron band -->
+    <rect x="104" y="346" width="304" height="44" fill="#f5f7fa"/>
+    <rect x="256" y="346" width="152" height="44" fill="#e6e9ed"/>
+    <!-- Gold ribbon accent dot -->
+    <circle cx="256" cy="368" r="14" fill="#ffce54"/>
+  </g>
+</svg>

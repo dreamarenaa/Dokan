@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <!-- Striped straw -->
+  <g transform="rotate(14 300 120)">
+    <rect x="284" y="34" width="26" height="170" rx="10" fill="#f5f7fa"/>
+    <path d="M284 62l26-14v24l-26 14V62Zm0 46l26-14v24l-26 14v-24Zm0 46l26-14v24l-26 14v-24Z" fill="#ed5564"/>
+  </g>
+  <!-- Whipped cream dome -->
+  <path d="M138 198c0-34 26-62 58-68 12-30 38-50 60-50s48 20 60 50c32 6 58 34 58 68H138Z" fill="#f5f7fa"/>
+  <path d="M256 80c22 0 48 20 60 50 32 6 58 34 58 68H256V80Z" fill="#e6e9ed"/>
+  <!-- Cherry on cream -->
+  <circle cx="240" cy="108" r="24" fill="#ed5564"/>
+  <path d="M240 84a24 24 0 0 1 0 48V84Z" fill="#da4453"/>
+  <!-- Glass cup body -->
+  <path d="M140 202h232l-30 204a32 32 0 0 1-31.6 27.4H201.6A32 32 0 0 1 170 406L140 202Z" fill="#e6e9ed"/>
+  <!-- Pink milkshake liquid -->
+  <path d="M154 226h204l-26 172a24 24 0 0 1-23.7 20.4H203.7A24 24 0 0 1 180 398L154 226Z" fill="#f49ac1"/>
+  <path d="M256 226h102l-26 172a24 24 0 0 1-23.7 20.4H256V226Z" fill="#ec87c0"/>
+  <!-- Cup rim -->
+  <rect x="122" y="186" width="268" height="32" rx="16" fill="#f5f7fa"/>
+  <path d="M256 186h118a16 16 0 0 1 0 32H256v-32Z" fill="#ccd1d9"/>
+  <!-- Glass highlight stripe -->
+  <path d="M180 246h20l18 148h-18l-20-148Z" fill="#f5f7fa" opacity="0.45"/>
+  <!-- Pedestal base -->
+  <rect x="228" y="424" width="56" height="24" fill="#ccd1d9"/>
+  <rect x="176" y="444" width="160" height="28" rx="14" fill="#e6e9ed"/>
+  <path d="M256 444h66a14 14 0 0 1 0 28h-66v-28Z" fill="#ccd1d9"/>
+</svg>

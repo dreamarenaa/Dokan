@@ -1,2 +1,0 @@
-/* Dokan site-wide 11px typography baseline. */
-body :not(:is([class*="badge"],[class*="Badge"],[class*="status"],[class*="Status"],[class*="badge"] *,[class*="Badge"] *,[class*="status"] *,[class*="Status"] *)){font-size:11px!important}

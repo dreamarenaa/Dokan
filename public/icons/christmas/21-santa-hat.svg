@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <!-- Main Santa hat red cone -->
+  <path d="M98 328C104 184 190 92 298 92c54 0 100 22 128 60l28 84c-26 6-46 22-62 42l-48-64c-12-14-34-8-38 10l-8 94H98Z" fill="#ed5564"/>
+  <!-- Right-side flat shading fold -->
+  <path d="M298 92c54 0 100 22 128 60l28 84c-26 6-46 22-62 42l-48-64c-12-14-34-8-38 10l-8 94H242l8-114c4-46 18-88 48-112Z" fill="#da4453"/>
+  <!-- Crisp flat highlight -->
+  <path d="M138 282c8-72 46-126 104-146" stroke="#f5f7fa" stroke-width="14" stroke-linecap="round" opacity="0.35"/>
+  <!-- Fluffy white brim -->
+  <rect x="64" y="308" width="320" height="86" rx="43" fill="#f5f7fa"/>
+  <path d="M224 308h117a43 43 0 0 1 0 86H224v-86Z" fill="#e6e9ed"/>
+  <!-- Brim subtle rib ticks -->
+  <rect x="116" y="346" width="16" height="48" rx="8" fill="#ccd1d9"/>
+  <rect x="180" y="346" width="16" height="48" rx="8" fill="#ccd1d9"/>
+  <rect x="244" y="346" width="16" height="48" rx="8" fill="#ccd1d9"/>
+  <rect x="308" y="346" width="16" height="48" rx="8" fill="#ccd1d9"/>
+  <!-- Fluffy pom-pom -->
+  <circle cx="426" cy="274" r="46" fill="#f5f7fa"/>
+  <path d="M426 228a46 46 0 0 1 0 92v-92Z" fill="#e6e9ed"/>
+</svg>
