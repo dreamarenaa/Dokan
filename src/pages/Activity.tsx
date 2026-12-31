@@ -452,32 +452,8 @@ export default function Activity() {
     };
   }, [address, historyTab, isAuthReady]);
 
-  // Parse custom transactions from photoURL
-  const getCustomTransactions = (): TransactionItem[] => {
-    if (!profile?.photoURL) return [];
-    try {
-      if (profile.photoURL.startsWith('{')) {
-        const parsed = JSON.parse(profile.photoURL);
-        return parsed.transactions || [];
-      }
-    } catch (e) {
-      console.error("Failed to parse custom transactions:", e);
-    }
-    return [];
-  };
-
-  const customTxs = getCustomTransactions();
-
-  // Merge user profile transactions with server tournament ledger (deduped by id or type+amount+date)
-  const seenTxKeys = new Set<string>();
-  const combinedRawTxs = [...ledgerTxs, ...customTxs].filter((tx) => {
-    const key = tx.id || `${(tx.type || '').toLowerCase()}|${tx.amount}|${tx.date}`;
-    if (seenTxKeys.has(key)) return false;
-    seenTxKeys.add(key);
-    return true;
-  });
-  
-  // Merge transactions, using real user transactions from photoURL metadata + server ledger
+  // The PostgreSQL journal is the only source of financial activity.
+  const combinedRawTxs = ledgerTxs;
   const allTxs = combinedRawTxs
     .map(tx => ({
       ...tx,

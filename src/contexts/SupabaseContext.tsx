@@ -247,7 +247,7 @@ export function SupabaseProvider({ children }: { children: React.ReactNode }) {
           if(active)setProfile(null);return;
         }
         // Display compatibility only; financial arithmetic is never performed using these numbers.
-        if(active)setProfile(mapProfile({...p,uid:address,balance:Number(p.available_nano)/1e9,claimable_prize:Number(p.claimable_nano)/1e9}));
+        if(active)setProfile(mapProfile({...p,uid:address,balance:Number(p.available_nano)/1e9,claimable_prize:Number(p.prize_nano)/1e9}));
       } catch {if(active)setProfile(null);} finally {if(active)setLoading(false);}
     };
     void fetchProfile();

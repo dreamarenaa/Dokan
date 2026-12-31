@@ -15,3 +15,13 @@ The first test refuses non-empty users or ledger accounts. Test suite uses
 synthetic Telegram and wallet keys, not live wallet or chain transactions.
 Destroy only the disposable test cluster afterwards. These tests are separate
 from npm test so no implicit DB mutation occurs.
+
+For 004/005, after the above tests, run in the same **disposable cluster**:
+```bash
+node --import tsx db/tests/finance56.ts
+node --import tsx db/tests/scanner56.ts
+node --import tsx db/tests/tournaments78.ts
+node --import tsx db/tests/withdrawal78.ts
+```
+The last test uses simulated provider responses; signed messages use a synthetic
+key and are never transmitted to TON. The PostgreSQL database is real.

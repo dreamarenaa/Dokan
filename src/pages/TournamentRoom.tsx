@@ -47,7 +47,7 @@ function formatExpiryDate(expiresAt: number): string {
 export default function TournamentRoom() {
   const { roomId } = useParams<{ roomId: string }>();
   const navigate = useNavigate();
-  const { address, refreshProfile } = useSupabase();
+  const { address, refreshProfile, isAuthReady } = useSupabase();
 
   const [loading, setLoading] = useState(true);
   const [roomData, setRoomData] = useState<any>(null);
@@ -57,7 +57,7 @@ export default function TournamentRoom() {
   const [claimingPrize, setClaimingPrize] = useState(false);
 
   const fetchRoom = useCallback(async () => {
-    if (!roomId) return;
+    if (!roomId || !address || !isAuthReady) {setLoading(false);setErrorMsg('Verified wallet and Telegram session required.');return;}
     try {
       const qs = address ? `?address=${encodeURIComponent(address)}` : '';
       const res = await fetch(`/api/tournaments/room/${encodeURIComponent(roomId)}${qs}`);
@@ -73,7 +73,7 @@ export default function TournamentRoom() {
     } finally {
       setLoading(false);
     }
-  }, [roomId, address]);
+  }, [roomId, address, isAuthReady]);
 
   useEffect(() => {
     fetchRoom();
@@ -515,7 +515,7 @@ export default function TournamentRoom() {
                         </span>
                         {typeof row.durationMs === 'number' && (
                           <div className="text-[8px] font-mono font-bold text-white/40">
-                            {formatRankingTime(row.durationMs, row.isSharedRank ? 2 : 0)}
+                            {formatRankingTime(row.durationMs, leaderboard.some(other=>other!==row&&other.score===row.score&&typeof other.durationMs==='number'&&Math.floor(other.durationMs/100)===Math.floor(row.durationMs/100))?2:leaderboard.some(other=>other!==row&&other.score===row.score&&typeof other.durationMs==='number'&&Math.floor(other.durationMs/1000)===Math.floor(row.durationMs/1000))?1:0)}
                           </div>
                         )}
                       </div>

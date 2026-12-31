@@ -2,7 +2,8 @@ import express, {type Request,type Response,type NextFunction} from 'express';
 import fs from 'node:fs';
 import path from 'node:path';
 import type pg from 'pg';
-import {TOURNAMENT_TIER_LIST} from '../src/lib/tournamentEngine.js';
+import {TOURNAMENT_TIER_LIST,maskWalletTag} from '../src/lib/tournamentEngine.js';
+import {roomDetails,gameAction,nanoText} from './tournaments.js';
 import {createPool,databaseReady} from './privateDb.js';
 import {digest,token,equalHex,verifyTelegram,verifyWalletProof} from './identity.js';
 export {databaseReady};
@@ -39,12 +40,12 @@ export function createStageApp(config:StageConfig,clientDir:string,db:pg.Pool) {
  const buckets=new Map<string,{count:number;until:number}>();
  function limit(scope:string,max:number) {return (req:Request,res:Response,next:NextFunction)=>{
   const now=Date.now(); for(const [key,value] of buckets) if(value.until<now) buckets.delete(key);
-  const key=scope+':'+(req.socket.remoteAddress||'local');
+  const key=scope+':'+((req as AuthRequest).identity?.id||req.socket.remoteAddress||'local');
   if(buckets.size>=10000&&!buckets.has(key)) return res.sendStatus(429);
   let b=buckets.get(key);if(!b){b={count:0,until:now+60000};buckets.set(key,b);}
   if(++b.count>max)return res.status(429).json({ok:false,error:'Too many requests'});next();
  };}
- app.use('/api',limit('all',600));
+ app.use('/api',limit('all',3000));
  const auth=wrap(async(req,res,next)=>{
   const t=cookie(req,'__Host-da');if(!t)return res.status(401).json({ok:false,code:'SESSION_REQUIRED',error:'Authentication required'});
   const session=digest(t);
@@ -90,7 +91,7 @@ export function createStageApp(config:StageConfig,clientDir:string,db:pg.Pool) {
   res.json({ok:true,onlineCount:r.n});
  }));
  app.get('/api/ledger/my',auth,wrap(async(req,res)=>{
-  const {rows}=await db.query("SELECT e.transaction_id::text AS id, t.reason AS type, sum(e.amount_nano)::text AS amount_nano, max(e.created_at) AS \"createdAt\" FROM dreamarena.ledger_entries e JOIN dreamarena.ledger_accounts a ON a.id=e.account_id JOIN dreamarena.ledger_transactions t ON t.id=e.transaction_id WHERE a.user_id=$1 GROUP BY e.transaction_id,t.reason ORDER BY e.transaction_id DESC LIMIT 100",[req.identity!.id]);
+  const {rows}=await db.query("SELECT e.transaction_id::text AS id, t.reason AS type, sum(CASE WHEN t.reason IN ('tournament_entry','tournament_refund','tournament_claim','withdrawal_reserve','withdrawal_failed') THEN CASE WHEN a.kind='available' THEN e.amount_nano ELSE 0 END ELSE e.amount_nano END)::text AS amount_nano, max(e.created_at) AS \"createdAt\" FROM dreamarena.ledger_entries e JOIN dreamarena.ledger_accounts a ON a.id=e.account_id JOIN dreamarena.ledger_transactions t ON t.id=e.transaction_id WHERE a.user_id=$1 GROUP BY e.transaction_id,t.reason ORDER BY e.transaction_id DESC LIMIT 100",[req.identity!.id]);
   res.json({ok:true,entries:rows.map(r=>({...r,status:'completed'}))});
  }));
  app.get('/api/partnership/status',auth,wrap(async(req,res)=>{
@@ -119,7 +120,7 @@ export function createStageApp(config:StageConfig,clientDir:string,db:pg.Pool) {
   }catch(e){await c.query('ROLLBACK');throw e;}finally{c.release();}
  }));
  app.get('/api/me/profile',auth,wrap(async(req,res)=>{
-  const {rows:[u]}=await db.query("SELECT w.address AS uid,u.display_name,u.points,u.group_id,u.created_at,b.available_nano::text,b.claimable_nano::text FROM dreamarena.users u JOIN dreamarena.wallets w ON w.user_id=u.id LEFT JOIN dreamarena.balances b ON b.user_id=u.id WHERE u.id=$1",[req.identity!.id]);
+  const {rows:[u]}=await db.query("SELECT w.address AS uid,u.display_name,u.points,u.group_id,u.created_at,b.available_nano::text,b.claimable_nano::text,(SELECT coalesce(sum(amount_nano),0)::text FROM dreamarena.tournament_rewards WHERE beneficiary=u.id AND kind='prize' AND claim_id IS NULL AND NOT held) AS prize_nano FROM dreamarena.users u JOIN dreamarena.wallets w ON w.user_id=u.id LEFT JOIN dreamarena.balances b ON b.user_id=u.id WHERE u.id=$1",[req.identity!.id]);
   if(!u)return res.status(404).json({ok:false,error:'Verified wallet required'});
   // Never synthesize a financial balance for an un-migrated account.
   res.json({ok:true,profile:u});
@@ -151,6 +152,61 @@ export function createStageApp(config:StageConfig,clientDir:string,db:pg.Pool) {
   await db.query("INSERT INTO dreamarena.audit_logs(actor_id,event_type) VALUES($1,'read_metrics')",[req.identity!.id]);res.json({ok:true,metrics:r});
  }));
  app.use('/api/admin',auth,admin,(_req,res)=>res.status(503).json({ok:false,error:'Admin operation unavailable'}));
+ // Protected testnet tournament API. DB gate is disabled by default; no address from body authorizes an operation.
+ const tournamentGate=wrap(async(_req,res,next)=>{
+  const {rows:[r]}=await db.query('SELECT enabled FROM dreamarena.tournament_control WHERE singleton');
+  if(!r?.enabled)return res.status(503).json({ok:false,code:'STAGE_FEATURE_DISABLED',error:'Testnet tournaments disabled'});
+  next();
+ });
+ const roomId=(v:unknown):v is string=>typeof v==='string'&&/^da4-[1-9][0-9]{0,18}$/.test(v);
+ app.get('/api/tournaments/my-rooms',auth,wrap(async(req,res)=>{
+  const {rows}=await db.query("SELECT r.id FROM dreamarena.tournament_rooms r JOIN dreamarena.tournament_entries e ON e.room_id=r.id WHERE e.user_id=$1 AND r.engine_version=4 ORDER BY r.created_at DESC LIMIT 100",[req.identity!.id]);
+  const rooms=[];for(const row of rows){const d=await roomDetails(db,req.identity!.id,row.id);if(d)rooms.push(d.room);}
+  res.json({ok:true,open:rooms.filter(x=>x.status==='active'),closed:rooms.filter(x=>x.status!=='active')});
+ }));
+ app.get('/api/tournaments/room/:roomId',auth,wrap(async(req,res)=>{
+  if(!roomId(req.params.roomId))return res.sendStatus(404);
+  const d=await roomDetails(db,req.identity!.id,req.params.roomId);
+  return d?res.json(d):res.status(404).json({ok:false,error:'Room unavailable'});
+ }));
+ app.post('/api/tournaments/join',auth,tournamentGate,limit('tournamentJoin',120),wrap(async(req,res)=>{
+  const {tier,idempotencyKey,acceptedRules}=req.body||{};
+  if(acceptedRules!==true||!TOURNAMENT_TIER_LIST.some(t=>t.id===tier)||typeof idempotencyKey!=='string'||! /^[A-Za-z0-9_:-]{1,128}$/.test(idempotencyKey))return res.status(400).json({ok:false,error:'Invalid tournament entry'});
+  try{
+   const {rows:[r]}=await db.query('SELECT dreamarena.join_tournament($1,$2,$3) AS id',[req.identity!.id,tier,idempotencyKey]);
+   const d=await roomDetails(db,req.identity!.id,r.id);if(!d)throw Error('Missing joined room');
+   res.json(d);
+  }catch(e:any){if(e.code==='23514')return res.status(409).json({ok:false,error:'Insufficient available balance'});throw e;}
+ }));
+ for(const action of ['start','answer','disconnect'] as const){
+  app.post('/api/tournaments/cup-boo/'+action,auth,tournamentGate,limit('game-'+action,180),express.text({type:'text/plain',limit:'16kb'}),wrap(async(req,res)=>{
+   let body=req.body;if(typeof body==='string'){try{body=JSON.parse(body);}catch{return res.sendStatus(400);}}
+   if(!roomId(body?.roomId))return res.sendStatus(400);
+   const result=await gameAction(db,req.identity!.id,body.roomId,action,body);
+   res.status(result.ok?200:result.status||409).json(result);
+  }));
+ }
+ app.post('/api/tournaments/claim-prize',auth,tournamentGate,wrap(async(req,res)=>{
+  if(!roomId(req.body?.roomId))return res.sendStatus(400);
+  const {rows:[r]}=await db.query("SELECT dreamarena.claim_tournament_rewards($1,$2,'prize')::text AS amount",[req.identity!.id,req.body.roomId]);
+  res.json({ok:true,amountGram:nanoText(r.amount)});
+ }));
+ app.post('/api/claim-prize',auth,tournamentGate,wrap(async(req,res)=>{
+  const {rows:[r]}=await db.query("SELECT dreamarena.claim_tournament_rewards($1,NULL,'prize')::text AS amount",[req.identity!.id]);
+  res.json({ok:true,amountGram:nanoText(r.amount)});
+ }));
+ app.post('/api/referrals/claim-tournament',auth,tournamentGate,wrap(async(req,res)=>{
+  const id=req.body?.roomId??null;if(id!==null&&!roomId(id))return res.sendStatus(400);
+  const {rows:[r]}=await db.query("SELECT dreamarena.claim_tournament_rewards($1,$2,'referral')::text AS amount",[req.identity!.id,id]);
+  res.json({ok:true,totalClaimedGram:nanoText(r.amount)});
+ }));
+ app.get('/api/referrals/tournament-summary',auth,wrap(async(req,res)=>{
+  const {rows}=await db.query("SELECT r.id,r.status,r.tier_id,r.terms_snapshot->>'title' AS title,e.user_id,w.address,CASE WHEN r.status='active' THEN (r.terms_snapshot->>'referral_nano')::bigint WHEN r.status='completed' THEN coalesce(t.amount_nano,0) ELSE 0 END::text AS amount,t.claim_id IS NOT NULL AS claimed FROM dreamarena.tournament_entries e JOIN dreamarena.tournament_rooms r ON r.id=e.room_id JOIN dreamarena.wallets w ON w.user_id=e.user_id LEFT JOIN dreamarena.tournament_rewards t ON t.room_id=e.room_id AND t.source_user=e.user_id AND t.kind='referral' WHERE e.referrer_id=$1 AND r.engine_version=4 ORDER BY e.joined_at DESC",[req.identity!.id]);
+  const sum=(rs:typeof rows)=>rs.reduce((total,x)=>total+BigInt(x.amount),0n);
+  const completed=rows.filter(x=>x.status==='completed'),pending=rows.filter(x=>x.status==='active'),claimable=completed.filter(x=>!x.claimed&&BigInt(x.amount)>0n),claimed=completed.filter(x=>x.claimed);
+  const amounts={claimable:sum(claimable),claimed:sum(claimed),pending:sum(pending),totalEarned:sum(completed)};
+  res.json({ok:true,claimableCents:Number(amounts.claimable)/10000000,claimedCents:Number(amounts.claimed)/10000000,pendingCents:Number(amounts.pending)/10000000,totalEarnedCents:Number(amounts.totalEarned)/10000000,claimableGram:nanoText(amounts.claimable),claimedGram:nanoText(amounts.claimed),pendingGram:nanoText(amounts.pending),totalEarnedGram:nanoText(amounts.totalEarned),claimableCount:claimable.length,completedCount:completed.length,pendingCount:pending.length,invitedCount:new Set(rows.map(x=>x.user_id)).size,items:rows.slice(0,100).map(x=>({roomId:x.id,roomName:x.title,tierId:x.tier_id,referredAddress:x.user_id,referredTag:maskWalletTag(x.address),roomStatus:x.status,rewardCents:Number(x.amount)/10000000,rewardGram:nanoText(x.amount),claimed:x.claimed,claimable:x.status==='completed'&&!x.claimed&&BigInt(x.amount)>0n}))});
+ }));
  // No financial, gameplay mutation, legacy Supabase, or general database proxy.
  app.use('/api',(_req,res)=>res.status(503).json({ok:false,code:'STAGE_FEATURE_DISABLED',error:'Unavailable in controlled stage.'}));
  app.use((req,res,next)=>{

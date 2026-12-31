@@ -658,10 +658,12 @@ export default function CupAndBooGame({
         const data = await res.json();
         if (!res.ok || !data.ok) {
           setErrorBanner(data.error || 'Unable to verify your answer.');
-          serverFinalized = true;
-          correct = false;
-          officialActiveRef.current = false;
-          officialFinalizedRef.current = true;
+          // A failed HTTP/DB request is not a recorded game result.
+          stopTime();
+          phaseRef.current = 'finished';
+          setShowChoices(false);
+          setShowStartBtn(false);
+          return;
         } else {
           correct = Boolean(data.correct);
           timedOut = Boolean(data.timedOut);
@@ -669,8 +671,8 @@ export default function CupAndBooGame({
           scoreRef.current = data.score;
           levelRef.current = data.level;
           elapsedRef.current = data.lastValidTimeMs ?? elapsedRef.current;
-          runStartRef.current = null;
           serverFinalized = Boolean(data.finalized);
+          runStartRef.current = serverFinalized ? null : performance.now();
           nextServerRound = data.nextRound ?? null;
           if (serverFinalized) {
             officialActiveRef.current = false;

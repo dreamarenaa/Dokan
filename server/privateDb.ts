@@ -12,7 +12,7 @@ export function createPool(raw: string) {
 }
 export async function databaseReady(db: pg.Pool) {
   try {
-    const {rows:[row]} = await db.query("SELECT current_user='dreamarena_app' AND current_database()='dreamarena_testnet' AND EXISTS (SELECT 1 FROM dreamarena.schema_migrations WHERE version='001_private_schema.sql') AND EXISTS (SELECT 1 FROM dreamarena.schema_migrations WHERE version='002_legacy_archive.sql') AND EXISTS (SELECT 1 FROM dreamarena.schema_migrations WHERE version='003_testnet_finance.sql') AND to_regclass('dreamarena.ledger_transactions') IS NOT NULL AND to_regclass('dreamarena.wallet_challenges') IS NOT NULL AS ready");
+    const {rows:[row]} = await db.query("SELECT current_user='dreamarena_app' AND current_database()='dreamarena_testnet' AND EXISTS (SELECT 1 FROM dreamarena.schema_migrations WHERE version='001_private_schema.sql') AND EXISTS (SELECT 1 FROM dreamarena.schema_migrations WHERE version='002_legacy_archive.sql') AND EXISTS (SELECT 1 FROM dreamarena.schema_migrations WHERE version='003_testnet_finance.sql') AND EXISTS (SELECT 1 FROM dreamarena.schema_migrations WHERE version='004_tournaments.sql') AND EXISTS (SELECT 1 FROM dreamarena.schema_migrations WHERE version='005_withdrawal_dispatch.sql') AND to_regclass('dreamarena.ledger_transactions') IS NOT NULL AND to_regclass('dreamarena.wallet_challenges') IS NOT NULL AS ready");
     if(row?.ready!==true)return false;
     await db.query('SELECT id FROM dreamarena.users LIMIT 0');
     await db.query('SELECT id FROM dreamarena.ledger_transactions LIMIT 0');

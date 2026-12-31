@@ -353,7 +353,7 @@ export type ExpiryAction = 'none' | 'extend' | 'refund';
 
 export function evaluateRoomExpiry(room: TournamentRoom, nowMs: number): ExpiryAction {
   if (room.status !== 'active') return 'none';
-  if (nowMs < room.expiresAt) return 'none';
+  if (nowMs < room.expiresAt || room.participants.length >= room.maxPlayers) return 'none';
   const snapshot = room.termsSnapshot;
   const extensionEnabled = snapshot ? snapshot.extensionEnabled : true;
   const thresholdPlayers = snapshot ? snapshot.extensionThresholdPlayers : EXTENSION_THRESHOLD_PLAYERS;
@@ -595,7 +595,8 @@ export function projectLeaderboard(
     }
   }
 
-  return ranked.map((p) => {
+  const visibleOrder = revealAll ? ranked : [...ranked].sort((a,b) => a.joinedAt-b.joinedAt || a.address.localeCompare(b.address));
+  return visibleOrder.map((p) => {
     const key = p.address.trim().toLowerCase();
     const isSelf = normViewer.length > 0 && key === normViewer;
     const submitted = p.submittedAt !== null && p.score !== null;
@@ -607,8 +608,8 @@ export function projectLeaderboard(
     const isSharedRank = p.rank !== null && (rankCounts.get(p.rank) ?? 0) > 1;
 
     return {
-      position: revealAll || isSelf ? p.rank : null,
-      isSharedRank: revealAll || isSelf ? isSharedRank : false,
+      position: revealAll ? p.rank : null,
+      isSharedRank: revealAll ? isSharedRank : false,
       displayTag: isSelf ? `${p.displayTag} (YOU)` : p.displayTag,
       isSelf,
       submitted,
@@ -617,7 +618,7 @@ export function projectLeaderboard(
       scoreMasked: !canSeeScore && submitted,
       durationMs: canSeeScore && submitted ? p.durationMs : null,
       rankingTimeCentis: canSeeScore && submitted ? getRankingTimeCentis(p.durationMs) : null,
-      prizeCents: room.status === 'completed' ? p.prizeCents : projectedPrizeCents,
+      prizeCents: room.status === 'completed' ? p.prizeCents : 0,
       prizeClaimed: Boolean(p.prizeClaimed),
       prizeClaimable:
         room.status === 'completed' &&
@@ -659,7 +660,7 @@ export const TOURNAMENT_RULES_SECTIONS: readonly TournamentRuleSection[] = [
   {
     number: 5,
     title: 'Score Visibility',
-    body: 'To preserve competitive fairness, other participants’ scores remain hidden and blurred while a tournament room is Active. You may always view your own recorded score and standing. Full leaderboard scores are revealed once the room status changes to Completed.',
+    body: 'To preserve competitive fairness, other participants’ scores remain hidden and blurred while a tournament room is Active. You may always view your own recorded score. Ranks remain hidden until completion. Full leaderboard scores are revealed once the room status changes to Completed.',
   },
   {
     number: 6,

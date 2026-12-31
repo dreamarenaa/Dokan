@@ -52,7 +52,8 @@ export interface CupBooSession {
   score: number;
   level: number; // current level to play (starts at 1)
   lastCompletedLevel: number; // starts at 0
-  lastValidTimeMs: number; // accumulated active game ms excluding rest/reveal
+  lastValidTimeMs: number; // continuous elapsed attempt time at last verified answer
+  attemptStartedAtMs: number;
   activeRound: CupBooActiveRound | null;
   answeredRounds: number[];
   restUntilMs: number | null;
@@ -240,6 +241,7 @@ export function startOrRestartOfficialSession(
       existing.level = 1;
       existing.lastCompletedLevel = 0;
       existing.lastValidTimeMs = 0;
+      existing.attemptStartedAtMs = nowMs;
       existing.answeredRounds = [];
       existing.activeRound = null;
       existing.restUntilMs = null;
@@ -267,6 +269,7 @@ export function startOrRestartOfficialSession(
     level: 1,
     lastCompletedLevel: 0,
     lastValidTimeMs: 0,
+    attemptStartedAtMs: nowMs,
     activeRound: null,
     answeredRounds: [],
     restUntilMs: null,
@@ -358,9 +361,15 @@ export function processCupBooAnswer(
     return { ok: false, status: 403, error: 'Invalid round token.' };
   }
 
-  const selected = Math.floor(Number(params.selectedSlot));
+  const selected = params.selectedSlot;
+  if (!Number.isInteger(selected)) return {ok:false,status:400,error:"Invalid cup selection."};
   if (selected !== -1 && (selected < 0 || selected > 2)) {
     return { ok: false, status: 400, error: 'Invalid cup selection.' };
+  }
+
+  if (selected === -1 && nowMs < round.issuedAtMs + round.choreographyMs + CUP_BOO_ANSWER_WINDOW_MS - SUSPICIOUS_EARLY_MS) {
+    flagSuspicious(session, 'premature_timeout', nowMs, params.roundNumber);
+    return {ok:false,status:409,error:'Answer time has not expired.'};
   }
 
   // Flag suspiciously fast answers submitted before the animation could finish
@@ -377,10 +386,9 @@ export function processCupBooAnswer(
   const actualSlot = round.expectedEndSlot;
   const correct = !timedOut && selected === actualSlot;
 
-  // Measure active gameplay duration strictly from server clock (bounded to avoid inflated gaps)
-  const maxRoundActiveMs = round.choreographyMs + CUP_BOO_ANSWER_WINDOW_MS;
-  const measuredRoundMs = Math.max(0, Math.min(maxRoundActiveMs, nowMs - round.issuedAtMs));
-  session.lastValidTimeMs += measuredRoundMs;
+  // Continuous server-clock duration includes reveal, shuffle and between-round rest.
+  // Late timeout requests cannot inflate the elapsed time past the deadline.
+  session.lastValidTimeMs = Math.max(session.lastValidTimeMs, Math.min(nowMs, round.answerDeadlineMs) - session.attemptStartedAtMs);
 
   round.answered = true;
   session.answeredRounds.push(round.roundNumber);

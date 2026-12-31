@@ -27,6 +27,7 @@
     "node_modules",
     "dist",
     "contracts/build",
-    "contracts/tests"
+    "contracts/tests",
+    "contracts/tools"
   ]
 }

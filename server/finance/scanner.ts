@@ -49,7 +49,7 @@ export function verifyPage(rows:any[],anchor:{lt:bigint;hash:string},treasury:st
 // No client-selected URL, no redirects, no secrets in errors.
 export class TonCenterTestnet {
  constructor(private key:string,private gate:()=>Promise<void>,private request:typeof fetch=fetch){if(!key||key.length>512)throw Error('Deposit API key required');}
- async get(path:'masterchainInfo'|'transactions'|'accountStates', params:Record<string,string>={}){
+ async get(path:'masterchainInfo'|'transactions'|'accountStates'|'transactionsByMessage', params:Record<string,string>={}){
   await this.gate();
   const url=new URL(ROOT+'/'+path);for(const [k,v] of Object.entries(params))url.searchParams.set(k,v);
   let r:Response;

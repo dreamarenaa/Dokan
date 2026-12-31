@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useMemo, useState, useRef } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { motion } from 'motion/react';
 import { ArrowLeft, ShieldCheck, Trophy, CheckSquare, Square, AlertTriangle, Sparkles } from 'lucide-react';
@@ -17,6 +17,7 @@ export default function TournamentJoin() {
   const { address } = useSupabase();
 
   const tier = useMemo(() => resolveTier(tierParam || ''), [tierParam]);
+  const joinKey=useRef<string|null>(null);
   const [accepted, setAccepted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
@@ -57,7 +58,7 @@ export default function TournamentJoin() {
     setSubmitting(true);
     triggerHaptic('heavy');
     try {
-      const idempotencyKey = `${address.slice(0, 10)}_${tier.id}_${Date.now()}`;
+      const idempotencyKey = joinKey.current ?? (joinKey.current=crypto.randomUUID());
       const res = await fetch('/api/tournaments/join', {
         method: 'POST',
         headers: {
@@ -82,6 +83,7 @@ export default function TournamentJoin() {
 
       triggerHapticNotification('success');
       toast.success(data.alreadyJoined ? 'Returning to your active room' : `Joined ${data.room.name}!`);
+      joinKey.current=null;
       navigate(`/tournament/${data.room.id}`);
     } catch (_e) {
       setErrorMsg('Network error while joining tournament. Please try again.');
