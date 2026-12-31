@@ -56,7 +56,7 @@ async function loadMnemonic() {
 }
 async function getWallet() {
   const phrase = await loadMnemonic();
-  const keyPair = await mnemonicToPrivateKey(phrase.trim().split(/\\s+/));
+  const keyPair = await mnemonicToPrivateKey(phrase.trim().split(/\s+/));
   const wallet = WalletContractV4.create({ workchain: 0, publicKey: keyPair.publicKey });
   return { phrase, keyPair, wallet };
 }
@@ -115,7 +115,7 @@ async function transfer() {
   }
   const destination = Address.parse(raw);
   const amountText = (await ask('Amount in test TON: ')).trim();
-  if (!/^(0|[1-9]\\d*)(\\.\\d{1,9})?$/.test(amountText) || Number(amountText) <= 0) {
+  if (!/^(0|[1-9]\d*)(\.\d{1,9})?$/.test(amountText) || Number(amountText) <= 0) {
     throw new Error('Invalid amount; use a positive decimal with up to 9 places.');
   }
   const amount = toNano(amountText);
