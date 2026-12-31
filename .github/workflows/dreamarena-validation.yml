@@ -1,6 +1,8 @@
 name: Dream Arena isolated validation
 
 on:
+  push:
+    branches: [dreamarena-production-phase01-02]
   workflow_dispatch:
     inputs:
       confirm_branch:
@@ -24,7 +26,7 @@ jobs:
       - name: Checkout exact branch
         uses: actions/checkout@v4
         with:
-          ref: dreamarena-production-phase01-02
+          ref: ${{ github.sha }}
           persist-credentials: false
 
       - name: Set up Node.js
@@ -32,6 +34,11 @@ jobs:
         with:
           node-version: '22'
           cache: npm
+
+      - name: Verify exact audited revision
+        run: |
+          test "$(git rev-parse HEAD)" = "${GITHUB_SHA}"
+          git rev-parse HEAD
 
       - name: Record environment
         run: |
