@@ -1,0 +1,63 @@
+name: Dream Arena isolated validation
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirm_branch:
+        description: Type the exact Dream Arena branch name to confirm
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: dreamarena-validation
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    if: github.ref == 'refs/heads/dreamarena-production-phase01-02' && inputs.confirm_branch == 'dreamarena-production-phase01-02'
+    runs-on: [self-hosted, dreamarena-production]
+    timeout-minutes: 45
+    steps:
+      - name: Checkout exact branch
+        uses: actions/checkout@v4
+        with:
+          ref: dreamarena-production-phase01-02
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Record environment
+        run: |
+          node --version
+          npm --version
+          git rev-parse HEAD
+
+      - name: Install locked dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Bash syntax checks
+        run: |
+          bash -n scripts/dreamarena-testnet-wallet.sh
+          bash -n scripts/dreamarena-testnet-e2e.sh
+
+      - name: TypeScript validation
+        run: npm run lint
+
+      - name: Application tests
+        run: npm test
+
+      - name: Contract build and Sandbox tests
+        run: npm run contract:test
+
+      - name: Production build
+        run: npm run build
+
+      - name: Dependency security audit
+        run: npm audit --audit-level=high
