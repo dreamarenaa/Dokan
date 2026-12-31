@@ -19,7 +19,7 @@ concurrency:
 
 jobs:
   validate:
-    if: github.ref == 'refs/heads/dreamarena-production-phase01-02' && inputs.confirm_branch == 'dreamarena-production-phase01-02'
+    if: github.ref == 'refs/heads/dreamarena-production-phase01-02' && (github.event_name == 'push' || inputs.confirm_branch == 'dreamarena-production-phase01-02')
     runs-on: [self-hosted, dreamarena-production]
     timeout-minutes: 45
     steps:
