@@ -1,0 +1,3 @@
+# Mainnet Readiness — BLOCKED
+
+Mainnet is not enabled by this repository/toolkit. Do not use Mainnet endpoints, keys, seeds or transactions. Before any future owner-approved release: independent contract and backend/ledger audits; legal and Telegram policy review; dual-control key custody; tested backup restore; incident/rollback drill; chain reconciliation; formal owner approval; explicit Mainnet-specific implementation review. Testnet evidence is not proof of Mainnet safety. Current single-operator architecture and server-held operator signing key are insufficient evidence for holding production user funds. Keep financial operations disabled.

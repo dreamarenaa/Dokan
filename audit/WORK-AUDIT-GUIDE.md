@@ -1,0 +1,7 @@
+# Independent Work Audit Guide
+
+Audit the exact commit and record SHA, UTC time and tool versions. Never provide Work with mnemonics, private keys, `.env`, PII database dumps or API secrets. Use read-only GitHub and DB roles; no deploy or signer access. Separate source-inspected, locally reproduced, staging-reproduced and chain-observed findings. TON Sandbox is not Testnet evidence.
+
+Review UI-to-API-to-SQL flows; Telegram initData signature/freshness/replay; TON Connect proof challenge consumption; session flags/expiry/revocation; IDOR and user scoping; SQL transaction/idempotency/nanoTON/concurrency; scanner cursor continuity/finality/bounce/aborted/action status/invoice binding; signer custody/operator allowlist/code hash/seqno/outbox/UNKNOWN; contract pause/budget/replay/gas/bounce; anti-cheat trust boundaries; Nginx/systemd/PostgreSQL/backups. Run secret and dependency scans on a disposable clone without printing secrets.
+
+For every finding record ID, severity, path/line, preconditions, impact, evidence, fix and retest. Evidence: redacted HTTP, SQL invariants, chain hashes/explorer links, backup checksum and isolated restore log, Testnet global_id -3, contract address and deployed code hash. Screenshots alone are not financial proof.
