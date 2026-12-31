@@ -359,7 +359,7 @@ function TransactionRow({ tx }: { tx: TransactionItem; key?: React.Key }) {
 
 export default function Activity() {
   const navigate = useNavigate();
-  const { profile, address } = useSupabase();
+  const { profile, address, isAuthReady } = useSupabase();
   const [historyTab, setHistoryTab] = useState<'transactions' | 'open' | 'closed'>('transactions');
   const [openRooms, setOpenRooms] = useState<any[]>([]);
   const [closedRooms, setClosedRooms] = useState<any[]>([]);
@@ -379,7 +379,7 @@ export default function Activity() {
   }, []);
 
   useEffect(() => {
-    if (!address || historyTab !== 'transactions') return;
+    if (!isAuthReady || !address || historyTab !== 'transactions') return;
     let active = true;
     const loadLedger = async () => {
       try {
@@ -394,8 +394,10 @@ export default function Activity() {
               d.toLocaleDateString('en-US', { month: 'short', day: '2-digit', year: 'numeric' }) +
               ' - ' +
               d.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: false });
-            const isCredit = Number(entry.amountCents || 0) >= 0;
-            const absGram = (Math.abs(Number(entry.amountCents || 0)) / 100).toFixed(2);
+            const amount = BigInt(entry.amount_nano);
+            const isCredit = amount >= 0n;
+            const n = isCredit ? amount : -amount;
+            const absGram = (n / 1000000000n).toString() + '.' + (n % 1000000000n).toString().padStart(9,'0').replace(/0+$/,'').padEnd(2,'0');
             const label =
               entry.type === 'tournament_referral_reward'
                 ? entry.note || 'Christmas Referral Reward'
@@ -423,10 +425,10 @@ export default function Activity() {
     return () => {
       active = false;
     };
-  }, [address, historyTab]);
+  }, [address, historyTab, isAuthReady]);
 
   useEffect(() => {
-    if (!address || historyTab === 'transactions') return;
+    if (!isAuthReady || !address || historyTab === 'transactions') return;
     let active = true;
     const loadRooms = async () => {
       setLoadingRooms(true);
@@ -448,7 +450,7 @@ export default function Activity() {
     return () => {
       active = false;
     };
-  }, [address, historyTab]);
+  }, [address, historyTab, isAuthReady]);
 
   // Parse custom transactions from photoURL
   const getCustomTransactions = (): TransactionItem[] => {

@@ -30,8 +30,8 @@ export function createStageApp(config:StageConfig,clientDir:string,db:pg.Pool) {
  });
  // Same-origin only; no CORS allowlist wildcard. Cookie-authenticated mutations require Origin.
  app.use('/api',(req,res,next)=>{
-  if(!['GET','HEAD'].includes(req.method)&&req.headers.origin!==config.origin) return res.status(403).json({ok:false,error:'Forbidden'});
-  if(req.headers.origin&&req.headers.origin!==config.origin) return res.status(403).json({ok:false,error:'Forbidden'});
+  if(!['GET','HEAD'].includes(req.method)&&req.headers.origin!==config.origin) return res.status(403).json({ok:false,code:'ORIGIN_FORBIDDEN',error:'Forbidden'});
+  if(req.headers.origin&&req.headers.origin!==config.origin) return res.status(403).json({ok:false,code:'ORIGIN_FORBIDDEN',error:'Forbidden'});
   next();
  });
  app.use(express.json({limit:'16kb',strict:true}));
@@ -46,10 +46,10 @@ export function createStageApp(config:StageConfig,clientDir:string,db:pg.Pool) {
  };}
  app.use('/api',limit('all',600));
  const auth=wrap(async(req,res,next)=>{
-  const t=cookie(req,'__Host-da');if(!t)return res.status(401).json({ok:false,error:'Authentication required'});
+  const t=cookie(req,'__Host-da');if(!t)return res.status(401).json({ok:false,code:'SESSION_REQUIRED',error:'Authentication required'});
   const session=digest(t);
   const {rows:[r]}=await db.query('SELECT s.user_id FROM dreamarena.sessions s JOIN dreamarena.users u ON u.id=s.user_id WHERE s.digest=$1 AND s.revoked_at IS NULL AND s.expires_at>now() AND NOT u.banned',[session]);
-  if(!r)return res.status(401).json({ok:false,error:'Authentication required'});
+  if(!r)return res.status(401).json({ok:false,code:'SESSION_REQUIRED',error:'Authentication required'});
   req.identity={id:r.user_id,session};next();
  });
  app.get('/api/health-check',wrap(async(_req,res)=>{
@@ -77,7 +77,26 @@ export function createStageApp(config:StageConfig,clientDir:string,db:pg.Pool) {
    res.cookie('__Host-da',t,{secure:true,httpOnly:true,sameSite:'strict',path:'/',maxAge:3600000}).json({ok:true});
   }catch(e){await c.query('ROLLBACK');throw e;}finally{c.release();}
  }));
- app.get('/api/auth/session',auth,(_req,res)=>res.json({ok:true}));
+ app.get('/api/auth/session',auth,wrap(async(req,res)=>{
+  const {rows:[u]}=await db.query('SELECT telegram_id::text FROM dreamarena.users WHERE id=$1',[req.identity!.id]);
+  res.json({ok:true,telegramId:u.telegram_id});
+ }));
+ app.post('/api/user/ping',auth,limit('presence',120),wrap(async(req,res)=>{
+  await db.query('UPDATE dreamarena.users SET last_seen_at=now() WHERE id=$1',[req.identity!.id]);
+  res.json({ok:true});
+ }));
+ app.get('/api/online-count',wrap(async(_req,res)=>{
+  const {rows:[r]}=await db.query("SELECT count(*)::int AS n FROM dreamarena.users WHERE last_seen_at>now()-interval '45 seconds' AND NOT banned");
+  res.json({ok:true,onlineCount:r.n});
+ }));
+ app.get('/api/ledger/my',auth,wrap(async(req,res)=>{
+  const {rows}=await db.query("SELECT e.transaction_id::text AS id, t.reason AS type, sum(e.amount_nano)::text AS amount_nano, max(e.created_at) AS \"createdAt\" FROM dreamarena.ledger_entries e JOIN dreamarena.ledger_accounts a ON a.id=e.account_id JOIN dreamarena.ledger_transactions t ON t.id=e.transaction_id WHERE a.user_id=$1 GROUP BY e.transaction_id,t.reason ORDER BY e.transaction_id DESC LIMIT 100",[req.identity!.id]);
+  res.json({ok:true,entries:rows.map(r=>({...r,status:'completed'}))});
+ }));
+ app.get('/api/partnership/status',auth,wrap(async(req,res)=>{
+  const {rows:[r]}=await db.query('SELECT partner_code,status FROM dreamarena.partnerships WHERE user_id=$1',[req.identity!.id]);
+  res.json({ok:true,isPartner:r?.status==='active',status:r?.status||'not_member',partnerCode:r?.partner_code});
+ }));
  app.post('/api/auth/logout',auth,wrap(async(req,res)=>{
   await db.query('UPDATE dreamarena.sessions SET revoked_at=now() WHERE digest=$1',[req.identity!.session]);res.clearCookie('__Host-da',{secure:true,httpOnly:true,sameSite:'strict',path:'/'}).json({ok:true});
  }));
@@ -133,14 +152,14 @@ export function createStageApp(config:StageConfig,clientDir:string,db:pg.Pool) {
  }));
  app.use('/api/admin',auth,admin,(_req,res)=>res.status(503).json({ok:false,error:'Admin operation unavailable'}));
  // No financial, gameplay mutation, legacy Supabase, or general database proxy.
- app.use('/api',(_req,res)=>res.status(503).json({ok:false,error:'Unavailable in controlled stage.'}));
+ app.use('/api',(_req,res)=>res.status(503).json({ok:false,code:'STAGE_FEATURE_DISABLED',error:'Unavailable in controlled stage.'}));
  app.use((req,res,next)=>{
   if(!['GET','HEAD'].includes(req.method)||/\.(?:map|cjs|ts|pem|key|env|log|sql)$/i.test(req.path)||req.path.split('/').some(p=>p.startsWith('.')))return res.sendStatus(404);
   next();
  });
  app.use(express.static(clientDir,{dotfiles:'deny',index:false}));
  app.get('*',(req,res)=>{if(path.extname(req.path))return res.sendStatus(404);res.sendFile(path.join(clientDir,'index.html'));});
- app.use((_err:unknown,_req:Request,res:Response,_next:NextFunction)=>{res.status(503).json({ok:false,error:'Request unavailable'});});
+ app.use((_err:unknown,_req:Request,res:Response,_next:NextFunction)=>{res.status(503).json({ok:false,code:'DEPENDENCY_UNAVAILABLE',error:'Request unavailable'});});
  return app;
 }
 export function startStage() {

@@ -3,7 +3,7 @@ import React, { createContext, useContext, useEffect, useState } from 'react';
 import { useTonAddress, useTonConnectUI } from '@tonconnect/ui-react';
 import { toast } from 'sonner';
 import { calculateNewGroup } from '../lib/gameLogic';
-import { beginCell } from '@ton/core';
+import { beginCell, Address } from '@ton/core';
 import { CHRISTMAS_STOCKING_ICON_FILE } from '../lib/christmasIcons';
 
 // Replace this with your actual wallet address to receive funds
@@ -16,53 +16,32 @@ export const getTelegramAuthHeaders = () => {
 
 // Helper to normalize TON addresses for comparison by extracting the account ID
 export const normalizeAddress = (addr: string) => {
-  if (!addr) return "";
-  
-  let clean = addr.trim();
-  
-  // Handle 0:hex format
-  if (clean.includes(':')) {
-    const parts = clean.split(':');
-    if (parts.length === 2 && /^[0-9a-fA-F]{64}$/.test(parts[1])) {
-      return parts[1].toLowerCase();
-    }
-  }
-
-  // Handle raw hex
-  if (/^[0-9a-fA-F]{64}$/.test(clean)) {
-    return clean.toLowerCase();
-  }
-
-  try {
-    // Handle base64url format
-    const base64 = clean.replace(/-/g, '+').replace(/_/g, '/');
-    const binary = atob(base64);
-    let hex = "";
-    
-    // User-friendly address (48 characters base64 -> 36 bytes binary)
-    if (binary.length === 36) {
-      // Structure: [flags(1), workchain(1), account_id(32), checksum(2)]
-      // Account ID is 32 bytes starting from byte 2
-      for (let i = 2; i < 34; i++) {
-        hex += binary.charCodeAt(i).toString(16).padStart(2, '0');
-      }
-      return hex.toLowerCase();
-    }
-    
-    // Some formats might be 48 bytes binary if not decoded correctly
-    if (binary.length === 48) {
-      for (let i = 2; i < 34; i++) {
-        hex += binary.charCodeAt(i).toString(16).padStart(2, '0');
-      }
-      return hex.toLowerCase();
-    }
-  } catch (e) {
-    // Fallback to simple normalization if decoding fails
-  }
-  
-  // Last resort: just clean up common prefixes and non-alphanumeric
-  return clean.toLowerCase().replace(/^eq|^uq/, '').replace(/[^a-z0-9]/g, '');
+  try { return Address.parse(addr).toRawString(); } catch { return ''; }
 };
+
+// Shared promise prevents StrictMode from replaying Telegram initData exchange.
+let authFlight: Promise<boolean> | null = null;
+export async function exchangeTelegramSession(initData: string): Promise<boolean> {
+  if (!initData) return false;
+  if (authFlight) return authFlight;
+  const task = async () => {
+    const session = await fetch('/api/auth/session', {credentials:'same-origin'});
+    if (session.ok) {
+      const current = await session.json();
+      try {
+        const telegramId=String(JSON.parse(new URLSearchParams(initData).get('user')||'null').id);
+        if (current.telegramId===telegramId) return true;
+      } catch { return false; }
+    } else if (session.status!==401 || !(session.headers.get('content-type')||'').includes('application/json')) {
+      // Proxy Basic Auth or dependency failure is not an expired app session.
+      return false;
+    }
+    const response=await fetch('/api/auth/telegram',{method:'POST',credentials:'same-origin',headers:getTelegramAuthHeaders(),body:JSON.stringify({initData})});
+    return response.ok;
+  };
+  authFlight=task().finally(()=>{authFlight=null;});
+  return authFlight;
+}
 
 interface UserProfile {
   uid: string;
@@ -139,47 +118,45 @@ export function SupabaseProvider({ children }: { children: React.ReactNode }) {
     setRefreshTrigger(prev => prev + 1);
   };
 
-  // Telegram initData is exchanged once for an HttpOnly, expiring server session.
+  // Guests may use the homepage and free practice without financial identity.
   useEffect(() => {
-    let active = true;
-    const run = async () => {
-      try {
-        let response = await fetch('/api/auth/session');
-        if (!response.ok) {
-          const initData = (window as any).Telegram?.WebApp?.initData;
-          if (!initData) return;
-          response = await fetch('/api/auth/telegram', {method:'POST', headers:getTelegramAuthHeaders(), body:JSON.stringify({initData})});
-        }
-        if (!response.ok) return;
-        if (active) setIsAuthReady(true);
-      } finally { if (active) setLoading(false); }
-    };
-    void run().catch(() => { if (active) setLoading(false); });
-    return () => {active=false;};
-  }, []);
+    let active=true;
+    const initData=(window as any).Telegram?.WebApp?.initData||'';
+    void exchangeTelegramSession(initData).then(ok=>{if(active)setIsAuthReady(ok);}).catch(()=>{if(active)setIsAuthReady(false);}).finally(()=>{if(active)setLoading(false);});
+    return ()=>{active=false;};
+  },[]);
 
   useEffect(() => {
-    if (!isAuthReady) return;
-    let active = true;
-    tonConnectUI.setConnectRequestParameters({state:'loading'});
-    const request = async () => {
-      const r = await fetch('/api/auth/wallet/challenge', {method:'POST',headers:getTelegramAuthHeaders(),body:'{}'});
-      const data = await r.json();
-      if (active && r.ok && data.challenge) tonConnectUI.setConnectRequestParameters({state:'ready',value:{tonProof:data.challenge}});
+    if(!isAuthReady)return;
+    let active=true,challenge:string|null=null, inFlight=false;
+    const request=async()=>{
+      if(inFlight||!active||tonConnectUI.connected)return;
+      inFlight=true;tonConnectUI.setConnectRequestParameters({state:'loading'});
+      try{
+        const r=await fetch('/api/auth/wallet/challenge',{method:'POST',headers:getTelegramAuthHeaders(),body:'{}'});
+        if(!active)return;
+        if(r.status===401){setIsAuthReady(false);return;}
+        if(!r.ok){tonConnectUI.setConnectRequestParameters(null);return;}
+        const data=await r.json();challenge=data.challenge;
+        tonConnectUI.setConnectRequestParameters({state:'ready',value:{tonProof:data.challenge}});
+      }catch{if(active)tonConnectUI.setConnectRequestParameters(null);}finally{inFlight=false;}
     };
-    void request().catch(() => {});
-    const exit = tonConnectUI.onStatusChange(async wallet => {
-      if (!wallet || !('connectItems' in wallet)) return;
-      const item = wallet.connectItems?.tonProof;
-      if (!item || !('proof' in item)) return;
-      try {
-        const r = await fetch('/api/auth/wallet/proof',{method:'POST',headers:getTelegramAuthHeaders(),body:JSON.stringify({
-          address:wallet.account.address,network:wallet.account.chain,stateInit:wallet.account.walletStateInit,proof:item.proof
-        })});
-        if (r.ok && active) refreshProfile();
-      } catch {}
+    void request();
+    const exit=tonConnectUI.onStatusChange(async wallet=>{
+      if(!wallet){challenge=null;void request();return;}
+      if(!('connectItems' in wallet))return;
+      const item=wallet.connectItems?.tonProof;
+      if(!item||!('proof' in item)||!challenge||item.proof.payload!==challenge)return;
+      challenge=null;
+      try{
+        const r=await fetch('/api/auth/wallet/proof',{method:'POST',headers:getTelegramAuthHeaders(),body:JSON.stringify({address:wallet.account.address,network:wallet.account.chain,stateInit:wallet.account.walletStateInit,proof:item.proof})});
+        if(active&&r.ok)refreshProfile();
+        else if(active&&r.status===401)toast.error('Wallet verification expired. Reconnect in Telegram.');
+        else if(active)toast.error('Wallet verification unavailable.');
+      }catch{}
     });
-    return () => {active=false;exit();};
+    const timer=setInterval(()=>{if(challenge&&!tonConnectUI.connected)void request();},240000);
+    return()=>{active=false;exit();clearInterval(timer);};
   },[isAuthReady,tonConnectUI]);
 
   useEffect(() => {
@@ -264,7 +241,7 @@ export function SupabaseProvider({ children }: { children: React.ReactNode }) {
     const fetchProfile = async () => {
       try {
         const r=await fetch('/api/me/profile');
-        if(!r.ok) {if(active)setProfile(null);return;}
+        if(!r.ok) {if(active){setProfile(null);if(r.status===401)setIsAuthReady(false);}return;}
         const {profile:p}=await r.json();
         if (!p || normalizeAddress(p.uid)!==normalizeAddress(address) || p.available_nano===null || p.claimable_nano===null) {
           if(active)setProfile(null);return;
@@ -278,27 +255,21 @@ export function SupabaseProvider({ children }: { children: React.ReactNode }) {
     return ()=>{active=false;clearInterval(timer);};
   },[address,isAuthReady,refreshTrigger]);
 
-  // Periodic user activity heartbeat ping to keep session online
+  // A heartbeat exists only for a valid server session, and stops on auth or dependency failure.
   useEffect(() => {
-    const sendPing = async () => {
-      try {
-        await fetch('/api/user/ping', {
-          method: 'POST',
-          headers: getTelegramAuthHeaders(),
-          body: JSON.stringify({ address: address || null })
-        });
-      } catch (err) {
-        console.warn("Activity heartbeat ping failed:", err);
-      }
+    if(!isAuthReady)return;
+    let active=true,timer:ReturnType<typeof setTimeout>;
+    const ping=async()=>{
+      try{
+        const r=await fetch('/api/user/ping',{method:'POST',headers:getTelegramAuthHeaders(),body:'{}'});
+        if(!active)return;
+        if(r.status===401){setIsAuthReady(false);return;}
+        if(!r.ok)return;
+        timer=setTimeout(ping,30000);
+      }catch{}
     };
-
-    // Send immediate ping
-    sendPing();
-
-    // Ping every 10 seconds to maintain online state
-    const interval = setInterval(sendPing, 10000);
-    return () => clearInterval(interval);
-  }, [address]);
+    void ping();return()=>{active=false;clearTimeout(timer);};
+  },[isAuthReady]);
 
   useEffect(() => {
     const urlParams = new URLSearchParams(window.location.search);
@@ -403,6 +374,7 @@ export function SupabaseProvider({ children }: { children: React.ReactNode }) {
   };
 
   const withdrawBalance = async (amount: number): Promise<boolean> => {
+    if (!isFinancialOperationAvailable()) { toast.error("Financial operations are disabled."); return false; }
     if (!address || !profile || amount <= 0 || amount > profile.balance) {
       toast.error("Invalid withdrawal amount.");
       return false;

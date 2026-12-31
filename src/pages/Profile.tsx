@@ -62,6 +62,7 @@ export default function Profile() {
   }, [address, profile?.groupId]);
 
   const handleWithdrawAction = async () => {
+    if (!isFinancialOperationAvailable()) { toast.error("Financial operations are disabled."); return; }
     const amount = parseFloat(withdrawInputAmount);
     if (isNaN(amount) || amount <= 0) {
       toast.error("Please enter a valid amount");
@@ -90,128 +91,8 @@ export default function Profile() {
     refreshProfile();
   };
 
-  const handleDepositGRAM = async (isTestMode: boolean) => {
-    if (!isFinancialOperationAvailable()) { toast.error("Financial operations are disabled."); return; }
-    if (!address || !profile) return;
-    
-    let amount = depositAmount;
-    if (isCustomDeposit) {
-      const parsed = parseFloat(customDepositAmount);
-      if (isNaN(parsed) || parsed <= 0) {
-        toast.error("Please enter a valid deposit amount");
-        return;
-      }
-      amount = parsed;
-    }
-
-    if (amount <= 0) {
-      toast.error("Please select a valid deposit amount");
-      return;
-    }
-
-    if (isTestMode) {
-      toast.loading("Simulating deposit...");
-      try {
-        const response = await fetch('/api/developer-deposit', {
-          method: 'POST',
-          headers: getTelegramAuthHeaders(),
-          body: JSON.stringify({ address, amount, adminAddress: address })
-        });
-        const data = await response.json();
-        toast.dismiss();
-        if (data.ok) {
-          toast.success(`Developer deposit of +${formatBalance(amount)} GRAM credited!`);
-          refreshProfile();
-        } else {
-          toast.error(data.error || "Simulation failed");
-        }
-      } catch (err) {
-        toast.dismiss();
-        toast.error("Developer deposit failed.");
-      }
-    } else {
-      try {
-        toast.loading("Initializing GRAM Connect transaction...");
-        const amountNano = Math.round(amount * 1000000000).toString(); // Convert to nanoGRAM
-        const comment = `DEP:${address.substring(0, 8)}`;
-        
-        const payloadCell = beginCell()
-          .storeUint(0, 32)
-          .storeStringTail(comment)
-          .endCell();
-        const payloadBoc = payloadCell.toBoc().toString('base64');
-        
-        const transaction = {
-          validUntil: Math.floor(Date.now() / 1000) + 600,
-          messages: [
-            {
-              address: treasuryAddress,
-              amount: amountNano,
-              payload: payloadBoc
-            }
-          ]
-        };
-
-        await tonConnectUI.sendTransaction(transaction);
-        
-        // Polling verify-deposit endpoint
-        toast.dismiss();
-        toast.loading("Verifying transaction on the blockchain... This may take up to 30 seconds.");
-        
-        // Wait 4 seconds for the transaction to hit the blockchain node before first check
-        await new Promise(resolve => setTimeout(resolve, 4000));
-
-        let verified = false;
-        let attempts = 0;
-        const maxAttempts = 5;
-
-        while (attempts < maxAttempts && !verified) {
-          try {
-            const response = await fetch('/api/verify-deposit', {
-              method: 'POST',
-              headers: getTelegramAuthHeaders(),
-              body: JSON.stringify({ address, amount })
-            });
-            const data = await response.json();
-            if (data.ok) {
-              verified = true;
-              toast.dismiss();
-              toast.success(`Successfully deposited and verified ${formatBalance(amount)} GRAM!`);
-              refreshProfile();
-              break;
-            } else if (attempts === maxAttempts - 1) {
-              toast.dismiss();
-              toast.error(data.error || "Deposit could not be verified automatically. If the transfer was made, it will be processed shortly.");
-            }
-          } catch (e) {
-            if (attempts === maxAttempts - 1) {
-              toast.dismiss();
-              toast.error("Verification endpoint error. Please try verifying again shortly.");
-            }
-          }
-          attempts++;
-          if (!verified && attempts < maxAttempts) {
-            await new Promise(resolve => setTimeout(resolve, 5000)); // check every 5 seconds
-          }
-        }
-      } catch (err) {
-        toast.dismiss();
-        const errMsg = err instanceof Error ? err.message : String(err);
-        const isCancellation = errMsg.includes("UserRejectsError") || 
-                             errMsg.toLowerCase().includes("user rejects") || 
-                             errMsg.toLowerCase().includes("canceled") || 
-                             errMsg.toLowerCase().includes("cancel") ||
-                             errMsg.toLowerCase().includes("reject");
-                             
-        if (isCancellation) {
-          console.log("Deposit cancelled by user:", errMsg);
-          toast.error("Transaction cancelled.");
-        } else {
-          console.error("Deposit error:", err);
-          toast.error("Transaction failed. Please try again.");
-        }
-      }
-    }
+  const handleDepositGRAM = async (_isTestMode: boolean) => {
+    toast.error("Financial operations are disabled pending Testnet verification.");
   };
 
   if (!address) return <Games />;

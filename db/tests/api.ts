@@ -29,11 +29,12 @@ function sessionCookie(response:Response){const v=response.headers.get('set-cook
 try{
  assert.equal((await get('/api/health-check')).status,200);
  assert.equal((await get('/api/me/profile')).status,401);
+ assert.equal((await post('/api/user/ping',{})).status,401);
  assert.equal((await get('/api/admin/metrics')).status,401);
  assert.equal((await post('/api/auth/telegram',{initData:'user=forged'})).status,401);
  assert.equal((await post('/api/auth/telegram',{initData:signed(2001)},'', 'https://other.invalid')).status,403);
  const raw=signed(2001),login=await post('/api/auth/telegram',{initData:raw});assert.equal(login.status,200);
- const cookie=sessionCookie(login);assert.equal((await post('/api/auth/telegram',{initData:raw})).status,401);
+ const cookie=sessionCookie(login);assert.equal((await post('/api/user/ping',{},cookie)).status,200);assert.equal((await (await get('/api/online-count')).json()).onlineCount,1);assert.equal((await post('/api/auth/telegram',{initData:raw})).status,401);
  assert.equal((await get('/api/admin/metrics',cookie)).status,403);
  assert.equal((await get('/api/me/profile',cookie)).status,404);
  const ch=await post('/api/auth/wallet/challenge',{},cookie);assert.equal(ch.status,200);

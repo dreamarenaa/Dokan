@@ -25,3 +25,5 @@ telegram_subscribers.json
 *.dump.sha256
 *.pgpass
 legacy-exports/
+
+contracts/build/

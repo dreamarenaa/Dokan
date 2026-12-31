@@ -7,7 +7,7 @@ import { toast } from 'sonner';
 import { LoadingDots } from '../components/SplashScreen';
 
 export default function Partnership() {
-  const { address } = useSupabase();
+  const { address, isAuthReady } = useSupabase();
   const [loading, setLoading] = useState(true);
   const [partnerData, setPartnerData] = useState<any>(null);
   const [copied, setCopied] = useState(false);
@@ -17,6 +17,7 @@ export default function Partnership() {
   }, []);
 
   useEffect(() => {
+    if(!isAuthReady){setLoading(false);setPartnerData(null);return;}
     let active = true;
     const verifyPartner = async () => {
       setLoading(true);
@@ -41,7 +42,7 @@ export default function Partnership() {
     return () => {
       active = false;
     };
-  }, [address]);
+  }, [address,isAuthReady]);
 
   if (loading) {
     return (

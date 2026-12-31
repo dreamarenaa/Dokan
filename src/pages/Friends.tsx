@@ -97,7 +97,7 @@ export default function Friends() {
     } catch {setRecruits([]);} finally {if(!silent)setLoading(false);}
   };
   const fetchTournamentReferrals = async () => {
-    if (!address) {
+    if (!address || !profile) {
       setTourneyRefSummary(null);
       return;
     }
